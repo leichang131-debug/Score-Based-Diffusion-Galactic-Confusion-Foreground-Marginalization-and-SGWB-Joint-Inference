@@ -5,3 +5,4 @@ This directory holds shared research entry points. Observation simulation, compl
 - `audit-figure-8-provenance.py` checks the [three Figure 8 reference cases](../../../results/research/shared/p1.1-figure-8-provenance/README.md).
 
 - `verify-parameter-contract.py` verifies the [P1.2 ten-parameter contract](../../../results/research/shared/p1.2-ten-parameter-contract/README.md).
+- `verify-observation-contract.py` verifies the [P1.3 observation and preprocessing contract](../../../results/research/shared/p1.3-observation-contract/README.md).

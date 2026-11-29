@@ -1,0 +1,68 @@
+{
+  "contract_version": 1,
+  "reference_campaign": "figure_8_full10",
+  "primary_case": "fit_081",
+  "channels": ["X", "Y", "Z"],
+  "tdi_measurements": ["X2", "Y2", "Z2"],
+  "tdi_generation": 2,
+  "segments": 360,
+  "segment_seconds": 86400,
+  "sample_rate_hz": 0.4,
+  "raw_samples_per_segment": 34560,
+  "crop_samples_each_end": 100,
+  "fft_samples": 34360,
+  "window": "symmetric_hann",
+  "detrend": "constant_before_window",
+  "fft_convention": "unscaled_forward_rfft_negative_exponent",
+  "csd_convention": "onesided_density_conjugate_left",
+  "remove_dc": true,
+  "double_interior_bins_only": true,
+  "bin_averaging": 1,
+  "segment_overlap_samples": 0,
+  "laser_frequency_hz": 281600000000000.0,
+  "nominal_arm_length_m": 3000000000.0,
+  "speed_of_light_m_per_s": 299792458,
+  "td_time_frame": "TCB_after_TPS_to_TCB",
+  "td_orbit_interpolation_input_step_seconds": 86400,
+  "td_orbit_tstart_seconds": 0,
+  "td_delay_interpolation_order": 31,
+  "frequency_mask": {
+    "minimum_hz_inclusive": 0.0001,
+    "maximum_hz_inclusive": 0.15,
+    "notch_center_rule": "n*c/(4*L), n >= 1",
+    "notch_half_width_hz_inclusive": 0.01,
+    "positive_bins_before_mask": 17180,
+    "retained_bins": 3419
+  },
+  "likelihood_factor": 6912.000000000001,
+  "obs_shape": [360, 3419, 3, 3],
+  "cases": {
+    "fit_079": {
+      "source_phase": "fd_equal",
+      "generation": "complex_gaussian_AET_then_rotate_to_XYZ",
+      "orbit_type": "equal",
+      "orbit_dir_template": null,
+      "pn_order": null,
+      "table_segment_independent": true,
+      "tables_shape": [3419, 3, 3]
+    },
+    "fit_081": {
+      "source_phase": "td_equal",
+      "generation": "daily_time_domain_TDI_then_CSD",
+      "orbit_type": "equal",
+      "orbit_dir_template": "data/orbit_equal_360day/seg{chunk1}",
+      "pn_order": 0,
+      "table_segment_independent": true,
+      "tables_shape": [3419, 3, 3]
+    },
+    "fit_083": {
+      "source_phase": "td_unequal",
+      "generation": "daily_time_domain_TDI_then_CSD",
+      "orbit_type": "unequal",
+      "orbit_dir_template": "data/orbit_unequal_360day/seg{chunk1}",
+      "pn_order": 2,
+      "table_segment_independent": false,
+      "tables_shape": [360, 3419, 3, 3]
+    }
+  }
+}

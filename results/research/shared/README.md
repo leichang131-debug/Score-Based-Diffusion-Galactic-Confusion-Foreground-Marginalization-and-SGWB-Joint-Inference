@@ -5,3 +5,4 @@ Store parameter and simulation validation summaries, catalogue and orbit provena
 - [P1.1 Figure 8 provenance audit](p1.1-figure-8-provenance/README.md)
 
 - [P1.2 ten-parameter contract verification](p1.2-ten-parameter-contract/README.md)
+- [P1.3 observation and preprocessing verification](p1.3-observation-contract/README.md)

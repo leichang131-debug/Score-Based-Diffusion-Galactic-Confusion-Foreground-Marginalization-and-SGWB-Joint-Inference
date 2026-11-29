@@ -2,4 +2,6 @@
 
 [parameters.json](parameters.json) defines the original ten-parameter model for both routes. Rows are ordered exactly as the upstream likelihood expects. Bounds and injection values use upstream code coordinates. `paper_value_per_code_unit` scales the two instrument amplitudes into SI. The remaining coordinates retain their paper logarithms or indices. The exact injection is taken from the Figure 8 campaign. [P1.2 verification](../../../results/research/shared/p1.2-ten-parameter-contract/README.md)
 
-Observation duration, orbit and TDI identifiers, frequency masks, FFT normalization, simulation seeds and locked test-set definitions belong here as their contracts are finalized.
+[observation.json](observation.json) fixes the three Figure 8 observation conventions and the `fit_081` time-domain pipeline. [P1.3 verification](../../../results/research/shared/p1.3-observation-contract/README.md)
+
+Catalogue, simulation seeds and locked test-set definitions belong here as their contracts are finalized.

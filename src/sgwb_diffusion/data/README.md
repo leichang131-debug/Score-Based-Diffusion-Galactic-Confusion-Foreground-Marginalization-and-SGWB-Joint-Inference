@@ -1,5 +1,5 @@
 # Shared simulation and data
 
-Build DWD source weights and coherent source sums, combine signal and noise components, and preserve complex XYZ Fourier data for both routes. Own provenance and split data by independent physical realization.
+[preprocessing.py](preprocessing.py) reconstructs the Figure 8 frequency grid and mask and converts a daily stack of `X2, Y2, Z2` into retained complex XYZ coefficients and likelihood-scaled cross-spectral matrices. It uses the [shared observation configuration](../../../configs/research/shared/observation.json). [P1.3 verification](../../../results/research/shared/p1.3-observation-contract/README.md)
 
-Status: planned. This directory reserves a location for the implementation or experimental evidence described here.
+DWD source weights, coherent source sums, signal and noise combination, and physical-realization splits will use the same observation contract.
