@@ -11,3 +11,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [run-p2-4-frequency-guard.py](run-p2-4-frequency-guard.py) performs the [nested guard and shared-mask test](../../../results/research/route-a/p2.4-frequency-guard/README.md).
 
 [run-p2-5-paired.py](run-p2-5-paired.py) generates and verifies the [first paired G/P observations](../../../results/research/route-a/p2.5-paired-observations/README.md).
+
+[run-p2-6-ensemble.py](run-p2-6-ensemble.py) runs the [P2.6 multi-realization foreground statistics and guard check](../../../results/research/route-a/p2.6-ensemble-validation/README.md).

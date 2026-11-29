@@ -7,3 +7,5 @@ A-original and A-matched inference settings will be recorded here as the corresp
 [p2.4-frequency-guard.json](p2.4-frequency-guard.json) defines the nested source guards, spectral regions and acceptance tolerance. [Provisional pilot mask and verification](../../../results/research/route-a/p2.4-frequency-guard/README.md)
 
 [p2.5-paired-observations.json](p2.5-paired-observations.json) fixes the first shared-component G/P run, root seed and guard size. [Paired verification](../../../results/research/route-a/p2.5-paired-observations/README.md)
+
+[p2.6-ensemble-validation.json](p2.6-ensemble-validation.json) fixes the parameter cases, independent population and Gaussian seeds, and guard and moment thresholds. [Ensemble evidence](../../../results/research/route-a/p2.6-ensemble-validation/README.md)
