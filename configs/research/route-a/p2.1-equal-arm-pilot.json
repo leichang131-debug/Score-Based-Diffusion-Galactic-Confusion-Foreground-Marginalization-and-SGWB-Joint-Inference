@@ -1,0 +1,23 @@
+{
+  "contract_version": 1,
+  "reference_fit": "fit_081",
+  "upstream_commit": "e5ebd75639c3433717ff2cafe52e7f2f5a3f34bb",
+  "segment_days_one_based": [1],
+  "source_only": true,
+  "phase_policy": "catalogue_initial_phase_with_campaign_global_time",
+  "selection": {
+    "algorithm": "splitmix64_of_zero_based_row_plus_seed_then_ascending_row_tiebreak",
+    "seed": 210081,
+    "bands_hz": [[0.001, 0.002], [0.002, 0.0028], [0.0028, 0.004], [0.004, 0.0056]],
+    "sources_per_band": {"64": 16, "256": 64},
+    "coherent_sum_order": "ascending_catalogue_row"
+  },
+  "theta": "exact_figure_8_injection_code",
+  "weights": "full_catalogue_P1.5_injection_weights_without_subset_renormalization",
+  "shared_configs": {
+    "catalogue": "configs/research/shared/catalogue.json",
+    "foreground": "configs/research/shared/foreground-reweighting.json",
+    "observation": "configs/research/shared/observation.json",
+    "parameters": "configs/research/shared/parameters.json"
+  }
+}

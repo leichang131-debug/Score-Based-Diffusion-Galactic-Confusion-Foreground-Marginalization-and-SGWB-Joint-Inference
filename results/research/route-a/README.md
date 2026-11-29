@@ -1,3 +1,5 @@
 # Route A evidence
 
 The [P1 acceptance and P2 handoff](../shared/p1.8-acceptance/README.md) records the verified Gaussian reference and the inputs for the first equal-arm population pilot. Future results here will include A-original and A-matched diagnostics, compact posterior summaries and figures A1–A5. Record the observation ID, configuration and covariance mode for each result.
+
+- [P2.1 frozen equal-arm pilot configuration and source manifest](p2.1-pilot-configuration/README.md)

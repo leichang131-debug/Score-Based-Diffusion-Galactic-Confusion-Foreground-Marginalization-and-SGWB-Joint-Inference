@@ -1,3 +1,5 @@
 # Route A configuration
 
-Define A-original and A-matched Gaussian likelihood runs, sampler settings, and control or production scenarios. Reference the [shared configuration](../shared/README.md) for observations and priors. Status: planned. This directory reserves a location for the implementation or experimental evidence described here.
+[p2.1-equal-arm-pilot.json](p2.1-equal-arm-pilot.json) defines the first equal-arm population pilot and the nested source selection. It references the [shared configuration](../shared/README.md) for parameters, observation and catalogue conventions. [Frozen pilot evidence](../../../results/research/route-a/p2.1-pilot-configuration/README.md)
+
+A-original and A-matched inference settings will be recorded here as the corresponding experiments are defined.

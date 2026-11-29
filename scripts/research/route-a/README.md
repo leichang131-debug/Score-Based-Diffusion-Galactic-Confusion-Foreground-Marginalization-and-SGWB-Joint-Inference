@@ -1,3 +1,5 @@
 # Route A execution
 
-Reserve entry points for covariance and Gaussian likelihood checks, A-original and A-matched fits, checkpoint recovery, and Route A plots. Status: planned. This directory reserves a location for the implementation or experimental evidence described here.
+[freeze-p2-1-pilot.py](freeze-p2-1-pilot.py) generates and verifies the [P2.1 launch manifest](../../../results/research/route-a/p2.1-pilot-configuration/README.md). It reads the pinned catalogue in bounded blocks and writes the deterministic selection to standard output.
+
+Route A simulation, fit and plotting entry points belong here as they are implemented.
