@@ -1,0 +1,248 @@
+{
+  "upstream_commit": "https://github.com/Eric-Friedman-666/taiji-sgwb-time-domain",
+  "archive_sha256": {
+    "fit_079.tar.gz": "1fd402fa6cffa18694d8cc0ebb74e22b9071f574d4080d732c45ca945a9898c1",
+    "fit_081.tar.gz": "fe60f885c86cdd878d086f85603bf91c6bc1ccbb12b88ea52d5d63e06a80b00f",
+    "fit_083.tar.gz": "c8ae9432041b1429a75a577cb3b350bcc7d7d9df523b1d706ace0cf5cf0222ee",
+    "evidence.tar.gz": "f3c7ed93b09dfe45ef05b9e62050d245077a4056c37a89c69ef24123a5f1523c"
+  },
+  "paper_figure_8": {
+    "figure": "8",
+    "file": "figure/10para_corner.png",
+    "plotting_cells": [
+      "paper_cells/cell_41.py",
+      "paper_cells/cell_43.py"
+    ],
+    "inputs": "Exact posterior and null paths in data/cases.json",
+    "regenerated": true
+  },
+  "fresh_sampler_settings": {
+    "nlive": 1000,
+    "dlogz": 0.1,
+    "walks": 64
+  },
+  "fresh_sampler_seed": 20261017,
+  "cases": {
+    "fit_079": {
+      "configuration": "static_equal_arm_fd",
+      "generation": {
+        "driver": "scripts/astro/ch33_sw10_fullxyz_20260531.py",
+        "command": "build-fd-equal",
+        "seed": 2026060255,
+        "data": "data/ch33_sw10_fullxyz_20260531/fd_equal/data/fd_equal_fullxyz_r00_seed2026060255_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_fd_equal_fullxyz_20260531_om0m11p5.h5",
+        "response_noise_table": "data/ch33_sw10_fullxyz_20260531/fd_equal/tables/fd_equal_fullxyz_table_fmin1em04_fmax0p15_w0p01_ch33_sw10_fd_equal_fullxyz_20260531.h5",
+        "orbit_type": "equal",
+        "table_segment_independent": true
+      },
+      "observation": {
+        "channels": "X,Y,Z",
+        "segments": 360,
+        "fsample": 0.4,
+        "f_min": 0.0001,
+        "f_max": 0.15,
+        "notch_center_mode": "fixed_n_c_over_4L_equal_arm",
+        "notch_half_width_hz": 0.01
+      },
+      "production_input": {
+        "path_under_upstream": "data/ch33_sw10_fullxyz_20260531/fd_equal/bundles/fd_equal_fullxyz_r00_seed2026060255_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_fd_equal_fullxyz_20260531_om0m11p5_bundle.h5",
+        "recorded_sha256": "69fc7f7911f76c2cf2d370ce24f7ebb1b0009cad9102f67b181aff9ed7d08d71",
+        "historical_check": {
+          "id": "fit_079",
+          "posterior": "data/ch33_sw10_fullxyz_20260531/fd_equal/results/fd_equal_fullxyz_r00_seed2026060255_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_fd_equal_fullxyz_20260531_om0m11p5_bundle_formal_nlive1000_full10.h5",
+          "observations_shape": [
+            360,
+            3419,
+            3,
+            3
+          ],
+          "truth_loglike": 299392972.88416845,
+          "reference_truth_loglike": 299392972.8841711,
+          "absolute_error": 2.682209014892578e-06,
+          "tolerance": 1e-05,
+          "tolerance_reason": "Ordinary float64 summation tolerance",
+          "pass": true,
+          "reference_available": true
+        },
+        "storage_check": {
+          "status": "sha256_differs_from_production",
+          "sha256": "37f179c41170df5ffffc87059ef37a07864c46bcf96127e37161fd12e59b9beb",
+          "size_bytes": 145329301
+        }
+      },
+      "evidence_archive_members": [
+        "logs/fd-campaign.json",
+        "check/likelihood_verification.json",
+        "launch-fd.sh",
+        "fd-campaign.py"
+      ],
+      "fresh_posterior": {
+        "archive": "fit_079.tar.gz",
+        "members": [
+          "fit_079_result.json",
+          "fit_079_dynesty.pickle",
+          "fit_079_resume.pickle"
+        ],
+        "sha256": "61a0a518427bac2a345023e9ec73733de4b14ef461730948d842953a6e4859aa",
+        "shape": [
+          5926,
+          10
+        ],
+        "likelihood_calls": 22399823
+      },
+      "author_posterior": {
+        "path_under_upstream": "data/ch33_sw10_fullxyz_20260531/fd_equal/results/fd_equal_fullxyz_r00_seed2026060255_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_fd_equal_fullxyz_20260531_om0m11p5_bundle_formal_nlive1000_full10.h5",
+        "sha256": "3737d26ced38243db18d2700a83b3c22dde205c55f0090c9a01caedb34c2455f",
+        "shape": [
+          5664,
+          10
+        ]
+      }
+    },
+    "fit_081": {
+      "configuration": "equal_arm_td",
+      "generation": {
+        "driver": "scripts/astro/ch33_sw10_fullxyz_20260531.py",
+        "command": "build-td-equal",
+        "seed": 2026069815,
+        "data": "data/ch33_sw10_fullxyz_20260531/td_equal/data/om0m11p5/td_equal_fullxyz_r00_seed2026069815_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_equal_fullxyz_20260531_om0m11p5.h5",
+        "response_noise_table": "data/ch33_sw10_fullxyz_20260531/td_equal/tables/td_equal_fullxyz_table_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_equal_fullxyz_20260531.h5",
+        "orbit_type": "equal",
+        "table_segment_independent": true
+      },
+      "observation": {
+        "channels": "X,Y,Z",
+        "segments": 360,
+        "fsample": 0.4,
+        "f_min": 0.0001,
+        "f_max": 0.15,
+        "notch_center_mode": "fixed_n_c_over_4L_equal_arm",
+        "notch_half_width_hz": 0.01
+      },
+      "production_input": {
+        "path_under_upstream": "data/ch33_sw10_fullxyz_20260531/td_equal/bundles/om0m11p5/td_equal_fullxyz_r00_seed2026069815_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_equal_fullxyz_20260531_om0m11p5_bundle.h5",
+        "recorded_sha256": "ac3e40d773d8092c33e5cb89c61a3f5d78d20e5f5c93fa1136b417b902e6944f",
+        "historical_check": {
+          "id": "fit_081",
+          "posterior": "data/ch33_sw10_fullxyz_20260531/td_equal/results/td_equal_fullxyz_r00_seed2026069815_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_equal_fullxyz_20260531_om0m11p5_bundle_formal_nlive1000_full10.h5",
+          "observations_shape": [
+            360,
+            3419,
+            3,
+            3
+          ],
+          "truth_loglike": 299390489.14520836,
+          "reference_truth_loglike": 299390489.1452113,
+          "absolute_error": 2.9206275939941406e-06,
+          "tolerance": 1e-05,
+          "tolerance_reason": "Ordinary float64 summation tolerance",
+          "pass": true,
+          "reference_available": true
+        },
+        "storage_check": {
+          "status": "absent_from_checked_storage"
+        }
+      },
+      "evidence_archive_members": [
+        "logs/fit_081-campaign.json",
+        "td-check/fit_081/likelihood_verification.json",
+        "launch-td.sh",
+        "fit-081-production.py"
+      ],
+      "fresh_posterior": {
+        "archive": "fit_081.tar.gz",
+        "members": [
+          "fit_081_result.json",
+          "fit_081_dynesty.pickle",
+          "fit_081_resume.pickle"
+        ],
+        "sha256": "03fee1afba20d671ef83c31977896c0adbe1b9ee7fff59ae886f413057a73303",
+        "shape": [
+          5615,
+          10
+        ],
+        "likelihood_calls": 21896249
+      },
+      "author_posterior": {
+        "path_under_upstream": "data/ch33_sw10_fullxyz_20260531/td_equal/results/td_equal_fullxyz_r00_seed2026069815_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_equal_fullxyz_20260531_om0m11p5_bundle_formal_nlive1000_full10.h5",
+        "sha256": "28ac1495d0200f4fa8c66ccc155273e93848a4357201fb306bae4200b31e070a",
+        "shape": [
+          5921,
+          10
+        ]
+      }
+    },
+    "fit_083": {
+      "configuration": "unequal_arm_td",
+      "generation": {
+        "driver": "scripts/astro/ch33_sw10_fullxyz_20260531.py",
+        "command": "build-td-unequal",
+        "seed": 2026069415,
+        "data": "data/ch33_sw10_fullxyz_20260531/td_unequal/data/om0m11p5/td_unequal_fullxyz_r00_seed2026069415_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_unequal_fullxyz_20260531_om0m11p5.h5",
+        "response_noise_table": "data/ch33_sw10_fullxyz_20260531/td_unequal/tables/td_unequal_fullxyz_table_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_unequal_fullxyz_20260531.h5",
+        "orbit_type": "unequal",
+        "table_segment_independent": false
+      },
+      "observation": {
+        "channels": "X,Y,Z",
+        "segments": 360,
+        "fsample": 0.4,
+        "f_min": 0.0001,
+        "f_max": 0.15,
+        "notch_center_mode": "fixed_n_c_over_4L_equal_arm",
+        "notch_half_width_hz": 0.01
+      },
+      "production_input": {
+        "path_under_upstream": "data/ch33_sw10_fullxyz_20260531/td_unequal/bundles/om0m11p5/td_unequal_fullxyz_r00_seed2026069415_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_unequal_fullxyz_20260531_om0m11p5_bundle.h5",
+        "recorded_sha256": "5c21a6b96bd7a6b76d06a3215f35811d0f2253c7bffcc2534ddc8a770af33e79",
+        "historical_check": {
+          "id": "fit_083",
+          "posterior": "data/ch33_sw10_fullxyz_20260531/td_unequal/results/td_unequal_fullxyz_r00_seed2026069415_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_unequal_fullxyz_20260531_om0m11p5_bundle_formal_nlive1000_full10.h5",
+          "observations_shape": [
+            360,
+            3419,
+            3,
+            3
+          ],
+          "truth_loglike": 299400398.5315674,
+          "reference_truth_loglike": 299400398.53156793,
+          "absolute_error": 5.364418029785156e-07,
+          "tolerance": 1e-05,
+          "tolerance_reason": "Ordinary float64 summation tolerance",
+          "pass": true,
+          "reference_available": true
+        },
+        "storage_check": {
+          "status": "absent_from_checked_storage"
+        }
+      },
+      "evidence_archive_members": [
+        "logs/fit_083-campaign.json",
+        "td-check/fit_083/likelihood_verification.json",
+        "launch-td.sh",
+        "fit-083-production.py"
+      ],
+      "fresh_posterior": {
+        "archive": "fit_083.tar.gz",
+        "members": [
+          "fit_083_result.json",
+          "fit_083_dynesty.pickle",
+          "fit_083_resume.pickle"
+        ],
+        "sha256": "8311f3ee7e637060a0eac88aab01086943224b9758cf67ddaad473e8ebda7deb",
+        "shape": [
+          5581,
+          10
+        ],
+        "likelihood_calls": 23746939
+      },
+      "author_posterior": {
+        "path_under_upstream": "data/ch33_sw10_fullxyz_20260531/td_unequal/results/td_unequal_fullxyz_r00_seed2026069415_seg360_fmin1em04_fmax0p15_w0p01_ch33_sw10_td_unequal_fullxyz_20260531_om0m11p5_bundle_formal_nlive1000_full10.h5",
+        "sha256": "81b3887b0d789cc58dfdda235e63a27c52e57054c1ba7b45b87c78db761d9005",
+        "shape": [
+          5743,
+          10
+        ]
+      }
+    }
+  }
+}

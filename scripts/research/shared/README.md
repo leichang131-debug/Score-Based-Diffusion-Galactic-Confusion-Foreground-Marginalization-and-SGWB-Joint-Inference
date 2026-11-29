@@ -1,3 +1,5 @@
 # Shared execution
 
-Reserve entry points for observation simulation, complex XYZ Fourier preprocessing, locked test-set preparation and paired calibration. Scientific implementations belong in the source package. Status: planned. This directory reserves a location for the implementation or experimental evidence described here.
+This directory holds shared research entry points. Observation simulation, complex XYZ Fourier preprocessing, locked test-set preparation and paired calibration are planned. Scientific implementations belong in the source package.
+
+- `audit-figure-8-provenance.py` checks the [three Figure 8 reference cases](../../../results/research/shared/p1.1-figure-8-provenance/README.md).
