@@ -1,0 +1,24 @@
+# Route A P1.8 — P1 acceptance and P2 handoff
+
+**P1.1–P1.7 have passed their defined checks. P2 can start with an equal-arm time-domain pilot using `fit_081`.** The shared ten-parameter convention, XYZ preprocessing, pinned detached-binary input and original Gaussian reference are available for that pilot. The P1.5 calibration applies to its declared source-frame support. [Evidence manifest](acceptance.json) · [Shared configurations](../../../../configs/research/shared/README.md) · [Research entry points](../../../../scripts/research/shared/README.md)
+
+| Gate | Accepted result | Evidence |
+| --- | --- | --- |
+| P1.1 · Figure 8 provenance | Three reference configurations traced from inputs to posterior products. The A800 `fit_081` production bundle matched its SHA-256 and passed six HDF5 read probes. | [Audit and production input check](../p1.1-figure-8-provenance/README.md) |
+| P1.2 · Ten parameters | Order, prior and injection match all three author archives and fresh runs. Coordinate round trips passed, and doubling ACC or OMS amplitude quadrupled the corresponding noise power. | [Parameter verification](../p1.2-ten-parameter-contract/README.md) |
+| P1.3 · Observation and preprocessing | The 3,419 retained bins match the author archive. The reconstructed full grid and mask match the pinned upstream routine. P1.7 also checked the retained array directly against the exact production bundle. The XYZ CSD implementation and both orbit file sets were verified. | [Observation verification](../p1.3-observation-contract/README.md) · [Production frequency check](../p1.7-server-benchmark/a800-benchmark.json) |
+| P1.4 · Catalogue and response | All eight numeric waveform fields of 26 million Sangria detached binaries are finite. Two real catalogue rows passed the coherent XYZ response test on days 1 and 360, including the phase boundary check. | [Catalogue and response verification](../p1.4-dwd-catalogue/README.md) |
+| P1.5 · Source amplitude mapping | Figure 8 injection and four interior variations passed source-frame band power checks across 11 bands and 23,386,237 sources. Maximum relative error was approximately `1.67e-15`. | [Calibration scope and evidence](../p1.5-foreground-reweighting/README.md) |
+| P1.6 · Original Gaussian model | Nine points passed on the exact `fit_081` A800 production input. Maximum absolute log-likelihood discrepancy was `6.56e-7` and the relative-to-injection log-likelihood difference agreed to within `7.75e-7`. | [Production comparison](../p1.6-gaussian-baseline/README.md) |
+| P1.7 · Server cost | Single-core A800 server run measured 2.33–3.01 s per daily response for 1–8 sources, 11.31 ms for daily preprocessing and 3.39 ms for a steady full Gaussian likelihood. Peak process RSS was about 516 MiB. | [Benchmark and resource snapshots](../p1.7-server-benchmark/README.md) |
+
+## P2 execution boundary
+
+Start with 64 sources on one day, then 256 on the same day, then 256 across four days. Use one common source time axis and record the full configuration, hashes, seeds, runtime and peak RSS. Measure the separate components before assembling the Gaussian control and the paired population observation. Check phase continuity, source power and XYZ auto/cross spectra, and repeat with wider guard bands until the relevant statistics stabilize. These are proposed pilot sizes. Scheduling a much larger run requires measured scaling at the larger sizes.
+
+- **Frequency support.** The calibrated source-frame range is 0.1–12 mHz. Above that, the fixed catalogue has sparse or empty audit bands. Keep the original likelihood mask as the Figure 8 reference and specify the policy for uncalibrated source frequencies before claiming a full-band population experiment.
+- **Parameter support.** The original prior is the reference for the Gaussian model. Corner tests produced weights from approximately `1.17e-9` to `5.15e7`. Check the population generator over the intended parameter region, and record any separate engineering prior or training domain explicitly.
+- **Timing and other geometries.** The pilot uses the campaign's relative time zero. An absolute catalogue-to-orbit epoch was not established. Before numerical comparisons in the other geometries, check the actual `fit_079` and `fit_083` production bundles. The local same-name `fit_079` input differed from the production hash. The `fit_083` production file has a recorded path and historical hash.
+- **Scientific claims.** P1 establishes a shared reference and verified interfaces. P2 will test population simulation, detector-frame statistics and guard-band convergence. New Route A posteriors and Route B model training follow their own validation stages.
+
+The manifest locks the P1 configuration files and evidence reports by SHA-256. It distinguishes the repository revision used for acceptance from the pinned upstream simulation source and the two large inputs.

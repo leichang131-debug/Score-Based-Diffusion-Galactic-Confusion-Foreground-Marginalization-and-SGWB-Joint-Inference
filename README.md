@@ -27,7 +27,7 @@ The [Route A/B implementation plan v1.1](docs/research-plan/route-ab/README.md) 
 | Route B | Conditional residual score training, probability-flow likelihood and corrected posterior sampling | [Configuration](configs/research/route-b/README.md) · [Evidence](results/research/route-b/README.md) |
 | Paired comparison | Posterior recovery, injection calibration, component spectra and compute cost | [Evidence index](results/research/comparison/README.md) |
 
-The directory structure and technical plan are available. [Research execution](scripts/research/README.md) and the route-specific results indices describe the planned implementation and outputs.
+**Route A has passed P1 for the equal-arm time-domain pilot using `fit_081`.** The shared conventions, catalogue and amplitude-mapping checks, production Gaussian comparison and A800 timings are in the [P1 acceptance and P2 handoff](results/research/shared/p1.8-acceptance/README.md). [Research execution](scripts/research/README.md) lists the reproducible checks.
 
 ## Repository layout
 
@@ -56,7 +56,7 @@ Baseline-specific directories use `taiji-sgwb-time-domain`. The earlier Jiang Ta
 
 Score-SDE (including its nested original source), Triangle-Simulator, Triangle-GB and Triangle-BBH retain pinned submodules. TaijiSGWB is an unmodified 19-file fixed source snapshot at `4afaad4044b08721e7f1ce29cba3b0d912636dce`, included directly in ordinary clones; [its source lock](configs/upstream/taiji-sgwb.json) records the upstream tree and file hashes. See [source integration](external/README.md) and [the reproduction roadmap](docs/reproduction/README.md).
 
-Jiang and Huang's [TaijiSGWB study](https://arxiv.org/abs/2601.00169) remains a reference for spectral reconstruction. Earlier [Route B and research plans](docs/research-plan/README.md) record the motivation for learned likelihood correction. Local A800 preparation for the earlier workflow included environment and restart checks. The Liang baseline requires its own deployment and timing measurements.
+Jiang and Huang's [TaijiSGWB study](https://arxiv.org/abs/2601.00169) remains a reference for spectral reconstruction. Earlier [Route B and research plans](docs/research-plan/README.md) record the motivation for learned likelihood correction. The Liang baseline has its own [A800 acceptance and timing evidence](results/research/shared/p1.8-acceptance/README.md).
 
 ## Reproducibility
 

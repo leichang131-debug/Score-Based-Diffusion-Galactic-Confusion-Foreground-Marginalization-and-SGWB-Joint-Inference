@@ -1,0 +1,127 @@
+{
+  "phase": "P1",
+  "accepted_on_asia_shanghai": "2026-11-29",
+  "status": "complete_for_equal_arm_pilot",
+  "evidence_revision": "2f928c93770146e007fa4898e8f9135801150228",
+  "upstream_commit": "e5ebd75639c3433717ff2cafe52e7f2f5a3f34bb",
+  "reference_fit": "fit_081",
+  "fit_081_production_bundle_sha256": "ac3e40d773d8092c33e5cb89c61a3f5d78d20e5f5c93fa1136b417b902e6944f",
+  "sangria_catalogue_sha256": "f54ca61355d0c6208fbea5fc1b2dcce7332025de264fef33ebe87dea657c7ee6",
+  "checks": [
+    {
+      "gate": "P1.1",
+      "status": "passed_for_fit_081_production_input",
+      "evidence": [
+        {
+          "path": "results/research/shared/p1.1-figure-8-provenance/audit.json",
+          "sha256": "7b53c4200bb5fba9df48014f9c17f8071e9a72b46245d0ef746e2f05b9e4eb51"
+        },
+        {
+          "path": "results/research/shared/p1.1-figure-8-provenance/fit_081-a800-readability.json",
+          "sha256": "31610a35238e3f2ac9e6428270c79270525269d075a93d0674f3a8f0c4f408c4"
+        }
+      ]
+    },
+    {
+      "gate": "P1.2",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "results/research/shared/p1.2-ten-parameter-contract/verification.json",
+          "sha256": "8bb9332bc413dca46bf2d8381899712ce51f0d0a74a9be8d414231407addcfc3"
+        }
+      ]
+    },
+    {
+      "gate": "P1.3",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "results/research/shared/p1.3-observation-contract/verification.json",
+          "sha256": "f49b85f8c4a7a50a3d3f54484d75443158aa98f0659366bde09326053972ab35"
+        }
+      ]
+    },
+    {
+      "gate": "P1.4",
+      "status": "passed_catalogue_and_small_response",
+      "evidence": [
+        {
+          "path": "results/research/shared/p1.4-dwd-catalogue/verification.json",
+          "sha256": "81c98f00b4ccd11727181cbeeff3d21be6d5f7269e978d30d0b8483de08b6867"
+        }
+      ]
+    },
+    {
+      "gate": "P1.5",
+      "status": "passed_on_declared_source_support",
+      "evidence": [
+        {
+          "path": "results/research/shared/p1.5-foreground-reweighting/verification.json",
+          "sha256": "371424ef57397b6f974a22136361259ecfbec65f8ee7821517fde2c3fd941dc2"
+        }
+      ]
+    },
+    {
+      "gate": "P1.6",
+      "status": "passed_on_exact_production_input",
+      "evidence": [
+        {
+          "path": "results/research/shared/p1.6-gaussian-baseline/production-verification.json",
+          "sha256": "c16090dfb57071c7e91657c1632872fc66ae00142d563ee1f1082d79c01cab72"
+        }
+      ]
+    },
+    {
+      "gate": "P1.7",
+      "status": "passed_on_a800_cpu",
+      "evidence": [
+        {
+          "path": "results/research/shared/p1.7-server-benchmark/a800-benchmark.json",
+          "sha256": "4f99aada89003aae12ba13e206655c9d5772f4e6076a17eb21d2113cb86d2416"
+        }
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "path": "configs/research/shared/catalogue.json",
+      "sha256": "89d6f8cc203ea62815a9d5d4c47b5bc12c22f9e623052a956406dfba5c0af7c9"
+    },
+    {
+      "path": "configs/research/shared/foreground-reweighting.json",
+      "sha256": "adacc42cc6b219fb66e91c39539757207e2ac9460ecf33d4112f7e9b947ed2c0"
+    },
+    {
+      "path": "configs/research/shared/gaussian-baseline-check.json",
+      "sha256": "ce395fc46d0842629f717f0f5e4cf95e29abe1cf779fb8c6c64121000772ce88"
+    },
+    {
+      "path": "configs/research/shared/observation.json",
+      "sha256": "c88422fbe4c30ae025af9acdc2fdf637fda82aa08cffb9b47f33e56c38ced544"
+    },
+    {
+      "path": "configs/research/shared/parameters.json",
+      "sha256": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77"
+    }
+  ],
+  "pilot_calibration_support_hz": [
+    0.0001,
+    0.012
+  ],
+  "next_phase": "P2",
+  "proposed_scaling_trials": [
+    {
+      "sources": 64,
+      "days": 1
+    },
+    {
+      "sources": 256,
+      "days": 1
+    },
+    {
+      "sources": 256,
+      "days": 4
+    }
+  ]
+}
