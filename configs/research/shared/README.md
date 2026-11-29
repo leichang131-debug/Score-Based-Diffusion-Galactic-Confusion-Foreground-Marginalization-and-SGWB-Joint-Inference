@@ -6,4 +6,6 @@
 
 [catalogue.json](catalogue.json) pins the Sangria detached-binary source table, units, waveform and pilot policies. [P1.4 verification](../../../results/research/shared/p1.4-dwd-catalogue/README.md)
 
+[foreground-reweighting.json](foreground-reweighting.json) fixes the source-frame pilot bands and diagnostics for [P1.5](../../../results/research/shared/p1.5-foreground-reweighting/README.md).
+
 Simulation seeds and locked test-set definitions belong here as their contracts are finalized.

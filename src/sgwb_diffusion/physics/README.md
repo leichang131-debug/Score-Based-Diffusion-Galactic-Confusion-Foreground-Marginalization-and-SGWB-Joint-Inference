@@ -4,4 +4,6 @@
 
 [dwd.py](dwd.py) maps a Sangria detached-binary record to source-frame polarizations at retarded SSB times. [P1.4 verification](../../../results/research/shared/p1.4-dwd-catalogue/README.md)
 
-Foreground reweighting, astrophysical SGWB, sound-wave spectra and additional shared physical interfaces belong here as they are implemented.
+[foreground.py](foreground.py) integrates target Galactic band power and maps it to source amplitudes on the [P1.5 pilot support](../../../results/research/shared/p1.5-foreground-reweighting/README.md).
+
+Astrophysical SGWB, sound-wave spectra and additional shared physical interfaces belong here as they are implemented.
