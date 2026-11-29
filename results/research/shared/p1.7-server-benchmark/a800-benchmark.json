@@ -1,0 +1,195 @@
+{
+  "status": "pass",
+  "started_asia_shanghai": "2026-11-29T12:06:59+08:00",
+  "scope": "one verified equal-arm day and exact fit_081 full Gaussian input",
+  "execution": {
+    "backend": "jax_cpu_float64",
+    "platform": "x86_64",
+    "python": "3.12.4",
+    "jax": "0.4.30",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "resources_before": {
+    "affinity_cpu_count": 1,
+    "cpu_load_average": [
+      7.08349609375,
+      4.693359375,
+      3.4150390625
+    ],
+    "host_available_memory_bytes": 1581928230912,
+    "cgroup_cpu_limit": null,
+    "cgroup_memory_limit_bytes": null,
+    "cgroup_memory_current_bytes": null,
+    "work_filesystem_free_bytes": 520504721408,
+    "gpu_snapshot": [
+      {
+        "name": "NVIDIA A800 80GB PCIe",
+        "memory_total_mib": 81920,
+        "memory_used_mib": 4155,
+        "utilization_percent": 16
+      }
+    ]
+  },
+  "resources_after": {
+    "affinity_cpu_count": 1,
+    "cpu_load_average": [
+      12.4677734375,
+      6.603515625,
+      4.154296875
+    ],
+    "host_available_memory_bytes": 1574460706816,
+    "cgroup_cpu_limit": null,
+    "cgroup_memory_limit_bytes": null,
+    "cgroup_memory_current_bytes": null,
+    "work_filesystem_free_bytes": 520504692736,
+    "gpu_snapshot": [
+      {
+        "name": "NVIDIA A800 80GB PCIe",
+        "memory_total_mib": 81920,
+        "memory_used_mib": 4155,
+        "utilization_percent": 16
+      }
+    ]
+  },
+  "input": {
+    "fit_081_sha256": "ac3e40d773d8092c33e5cb89c61a3f5d78d20e5f5c93fa1136b417b902e6944f",
+    "observation_shape": [
+      360,
+      3419,
+      3,
+      3
+    ],
+    "references": {
+      "oracle_truth_loglike": 299390489.1452113,
+      "measured": 299390489.14521074
+    },
+    "orbit_day_1_hashes": {
+      "SCP1.dat": "9bb3d62c2bcdf871a0053df29270001330c3cf3944e94f833df4ebfab22dbfa3",
+      "SCP2.dat": "0d8de57f67f6454ff864640305840ea75c90df77ca5f3962423a7ffbe56987a9",
+      "SCP3.dat": "e89d5745347b822d05a4c5d5488a61b91c990f7a49ae82b39847c92cc8ef0fe0",
+      "SCV1.dat": "b015bed7d00231d5475b0777040f73e1d249f25a34fc9e0af9c3a7c72a67bb83",
+      "SCV2.dat": "4990fcc8b89f57064ce31ba27b04f640233b584a71ac143865677692c45541f5",
+      "SCV3.dat": "e2ed2bcccd93a7433567bc01a435e56a225a567f5d5ecdfc27a31d92913bac37"
+    },
+    "catalogue_sha256": "f54ca61355d0c6208fbea5fc1b2dcce7332025de264fef33ebe87dea657c7ee6",
+    "source_rows_zero_based": [
+      13763479,
+      6701786,
+      131091,
+      129489,
+      119131,
+      118347,
+      89859,
+      177096
+    ]
+  },
+  "timings": {
+    "response_by_source_count": {
+      "1": {
+        "first_seconds": 2.561558259651065,
+        "steady_median_seconds": 2.3326090071350336,
+        "steady_min_seconds": 2.3251652494072914,
+        "steady_max_seconds": 2.337785080075264,
+        "steady_calls": 5,
+        "process_peak_rss_mib_at_end": 299.1171875
+      },
+      "2": {
+        "first_seconds": 2.4256711546331644,
+        "steady_median_seconds": 2.4079618360847235,
+        "steady_min_seconds": 2.39065976254642,
+        "steady_max_seconds": 2.4618845116347075,
+        "steady_calls": 5,
+        "process_peak_rss_mib_at_end": 301.25
+      },
+      "4": {
+        "first_seconds": 2.707921050488949,
+        "steady_median_seconds": 2.830748902633786,
+        "steady_min_seconds": 2.815467009320855,
+        "steady_max_seconds": 2.834716595709324,
+        "steady_calls": 5,
+        "process_peak_rss_mib_at_end": 301.26171875
+      },
+      "8": {
+        "first_seconds": 3.029562784358859,
+        "steady_median_seconds": 3.0133243910968304,
+        "steady_min_seconds": 2.85720906406641,
+        "steady_max_seconds": 3.024811916053295,
+        "steady_calls": 5,
+        "process_peak_rss_mib_at_end": 301.26171875
+      }
+    },
+    "one_day_preprocessing": {
+      "first_seconds": 0.01894906722009182,
+      "steady_median_seconds": 0.011313119903206825,
+      "steady_min_seconds": 0.011075269430875778,
+      "steady_max_seconds": 0.012583320960402489,
+      "steady_calls": 20,
+      "process_peak_rss_mib_at_end": 301.26171875
+    },
+    "covariance_full_grid": {
+      "first_seconds": 0.10849625431001186,
+      "steady_median_seconds": 0.0013562943786382675,
+      "steady_min_seconds": 0.00135045126080513,
+      "steady_max_seconds": 0.0014220140874385834,
+      "steady_calls": 40,
+      "process_peak_rss_mib_at_end": 511.02734375
+    },
+    "likelihood": {
+      "first_seconds": 0.2741292677819729,
+      "steady_median_seconds": 0.0033941781148314476,
+      "steady_min_seconds": 0.0033615753054618835,
+      "steady_max_seconds": 0.003475276753306389,
+      "steady_calls": 40,
+      "process_peak_rss_mib_at_end": 515.52734375
+    },
+    "likelihood_setup_seconds": 0.1277744174003601,
+    "production_hdf5_input_load_seconds": 0.90983746945858,
+    "hdf5": {
+      "daily_xyz_and_coefficients": {
+        "hdf5_bytes": 1453162,
+        "uncompressed_array_bytes": 1513240,
+        "write_and_fsync": {
+          "first_seconds": 0.03722800314426422,
+          "steady_median_seconds": 0.036655228585004807,
+          "steady_min_seconds": 0.03619771637022495,
+          "steady_max_seconds": 0.03688659705221653,
+          "steady_calls": 5,
+          "process_peak_rss_mib_at_end": 515.52734375
+        },
+        "read_with_os_cache": {
+          "first_seconds": 0.009866459295153618,
+          "steady_median_seconds": 0.009363030083477497,
+          "steady_min_seconds": 0.009328912943601608,
+          "steady_max_seconds": 0.009586283937096596,
+          "steady_calls": 10,
+          "process_peak_rss_mib_at_end": 515.52734375
+        }
+      },
+      "eight_production_csd_segments": {
+        "hdf5_bytes": 3226494,
+        "uncompressed_array_bytes": 3938688,
+        "write_and_fsync": {
+          "first_seconds": 0.08486162684857845,
+          "steady_median_seconds": 0.08459851518273354,
+          "steady_min_seconds": 0.08450053445994854,
+          "steady_max_seconds": 0.0847613513469696,
+          "steady_calls": 5,
+          "process_peak_rss_mib_at_end": 515.52734375
+        },
+        "read_with_os_cache": {
+          "first_seconds": 0.019591713324189186,
+          "steady_median_seconds": 0.01893456093966961,
+          "steady_min_seconds": 0.01873626373708248,
+          "steady_max_seconds": 0.019302548840641975,
+          "steady_calls": 10,
+          "process_peak_rss_mib_at_end": 515.52734375
+        }
+      }
+    }
+  },
+  "process_peak_rss_mib": 515.52734375
+}

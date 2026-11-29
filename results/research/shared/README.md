@@ -9,3 +9,4 @@ Store parameter and simulation validation summaries, catalogue and orbit provena
 - [P1.4 detached-binary catalogue and Taiji response check](p1.4-dwd-catalogue/README.md)
 - [P1.5 Galactic foreground amplitude calibration](p1.5-foreground-reweighting/README.md)
 - [P1.6 original Gaussian baseline comparison](p1.6-gaussian-baseline/README.md)
+- [P1.7 bounded A800 server benchmark](p1.7-server-benchmark/README.md)
