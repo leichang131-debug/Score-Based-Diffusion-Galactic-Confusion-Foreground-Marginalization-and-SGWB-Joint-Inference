@@ -17,10 +17,10 @@ The fit entry is upstream `infer.py`. The author Figure 8 replay uses the upstre
 | Fit | Current storage check |
 | --- | --- |
 | `fit_079` | A same-name local bundle exists, with a different SHA-256 from the production record. Its observed hash and size are in the audit. |
-| `fit_081` | The production bundle is absent from the local upstream data tree. The locally verified author posterior is a separate artifact. |
+| `fit_081` | The user verified the A800 production bundle on 2026-11-29. Its full SHA-256 matched the campaign record, all six required HDF5 datasets passed a read probe, and the observation shape was `(360, 3419, 3, 3)`. [Terminal evidence transcription](fit_081-a800-readability.json) |
 | `fit_083` | The production bundle is absent from the local upstream data tree. |
 
-Production bundle paths and hashes for all three are recorded from the A800 evidence. The A800 closed the SSH connection during the read-only check, so current server availability remains unverified. **Three-case provenance is verified. The P1.1 acceptance item requiring a currently readable `fit_081` production input is pending.** Once the bundle is available, check its production hash and reopen the required datasets before the formal likelihood comparison. Historical truth-likelihood checks describe the earlier production runs.
+**P1.1 complete.** The three configurations have a verified provenance trail, and the `fit_081` production input passed the required A800 read check. The storage statuses in `audit.json` describe the original local audit. The linked manual terminal evidence records the separate A800 check. Verify the remaining production bundles before using them for numerical comparisons.
 
 Run the audit from the repository root. Use `--bundle-root` to check a restored production data tree rooted at a directory containing `data/`.
 
