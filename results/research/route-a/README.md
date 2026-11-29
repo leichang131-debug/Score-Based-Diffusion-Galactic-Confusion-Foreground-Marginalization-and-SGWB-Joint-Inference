@@ -5,3 +5,4 @@ The [P1 acceptance and P2 handoff](../shared/p1.8-acceptance/README.md) records 
 - [P2.1 frozen equal-arm pilot configuration and source manifest](p2.1-pilot-configuration/README.md)
 - [P2.2 64-source one-day response and coherent-sum evidence](p2.2-64-source-day/README.md)
 - [P2.3 256-source four-day response and phase evidence](p2.3-256-source-multiday/README.md)
+- [P2.4 frequency guard and provisional shared analysis mask](p2.4-frequency-guard/README.md)
