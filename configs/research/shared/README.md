@@ -9,3 +9,5 @@
 [foreground-reweighting.json](foreground-reweighting.json) fixes the source-frame pilot bands and diagnostics for [P1.5](../../../results/research/shared/p1.5-foreground-reweighting/README.md).
 
 Simulation seeds and locked test-set definitions belong here as their contracts are finalized.
+
+[gaussian-baseline-check.json](gaussian-baseline-check.json) records the [P1.6 numerical comparison points and tolerances](../../../results/research/shared/p1.6-gaussian-baseline/README.md).

@@ -1,5 +1,5 @@
 # Gaussian and learned likelihoods
 
-Route A owns the A-original and A-matched covariance evaluation. Route B owns normalized probability-flow density and the log density ratio relative to its Gaussian reference. Both consume the shared preprocessing and parameter conventions.
+[gaussian.py](gaussian.py) implements A-original's ten-parameter full-XYZ Gaussian likelihood with segment-independent response tables. It consumes the shared code coordinates and likelihood-scaled observation matrices. [P1.6 verification](../../../results/research/shared/p1.6-gaussian-baseline/README.md)
 
-Status: planned. This directory reserves a location for the implementation or experimental evidence described here.
+A-matched and the normalized probability-flow density ratio will share the established parameter and observation contracts.

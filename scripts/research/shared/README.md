@@ -8,3 +8,4 @@ This directory holds shared research entry points. Observation simulation, compl
 - `verify-observation-contract.py` verifies the [P1.3 observation and preprocessing contract](../../../results/research/shared/p1.3-observation-contract/README.md).
 - `verify-dwd-catalogue.py` verifies the [P1.4 DWD catalogue and Taiji response interface](../../../results/research/shared/p1.4-dwd-catalogue/README.md).
 - `verify-foreground-reweighting.py` verifies the [P1.5 Galactic foreground amplitude calibration](../../../results/research/shared/p1.5-foreground-reweighting/README.md).
+- `verify-gaussian-baseline.py` runs the [P1.6 original Gaussian comparison](../../../results/research/shared/p1.6-gaussian-baseline/README.md).
