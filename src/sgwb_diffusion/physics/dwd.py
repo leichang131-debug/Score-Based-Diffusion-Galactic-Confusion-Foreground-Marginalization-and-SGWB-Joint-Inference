@@ -50,32 +50,12 @@ class SangriaPolarizations:
 
 def simulate_td_dwd_xyz(orbit, binaries, segment_start_seconds, observation):
     """Generate one coherent, noise-free XYZ TDI segment in Hz."""
-    from Triangle.Constants import L_nominal
     from Triangle.GW import GW
-    from Triangle.Interferometer import Interferometers, TPStoTCB
-    from Triangle.Noise import InstrumentalPSDs
-    from Triangle.Offset import OffsetFunctions
-    from Triangle.TDI import TDI
 
-    fs = observation["sample_rate_hz"]
-    count = observation["raw_samples_per_segment"]
-    order = observation["td_delay_interpolation_order"]
+    from .tdi import simulate_daily_xyz
+
     waves = [GW(orbit=orbit, ext_params=[p.longitude, p.latitude, p.polarization],
                 GWwaveform=p.waveform(segment_start_seconds)) for p in binaries]
     if not waves:
         raise ValueError("Expected at least one DWD source")
-    ifo = Interferometers(size=count, fsample=fs, time_frame="ProperTime",
-                          acc_noise=False, ro_noise=False, laser_noise=False,
-                          clock_noise=False, ob_noise=False, bl_noise=False,
-                          op_noise=False, ranging_noise=False, modulation_noise=False,
-                          orbit_class=orbit, offset_class=OffsetFunctions(laser_flag=False, clock_flag=False),
-                          noise_class=InstrumentalPSDs(L=L_nominal), gw_class=waves,
-                          fplan=None, order=order, pool=None, clean_memory=True)
-    ifo.SimulateInterferometers()
-    measurements = TPStoTCB(ifo.OutputMeasurements(mode="decomposed"), orbit_class=orbit, order=order)
-    ifo.clean()
-    tdi = TDI(measurements=measurements, delays=measurements["ltt"], fsample=fs, order=order)
-    tdi.CalculateXi(doppler=True)
-    tdi.CalculateEta(doppler=True)
-    tdi.FastMichelson(doppler=True, channel="AET")
-    return np.column_stack([tdi.measurements[key] for key in observation["tdi_measurements"]])
+    return simulate_daily_xyz(orbit, waves, observation)

@@ -9,3 +9,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [run-p2-3-multiday.py](run-p2-3-multiday.py) runs the [P2.3 source scaling and four-day phase and orbit checks](../../../results/research/route-a/p2.3-256-source-multiday/README.md).
 
 [run-p2-4-frequency-guard.py](run-p2-4-frequency-guard.py) performs the [nested guard and shared-mask test](../../../results/research/route-a/p2.4-frequency-guard/README.md).
+
+[run-p2-5-paired.py](run-p2-5-paired.py) generates and verifies the [first paired G/P observations](../../../results/research/route-a/p2.5-paired-observations/README.md).
