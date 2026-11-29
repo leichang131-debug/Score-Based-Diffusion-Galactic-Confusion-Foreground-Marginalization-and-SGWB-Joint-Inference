@@ -1,0 +1,207 @@
+{
+  "status": "pass_catalogue_and_small_response",
+  "sha256": "f54ca61355d0c6208fbea5fc1b2dcce7332025de264fef33ebe87dea657c7ee6",
+  "md5": "b8369cb5c06bcf984ef8057198683250",
+  "config_sha256": "89d6f8cc203ea62815a9d5d4c47b5bc12c22f9e623052a956406dfba5c0af7c9",
+  "observation_config_sha256": "c88422fbe4c30ae025af9acdc2fdf637fda82aa08cffb9b47f33e56c38ced544",
+  "catalogue": {
+    "rows": 26000000,
+    "dtype": [
+      [
+        "Name",
+        "<i8"
+      ],
+      [
+        "Amplitude",
+        "<f8"
+      ],
+      [
+        "EclipticLatitude",
+        "<f8"
+      ],
+      [
+        "EclipticLongitude",
+        "<f8"
+      ],
+      [
+        "Frequency",
+        "<f8"
+      ],
+      [
+        "FrequencyDerivative",
+        "<f8"
+      ],
+      [
+        "Inclination",
+        "<f8"
+      ],
+      [
+        "InitialPhase",
+        "<f8"
+      ],
+      [
+        "Polarization",
+        "<f8"
+      ]
+    ],
+    "field_ranges": {
+      "Amplitude": [
+        3.890930242780369e-25,
+        5.245526831075715e-21
+      ],
+      "EclipticLatitude": [
+        -1.565404095094957,
+        1.5620792471453362
+      ],
+      "EclipticLongitude": [
+        7.402508244112451e-07,
+        6.283182803738027
+      ],
+      "Frequency": [
+        8.869482979449503e-05,
+        0.04296793987485368
+      ],
+      "FrequencyDerivative": [
+        7.60863249122299e-23,
+        2.758292489484066e-12
+      ],
+      "Inclination": [
+        0.00014109078540783132,
+        3.1415040537563366
+      ],
+      "InitialPhase": [
+        1.58216092986007e-07,
+        6.283185017962467
+      ],
+      "Polarization": [
+        3.98890183318091e-07,
+        6.283185063903028
+      ]
+    },
+    "reference_ssb_time_seconds": 0.0,
+    "ldc_observation_duration_seconds": 31536000.0,
+    "taiji_observation_duration_seconds": 31104000,
+    "approximant": "TD_fdot",
+    "other_catalogue_rows": {
+      "igb": 3000000,
+      "vgb": 36,
+      "mbhb": 15
+    },
+    "initial_frequency_counts": {
+      "in_nominal_band": 23386284,
+      "in_band_outside_notches": 23386273,
+      "below_nominal_band": 2613716,
+      "histogram_edges_hz": [
+        0.0,
+        0.0001,
+        0.0005,
+        0.001,
+        0.002,
+        0.003,
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.15,
+        null
+      ],
+      "histogram_counts": [
+        2613716,
+        22275165,
+        925345,
+        155622,
+        19957,
+        7733,
+        2267,
+        193,
+        1,
+        1,
+        0
+      ]
+    },
+    "maximum_absolute_360_day_source_drift_hz": 8.579392959291238e-05,
+    "frequency_range_at_360_days_hz": [
+      8.869482980158172e-05,
+      0.04305373380444659
+    ],
+    "retained_grid_above_catalogue_initial_max_bins": 1712
+  },
+  "response_picks": [
+    {
+      "row_zero_based": 13763479,
+      "name": 21246292,
+      "f0_hz": 0.0017949153794469645,
+      "strain_amplitude": 2.3431291203800765e-21
+    },
+    {
+      "row_zero_based": 6701786,
+      "name": 15860539,
+      "f0_hz": 0.0033912024190962545,
+      "strain_amplitude": 4.1020650067587124e-22
+    }
+  ],
+  "response": {
+    "day_1": {
+      "orbit_dir": "data/orbit_equal_360day/seg1",
+      "orbit_file_sha256": {
+        "SCP1.dat": "9bb3d62c2bcdf871a0053df29270001330c3cf3944e94f833df4ebfab22dbfa3",
+        "SCP2.dat": "0d8de57f67f6454ff864640305840ea75c90df77ca5f3962423a7ffbe56987a9",
+        "SCP3.dat": "e89d5745347b822d05a4c5d5488a61b91c990f7a49ae82b39847c92cc8ef0fe0",
+        "SCV1.dat": "b015bed7d00231d5475b0777040f73e1d249f25a34fc9e0af9c3a7c72a67bb83",
+        "SCV2.dat": "4990fcc8b89f57064ce31ba27b04f640233b584a71ac143865677692c45541f5",
+        "SCV3.dat": "e2ed2bcccd93a7433567bc01a435e56a225a567f5d5ecdfc27a31d92913bac37"
+      },
+      "segment_start_seconds_relative_to_campaign": 0,
+      "xyz_shape": [
+        34560,
+        3
+      ],
+      "xyz_peak_hz": 2.0767083126086132e-07,
+      "frequency_bins": 3419,
+      "single_sources": [
+        {
+          "row_zero_based": 13763479,
+          "peak_hz": 0.0017927823050058207,
+          "midpoint_source_hz": 0.0017949153805087536
+        },
+        {
+          "row_zero_based": 6701786,
+          "peak_hz": 0.0033876600698486614,
+          "midpoint_source_hz": 0.003391202428637636
+        }
+      ],
+      "coherent_superposition_relative_peak_error": 1.8322413381994488e-15
+    },
+    "day_360": {
+      "orbit_dir": "data/orbit_equal_360day/seg360",
+      "orbit_file_sha256": {
+        "SCP1.dat": "c83414784398ba9c77935e04712c5297fcf9f9b71bb0eed1d5243bd65e8aa9f1",
+        "SCP2.dat": "ee85b92b6d5345af6145b35e51df483df01bffbc7f51a5f3dc286e007a477487",
+        "SCP3.dat": "8eb1a094e8a573e4058e259bbe504d92e4e40bf8c873e3091b3a73761d288278",
+        "SCV1.dat": "b2b18f9b9407bd2c9bb06bb6ecd4a7cdaf265059092e6db639390845e595686e",
+        "SCV2.dat": "9eda6867bd6e451c86590fc40f9a24735630f6e3cab5d91061e5a91136fd2472",
+        "SCV3.dat": "218e3166310fe3177c106ab16e91b6904b0acdc8ca3f1030e08f2c1d37b5c9e0"
+      },
+      "segment_start_seconds_relative_to_campaign": 31017600,
+      "xyz_shape": [
+        34560,
+        3
+      ],
+      "xyz_peak_hz": 1.9970160159520106e-07,
+      "frequency_bins": 3419,
+      "single_sources": [
+        {
+          "row_zero_based": 13763479,
+          "peak_hz": 0.0017927823050058207,
+          "midpoint_source_hz": 0.001794916142873385
+        },
+        {
+          "row_zero_based": 6701786,
+          "peak_hz": 0.0033876600698486614,
+          "midpoint_source_hz": 0.0033912092793495713
+        }
+      ],
+      "coherent_superposition_relative_peak_error": 2.120746505006135e-15
+    }
+  }
+}

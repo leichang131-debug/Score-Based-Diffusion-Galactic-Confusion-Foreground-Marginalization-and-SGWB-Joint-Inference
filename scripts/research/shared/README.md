@@ -6,3 +6,4 @@ This directory holds shared research entry points. Observation simulation, compl
 
 - `verify-parameter-contract.py` verifies the [P1.2 ten-parameter contract](../../../results/research/shared/p1.2-ten-parameter-contract/README.md).
 - `verify-observation-contract.py` verifies the [P1.3 observation and preprocessing contract](../../../results/research/shared/p1.3-observation-contract/README.md).
+- `verify-dwd-catalogue.py` verifies the [P1.4 DWD catalogue and Taiji response interface](../../../results/research/shared/p1.4-dwd-catalogue/README.md).

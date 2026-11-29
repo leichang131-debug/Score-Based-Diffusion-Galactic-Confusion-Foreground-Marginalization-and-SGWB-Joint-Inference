@@ -6,3 +6,4 @@ Store parameter and simulation validation summaries, catalogue and orbit provena
 
 - [P1.2 ten-parameter contract verification](p1.2-ten-parameter-contract/README.md)
 - [P1.3 observation and preprocessing verification](p1.3-observation-contract/README.md)
+- [P1.4 detached-binary catalogue and Taiji response check](p1.4-dwd-catalogue/README.md)

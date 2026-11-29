@@ -4,4 +4,6 @@
 
 [observation.json](observation.json) fixes the three Figure 8 observation conventions and the `fit_081` time-domain pipeline. [P1.3 verification](../../../results/research/shared/p1.3-observation-contract/README.md)
 
-Catalogue, simulation seeds and locked test-set definitions belong here as their contracts are finalized.
+[catalogue.json](catalogue.json) pins the Sangria detached-binary source table, units, waveform and pilot policies. [P1.4 verification](../../../results/research/shared/p1.4-dwd-catalogue/README.md)
+
+Simulation seeds and locked test-set definitions belong here as their contracts are finalized.
