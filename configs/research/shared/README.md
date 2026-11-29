@@ -1,3 +1,5 @@
 # Shared configuration
 
-Reserve one parameter contract for the original ten-parameter model, including the mapping from paper symbols to upstream fields and scaled sampling coordinates. Place observation duration, orbit and TDI identifiers, frequency mask, FFT normalization, simulation seeds, data splits and locked test-set definitions here. Status: planned. This directory reserves a location for the implementation or experimental evidence described here.
+[parameters.json](parameters.json) defines the original ten-parameter model for both routes. Rows are ordered exactly as the upstream likelihood expects. Bounds and injection values use upstream code coordinates. `paper_value_per_code_unit` scales the two instrument amplitudes into SI. The remaining coordinates retain their paper logarithms or indices. The exact injection is taken from the Figure 8 campaign. [P1.2 verification](../../../results/research/shared/p1.2-ten-parameter-contract/README.md)
+
+Observation duration, orbit and TDI identifiers, frequency masks, FFT normalization, simulation seeds and locked test-set definitions belong here as their contracts are finalized.

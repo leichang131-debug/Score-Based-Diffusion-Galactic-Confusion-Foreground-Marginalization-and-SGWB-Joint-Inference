@@ -3,3 +3,5 @@
 Store parameter and simulation validation summaries, catalogue and orbit provenance, FFT and covariance checks, and the locked test-set manifest. Record hashes and durable storage references for large artifacts.
 
 - [P1.1 Figure 8 provenance audit](p1.1-figure-8-provenance/README.md)
+
+- [P1.2 ten-parameter contract verification](p1.2-ten-parameter-contract/README.md)

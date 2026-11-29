@@ -3,3 +3,5 @@
 This directory holds shared research entry points. Observation simulation, complex XYZ Fourier preprocessing, locked test-set preparation and paired calibration are planned. Scientific implementations belong in the source package.
 
 - `audit-figure-8-provenance.py` checks the [three Figure 8 reference cases](../../../results/research/shared/p1.1-figure-8-provenance/README.md).
+
+- `verify-parameter-contract.py` verifies the [P1.2 ten-parameter contract](../../../results/research/shared/p1.2-ten-parameter-contract/README.md).
