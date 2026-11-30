@@ -19,3 +19,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [verify-p3-1-matrix.py](verify-p3-1-matrix.py) verifies the [P3.1 matrix and frozen observation fingerprints](../../../results/research/route-a/p3.1-experiment-matrix/README.md).
 
 [run-p3-2-smoke.py](run-p3-2-smoke.py) runs the [P3.2 G checkpoint/restart and fresh P sampling checks](../../../results/research/route-a/p3.2-sampling-smoke/README.md).
+
+[build-p3-3-matched-control.py](build-p3-3-matched-control.py) rebuilds the source quadratures, validates and writes the [matched Gaussian observation and band covariance cache](../../../results/research/route-a/p3.3-matched-control/README.md).

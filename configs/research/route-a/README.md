@@ -13,3 +13,5 @@
 [p3.1-experiment-matrix.json](p3.1-experiment-matrix.json) freezes the five ten-parameter fits, observation IDs, input hashes and the matched-control recipe. [P3.1 acceptance](../../../results/research/route-a/p3.1-experiment-matrix/README.md)
 
 [p3.2-sampling-smoke.json](p3.2-sampling-smoke.json) records the short Bilby/Dynesty settings and checkpoint policy. [P3.2 acceptance](../../../results/research/route-a/p3.2-sampling-smoke/README.md)
+
+[p3.3-matched-control.json](p3.3-matched-control.json) pins matched-control dependencies and numerical tolerances. The observation recipe uses the P3.1 matrix. [P3.3 verification](../../../results/research/route-a/p3.3-matched-control/README.md)

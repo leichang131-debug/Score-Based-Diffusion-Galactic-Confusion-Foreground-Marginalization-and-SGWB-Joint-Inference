@@ -1,0 +1,134 @@
+{
+  "status": "pass_p3_3_matched_control",
+  "reference_revision": "08a178ec02650c3e40d6b385bf8c3c387f9cea2e",
+  "observation_id": "fit081-p33-matched-gaussian",
+  "archive_key": "G_matched_csd",
+  "ready_for_a_original": "E3",
+  "requires_a_matched": "E4",
+  "implementation_sha256": "5eaa86210b92e4af3e566222566b0542774935b3e60bf9be282fd888c69280d0",
+  "config_sha256": "e81163a6d627e53ba63f60c5cc02b76062ccf11d9aa40b60ddffb5aa6ae06c01",
+  "matrix_sha256": "36734efe08f3fc381273eca0b66f8f62e6fa8d0dce0046152abe3eedc7776cb9",
+  "p3_1_verification_sha256": "ac7a74c79a81706a2a24c2b67597dab36e109f52de0177c282ae427f041311f2",
+  "additional_input_sha256_verified": {
+    "results/research/shared/p1.5-foreground-reweighting/verification.json": "371424ef57397b6f974a22136361259ecfbec65f8ee7821517fde2c3fd941dc2",
+    "configs/research/shared/foreground-reweighting.json": "adacc42cc6b219fb66e91c39539757207e2ac9460ecf33d4112f7e9b947ed2c0",
+    "configs/research/shared/catalogue.json": "89d6f8cc203ea62815a9d5d4c47b5bc12c22f9e623052a956406dfba5c0af7c9",
+    "results/research/route-a/p2.3-256-source-multiday/verification.json": "1010c6a19dcece7b47d67b76a913099958a60d705218ed1c59b14134bcec0559",
+    "results/research/route-a/p2.5-paired-observations/verification.json": "40b0dbb16d9ba93df8878dd69a2ea66366a88afbf55a82b627e33809de62b27b",
+    "results/research/route-a/p2.6-ensemble-validation/ensemble-moments.npz": "0eb37d6b58c778cee00d13391abc1e737e1ce8c4ea2c30dfa64df43b397171b4",
+    "src/sgwb_diffusion/physics/phase_basis.py": "acf55be0d1405b0306451049909024aeb0bc234b4b7e160f6d3254cba349ee91",
+    "src/sgwb_diffusion/physics/dwd.py": "ce222894eab2d5575df594d7308c8a74dc7dfba17f53d67f37d8c6fdeb69be5b",
+    "src/sgwb_diffusion/data/preprocessing.py": "8b7ad40e5d59a16666586afa8b7e60cd4c188df0167c406e1c47ea80913229fd"
+  },
+  "catalogue_sha256": "f54ca61355d0c6208fbea5fc1b2dcce7332025de264fef33ebe87dea657c7ee6",
+  "shared_coefficients_sha256_complex128_le": "ef613f8eab361b9e79213d8ef160d61e3a6804f287a0bb0203fa4c0145ae4c63",
+  "matched_observation_csd_sha256_complex128_le": "f41bdcc7765ab089ca51197b53b54ff23b492699cbf249951e4f59b2c5c78176",
+  "latent": {
+    "generator": "PCG64",
+    "seed": 260083,
+    "shape": [
+      384,
+      2
+    ],
+    "mean": 0,
+    "variance": 0.5
+  },
+  "observation_shape": [
+    4,
+    396,
+    3,
+    3
+  ],
+  "quadrature_shape": [
+    384,
+    2,
+    4,
+    396,
+    3
+  ],
+  "covariance_cache_shape": [
+    8,
+    4,
+    396,
+    3,
+    3
+  ],
+  "bands": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "source_count_by_band": [
+    10,
+    11,
+    43,
+    64,
+    64,
+    64,
+    64,
+    64
+  ],
+  "catalogue_phase_replay_relative_peak_error": 1.0419855892950049e-15,
+  "direct_phase_probe_relative_peak_error": 1.027496831472083e-13,
+  "shared_assembly_relative_peak_error": 1.2224757096788668e-16,
+  "covariance_checks": {
+    "figure_8_injection": {
+      "direct_vs_grouped": 2.1075004120807638e-15,
+      "grouped_vs_p2_6": 2.1075004120807638e-15
+    },
+    "numerator_amplitude": {
+      "direct_vs_grouped": 3.3560441039752244e-15,
+      "grouped_vs_p2_6": 3.3560441039752244e-15
+    },
+    "turnover_slope": {
+      "direct_vs_grouped": 2.7698411772707064e-15,
+      "grouped_vs_p2_6": 2.7698411772707064e-15
+    }
+  },
+  "band_covariance_hermitian_relative_peak_error": 0.0,
+  "band_covariance_minimum_eigenvalue_over_peak": -4.321322943799193e-19,
+  "moment_probe": {
+    "complex_coordinates": 48,
+    "left_conjugate_relative_peak_error": 8.495605763420258e-16,
+    "pseudo_covariance_error_on_covariance_scale": 3.3488480425155313e-16,
+    "pseudo_covariance_to_covariance_frobenius_ratio": 1.195650143966754e-07
+  },
+  "draw_to_expected_foreground_power_ratio": 0.8056671078216083,
+  "likelihood_check": {
+    "finite_points": 9,
+    "injection_loglike": 399436.07746179623,
+    "max_absolute_loglike_error": 1.7462298274040222e-10,
+    "max_delta_loglike_error": 1.7462298274040222e-10
+  },
+  "artifacts": {
+    "source-quadratures.npz": {
+      "bytes": 58403606,
+      "sha256": "5ee94d8f2ae8ac5c78aa9e43bfc1ac871925ced1d1a099079cc49a0395cd6390"
+    },
+    "matched-observation.npz": {
+      "bytes": 321403,
+      "sha256": "5f0ebdecad3aadc81c160ab9deb173c74cb0f9b4690b5ef87050e65cb3fc25c9"
+    },
+    "band-covariance.npz": {
+      "bytes": 979453,
+      "sha256": "4b108d89c4c97474e58e09ddfb3c2cdcdba8f8d6773398c375259c180aab597b"
+    }
+  },
+  "execution": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "numpy": "1.26.4",
+    "basis_seconds_by_day": [
+      18.092283041999963,
+      17.36441058299988,
+      17.369511625000086,
+      17.339890624999953
+    ],
+    "total_wall_seconds": 72.9325478339997,
+    "peak_rss_mib": 1001.171875
+  }
+}
