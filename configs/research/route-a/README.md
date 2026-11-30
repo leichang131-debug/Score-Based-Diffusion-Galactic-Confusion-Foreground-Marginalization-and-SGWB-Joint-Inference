@@ -17,3 +17,7 @@
 [p3.3-matched-control.json](p3.3-matched-control.json) pins matched-control dependencies and numerical tolerances. The observation recipe uses the P3.1 matrix. [P3.3 verification](../../../results/research/route-a/p3.3-matched-control/README.md)
 
 [p3.4-matched-likelihood.json](p3.4-matched-likelihood.json) pins the matched-likelihood verification inputs, tolerances and stress design. [Evidence and fit interface](../../../results/research/route-a/p3.4-matched-likelihood/README.md)
+
+[p3.5-diagnostic-fits.json](p3.5-diagnostic-fits.json) fixes the common diagnostic sampler settings and repeat-seed acceptance criteria. [P3.5 evidence](../../../results/research/route-a/p3.5-diagnostic-fits/README.md)
+
+[p3.5-diagnostic-refinement.json](p3.5-diagnostic-refinement.json) specifies the larger live set and mixed proposals for the first-pass seed failures in E2 and E3.

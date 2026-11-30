@@ -23,3 +23,7 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [build-p3-3-matched-control.py](build-p3-3-matched-control.py) rebuilds the source quadratures, validates and writes the [matched Gaussian observation and band covariance cache](../../../results/research/route-a/p3.3-matched-control/README.md).
 
 [verify-p3-4-matched-likelihood.py](verify-p3-4-matched-likelihood.py) compares the E4/E5 likelihood with a direct source-sum reference and checks the [shared-day reduction and coordinate conventions](../../../results/research/route-a/p3.4-matched-likelihood/README.md).
+
+[run-p3-5-diagnostic-fits.py](run-p3-5-diagnostic-fits.py) runs the five frozen fits and a second seed for both [same-observation comparisons](../../../results/research/route-a/p3.5-diagnostic-fits/README.md).
+
+[run-p3-5-refinement.py](run-p3-5-refinement.py) reruns an unstable P3.5 fit and seed on the registered observation. [verify-p3-5-archives.py](verify-p3-5-archives.py) verifies the weighted archives and recomputes the final seed gate.

@@ -1,0 +1,44 @@
+{
+  "reference_revision": "cd96bafd854f3708d7cce83b1b7ef6263589a475",
+  "sha256": {
+    "results/research/route-a/p3.2-sampling-smoke/verification.json": "ed6c864798d972879de6c7082fac1274206e709528ea8dc42a68c399b8a09cbd",
+    "results/research/route-a/p3.3-matched-control/verification.json": "a339dea408a460e354285ee95562a1c910e07860f2a25fefe5ce39c867039565",
+    "results/research/route-a/p3.4-matched-likelihood/verification.json": "0f84673f7d2e97366dc5f01b0aebc91277eac2d736bfa0a4478f3a1da185fe07",
+    "scripts/research/route-a/run-p3-2-smoke.py": "1339914f0ee8aefabbb869251b06379200fd37670f182b374c4bcd4cdf3342ed",
+    "results/research/shared/p1.5-foreground-reweighting/verification.json": "371424ef57397b6f974a22136361259ecfbec65f8ee7821517fde2c3fd941dc2",
+    "configs/research/shared/foreground-reweighting.json": "adacc42cc6b219fb66e91c39539757207e2ac9460ecf33d4112f7e9b947ed2c0"
+  },
+  "sampler": {
+    "nlive": 200,
+    "walks": 24,
+    "dlogz": 0.5,
+    "sample": "rwalk_dynesty",
+    "bound": "multi",
+    "proposals": [
+      "volumetric"
+    ],
+    "update_interval": 100,
+    "npool": 1,
+    "check_point_delta_t": 30,
+    "n_check_point": 8192
+  },
+  "primary_cases": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "repeat_cases": [
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "repeat_seed_gate": {
+    "minimum_weighted_ess": 100,
+    "maximum_median_shift_over_mean_68_width": 0.35,
+    "maximum_68_endpoint_shift_over_mean_68_width": 0.5
+  },
+  "absolute_loglike_tolerance": 1e-05
+}

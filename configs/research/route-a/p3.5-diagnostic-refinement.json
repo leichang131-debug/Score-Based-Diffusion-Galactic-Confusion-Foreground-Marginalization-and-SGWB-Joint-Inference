@@ -1,0 +1,17 @@
+{
+  "cases": ["E2", "E3"],
+  "reason": "Repeat-seed posterior intervals exceeded the P3.5 diagnostic gate in the primary pass.",
+  "sampler": {
+    "nlive": 600,
+    "walks": 32,
+    "dlogz": 0.25,
+    "sample": "acceptance-walk",
+    "bound": "live",
+    "proposals": ["diff", "volumetric"],
+    "naccept": 12,
+    "update_interval": 100,
+    "npool": 1,
+    "check_point_delta_t": 30,
+    "n_check_point": 32768
+  }
+}
