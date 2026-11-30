@@ -27,3 +27,5 @@
 [p3.6-independent-injections.json](p3.6-independent-injections.json) fixes the independent injection streams, coverage cohorts, sampling audits and expanded scale trial. [P3.6 evidence](../../../results/research/route-a/p3.6-independent-injections/README.md)
 
 [p3.6-follow-up.json](p3.6-follow-up.json) fixes the eight higher-budget fits, source-convergence ladder and expanded trial. [p3.6-fixed00-partition.json](p3.6-fixed00-partition.json) fixes the extra prior partition for the borderline audit.
+
+[p3.7-results.json](p3.7-results.json) fixes the paired plots, source samples, frequency grid and prior band for [A3–A5](../../../results/research/route-a/p3.7-results/README.md).

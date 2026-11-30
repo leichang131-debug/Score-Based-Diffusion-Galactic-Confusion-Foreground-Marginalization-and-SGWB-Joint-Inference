@@ -1,0 +1,223 @@
+{
+  "status": "pass_p3_7_numerical_and_figure_build",
+  "reference_revision": "e643a59c8cafb1448fd983e639f409e8a01f17bd",
+  "config_sha256": "9bd995b608ad9f62bbfb385afad85f70de1d520b7685a16cede0cfc66d90426d",
+  "implementation_sha256": "4ba1416029930bca62bfea45885df70e9b840bd4a089c94bbe6b9c3c553dd365",
+  "matplotlib": "3.10.6",
+  "corner": "2.2.3",
+  "numpy": "1.26.4",
+  "python": "3.12.14",
+  "text_renderer": "LaTeX Computer Modern",
+  "parameter_order": [
+    "N_acc_amp",
+    "delta_x_amp",
+    "log_A1",
+    "alpha1",
+    "log_A2",
+    "alpha2",
+    "log_Omega_ast",
+    "alpha_ast",
+    "log_Omega_0",
+    "log_fp"
+  ],
+  "injection_code": [
+    3.0,
+    8.0,
+    -15.4,
+    -5.7,
+    -6.32,
+    -6.2,
+    -11.5,
+    0.6666666666666666,
+    -11.5,
+    -2.25
+  ],
+  "prior_bounds_code": [
+    [
+      0.0,
+      20.0
+    ],
+    [
+      0.0,
+      20.0
+    ],
+    [
+      -18.0,
+      -12.0
+    ],
+    [
+      -8.0,
+      -2.0
+    ],
+    [
+      -10.0,
+      -2.0
+    ],
+    [
+      -8.0,
+      -2.0
+    ],
+    [
+      -14.0,
+      -9.0
+    ],
+    [
+      -1.0,
+      3.0
+    ],
+    [
+      -13.0,
+      -10.0
+    ],
+    [
+      -3.0,
+      -0.5
+    ]
+  ],
+  "a3_common_plot_limits": [
+    [
+      0.0,
+      3.5704249779350956
+    ],
+    [
+      7.432767925264481,
+      8.223682799133188
+    ],
+    [
+      -18.0,
+      -12.0
+    ],
+    [
+      -8.0,
+      -2.0
+    ],
+    [
+      -10.0,
+      -2.0
+    ],
+    [
+      -8.0,
+      -2.0
+    ],
+    [
+      -13.297052220338674,
+      -10.422750935833847
+    ],
+    [
+      -0.9361528865768156,
+      3.0
+    ],
+    [
+      -13.0,
+      -10.0
+    ],
+    [
+      -3.0,
+      -0.5
+    ]
+  ],
+  "fit_inputs": {
+    "four_day": {
+      "P_original": {
+        "observation_id": "fit081-p25-population",
+        "observation_csd_sha256": "ad883ddd651bcb8f52597c6c3752874216605cf3c7650e1362379ed1e2e8eb5d",
+        "weight_ess": 5823.239953656824,
+        "seed": 260084,
+        "archive": "results/research/route-a/p3.5-diagnostic-fits/refinement/E2-260084/samples.npz",
+        "sha256": "6ced74a23a9129eb9204a76d611ba626f2950df7923d920c4a3229d02954905d"
+      },
+      "P_matched": {
+        "observation_id": "fit081-p25-population",
+        "observation_csd_sha256": "ad883ddd651bcb8f52597c6c3752874216605cf3c7650e1362379ed1e2e8eb5d",
+        "weight_ess": 1091.7528470800496,
+        "seed": 260084,
+        "archive": "results/research/route-a/p3.5-diagnostic-fits/first-pass/E5-260084/samples.npz",
+        "sha256": "0fce2501581f0d6055026dc2798e2be5b8128912b3be8650945e0cd5c042088d"
+      }
+    },
+    "eight_day": {
+      "P_original": {
+        "observation_id": "expanded-00:P",
+        "observation_csd_sha256": "19525578018270af53890da36094fa8c0cda95ae1ab7cc5ea13a3f693b7f22cd",
+        "weight_ess": 767.4423532765331,
+        "seed": 1052149462,
+        "archive": "results/research/route-a/p3.6-follow-up/expanded-injections/expanded-00/P_original/samples.npz",
+        "sha256": "b9dccfc8bd5237812c9ecb356880abf674de37474e6ed840bd5db3f53725065d"
+      },
+      "P_matched": {
+        "observation_id": "expanded-00:P",
+        "observation_csd_sha256": "19525578018270af53890da36094fa8c0cda95ae1ab7cc5ea13a3f693b7f22cd",
+        "weight_ess": 617.4353104584966,
+        "seed": 2433324504,
+        "archive": "results/research/route-a/p3.6-follow-up/expanded-injections/expanded-00/P_matched/samples.npz",
+        "sha256": "c588d4f2387203305ec54272ee8a304ebaa341831a4d472fe354d8db0ccd7dd0"
+      }
+    }
+  },
+  "fitted_bands_hz": {
+    "four_day": [
+      0.0010011641443538998,
+      0.00559953434225844
+    ],
+    "eight_day": [
+      0.0010011641443538998,
+      0.0079976717112922
+    ]
+  },
+  "a4_independent_pairs": 28,
+  "a4_completed_sampler_runs": 69,
+  "a4_follow_up_seed_checks_passed": 6,
+  "a5_band_kind": "central pointwise credible intervals from weighted joint samples",
+  "inputs_sha256": {
+    "results/research/route-a/p3.5-diagnostic-fits/verification.json": "64173f667c5043552b800abc41b1d91b7a73a2196704088502bc62bfec095922",
+    "results/research/route-a/p3.5-e3-stratified/verification.json": "b263d4c9217e861a0d1fd53e15d32c4ae1942eb76ad8fb7008a48697cd59185e",
+    "results/research/route-a/p2.7-p3-handoff/verification.json": "87902b7ca673e0ac5550b45612c7a5e2b339d567fa61b74f31cbdaf33e6dc547",
+    "results/research/route-a/p3.6-follow-up/expanded-injections/verification.json": "97bfba142a38b24a2131ba3cd6b15e6a5550026c234f0cf3c03d5dea7af5fdaf",
+    "results/research/route-a/p3.6-follow-up/expanded-injections/expanded-00/verification.json": "3062c84602402f11790a7f39b89fb03c1406d81f74ecd2f64dd2c017560909e4",
+    "results/research/route-a/p2.7-p3-handoff/p3-engineering-inputs.npz": "13d8b1d5de38072232b3ac42da563f8afd3dff3e2e252c9b6f3d48f495f58793",
+    "results/research/route-a/p3.6-follow-up/expanded-injections/expanded-00/coefficients.npz": "f77712e9510ece6a90acd5b79091d9b0596431e23d5085909235aab53600d27f",
+    "results/research/route-a/p3.6-independent-injections/verification.json": "93b3047b87a9c390e927024dc43efb00cbf29295a69baca31bf9282f3611cbd9",
+    "results/research/route-a/p3.6-follow-up/seed-audit/verification.json": "dc9c58d368d3bd686fbdbe712f6577173ed78f9d8ec20327ffaf1b1bf4659cb3",
+    "results/research/route-a/p3.6-independent-injections/posterior-diagnostics.csv": "4ae9bafc8f48a7269625c65885b30d2b9b349d1d0257c22a167e08d93706ee41",
+    "results/research/route-a/p3.6-follow-up/seed-audit/mixed-budget-posterior-diagnostics.csv": "c09a07374212b65691f72e1a21ec05a3b4cd4b4c2235d7ecbe2a06c9b5685b06",
+    "configs/research/shared/parameters.json": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77"
+  },
+  "artifacts": {
+    "A3_joint_posterior.pdf": {
+      "sha256": "c64493c64580ea86c2dcd2319bf5eeedbfd2fb70ed2d1e7a0080b6f16d28eb1a",
+      "bytes": 475909
+    },
+    "A3_joint_posterior.png": {
+      "sha256": "e2660fe8df584a7b9d33f4da4e3a9f6d86c9f8cc238f5633f8b85826c2de3b28",
+      "bytes": 1194488
+    },
+    "A4_bias_coverage.pdf": {
+      "sha256": "842ac32b4f853c0fdc40093b2e585f30c281782abeec2dd2dd2e8a0584ae2f2f",
+      "bytes": 253015
+    },
+    "A4_bias_coverage.png": {
+      "sha256": "bb6379584848da07e37432611c5455160dde3277b34c62c7dce334042cf89f15",
+      "bytes": 184155
+    },
+    "A5_component_spectrum_recovery.pdf": {
+      "sha256": "402b548011edd0fb2d39cc33167ac115b0d4b7193c8039c9d6b5e830c9125242",
+      "bytes": 368803
+    },
+    "A5_component_spectrum_recovery.png": {
+      "sha256": "bd58aae7fbfdc6f2eb7cda9917b6fbf5ea77e8b33aa75b858b38a27d220c1ba7",
+      "bytes": 359902
+    },
+    "a3_posterior_quantiles.csv": {
+      "sha256": "0a1919bd84bbc5ddca1dec87b60a7b091a607b9e9ddc760859c2be3df419db60",
+      "bytes": 2899
+    },
+    "a4_cohort_statistics.csv": {
+      "sha256": "d2e129987781d8f2815d72fc4e8d63cba4970b213df84012fc2acb092b26e247",
+      "bytes": 53792
+    },
+    "a5_component_spectra.csv": {
+      "sha256": "0cfbb7a1ec5205bb10f7f25205c6fc8d5e6819a7d5e25124e389cc3f5cb5ad0c",
+      "bytes": 615768
+    }
+  }
+}

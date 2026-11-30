@@ -33,3 +33,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [run-p3-6-injections.py](run-p3-6-injections.py) generates the independent pairs and fits. [summarize-p3-6-injections.py](summarize-p3-6-injections.py) verifies their provenance and computes coverage. The P3.6 evidence also links the time-domain bridge and expanded-scale runners.
 
 The [P3.6 follow-up](../../../results/research/route-a/p3.6-follow-up/README.md) provides the audit refits, exact prior recombination, nested source-convergence study and expanded injection replay commands.
+
+[plot-p3-7-results.py](plot-p3-7-results.py) verifies and renders [A3–A5 and their source tables](../../../results/research/route-a/p3.7-results/README.md).
