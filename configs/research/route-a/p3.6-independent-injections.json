@@ -1,0 +1,31 @@
+{
+  "reference_revision": "cf593b9479c0fcc2162294feec970a2d5f67f0f4",
+  "fixed_injections": 20,
+  "prior_predictive_injections": 8,
+  "root_seed": 2603601,
+  "methods": ["P_original", "P_matched", "G_matched_control"],
+  "control_stride": 4,
+  "sampler": {
+    "nlive": 128,
+    "walks": 16,
+    "dlogz": 0.5,
+    "sample": "rwalk_dynesty",
+    "bound": "multi",
+    "proposals": ["volumetric"],
+    "update_interval": 100,
+    "npool": 1,
+    "check_point_delta_t": 30,
+    "n_check_point": 8192
+  },
+  "minimum_weighted_ess": 100,
+  "central_probabilities": [0.68, 0.95],
+  "binomial_interval_level": 0.95,
+  "repeat_stability_injection_ids": ["fixed-00", "prior-00"],
+  "scale_trial": {
+    "days_one_based": [1, 2, 3, 4, 5, 6, 7, 8],
+    "frequency_hz": [0.001, 0.008],
+    "source_extension_intervals_hz": [[0.0056, 0.0062], [0.0062, 0.007], [0.007, 0.008], [0.008, 0.0086]],
+    "new_sources_per_interval": 32,
+    "selection_seed": 2603602
+  }
+}

@@ -23,3 +23,5 @@
 [p3.5-diagnostic-refinement.json](p3.5-diagnostic-refinement.json) specifies the larger live set and mixed proposals for the first-pass seed failures in E2 and E3.
 
 [p3.5-e3-stratified.json](p3.5-e3-stratified.json) fixes the E3 prior partition and conditional sampler settings. [E3 follow-up evidence](../../../results/research/route-a/p3.5-e3-stratified/README.md)
+
+[p3.6-independent-injections.json](p3.6-independent-injections.json) fixes the independent injection streams, coverage cohorts, sampling audits and expanded scale trial. [P3.6 evidence](../../../results/research/route-a/p3.6-independent-injections/README.md)

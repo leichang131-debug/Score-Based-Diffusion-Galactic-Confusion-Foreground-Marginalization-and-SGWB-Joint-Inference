@@ -15,3 +15,4 @@ The [P1 acceptance and P2 handoff](../shared/p1.8-acceptance/README.md) records 
 - [P3.4 A-matched covariance, likelihood, controls and timing](p3.4-matched-likelihood/README.md)
 - [P3.5 diagnostic posterior fits, repeat-seed checks and timing](p3.5-diagnostic-fits/README.md)
 - [P3.5 E3 conditional sampling and full-prior stability follow-up](p3.5-e3-stratified/README.md)
+- [P3.6 independent injection coverage, time-domain bridge and expanded response](p3.6-independent-injections/README.md)

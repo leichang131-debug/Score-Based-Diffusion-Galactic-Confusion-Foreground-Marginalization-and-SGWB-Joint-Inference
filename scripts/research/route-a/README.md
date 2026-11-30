@@ -29,3 +29,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [run-p3-5-refinement.py](run-p3-5-refinement.py) reruns an unstable P3.5 fit and seed on the registered observation. [verify-p3-5-archives.py](verify-p3-5-archives.py) verifies the weighted archives and recomputes the final seed gate.
 
 [run-p3-5-e3-stratified.py](run-p3-5-e3-stratified.py) runs one conditional E3 fit. [merge-p3-5-e3-stratified.py](merge-p3-5-e3-stratified.py) reconstructs the full E3 posterior using evidence weights and checks the original seed gate.
+
+[run-p3-6-injections.py](run-p3-6-injections.py) generates the independent pairs and fits. [summarize-p3-6-injections.py](summarize-p3-6-injections.py) verifies their provenance and computes coverage. The P3.6 evidence also links the time-domain bridge and expanded-scale runners.
