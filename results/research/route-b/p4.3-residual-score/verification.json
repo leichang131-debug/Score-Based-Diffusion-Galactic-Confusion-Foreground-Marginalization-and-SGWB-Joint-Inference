@@ -1,0 +1,199 @@
+{
+  "status": "pass_p4_3_prepared_residual_and_divergence",
+  "source_revision": "e4e8446e24ea2e312f2d760c818ccd5f44dbaeb9",
+  "config_sha256": "68af20863db990d6aada35e2605f2db8b2ffbddff42f26b18201c9004d4a2bba",
+  "verifier_sha256": "e11fb7f61a1459e1827db36061bb0a796d6e89098fa9ecddd0b8c0d3adfc544b",
+  "implementation_sha256": {
+    "src/sgwb_diffusion/models/residual_score.py": "616d01cd526c1db081893695eb330aa015f7ffeb04ef7aa074278b785e675a21",
+    "src/sgwb_diffusion/likelihoods/residual_reference.py": "03f9ccfa2c278325f6542252e44dce36c6785c19c682dcb4700cd60c024d3996"
+  },
+  "runtime": {
+    "machine": "arm64",
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "jax": "0.4.30",
+    "backend": "cpu",
+    "jax_enable_x64": true
+  },
+  "p4_2_replay": {
+    "status": "pass_p4_2_analytic_vp_reference",
+    "byte_identical": true,
+    "physical_diffusion_time_checks": 924
+  },
+  "gaussian_checks": [
+    {
+      "time": 0.0,
+      "probe": "joint_excursion",
+      "residual_score_abs": 3.3306690738754696e-15,
+      "residual_divergence_abs": 6.661338147750939e-16,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.0,
+      "probe": "opposite_excursion",
+      "residual_score_abs": 7.327471962526033e-15,
+      "residual_divergence_abs": 6.661338147750939e-16,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 1e-12,
+      "probe": "joint_excursion",
+      "residual_score_abs": 3.3306690738754696e-15,
+      "residual_divergence_abs": 6.661338147750939e-16,
+      "composed_score_abs": 6.938893903907228e-18,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 1e-12,
+      "probe": "opposite_excursion",
+      "residual_score_abs": 8.659739592076221e-15,
+      "residual_divergence_abs": 6.661338147750939e-16,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.001,
+      "probe": "joint_excursion",
+      "residual_score_abs": 3.1086244689504383e-15,
+      "residual_divergence_abs": 2.6645352591003757e-15,
+      "composed_score_abs": 5.551115123125783e-17,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.001,
+      "probe": "opposite_excursion",
+      "residual_score_abs": 8.215650382226158e-15,
+      "residual_divergence_abs": 2.6645352591003757e-15,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.01,
+      "probe": "joint_excursion",
+      "residual_score_abs": 3.4416913763379853e-15,
+      "residual_divergence_abs": 1.1102230246251565e-15,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.01,
+      "probe": "opposite_excursion",
+      "residual_score_abs": 7.993605777301127e-15,
+      "residual_divergence_abs": 1.1102230246251565e-15,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.1,
+      "probe": "joint_excursion",
+      "residual_score_abs": 2.7200464103316335e-15,
+      "residual_divergence_abs": 4.440892098500626e-16,
+      "composed_score_abs": 3.469446951953614e-18,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.1,
+      "probe": "opposite_excursion",
+      "residual_score_abs": 2.220446049250313e-15,
+      "residual_divergence_abs": 4.440892098500626e-16,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.5,
+      "probe": "joint_excursion",
+      "residual_score_abs": 1.5543122344752192e-15,
+      "residual_divergence_abs": 1.4432899320127035e-15,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 0.5,
+      "probe": "opposite_excursion",
+      "residual_score_abs": 1.7763568394002505e-15,
+      "residual_divergence_abs": 1.4432899320127035e-15,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 1.0,
+      "probe": "joint_excursion",
+      "residual_score_abs": 1.3322676295501878e-15,
+      "residual_divergence_abs": 0.0,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    },
+    {
+      "time": 1.0,
+      "probe": "opposite_excursion",
+      "residual_score_abs": 1.7763568394002505e-15,
+      "residual_divergence_abs": 0.0,
+      "composed_score_abs": 0.0,
+      "composed_divergence_abs": 0.0
+    }
+  ],
+  "exact_zero_controls": 14,
+  "gaussian_cross_block_probe": {
+    "finite_difference": 0.7923321138081362,
+    "expected": 0.7923321138079844,
+    "abs_error": 1.517674874662589e-13
+  },
+  "structured_checks": [
+    {
+      "scale": 0.0,
+      "score_abs": 8.326672684688674e-17,
+      "divergence_abs": 1.1102230246251565e-16,
+      "cross_day_derivative": -0.13806479758765589,
+      "cross_day_derivative_error": 3.3115454822763013e-12
+    },
+    {
+      "scale": 0.8,
+      "score_abs": 1.1102230246251565e-16,
+      "divergence_abs": 5.551115123125783e-17,
+      "cross_day_derivative": -0.08561328536382805,
+      "cross_day_derivative_error": 1.106004177131581e-12
+    },
+    {
+      "scale": -1.5,
+      "score_abs": 5.551115123125783e-17,
+      "divergence_abs": 1.1102230246251565e-16,
+      "cross_day_derivative": -0.13079594793213856,
+      "cross_day_derivative_error": 1.3610224058879794e-12
+    }
+  ],
+  "interface_failures": {
+    "wrong_score_shape": "invalid_residual",
+    "nonscalar_divergence": "invalid_residual",
+    "nonfinite_score": "numerical_failure",
+    "nonfinite_divergence": "numerical_failure"
+  },
+  "pilot_shape_checks": {
+    "P_packed": {
+      "shape": [
+        4,
+        396,
+        6
+      ],
+      "local_nnz": 33216,
+      "global_rank": 2,
+      "state_dimension": 9504,
+      "zero_control_exact": true,
+      "finite_composed_field": true
+    },
+    "expanded-00_packed": {
+      "shape": [
+        8,
+        602,
+        6
+      ],
+      "local_nnz": 108264,
+      "global_rank": 2,
+      "state_dimension": 28896,
+      "zero_control_exact": true,
+      "finite_composed_field": true
+    }
+  }
+}

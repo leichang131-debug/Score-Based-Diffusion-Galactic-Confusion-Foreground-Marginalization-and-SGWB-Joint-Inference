@@ -1,0 +1,34 @@
+{
+  "phase": "P4.3",
+  "scope": "Prepared residual-score interface and exact divergence controls",
+  "source_revision": "e4e8446e24ea2e312f2d760c818ccd5f44dbaeb9",
+  "inputs": {
+    "p4_2_config": {
+      "path": "configs/research/route-b/p4.2-vp-reference.json",
+      "sha256": "327261a2399e19aaab361bafb9d784aea6799b9aaf5b15656151f8000431a4a0"
+    },
+    "p4_2_verifier": {
+      "path": "scripts/research/route-b/verify-p4-2-vp-reference.py",
+      "sha256": "7fd64ffa892a4c35eda82af2b744cffd93da0cef724827a9ddf721076d605568"
+    },
+    "p4_2_report": {
+      "path": "results/research/route-b/p4.2-vp-reference/verification.json",
+      "sha256": "5ed0bb375cad8312ed0f0714cfa35c2751b277538c7d95ebd16e409ea2137ce0"
+    }
+  },
+  "structured": {
+    "shape": [2, 2, 6],
+    "local_pairs": [[0, 1], [1, 7], [7, 19], [12, 18]],
+    "local_weights": [[0.7, -0.2], [0.4, 0.6], [-0.8, 0.25], [0.15, -0.65]],
+    "local_amplitudes": [0.65, -0.4, 0.8, 0.2],
+    "local_offsets": [0.1, -0.2, 0.4, 18.0],
+    "global_amplitudes": [0.55, -0.35],
+    "global_offsets": [-0.25, 0.15],
+    "probe_scales": [0.0, 0.8, -1.5]
+  },
+  "tolerances": {
+    "autodiff_absolute": 1e-11,
+    "finite_difference_absolute": 1e-8,
+    "minimum_cross_block_effect": 1e-3
+  }
+}

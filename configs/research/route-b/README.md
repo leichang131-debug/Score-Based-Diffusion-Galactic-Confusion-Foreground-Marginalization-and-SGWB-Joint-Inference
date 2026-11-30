@@ -5,3 +5,5 @@
 [p4.1-analytic-controls.json](p4.1-analytic-controls.json) pins the P4 replay inputs, candidate selection rules, known-answer Gaussian probes and acceptance tolerances. [P4.1 evidence](../../../results/research/route-b/p4.1-analytic-controls/README.md)
 
 [p4.2-vp-reference.json](p4.2-vp-reference.json) freezes the VP schedule, diagnostic times and numeric gates for the analytic Gaussian reference. [P4.2 evidence](../../../results/research/route-b/p4.2-vp-reference/README.md)
+
+[p4.3-residual-score.json](p4.3-residual-score.json) fixes the residual structure, probe states and acceptance thresholds. [P4.3 evidence](../../../results/research/route-b/p4.3-residual-score/README.md)

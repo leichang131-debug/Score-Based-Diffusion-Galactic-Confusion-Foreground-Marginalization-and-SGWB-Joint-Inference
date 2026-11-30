@@ -5,3 +5,5 @@
 [matched_gaussian.py](matched_gaussian.py) implements A-matched with day-by-frequency XYZ covariance and candidate-dependent Galactic band weights. It uses the same parameter and observation contracts. [P3.4 verification and fit interface](../../../results/research/route-a/p3.4-matched-likelihood/README.md)
 
 [gaussian_reference.py](gaussian_reference.py) prepares the fixed-coordinate A-matched Gaussian VP reference and returns analytic score, divergence and normalized log density. [P4.2 interface and verification](../../../results/research/route-b/p4.2-vp-reference/README.md)
+
+[residual_reference.py](residual_reference.py) adds a prepared residual to the Gaussian VP reference and provides the Gaussian-difference control. [P4.3 verification](../../../results/research/route-b/p4.3-residual-score/README.md)

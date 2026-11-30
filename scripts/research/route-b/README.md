@@ -5,3 +5,5 @@
 [verify-p4-1-analytic-controls.py](verify-p4-1-analytic-controls.py) replays P3.8, checks fixed Gaussian and affine controls, and records the registered physical candidates and pilot density regressions. [Replay command and evidence](../../../results/research/route-b/p4.1-analytic-controls/README.md)
 
 [verify-p4-2-vp-reference.py](verify-p4-2-vp-reference.py) checks the VP marginal, normalized Gaussian score and divergence against independent calculations. [Replay command and evidence](../../../results/research/route-b/p4.2-vp-reference/README.md)
+
+[verify-p4-3-residual-score.py](verify-p4-3-residual-score.py) replays P4.2 and checks the residual field and divergence against automatic differentiation. [Replay command and evidence](../../../results/research/route-b/p4.3-residual-score/README.md)
