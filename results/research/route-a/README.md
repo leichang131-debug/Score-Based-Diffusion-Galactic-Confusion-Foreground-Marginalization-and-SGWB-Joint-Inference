@@ -12,3 +12,4 @@ The [P1 acceptance and P2 handoff](../shared/p1.8-acceptance/README.md) records 
 - [P3.1 frozen ten-parameter experiment matrix and verification](p3.1-experiment-matrix/README.md)
 - [P3.2 A-original short sampling, restart and timing evidence](p3.2-sampling-smoke/README.md)
 - [P3.3 matched Gaussian observation, grouped covariance and numerical checks](p3.3-matched-control/README.md)
+- [P3.4 A-matched covariance, likelihood, controls and timing](p3.4-matched-likelihood/README.md)

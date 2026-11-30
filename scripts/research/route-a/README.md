@@ -21,3 +21,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [run-p3-2-smoke.py](run-p3-2-smoke.py) runs the [P3.2 G checkpoint/restart and fresh P sampling checks](../../../results/research/route-a/p3.2-sampling-smoke/README.md).
 
 [build-p3-3-matched-control.py](build-p3-3-matched-control.py) rebuilds the source quadratures, validates and writes the [matched Gaussian observation and band covariance cache](../../../results/research/route-a/p3.3-matched-control/README.md).
+
+[verify-p3-4-matched-likelihood.py](verify-p3-4-matched-likelihood.py) compares the E4/E5 likelihood with a direct source-sum reference and checks the [shared-day reduction and coordinate conventions](../../../results/research/route-a/p3.4-matched-likelihood/README.md).
