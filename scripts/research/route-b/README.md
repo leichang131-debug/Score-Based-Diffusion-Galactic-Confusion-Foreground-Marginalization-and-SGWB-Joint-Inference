@@ -17,3 +17,5 @@
 [benchmark-p4-6-pilot.py](benchmark-p4-6-pilot.py) measures isolated cold and steady likelihood evaluations for the four- and eight-day controls. [Replay command and evidence](../../../results/research/route-b/p4.6-pilot-timing/README.md)
 
 [build-p4-7-b2-handoff.py](build-p4-7-b2-handoff.py) verifies P4 evidence, renders B2 and writes the P5 interface contract. [Replay command and evidence](../../../results/research/route-b/p4.7-b2-handoff/README.md)
+
+[prepare-p5-observations.py](prepare-p5-observations.py) generates split-isolated paired pilot observations and fits the training-only affine transforms. [verify-p5-preflight.py](verify-p5-preflight.py) checks data replay, DSM inputs, analytic density, model export and recovery.

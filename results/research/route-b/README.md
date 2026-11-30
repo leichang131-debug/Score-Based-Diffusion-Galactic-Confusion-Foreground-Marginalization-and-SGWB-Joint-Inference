@@ -9,3 +9,4 @@
 - [P4.5 follow-up for the original pressure probes and all candidate pairs](p4.5-stress-audit/README.md)
 - [P4.6 four- and eight-day CPU timing and memory evidence](p4.6-pilot-timing/README.md)
 - [P4.7 B2 figure, P4 acceptance and P5 interface](p4.7-b2-handoff/README.md)
+- [P5 interface preflight and replay evidence](p5-interface-preflight/README.md)

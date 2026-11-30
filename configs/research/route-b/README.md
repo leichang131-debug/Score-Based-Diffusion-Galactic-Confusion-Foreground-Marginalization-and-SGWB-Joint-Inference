@@ -17,3 +17,5 @@
 [p4.6-pilot-timing.json](p4.6-pilot-timing.json) freezes the CPU timing groups, candidate order and number of repeats. [P4.6 evidence](../../../results/research/route-b/p4.6-pilot-timing/README.md)
 
 [p4.7-b2-handoff.json](p4.7-b2-handoff.json) pins the P4 acceptance inputs and B2 rendering settings. [P4.7 evidence](../../../results/research/route-b/p4.7-b2-handoff/README.md)
+
+[p5-preflight.json](p5-preflight.json) records the four-day interface smoke and the planned first physical cohort. [P5 interface evidence](../../../results/research/route-b/p5-interface-preflight/README.md)
