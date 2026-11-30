@@ -11,3 +11,5 @@
 [p2.7-p3-handoff.json](p2.7-p3-handoff.json) fixes the accepted G/P likelihood smoke-check scope and registers the next covariance-matched observation control. [P3 input package](../../../results/research/route-a/p2.7-p3-handoff/README.md)
 
 [p3.1-experiment-matrix.json](p3.1-experiment-matrix.json) freezes the five ten-parameter fits, observation IDs, input hashes and the matched-control recipe. [P3.1 acceptance](../../../results/research/route-a/p3.1-experiment-matrix/README.md)
+
+[p3.2-sampling-smoke.json](p3.2-sampling-smoke.json) records the short Bilby/Dynesty settings and checkpoint policy. [P3.2 acceptance](../../../results/research/route-a/p3.2-sampling-smoke/README.md)

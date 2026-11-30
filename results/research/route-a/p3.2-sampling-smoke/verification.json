@@ -1,0 +1,173 @@
+{
+  "status": "pass_p3_2_short_sampling_and_restart",
+  "matrix_revision": "099596c3fec8ba32ba996423cbc4c7dab08564b8",
+  "config_sha256": "f29dc75b2021c386a107b6e3bc911701997824d7bd7fc03652893b1e990d074f",
+  "implementation_sha256": "1339914f0ee8aefabbb869251b06379200fd37670f182b374c4bcd4cdf3342ed",
+  "matrix_sha256": "36734efe08f3fc381273eca0b66f8f62e6fa8d0dce0046152abe3eedc7776cb9",
+  "p3_1_verification_sha256": "ac7a74c79a81706a2a24c2b67597dab36e109f52de0177c282ae427f041311f2",
+  "environment": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.12.14",
+    "jax_backend": "cpu",
+    "likelihood_dtype": "float64",
+    "versions": {
+      "bilby": "2.6.0",
+      "dynesty": "2.1.5",
+      "jax": "0.4.30",
+      "jaxlib": "0.4.30",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "dill": "0.4.1"
+    }
+  },
+  "stages": {
+    "g-stop": {
+      "process_wall_seconds": 0.8971485000001849,
+      "exit_code": 130,
+      "pid": 3440,
+      "first_synchronized_call_seconds": 0.08033650000015768,
+      "truth_loglike": 398398.9853773973,
+      "p2_7_max_abs_loglike_error": 0.0,
+      "calls_per_batch": 64,
+      "batch_seconds": [
+        0.008216249999804859,
+        0.008065833999808092,
+        0.00812987500012241,
+        0.008049000000028173,
+        0.008184083000287501
+      ],
+      "median_calls_per_second": 7872.199756950305
+    },
+    "g-resume": {
+      "process_wall_seconds": 2.579112666999663,
+      "exit_code": 0,
+      "pid": 3443,
+      "first_synchronized_call_seconds": 0.07912325000006604,
+      "truth_loglike": 398398.9853773973,
+      "p2_7_max_abs_loglike_error": 0.0,
+      "calls_per_batch": 64,
+      "batch_seconds": [
+        0.00813975000028222,
+        0.008064457999807928,
+        0.008157165999818972,
+        0.008092499999747815,
+        0.008128958000270359
+      ],
+      "median_calls_per_second": 7873.087792786166
+    },
+    "p-start": {
+      "process_wall_seconds": 2.7523867920003795,
+      "exit_code": 0,
+      "pid": 3447,
+      "first_synchronized_call_seconds": 0.08184029099993495,
+      "truth_loglike": 399431.1856318661,
+      "p2_7_max_abs_loglike_error": 0.0,
+      "calls_per_batch": 64,
+      "batch_seconds": [
+        0.00824095899997701,
+        0.008122666999952344,
+        0.00815266600011455,
+        0.008120083999983763,
+        0.008238459000040166
+      ],
+      "median_calls_per_second": 7850.192807984622
+    }
+  },
+  "sampler": {
+    "nlive": 48,
+    "walks": 16,
+    "dlogz": 5.0,
+    "sample": "rwalk_dynesty",
+    "bound": "multi",
+    "proposals": [
+      "volumetric"
+    ],
+    "update_interval": 100,
+    "npool": 1,
+    "n_check_point": 128,
+    "check_point_delta_t": 0
+  },
+  "continuation_checkpoint_seconds": 600,
+  "diagnostic_seed": 260084,
+  "resume": {
+    "saved_nested_iterations": 65,
+    "saved_likelihood_calls": 178,
+    "exact_preserved_sample_and_logl_prefix_rows": 65
+  },
+  "E1": {
+    "termination": "dlogz smoke threshold reached",
+    "pre_live_delta_logz": 4.9517532811918405,
+    "nested_iterations": 864,
+    "sampler_likelihood_calls": 12816,
+    "recorded_sample_calls_sum": 12816,
+    "cumulative_sampler_seconds": 1.440628,
+    "weighted_posterior_ess": 18.41961249915599,
+    "posterior_rows": 6,
+    "log_evidence": 398383.43632470735,
+    "log_evidence_error": 2.0993480430434577,
+    "added_live_points": true
+  },
+  "E2": {
+    "termination": "dlogz smoke threshold reached",
+    "pre_live_delta_logz": 4.978064778918346,
+    "nested_iterations": 858,
+    "sampler_likelihood_calls": 12802,
+    "recorded_sample_calls_sum": 12802,
+    "cumulative_sampler_seconds": 1.55697,
+    "weighted_posterior_ess": 14.8630047111118,
+    "posterior_rows": 5,
+    "log_evidence": 400164.8510845286,
+    "log_evidence_error": 2.1887411152386935,
+    "added_live_points": true
+  },
+  "artifacts": {
+    "smoke-samples.npz": {
+      "bytes": 180783,
+      "sha256": "a56f3a701f1003321b5f50aaa916b96246a3544246b6f77b6b3fa38467dcf6a9"
+    },
+    "sampling-events.txt": {
+      "bytes": 1022,
+      "sha256": "4432beecfeb3919fceae675860bd3810d3997c1b94281c45af402f5bca7d45da"
+    },
+    "g-stop.log": {
+      "bytes": 3372,
+      "sha256": "565850a6b16e0e625b9a20e96c68f70e7b1c32d07339f0f6e24a2f210ad01c07"
+    },
+    "g-resume.log": {
+      "bytes": 3807,
+      "sha256": "8854e121556f31a97fb685c4c551b88b2f560b396916b32f2b8156a9795d579e"
+    },
+    "p-start.log": {
+      "bytes": 3612,
+      "sha256": "68319267d904d93525c51a490ee41e31ebf565930d612084f5d3d6e1650a77b7"
+    },
+    "g_interrupted_resume.pickle": {
+      "bytes": 39899,
+      "sha256": "856145a10a6f8e35237ca46d12da5cafd9944456aa3eb75c63cb7061a65122c7"
+    },
+    "g_resume.pickle": {
+      "bytes": 342134,
+      "sha256": "da1967f1552460d108bac8daf23f039050595a982b090716f7966e43b7f8413c"
+    },
+    "p_resume.pickle": {
+      "bytes": 340131,
+      "sha256": "2e70ccd9a88b28e0420b6942586e97827769c1efbe57fa4210f0aff524389670"
+    },
+    "g_dynesty.pickle": {
+      "bytes": 213526,
+      "sha256": "eea54f3a977fb3e36afa375733193b56be32d9cab9839d4670f80539fb75c40a"
+    },
+    "p_dynesty.pickle": {
+      "bytes": 212094,
+      "sha256": "07b7d1c7c336d924d760fb12b01da639289b052db0cb9968223e4586c935c676"
+    },
+    "g_result.json": {
+      "bytes": 318807,
+      "sha256": "dae5c0b7df19479bd5b6dbd20c50e7cecf6014175d10d82765941a151c496902"
+    },
+    "p_result.json": {
+      "bytes": 368986,
+      "sha256": "3537c007e46a10daf53a9364d81d456ea0a0a6d7045a8ea7f51b1e7e7bfa5bb9"
+    }
+  }
+}
