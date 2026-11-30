@@ -21,3 +21,5 @@
 [p3.5-diagnostic-fits.json](p3.5-diagnostic-fits.json) fixes the common diagnostic sampler settings and repeat-seed acceptance criteria. [P3.5 evidence](../../../results/research/route-a/p3.5-diagnostic-fits/README.md)
 
 [p3.5-diagnostic-refinement.json](p3.5-diagnostic-refinement.json) specifies the larger live set and mixed proposals for the first-pass seed failures in E2 and E3.
+
+[p3.5-e3-stratified.json](p3.5-e3-stratified.json) fixes the E3 prior partition and conditional sampler settings. [E3 follow-up evidence](../../../results/research/route-a/p3.5-e3-stratified/README.md)

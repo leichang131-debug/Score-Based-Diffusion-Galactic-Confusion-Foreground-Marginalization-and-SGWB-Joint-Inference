@@ -1,6 +1,8 @@
 # Route A P3.5 — Ten-parameter diagnostic fits
 
-**All five fits and both rounds of registered seed checks finished.** E2, E4 and E5 pass the final seed gate. E3's sound-wave peak upper interval endpoint remains seed-sensitive. Treat the E3/E4 sound-wave interval comparison as unresolved. E1 serves as the Gaussian control and has one registered seed.
+The [E3 follow-up](../p3.5-e3-stratified/README.md) resolved the remaining registered seed checks. The files here preserve the first pass and full-prior refinement as historical evidence.
+
+**All five fits and both rounds of registered seed checks finished.** E2, E4 and E5 pass the final seed gate. E3's sound-wave peak upper interval endpoint remains seed-sensitive. At this stage the E3/E4 sound-wave interval comparison was unresolved. E1 serves as the Gaussian control and has one registered seed.
 
 The five registered fits use the frozen four-day, 396-bin equal-arm time-domain `fit_081` pilot. All fits use the original ten-parameter coordinates, uniform code-coordinate priors, observation grid and FFT conventions. The reference implementations and inputs are verified by SHA-256 before sampling. The matched likelihood reads the grouped P3.3 archive.
 
@@ -39,7 +41,7 @@ The common first pass took 207.4 s total. Refinement jobs ran concurrently. Thei
 | Fit | Maximum median shift / width | Maximum endpoint shift / width | Seed gate |
 | --- | ---: | ---: | --- |
 | E2 | 0.056 | 0.361 | Pass after refinement |
-| E3 | 0.206 | 1.681 | Fail on `log_fp` endpoint |
+| E3 | 0.206 | 1.681 | Fail on `log_fp` and `log_Omega_0` endpoints |
 | E4 | 0.139 | 0.183 | Pass |
 | E5 | 0.338 | 0.358 | Pass |
 

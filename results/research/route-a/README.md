@@ -14,3 +14,4 @@ The [P1 acceptance and P2 handoff](../shared/p1.8-acceptance/README.md) records 
 - [P3.3 matched Gaussian observation, grouped covariance and numerical checks](p3.3-matched-control/README.md)
 - [P3.4 A-matched covariance, likelihood, controls and timing](p3.4-matched-likelihood/README.md)
 - [P3.5 diagnostic posterior fits, repeat-seed checks and timing](p3.5-diagnostic-fits/README.md)
+- [P3.5 E3 conditional sampling and full-prior stability follow-up](p3.5-e3-stratified/README.md)
