@@ -9,3 +9,5 @@
 [residual_reference.py](residual_reference.py) adds a prepared residual to the Gaussian VP reference and provides the Gaussian-difference control. [P4.3 verification](../../../results/research/route-b/p4.3-residual-score/README.md)
 
 [probability_flow.py](probability_flow.py) integrates a prepared VP score to an explicit normalized terminal density and returns the corrected likelihood and solver diagnostics. [P4.4 verification](../../../results/research/route-b/p4.4-probability-flow/README.md)
+
+The low-level flow integrator accepts an explicit positive initial time for sensitivity studies. The stored-observation likelihood starts at time zero. [P4.5 error budget](../../../results/research/route-b/p4.5-error-budget/README.md)

@@ -23,10 +23,11 @@ class FlowSettings:
     rtol: float = 1e-9
     state_atol: float = 1e-11
     integral_atol: float = 1e-11
+    start_time: float = 0.0
 
     def __post_init__(self):
-        if not 0.0 < self.terminal_time <= 1.0:
-            raise ValueError("Flow terminal time must be in (0, 1]")
+        if not 0.0 <= self.start_time < self.terminal_time <= 1.0:
+            raise ValueError("Flow times must satisfy 0 <= start < terminal <= 1")
         tolerances = np.array([self.rtol, self.state_atol, self.integral_atol])
         if not np.isfinite(tolerances).all() or np.any(tolerances <= 0):
             raise ValueError("Flow tolerances must be finite and positive")
@@ -72,8 +73,10 @@ def integrate_probability_flow(
     *,
     check_integral_identity: bool = False,
 ) -> FlowEvaluation:
-    """Integrate from t=0 and return normalized log density in model coordinates.
+    """Return the density at the supplied start-time state in model coordinates.
 
+    A positive start evaluates that time's marginal density. To transport a
+    density back to time zero requires the preceding flow and its Jacobian.
     The caller supplies an explicit normalized terminal density. The optional
     second integral tracks a standard-Gaussian log density along the path
     and includes the terminal density's exact offset from that Gaussian.
@@ -110,7 +113,7 @@ def integrate_probability_flow(
     atol = np.concatenate((np.full(dimension, settings.state_atol),
                            np.full(accumulators, settings.integral_atol)))
     try:
-        result = solve_ivp(rhs, (0.0, settings.terminal_time),
+        result = solve_ivp(rhs, (settings.start_time, settings.terminal_time),
                            np.concatenate((x0.ravel(), np.zeros(accumulators))),
                            method="DOP853", rtol=settings.rtol, atol=atol)
         if not result.success or result.t[-1] != settings.terminal_time:
@@ -122,7 +125,7 @@ def integrate_probability_flow(
         identity = None
         if check_integral_identity:
             offset = terminal - standard_normal_logpdf(state, settings.terminal_time)
-            identity = (standard_normal_logpdf(x0, 0.0)
+            identity = (standard_normal_logpdf(x0, settings.start_time)
                         + float(result.y[dimension + 1, -1]) + offset)
         if not np.isfinite([terminal, integral, model]).all() or (
             identity is not None and not np.isfinite(identity)
@@ -147,6 +150,8 @@ def evaluate_corrected_likelihood(
 ) -> LikelihoodEvaluation:
     """Evaluate the corrected likelihood in stored coordinates at a fixed candidate."""
     start = perf_counter()
+    if settings.start_time != 0.0:
+        raise ValueError("Stored-observation likelihood must start at t=0")
     if not np.isfinite(log_abs_det):
         raise ValueError("Expected a finite log absolute determinant")
     log_g_model = reference.evaluate(initial, 0.0).logpdf

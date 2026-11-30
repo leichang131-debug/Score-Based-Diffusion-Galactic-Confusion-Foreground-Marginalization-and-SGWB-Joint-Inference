@@ -9,3 +9,5 @@
 [p4.3-residual-score.json](p4.3-residual-score.json) fixes the residual structure, probe states and acceptance thresholds. [P4.3 evidence](../../../results/research/route-b/p4.3-residual-score/README.md)
 
 [p4.4-probability-flow.json](p4.4-probability-flow.json) fixes the reference ODE settings, Gaussian endpoints, posterior grid and acceptance thresholds. [P4.4 evidence](../../../results/research/route-b/p4.4-probability-flow/README.md)
+
+[p4.5-error-budget.json](p4.5-error-budget.json) fixes observations, perturbation controls, reference and trial tolerances, endpoints and acceptance gates. [P4.5 evidence](../../../results/research/route-b/p4.5-error-budget/README.md)

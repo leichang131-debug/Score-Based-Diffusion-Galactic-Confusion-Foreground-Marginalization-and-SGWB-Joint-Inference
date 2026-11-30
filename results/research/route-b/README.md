@@ -5,3 +5,4 @@
 - [P4.2 analytic VP Gaussian reference, numeric checks and failure statuses](p4.2-vp-reference/README.md)
 - [P4.3 residual score interface and divergence checks](p4.3-residual-score/README.md)
 - [P4.4 probability-flow likelihood, analytic density and posterior-grid checks](p4.4-probability-flow/README.md)
+- [P4.5 probability-flow error budget and candidate solver setting](p4.5-error-budget/README.md)

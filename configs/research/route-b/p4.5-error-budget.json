@@ -1,0 +1,25 @@
+{
+  "phase": "P4.5",
+  "scope": "fit_081 four/eight-day CPU float64 solver and endpoint sensitivity on exact Gaussians",
+  "source_revision": "a094bc922add56fece3fb8cb37b44188e6374afb",
+  "inputs": {
+    "p4_4_config": {"path": "configs/research/route-b/p4.4-probability-flow.json", "sha256": "affb708f47b3759e5b0eca6db42f1c558f04759309bc92a9a1b1d46bd23fcd7a"},
+    "p4_4_report": {"path": "results/research/route-b/p4.4-probability-flow/verification.json", "sha256": "157477f24114c4d395e16f183213d5ccdab3642aec60f86edc5f89fbdaca496a"},
+    "p4_2_config": {"path": "configs/research/route-b/p4.2-vp-reference.json", "sha256": "327261a2399e19aaab361bafb9d784aea6799b9aaf5b15656151f8000431a4a0"},
+    "p4_2_verifier": {"path": "scripts/research/route-b/verify-p4-2-vp-reference.py", "sha256": "7fd64ffa892a4c35eda82af2b744cffd93da0cef724827a9ddf721076d605568"}
+  },
+  "observations": {"P": "matched_null", "G_matched": "matched_null", "known_gaussian": "matched_null", "expanded-00": "matched_null"},
+  "shift_controls": ["P", "expanded-00"],
+  "mean_shift_in_cholesky_coordinates": 0.01,
+  "sentinels": ["injection", "edge_log_A1_upper", "edge_N_acc_amp_lower", "e5_sound_wave_ridge_plus", "e5_peak_frequency_tail_upper"],
+  "reference_solver": {"rtol": 1e-11, "state_atol": 1e-13, "integral_atol": 1e-13},
+  "fast_solvers": {
+    "base": {"rtol": 1e-6, "state_atol": 1e-8, "integral_atol": 1e-8},
+    "coarse": {"rtol": 1e-4, "state_atol": 1e-6, "integral_atol": 1e-6},
+    "tight": {"rtol": 1e-8, "state_atol": 1e-10, "integral_atol": 1e-10}
+  },
+  "terminal_scan": [0.1, 0.5, 1.0],
+  "start_scan": [1e-12, 1e-8, 1e-4, 1e-2],
+  "gates": {"strict_absolute": 0.001, "delta_loglike_absolute": 0.1},
+  "combined_selection_order": ["coarse", "base", "tight"]
+}

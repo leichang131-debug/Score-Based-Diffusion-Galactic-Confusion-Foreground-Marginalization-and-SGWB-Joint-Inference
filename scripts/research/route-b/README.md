@@ -9,3 +9,5 @@
 [verify-p4-3-residual-score.py](verify-p4-3-residual-score.py) replays P4.2 and checks the residual field and divergence against automatic differentiation. [Replay command and evidence](../../../results/research/route-b/p4.3-residual-score/README.md)
 
 [verify-p4-4-probability-flow.py](verify-p4-4-probability-flow.py) checks probability-flow density and a normalized posterior grid against analytic controls. [Replay command and evidence](../../../results/research/route-b/p4.4-probability-flow/README.md)
+
+[verify-p4-5-error-budget.py](verify-p4-5-error-budget.py) measures the endpoint, start-time and solver errors in sequence and checks the combined setting. [Replay command and evidence](../../../results/research/route-b/p4.5-error-budget/README.md)
