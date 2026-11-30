@@ -7,3 +7,4 @@
 - [P4.4 probability-flow likelihood, analytic density and posterior-grid checks](p4.4-probability-flow/README.md)
 - [P4.5 probability-flow error budget and candidate solver setting](p4.5-error-budget/README.md)
 - [P4.5 follow-up for the original pressure probes and all candidate pairs](p4.5-stress-audit/README.md)
+- [P4.6 four- and eight-day CPU timing and memory evidence](p4.6-pilot-timing/README.md)

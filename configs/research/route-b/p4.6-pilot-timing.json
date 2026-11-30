@@ -1,0 +1,22 @@
+{
+  "phase": "P4.6",
+  "source_revision": "02bf099ed31ac85cd565a92f9fa414491edf2912",
+  "inputs": {
+    "p4_5_config": {"path": "configs/research/route-b/p4.5-error-budget.json", "sha256": "3540ac20551ebc6444d91e4ce4f1f2c9e2523590b08145b53ae9190b0679b801"},
+    "stress_config": {"path": "configs/research/route-b/p4.5-stress-audit.json", "sha256": "c92825dfc0c4291f12a9a2dba85fda21efaa2d8cca7f4ca340e4879c880d317d"},
+    "stress_report": {"path": "results/research/route-b/p4.5-stress-audit/verification.json", "sha256": "0fb67a345987072243d1caf97f3679651d7e3fe4c84a42ffcdcfb2e97cb520ac"}
+  },
+  "observations": ["P", "expanded-00"],
+  "candidate_order": ["injection", "edge_log_A1_upper", "edge_N_acc_amp_lower", "e5_sound_wave_ridge_plus", "e5_peak_frequency_tail_upper"],
+  "groups": [
+    {"method": "direct", "control": "matched_null"},
+    {"method": "strict", "control": "matched_null"},
+    {"method": "fast", "control": "matched_null"},
+    {"method": "strict", "control": "original_marginal_axis_shift"},
+    {"method": "fast", "control": "original_marginal_axis_shift"}
+  ],
+  "warmup_passes": 1,
+  "steady_passes": 5,
+  "threads_per_library": 1,
+  "likelihood_replay_absolute_tolerance": 1e-5
+}

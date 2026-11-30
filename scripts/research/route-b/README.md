@@ -13,3 +13,5 @@
 [verify-p4-5-error-budget.py](verify-p4-5-error-budget.py) measures the endpoint, start-time and solver errors in sequence and checks the combined setting. [Replay command and evidence](../../../results/research/route-b/p4.5-error-budget/README.md)
 
 [verify-p4-5-stress-audit.py](verify-p4-5-stress-audit.py) reruns the original P4.5 failures and checks all candidate-pair likelihood differences for each tested solver setting. [Replay command and evidence](../../../results/research/route-b/p4.5-stress-audit/README.md)
+
+[benchmark-p4-6-pilot.py](benchmark-p4-6-pilot.py) measures isolated cold and steady likelihood evaluations for the four- and eight-day controls. [Replay command and evidence](../../../results/research/route-b/p4.6-pilot-timing/README.md)

@@ -13,3 +13,5 @@
 [p4.5-error-budget.json](p4.5-error-budget.json) fixes observations, perturbation controls, reference and trial tolerances, endpoints and acceptance gates. [P4.5 evidence](../../../results/research/route-b/p4.5-error-budget/README.md)
 
 [p4.5-stress-audit.json](p4.5-stress-audit.json) pins the original marginal-axis stress probes and their higher-precision reference settings. [P4.5 stress audit](../../../results/research/route-b/p4.5-stress-audit/README.md)
+
+[p4.6-pilot-timing.json](p4.6-pilot-timing.json) freezes the CPU timing groups, candidate order and number of repeats. [P4.6 evidence](../../../results/research/route-b/p4.6-pilot-timing/README.md)
