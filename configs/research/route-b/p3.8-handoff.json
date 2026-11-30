@@ -1,0 +1,184 @@
+{
+  "reference_revision": "4fa9045dde4c510984d696bcb6075cd852591897",
+  "scope": "Route B engineering handoff at fit_081. Scientific production scope is defined by later validation.",
+  "reference_likelihood": "A-matched",
+  "paper_comparator": "A-original",
+  "reference_measure": "Lebesgue density of the stored likelihood-scaled FFT coefficients before fixed whitening, represented as six real coordinates",
+  "feature_order": [
+    "Re X",
+    "Re Y",
+    "Re Z",
+    "-Im X",
+    "-Im Y",
+    "-Im Z"
+  ],
+  "feature_axes": [
+    "feature",
+    "day",
+    "frequency"
+  ],
+  "fixtures": {
+    "P": {
+      "role": "paired engineering comparison and regression only",
+      "shape": [
+        6,
+        4,
+        396
+      ]
+    },
+    "G_matched": {
+      "role": "population-moment control and regression only",
+      "shape": [
+        6,
+        4,
+        396
+      ]
+    },
+    "expanded-00": {
+      "role": "expanded engineering comparison and regression only",
+      "shape": [
+        6,
+        8,
+        602
+      ]
+    }
+  },
+  "terminal_controls": {
+    "known_gaussian": {
+      "generator": "fresh sample from the A-matched block real covariance at the registered theta",
+      "seed": 2603801,
+      "role": "exact proper-complex baseline control for P4"
+    },
+    "G_matched": {
+      "role": "matched foreground second moments with cross-block structure; different from the exact block-Gaussian null"
+    }
+  },
+  "fixed_whitening": {
+    "status": "awaiting independent training cohort",
+    "learned_from": "training only",
+    "candidate_dependent": false,
+    "absolute_log_density_adds_log_abs_det_W": true
+  },
+  "evaluation": {
+    "unit": "complete simulated observation pair",
+    "existing_cohorts": "engineering regression only, already inspected",
+    "production_split_status": "reserved distinct seed namespaces; new observation IDs, cohort sizes and production scale still require registration",
+    "score": "data-coordinate score conditional on all ten parameters",
+    "metrics": [
+      "posterior median bias",
+      "central 68% and 95% marginal coverage with exact 95% binomial intervals",
+      "interval width",
+      "fit failures over scheduled cases",
+      "pointwise spectral recovery",
+      "runtime and effective samples per wall-clock hour"
+    ],
+    "inference_truth_policy": "release truth for evaluation after inference",
+    "paired_comparison": "same observation CSD, frequency/day mask, parameter order and original prior",
+    "display_policy": "report fixed-truth and prior-predictive cohorts separately; mixed budget as sensitivity only",
+    "fresh_realization_seed_namespaces": {
+      "train": 2603802,
+      "validation": 2603803,
+      "locked_test": 2603804
+    }
+  },
+  "absolute_loglike_tolerance": 1e-05,
+  "engineering_log_correction_tolerance": 0.1,
+  "inputs": {
+    "parameters": {
+      "path": "configs/research/shared/parameters.json",
+      "sha256": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77"
+    },
+    "observation": {
+      "path": "configs/research/shared/observation.json",
+      "sha256": "c88422fbe4c30ae025af9acdc2fdf637fda82aa08cffb9b47f33e56c38ced544"
+    },
+    "foreground": {
+      "path": "configs/research/shared/foreground-reweighting.json",
+      "sha256": "adacc42cc6b219fb66e91c39539757207e2ac9460ecf33d4112f7e9b947ed2c0"
+    },
+    "band_calibration": {
+      "path": "results/research/shared/p1.5-foreground-reweighting/verification.json",
+      "sha256": "371424ef57397b6f974a22136361259ecfbec65f8ee7821517fde2c3fd941dc2"
+    },
+    "matrix": {
+      "path": "results/research/route-a/p3.1-experiment-matrix/verification.json",
+      "sha256": "ac7a74c79a81706a2a24c2b67597dab36e109f52de0177c282ae427f041311f2"
+    },
+    "p2_handoff": {
+      "path": "results/research/route-a/p2.7-p3-handoff/verification.json",
+      "sha256": "87902b7ca673e0ac5550b45612c7a5e2b339d567fa61b74f31cbdaf33e6dc547"
+    },
+    "observed_pair": {
+      "path": "results/research/route-a/p2.5-paired-observations/paired-coefficients.npz",
+      "sha256": "e60d96790506dd1077bec2c51fee74893eeefeb0eef590a28572ff077ce77b4a"
+    },
+    "gaussian_inputs": {
+      "path": "results/research/route-a/p2.7-p3-handoff/p3-engineering-inputs.npz",
+      "sha256": "13d8b1d5de38072232b3ac42da563f8afd3dff3e2e252c9b6f3d48f495f58793"
+    },
+    "p33": {
+      "path": "results/research/route-a/p3.3-matched-control/verification.json",
+      "sha256": "a339dea408a460e354285ee95562a1c910e07860f2a25fefe5ce39c867039565"
+    },
+    "matched_observation": {
+      "path": "results/research/route-a/p3.3-matched-control/matched-observation.npz",
+      "sha256": "5f0ebdecad3aadc81c160ab9deb173c74cb0f9b4690b5ef87050e65cb3fc25c9"
+    },
+    "band_covariance": {
+      "path": "results/research/route-a/p3.3-matched-control/band-covariance.npz",
+      "sha256": "4b108d89c4c97474e58e09ddfb3c2cdcdba8f8d6773398c375259c180aab597b"
+    },
+    "matched_checks": {
+      "path": "results/research/route-a/p3.4-matched-likelihood/verification.json",
+      "sha256": "0f84673f7d2e97366dc5f01b0aebc91277eac2d736bfa0a4478f3a1da185fe07"
+    },
+    "p35": {
+      "path": "results/research/route-a/p3.5-e3-stratified/verification.json",
+      "sha256": "b263d4c9217e861a0d1fd53e15d32c4ae1942eb76ad8fb7008a48697cd59185e"
+    },
+    "p36": {
+      "path": "results/research/route-a/p3.6-independent-injections/verification.json",
+      "sha256": "93b3047b87a9c390e927024dc43efb00cbf29295a69baca31bf9282f3611cbd9"
+    },
+    "p36_index": {
+      "path": "results/research/route-a/p3.6-independent-injections/run-index.json",
+      "sha256": "a8635434695b577f723065e20a2c369de77f670b698aab6783a50c598522a421"
+    },
+    "p36_seed_checks": {
+      "path": "results/research/route-a/p3.6-follow-up/seed-audit/verification.json",
+      "sha256": "dc9c58d368d3bd686fbdbe712f6577173ed78f9d8ec20327ffaf1b1bf4659cb3"
+    },
+    "expanded_checks": {
+      "path": "results/research/route-a/p3.6-follow-up/expanded-injections/verification.json",
+      "sha256": "97bfba142a38b24a2131ba3cd6b15e6a5550026c234f0cf3c03d5dea7af5fdaf"
+    },
+    "expanded_covariance_checks": {
+      "path": "results/research/route-a/p3.6-follow-up/high-band/verification.json",
+      "sha256": "89ada46f4f82c572d35796e0721128c3fd305e4ebb614865f68c722b59d34261"
+    },
+    "expanded_covariance": {
+      "path": "results/research/route-a/p3.6-follow-up/high-band/completed-high-band-response.npz",
+      "sha256": "695d905071685ed7d2590facc1eeb77d8666bbcd44f435d5c0faf7d9a82b565f"
+    },
+    "p37": {
+      "path": "results/research/route-a/p3.7-results/verification.json",
+      "sha256": "6d556388e9bb3cd6aeab249783e3b7dbf8fe7a690e0a61453fff47158e55c6ec"
+    },
+    "p37_coverage": {
+      "path": "results/research/route-a/p3.7-results/a4_cohort_statistics.csv",
+      "sha256": "d2e129987781d8f2815d72fc4e8d63cba4970b213df84012fc2acb092b26e247"
+    },
+    "matched_model": {
+      "path": "src/sgwb_diffusion/likelihoods/matched_gaussian.py",
+      "sha256": "33de6312a4b7e2248503b45053a5f7a803abdbef3d4c9f5301effc723f9b99ce"
+    },
+    "original_model": {
+      "path": "src/sgwb_diffusion/likelihoods/gaussian.py",
+      "sha256": "49d791708ce9f5b1a657c202b37d36390b42235150a88b37098b770c0bed87f2"
+    },
+    "plan": {
+      "path": "docs/research-plan/route-ab/route-ab-implementation-plan-v1.1.tex",
+      "sha256": "6ceab5d677ed65b7f27e890aafb3a18412d665aea8c1a2b052c5457e19e00d06"
+    }
+  }
+}

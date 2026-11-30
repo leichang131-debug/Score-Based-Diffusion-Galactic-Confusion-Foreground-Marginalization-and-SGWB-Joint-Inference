@@ -18,3 +18,4 @@ The [P1 acceptance and P2 handoff](../shared/p1.8-acceptance/README.md) records 
 - [P3.6 independent injection coverage, time-domain bridge and expanded response](p3.6-independent-injections/README.md)
 - [P3.6 final seed audits, high-band convergence and expanded population checks](p3.6-follow-up/README.md)
 - [P3.7 A3–A5 PDF and PNG figures, source tables and acceptance](p3.7-results/README.md)
+- [P3.8 frozen Route A reference and verified Route B handoff](../route-b/p3.8-handoff/README.md)

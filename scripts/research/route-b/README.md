@@ -1,3 +1,3 @@
 # Route B execution
 
-Reserve entry points for conditional score training, probability-flow likelihood checks, posterior sampling, recovery, and Route B plots. Status: planned. This directory reserves a location for the implementation or experimental evidence described here.
+[verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
