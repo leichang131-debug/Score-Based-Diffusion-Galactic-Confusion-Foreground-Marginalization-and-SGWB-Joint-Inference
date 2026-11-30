@@ -1,0 +1,24 @@
+# Route B P5 engineering handoff
+
+The P4 analytic and pilot gates pass. The interface can be used for a synthetic training and sampler smoke test. Formal physical training requires independent observations and training-only scaling. The [machine-readable contract](p5-interface.json) records the accepted P4 settings, parameter names, outputs and remaining gates.
+
+## Adopt the fixed interfaces
+
+| Step | Contract |
+| --- | --- |
+| Input and parameters | Use the P3.8 likelihood-scaled complex XYZ representation with the fixed mask, FFT factor and packed order `[Re X, Re Y, Re Z, -Im X, -Im Y, -Im Z]`. The packed array has shape `[6, day, frequency]`. Call the shared parameter contract for the ten code coordinates and their network scaling. |
+| Gaussian reference | Build the A-matched covariance at the proposed code-coordinate vector. Call `prepare_matched_reference(covariance_at, theta, prior_bounds, fft_factor, schedule, transform=W, center=mu)`. Its observation transform produces `[day, frequency, 6]`, and its `log_abs_det` is the summed affine Jacobian. |
+| Learned residual adapter | Prepare the candidate's conditioning for the frozen weights, pass it to an adapter conforming to `ScoreField`, then compose it with `CorrectedScore(prepared.gaussian, residual)`. A call `residual(x, time)` returns a `ScoreEvaluation` with `x.shape` and one scalar divergence summed over all coordinates. Trace validation applies to the trained implementation. |
+| Likelihood and failures | Call `evaluate_corrected_likelihood(x, prepared.gaussian, field, schedule, terminal_logpdf, settings, log_abs_det=prepared.log_abs_det)`. It returns `log_g`, `log_r`, `log_b`, status, NFE, accepted steps and wall time. `log_b` already contains the complete corrected data density. Add the same ten-parameter log prior once in the sampler. Record invalid covariance, invalid field and integration failures distinctly from prior rejection. |
+
+[Coordinate and split contract](../p3.8-handoff/README.md) · [Gaussian reference](../../../../src/sgwb_diffusion/likelihoods/gaussian_reference.py) · [Score interface](../../../../src/sgwb_diffusion/models/residual_score.py) · [Probability-flow interface](../../../../src/sgwb_diffusion/likelihoods/probability_flow.py)
+
+## P5 run order and gates
+
+1. **Freeze independent inputs.** Use the reserved train, validation and locked-test namespaces `2603802`, `2603803` and `2603804`. Register complete observation pairs and their IDs before drawing the cohorts. Fit the affine mean and transform on the training set and retain their hashes. The P3/P4 fixtures are exposed regression cases. Separate array tiles from the same realization stay in the same cohort.
+2. **Train and verify recovery.** Use the same VP convention and ten-parameter conditioning as the reference. Start with a small engineering cohort, then expand based on held-out diagnostics. Save model, EMA, optimizer, random states, step, scaling, split identity and configuration. Verify stop and restart against a matched short continuation before launching longer training.
+3. **Validate and time the learned likelihood.** Test the residual score and divergence on held-out cases. Measure anchored and pairwise likelihood-difference errors near posterior support and in the registered tails against a stricter reference. Recheck the endpoint, start time and sensitivity of posterior summaries to tightening the solver. The P4 engineering target is 0.1 natural log units. The standard Gaussian at T = 1 and fast P4 tolerances are initial candidates. Benchmark the frozen model on the intended backend with synchronization and record NFE, score/divergence time and peak memory.
+4. **Test the sampler before the first formal posterior.** Verify a known-answer posterior and restart. Any proposal proxy is fitted in warmup and frozen for the retained chain. Use the full learned likelihood for the MH correction, retain repeated states after rejection, and record full likelihood calls and worst-parameter ESS per hour. Compare with a full-likelihood sampler targeting the same posterior. Keep A-matched as the physical comparator on the same independent observation and prior.
+5. **Run the independent-observation four-chain check.** Require rank-normalized R-hat at most 1.01, bulk ESS at least 400 and tail ESS at least 200 for the ten scalar parameters, with trace and Monte Carlo error review. Save chain, proposal and likelihood diagnostics, checksums, model versions and the actual prior/observation/solver settings. Use the locked test cohort after model and inference settings are frozen.
+
+The four- and eight-day P4 evidence supports numerical implementation and hardware budgeting. The 90-day and large-population physics studies, low-frequency source convergence and broad independent calibration have separate acceptance records.

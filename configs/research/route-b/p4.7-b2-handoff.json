@@ -1,0 +1,51 @@
+{
+  "phase": "P4.7",
+  "scope": "Route B analytic-density and CPU pilot acceptance on the equal-arm fit_081 configuration",
+  "source_revision": "fd30fca3786b9657b9d11c44f9549966f05d9a79",
+  "inputs": {
+    "handoff": {
+      "path": "configs/research/route-b/p3.8-handoff.json",
+      "sha256": "cd6d62468ad34b790a32feb8ca496bdeec1082b4532bf7e51a54c77ff014348c"
+    },
+    "p4_1": {
+      "path": "results/research/route-b/p4.1-analytic-controls/verification.json",
+      "sha256": "a5fd881da2baad4a8dafa97e97a1257d664bb99b7ff4dd74d4c8b54b2f0bbc03",
+      "expected_status": "pass_p4_1_frozen_analytic_controls"
+    },
+    "p4_2": {
+      "path": "results/research/route-b/p4.2-vp-reference/verification.json",
+      "sha256": "5ed0bb375cad8312ed0f0714cfa35c2751b277538c7d95ebd16e409ea2137ce0",
+      "expected_status": "pass_p4_2_analytic_vp_reference"
+    },
+    "p4_3": {
+      "path": "results/research/route-b/p4.3-residual-score/verification.json",
+      "sha256": "9dbb510f4bba2fa8a176042575eca57ac9d20b3eea94172141c7696e206f24e1",
+      "expected_status": "pass_p4_3_prepared_residual_and_divergence"
+    },
+    "p4_4": {
+      "path": "results/research/route-b/p4.4-probability-flow/verification.json",
+      "sha256": "157477f24114c4d395e16f183213d5ccdab3642aec60f86edc5f89fbdaca496a",
+      "expected_status": "pass_p4_4_normalized_probability_flow"
+    },
+    "p4_5": {
+      "path": "results/research/route-b/p4.5-error-budget/verification.json",
+      "sha256": "228cf7fb3159c403641702e60e1abaafa836bd02e1d67892e6a29819517dfa81",
+      "expected_status": "pass_p4_5_engineering_error_budget"
+    },
+    "p4_5_stress": {
+      "path": "results/research/route-b/p4.5-stress-audit/verification.json",
+      "sha256": "0fb67a345987072243d1caf97f3679651d7e3fe4c84a42ffcdcfb2e97cb520ac",
+      "expected_status": "pass_p4_5_original_stress_and_pairwise_audit"
+    },
+    "p4_6": {
+      "path": "results/research/route-b/p4.6-pilot-timing/verification.json",
+      "sha256": "19d0c7093424d2adaca49ba51030a14c9a28a60a90f309b84dd33b36f4aeee05",
+      "expected_status": "pass_p4_6_four_and_eight_day_cpu_timing"
+    }
+  },
+  "figure": {
+    "divergence_gate": 1e-11,
+    "error_plot_floor": 1e-16,
+    "dpi": 260
+  }
+}

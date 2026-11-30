@@ -1,0 +1,74 @@
+{
+  "kind": "p5_interface_contract",
+  "source_revision": "fd30fca3786b9657b9d11c44f9549966f05d9a79",
+  "scope": "P4 numerical approval for analytic controls and four/eight-day CPU timing",
+  "parameter_names_code": [
+    "N_acc_amp",
+    "delta_x_amp",
+    "log_A1",
+    "alpha1",
+    "log_A2",
+    "alpha2",
+    "log_Omega_ast",
+    "alpha_ast",
+    "log_Omega_0",
+    "log_fp"
+  ],
+  "observations": {
+    "input": "packed left-conjugated XYZ, [6, day, frequency]",
+    "model_state": "[day, frequency, 6], fixed affine coordinates",
+    "reference_measure": "Lebesgue density of the stored likelihood-scaled FFT coefficients before fixed whitening, represented as six real coordinates",
+    "fft_factor_source": "P3.8 portable convention fixture"
+  },
+  "physics_reference": "A-matched, with identical observation, frequency mask and ten-parameter prior",
+  "residual_adapter": {
+    "call": "prepared_residual(x, time)",
+    "conditioning": "one fixed ten-parameter candidate",
+    "output": "ScoreEvaluation(score with x.shape, scalar summed divergence)"
+  },
+  "flow_entrypoint": "sgwb_diffusion.likelihoods.probability_flow.evaluate_corrected_likelihood",
+  "flow_output": [
+    "log_g",
+    "log_r",
+    "log_b",
+    "status",
+    "flow.nfe",
+    "flow.accepted_steps",
+    "elapsed_seconds"
+  ],
+  "vp_schedule": {
+    "beta_start": 0.1,
+    "beta_end": 100.0
+  },
+  "p4_engineering_solver_candidate": {
+    "label": "base",
+    "terminal": "standard_normal",
+    "terminal_time": 1.0,
+    "start_time": 0.0,
+    "rtol": 1e-06,
+    "state_atol": 1e-08,
+    "integral_atol": 1e-08
+  },
+  "train_validation_test_seed_namespaces": {
+    "train": 2603802,
+    "validation": 2603803,
+    "locked_test": 2603804
+  },
+  "must_complete_before_physical_training": [
+    "Register independent observation IDs and split by complete observation pair.",
+    "Fit and freeze the affine whitening transform on training observations.",
+    "Record data, preprocessing, scaling, seed and model configuration hashes."
+  ],
+  "must_complete_before_formal_posterior": [
+    "Validate the trained residual, divergence, start time, terminal approximation and likelihood differences.",
+    "Measure synchronized trained-model latency and solver calls on the target backend.",
+    "Freeze the numerical target and sampler/optional proxy after warmup.",
+    "Verify checkpoint recovery and four-chain posterior diagnostics."
+  ],
+  "posterior_engineering_targets": {
+    "max_pairwise_delta_loglike_error": 0.1,
+    "max_rank_normalized_rhat": 1.01,
+    "min_bulk_ess": 400,
+    "min_tail_ess": 200
+  }
+}

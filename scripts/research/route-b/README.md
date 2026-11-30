@@ -15,3 +15,5 @@
 [verify-p4-5-stress-audit.py](verify-p4-5-stress-audit.py) reruns the original P4.5 failures and checks all candidate-pair likelihood differences for each tested solver setting. [Replay command and evidence](../../../results/research/route-b/p4.5-stress-audit/README.md)
 
 [benchmark-p4-6-pilot.py](benchmark-p4-6-pilot.py) measures isolated cold and steady likelihood evaluations for the four- and eight-day controls. [Replay command and evidence](../../../results/research/route-b/p4.6-pilot-timing/README.md)
+
+[build-p4-7-b2-handoff.py](build-p4-7-b2-handoff.py) verifies P4 evidence, renders B2 and writes the P5 interface contract. [Replay command and evidence](../../../results/research/route-b/p4.7-b2-handoff/README.md)

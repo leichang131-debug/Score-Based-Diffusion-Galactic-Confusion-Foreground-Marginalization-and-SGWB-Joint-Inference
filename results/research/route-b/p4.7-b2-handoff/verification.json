@@ -1,0 +1,87 @@
+{
+  "status": "pass_p4_7_b2_and_p5_interface",
+  "scope": "Route B analytic-density and CPU pilot acceptance on the equal-arm fit_081 configuration",
+  "source_revision": "fd30fca3786b9657b9d11c44f9549966f05d9a79",
+  "config_sha256": "46c6e81b1d1b92262bd2eba252f75f57f1394c4f64e279ac558e53fd2e7c1630",
+  "builder_sha256": "7f10bfe0839f584afa8b6b28d25c3aa549bcdeb5a60619f737e3dfe361db18ca",
+  "matplotlib": "3.10.6",
+  "verified_inputs": {
+    "handoff": {
+      "path": "configs/research/route-b/p3.8-handoff.json",
+      "sha256": "cd6d62468ad34b790a32feb8ca496bdeec1082b4532bf7e51a54c77ff014348c"
+    },
+    "p4_1": {
+      "path": "results/research/route-b/p4.1-analytic-controls/verification.json",
+      "sha256": "a5fd881da2baad4a8dafa97e97a1257d664bb99b7ff4dd74d4c8b54b2f0bbc03",
+      "expected_status": "pass_p4_1_frozen_analytic_controls"
+    },
+    "p4_2": {
+      "path": "results/research/route-b/p4.2-vp-reference/verification.json",
+      "sha256": "5ed0bb375cad8312ed0f0714cfa35c2751b277538c7d95ebd16e409ea2137ce0",
+      "expected_status": "pass_p4_2_analytic_vp_reference"
+    },
+    "p4_3": {
+      "path": "results/research/route-b/p4.3-residual-score/verification.json",
+      "sha256": "9dbb510f4bba2fa8a176042575eca57ac9d20b3eea94172141c7696e206f24e1",
+      "expected_status": "pass_p4_3_prepared_residual_and_divergence"
+    },
+    "p4_4": {
+      "path": "results/research/route-b/p4.4-probability-flow/verification.json",
+      "sha256": "157477f24114c4d395e16f183213d5ccdab3642aec60f86edc5f89fbdaca496a",
+      "expected_status": "pass_p4_4_normalized_probability_flow"
+    },
+    "p4_5": {
+      "path": "results/research/route-b/p4.5-error-budget/verification.json",
+      "sha256": "228cf7fb3159c403641702e60e1abaafa836bd02e1d67892e6a29819517dfa81",
+      "expected_status": "pass_p4_5_engineering_error_budget"
+    },
+    "p4_5_stress": {
+      "path": "results/research/route-b/p4.5-stress-audit/verification.json",
+      "sha256": "0fb67a345987072243d1caf97f3679651d7e3fe4c84a42ffcdcfb2e97cb520ac",
+      "expected_status": "pass_p4_5_original_stress_and_pairwise_audit"
+    },
+    "p4_6": {
+      "path": "results/research/route-b/p4.6-pilot-timing/verification.json",
+      "sha256": "19d0c7093424d2adaca49ba51030a14c9a28a60a90f309b84dd33b36f4aeee05",
+      "expected_status": "pass_p4_6_four_and_eight_day_cpu_timing"
+    }
+  },
+  "verified_source_artifact_count": 11,
+  "counts": {
+    "p4_1_in_prior_points": 33,
+    "p4_2_physical_time_checks": 924,
+    "p4_3_exact_null_checks": 14,
+    "p4_4_density_checks": 16,
+    "p4_4_grid_points": 99,
+    "p4_5_strict_references": 198,
+    "p4_5_original_stress_cases": 66,
+    "p4_6_timed_calls": 310
+  },
+  "metrics": {
+    "known_gaussian_log_ratio_max_error": 1.2160050744114415e-11,
+    "gaussian_divergence_max_error": 2.6645352591003757e-15,
+    "structured_divergence_max_error": 1.1102230246251565e-16,
+    "grid_total_variation": 8.400355046331339e-13,
+    "selected_pairwise_error": 0.05810967623256147,
+    "recovered_original_cases_max_decimal_error": 0.0008740611956454813
+  },
+  "p5_status": "engineering interface ready; fresh data, training-only whitening and learned-model validation pending",
+  "artifacts": {
+    "B2_probability_flow_validation.pdf": {
+      "sha256": "3a895c8ce20d142acc8cc1da1a3ddf656a51a4976978937ce06df03b934d9f43",
+      "bytes": 42002
+    },
+    "B2_probability_flow_validation.png": {
+      "sha256": "79a7f6f78d8bdd1a832e6731aacb9ff714cd5e8615b28ddc2e434529c4ced31a",
+      "bytes": 399356
+    },
+    "B2_source_data.json": {
+      "sha256": "7375061e937f7f5dc89c21297c22f8cabb43b4bc6d0d37d57d7b7274b7db09ac",
+      "bytes": 9656
+    },
+    "p5-interface.json": {
+      "sha256": "3fac9cd9c396d307560a43662888fdd39ba1a09c90cfda94d59048bb05a0e058",
+      "bytes": 2590
+    }
+  }
+}
