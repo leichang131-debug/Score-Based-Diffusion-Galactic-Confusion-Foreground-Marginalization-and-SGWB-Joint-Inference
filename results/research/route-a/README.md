@@ -9,3 +9,4 @@ The [P1 acceptance and P2 handoff](../shared/p1.8-acceptance/README.md) records 
 - [P2.5 first paired Gaussian and population observations](p2.5-paired-observations/README.md)
 - [P2.6 phase ensemble and covariance-matched Gaussian verification](p2.6-ensemble-validation/README.md)
 - [P2.7 P2 acceptance and frozen P3 engineering inputs](p2.7-p3-handoff/README.md)
+- [P3.1 frozen ten-parameter experiment matrix and verification](p3.1-experiment-matrix/README.md)

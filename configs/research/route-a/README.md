@@ -2,8 +2,6 @@
 
 [p2.1-equal-arm-pilot.json](p2.1-equal-arm-pilot.json) defines the first equal-arm population pilot and the nested source selection. It references the [shared configuration](../shared/README.md) for parameters, observation and catalogue conventions. [Frozen pilot evidence](../../../results/research/route-a/p2.1-pilot-configuration/README.md)
 
-A-original and A-matched inference settings will be recorded here as the corresponding experiments are defined.
-
 [p2.4-frequency-guard.json](p2.4-frequency-guard.json) defines the nested source guards, spectral regions and acceptance tolerance. [Provisional pilot mask and verification](../../../results/research/route-a/p2.4-frequency-guard/README.md)
 
 [p2.5-paired-observations.json](p2.5-paired-observations.json) fixes the first shared-component G/P run, root seed and guard size. [Paired verification](../../../results/research/route-a/p2.5-paired-observations/README.md)
@@ -11,3 +9,5 @@ A-original and A-matched inference settings will be recorded here as the corresp
 [p2.6-ensemble-validation.json](p2.6-ensemble-validation.json) fixes the parameter cases, independent population and Gaussian seeds, and guard and moment thresholds. [Ensemble evidence](../../../results/research/route-a/p2.6-ensemble-validation/README.md)
 
 [p2.7-p3-handoff.json](p2.7-p3-handoff.json) fixes the accepted G/P likelihood smoke-check scope and registers the next covariance-matched observation control. [P3 input package](../../../results/research/route-a/p2.7-p3-handoff/README.md)
+
+[p3.1-experiment-matrix.json](p3.1-experiment-matrix.json) freezes the five ten-parameter fits, observation IDs, input hashes and the matched-control recipe. [P3.1 acceptance](../../../results/research/route-a/p3.1-experiment-matrix/README.md)

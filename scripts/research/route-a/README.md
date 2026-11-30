@@ -15,3 +15,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 [run-p2-6-ensemble.py](run-p2-6-ensemble.py) runs the [P2.6 multi-realization foreground statistics and guard check](../../../results/research/route-a/p2.6-ensemble-validation/README.md).
 
 [freeze-p2-7-handoff.py](freeze-p2-7-handoff.py) verifies and packages the [frozen P3 engineering observations and response tables](../../../results/research/route-a/p2.7-p3-handoff/README.md).
+
+[verify-p3-1-matrix.py](verify-p3-1-matrix.py) verifies the [P3.1 matrix and frozen observation fingerprints](../../../results/research/route-a/p3.1-experiment-matrix/README.md).

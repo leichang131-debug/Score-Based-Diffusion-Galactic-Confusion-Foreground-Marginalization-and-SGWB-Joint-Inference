@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "reference_revision": "8d71c0b7785afdd69e3f0fb8dd29c19ec0374488",
+  "reference_fit": "fit_081",
+  "scope": {
+    "geometry": "equal-arm time-domain",
+    "days_one_based": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frequency_bins": 396,
+    "catalogue_rows": 384,
+    "source_guard_half_width_microhz": 600,
+    "purpose": "ten-parameter engineering diagnostics"
+  },
+  "inputs": {
+    "handoff_archive": {
+      "path": "results/research/route-a/p2.7-p3-handoff/p3-engineering-inputs.npz",
+      "sha256": "13d8b1d5de38072232b3ac42da563f8afd3dff3e2e252c9b6f3d48f495f58793"
+    },
+    "handoff_verification": {
+      "path": "results/research/route-a/p2.7-p3-handoff/verification.json",
+      "sha256": "87902b7ca673e0ac5550b45612c7a5e2b339d567fa61b74f31cbdaf33e6dc547"
+    },
+    "parameter_contract": {
+      "path": "configs/research/shared/parameters.json",
+      "sha256": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77"
+    },
+    "observation_contract": {
+      "path": "configs/research/shared/observation.json",
+      "sha256": "c88422fbe4c30ae025af9acdc2fdf637fda82aa08cffb9b47f33e56c38ced544"
+    },
+    "guard_archive": {
+      "path": "results/research/route-a/p2.4-frequency-guard/guard-coefficients.npz",
+      "sha256": "c41117b26899ca8b059c1073e4c6cc0cb9098c3299bc23451b181da77fb212c3"
+    },
+    "paired_coefficients": {
+      "path": "results/research/route-a/p2.5-paired-observations/paired-coefficients.npz",
+      "sha256": "e60d96790506dd1077bec2c51fee74893eeefeb0eef590a28572ff077ce77b4a"
+    },
+    "ensemble_verification": {
+      "path": "results/research/route-a/p2.6-ensemble-validation/verification.json",
+      "sha256": "bbac80ea0943f7ddd1bf2e0c98e898ba8866ffb098e7308d70687398a205b0ca"
+    },
+    "ensemble_recipe": {
+      "path": "configs/research/route-a/p2.6-ensemble-validation.json",
+      "sha256": "e349bd779aa07380280151eab7bda71275dbc8037c9045c1e7af2cf7c7938198"
+    },
+    "ensemble_implementation": {
+      "path": "scripts/research/route-a/run-p2-6-ensemble.py",
+      "sha256": "26f7a64f743103635df3d0602a600faf3c6062a4155f589772ff434d0647500e"
+    },
+    "a_original": {
+      "path": "src/sgwb_diffusion/likelihoods/gaussian.py",
+      "sha256": "49d791708ce9f5b1a657c202b37d36390b42235150a88b37098b770c0bed87f2"
+    },
+    "upstream_likelihood": {
+      "path": "external/taiji-sgwb-time-domain/infer.py",
+      "sha256": "bc6fd0d0f9f8c8679c077035924e41837bbb07327a59e48c0c74443368217ace"
+    }
+  },
+  "observations": {
+    "G": {
+      "id": "fit081-p25-gaussian",
+      "status": "frozen",
+      "archive_key": "G_csd"
+    },
+    "P": {
+      "id": "fit081-p25-population",
+      "status": "frozen",
+      "archive_key": "P_csd"
+    },
+    "G_matched": {
+      "id": "fit081-p33-matched-gaussian",
+      "status": "planned_p3.3",
+      "archive_key": "G_matched_csd",
+      "theta": "frozen ten-parameter injection",
+      "shared_component_key": "shared",
+      "bit_generator": "PCG64",
+      "seed": 260083,
+      "latent_mean": 0,
+      "latent_variance": 0.5,
+      "latent_axes": [
+        "ascending zero-based catalogue row",
+        "cosine then sine"
+      ],
+      "reuse_latents_across": [
+        "day",
+        "frequency",
+        "XYZ"
+      ],
+      "quadrature_reference": "P2.6 base source cohort and band weights at the injection",
+      "assembly": "add the foreground to shared complex XYZ coefficients before forming the left-conjugated CSD"
+    }
+  },
+  "likelihoods": {
+    "A-original": {
+      "status": "pinned",
+      "input": "a_original",
+      "basis": "XYZ",
+      "model": "original segment-shared proper-complex Gaussian"
+    },
+    "A-matched": {
+      "status": "planned_p3.4",
+      "basis": "XYZ",
+      "model": "proper-complex Gaussian with day-by-frequency covariance",
+      "galactic_term": "source-quadrature covariance with candidate-dependent four-parameter band weights",
+      "version_rule": "record and verify the implementation revision and hash before fitting"
+    }
+  },
+  "experiments": [
+    {
+      "id": "E1",
+      "observation": "G",
+      "likelihood": "A-original",
+      "purpose": "original Gaussian control"
+    },
+    {
+      "id": "E2",
+      "observation": "P",
+      "likelihood": "A-original",
+      "purpose": "effect of foreground substitution relative to E1"
+    },
+    {
+      "id": "E3",
+      "observation": "G_matched",
+      "likelihood": "A-original",
+      "purpose": "baseline on the matched Gaussian control"
+    },
+    {
+      "id": "E4",
+      "observation": "G_matched",
+      "likelihood": "A-matched",
+      "purpose": "covariance-model change on the control relative to E3"
+    },
+    {
+      "id": "E5",
+      "observation": "P",
+      "likelihood": "A-matched",
+      "purpose": "covariance-model change on the population observation relative to E2"
+    }
+  ],
+  "sampling": {
+    "sampler": "Bilby/Dynesty",
+    "diagnostic_seed": 260084,
+    "repeat_seed": 260085,
+    "smoke_and_diagnostic_settings": "freeze after the P3.2 short run and timing",
+    "paper_reference_only": {
+      "nlive": 1000,
+      "dlogz": 0.1,
+      "walks": 64
+    }
+  }
+}

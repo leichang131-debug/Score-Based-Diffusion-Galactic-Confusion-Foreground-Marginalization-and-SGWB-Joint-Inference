@@ -1,0 +1,171 @@
+{
+  "status": "pass_p3_1_experiment_matrix",
+  "reference_revision": "8d71c0b7785afdd69e3f0fb8dd29c19ec0374488",
+  "reference_fit": "fit_081",
+  "matrix_sha256": "36734efe08f3fc381273eca0b66f8f62e6fa8d0dce0046152abe3eedc7776cb9",
+  "verifier_sha256": "5c807b426b57f29a583d7389e8dcfaa55ebe556ff1ddb05a96dabc210574f3c0",
+  "input_sha256_verified": {
+    "handoff_archive": "13d8b1d5de38072232b3ac42da563f8afd3dff3e2e252c9b6f3d48f495f58793",
+    "handoff_verification": "87902b7ca673e0ac5550b45612c7a5e2b339d567fa61b74f31cbdaf33e6dc547",
+    "parameter_contract": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77",
+    "observation_contract": "c88422fbe4c30ae025af9acdc2fdf637fda82aa08cffb9b47f33e56c38ced544",
+    "guard_archive": "c41117b26899ca8b059c1073e4c6cc0cb9098c3299bc23451b181da77fb212c3",
+    "paired_coefficients": "e60d96790506dd1077bec2c51fee74893eeefeb0eef590a28572ff077ce77b4a",
+    "ensemble_verification": "bbac80ea0943f7ddd1bf2e0c98e898ba8866ffb098e7308d70687398a205b0ca",
+    "ensemble_recipe": "e349bd779aa07380280151eab7bda71275dbc8037c9045c1e7af2cf7c7938198",
+    "ensemble_implementation": "26f7a64f743103635df3d0602a600faf3c6062a4155f589772ff434d0647500e",
+    "a_original": "49d791708ce9f5b1a657c202b37d36390b42235150a88b37098b770c0bed87f2",
+    "upstream_likelihood": "bc6fd0d0f9f8c8679c077035924e41837bbb07327a59e48c0c74443368217ace"
+  },
+  "scope": {
+    "geometry": "equal-arm time-domain",
+    "days_one_based": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frequency_bins": 396,
+    "catalogue_rows": 384,
+    "source_guard_half_width_microhz": 600,
+    "purpose": "ten-parameter engineering diagnostics"
+  },
+  "parameter_order": [
+    "N_acc_amp",
+    "delta_x_amp",
+    "log_A1",
+    "alpha1",
+    "log_A2",
+    "alpha2",
+    "log_Omega_ast",
+    "alpha_ast",
+    "log_Omega_0",
+    "log_fp"
+  ],
+  "prior_bounds_code": [
+    [
+      0.0,
+      20.0
+    ],
+    [
+      0.0,
+      20.0
+    ],
+    [
+      -18.0,
+      -12.0
+    ],
+    [
+      -8.0,
+      -2.0
+    ],
+    [
+      -10.0,
+      -2.0
+    ],
+    [
+      -8.0,
+      -2.0
+    ],
+    [
+      -14.0,
+      -9.0
+    ],
+    [
+      -1.0,
+      3.0
+    ],
+    [
+      -13.0,
+      -10.0
+    ],
+    [
+      -3.0,
+      -0.5
+    ]
+  ],
+  "injection_code": [
+    3.0,
+    8.0,
+    -15.4,
+    -5.7,
+    -6.32,
+    -6.2,
+    -11.5,
+    0.6666666666666666,
+    -11.5,
+    -2.25
+  ],
+  "likelihood_factor": 6912.000000000001,
+  "frequency_endpoints_hz": [
+    0.0010011641443538998,
+    0.00559953434225844
+  ],
+  "frequency_sha256_float64_le": "5ba37f1d117666b0b461caf815c5aec207e79e230d78850765293dce5cde332a",
+  "mask_index_sha256_int64_le": "cff35b921ecef82d455a5cabc2bf597da2e180e84452b75b3b1147164ceec02e",
+  "observations": {
+    "G": {
+      "id": "fit081-p25-gaussian",
+      "status": "frozen",
+      "archive_key": "G_csd",
+      "shape": [
+        4,
+        396,
+        3,
+        3
+      ],
+      "csd_sha256_complex128_le": "a0ae725d567c2419b2c833c99f6428f9f418a3edf23cdcc1d8b19db26c6b39f2"
+    },
+    "P": {
+      "id": "fit081-p25-population",
+      "status": "frozen",
+      "archive_key": "P_csd",
+      "shape": [
+        4,
+        396,
+        3,
+        3
+      ],
+      "csd_sha256_complex128_le": "ad883ddd651bcb8f52597c6c3752874216605cf3c7650e1362379ed1e2e8eb5d"
+    },
+    "G_matched": {
+      "id": "fit081-p33-matched-gaussian",
+      "status": "planned_p3.3",
+      "archive_key": "G_matched_csd",
+      "theta": "frozen ten-parameter injection",
+      "shared_component_key": "shared",
+      "bit_generator": "PCG64",
+      "seed": 260083,
+      "latent_mean": 0,
+      "latent_variance": 0.5,
+      "latent_axes": [
+        "ascending zero-based catalogue row",
+        "cosine then sine"
+      ],
+      "reuse_latents_across": [
+        "day",
+        "frequency",
+        "XYZ"
+      ],
+      "quadrature_reference": "P2.6 base source cohort and band weights at the injection",
+      "assembly": "add the foreground to shared complex XYZ coefficients before forming the left-conjugated CSD"
+    }
+  },
+  "shared_coefficients_sha256_complex128_le": "ef613f8eab361b9e79213d8ef160d61e3a6804f287a0bb0203fa4c0145ae4c63",
+  "experiments_ready_for_p3_2": [
+    "E1",
+    "E2"
+  ],
+  "experiments_pending": {
+    "E3": [
+      "P3.3"
+    ],
+    "E4": [
+      "P3.3",
+      "P3.4"
+    ],
+    "E5": [
+      "P3.4"
+    ]
+  }
+}
