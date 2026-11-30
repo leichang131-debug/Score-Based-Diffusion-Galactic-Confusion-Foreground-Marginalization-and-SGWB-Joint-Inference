@@ -25,3 +25,5 @@
 [p3.5-e3-stratified.json](p3.5-e3-stratified.json) fixes the E3 prior partition and conditional sampler settings. [E3 follow-up evidence](../../../results/research/route-a/p3.5-e3-stratified/README.md)
 
 [p3.6-independent-injections.json](p3.6-independent-injections.json) fixes the independent injection streams, coverage cohorts, sampling audits and expanded scale trial. [P3.6 evidence](../../../results/research/route-a/p3.6-independent-injections/README.md)
+
+[p3.6-follow-up.json](p3.6-follow-up.json) fixes the eight higher-budget fits, source-convergence ladder and expanded trial. [p3.6-fixed00-partition.json](p3.6-fixed00-partition.json) fixes the extra prior partition for the borderline audit.

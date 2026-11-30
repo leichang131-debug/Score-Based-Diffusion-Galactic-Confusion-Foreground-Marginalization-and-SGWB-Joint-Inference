@@ -1,5 +1,7 @@
 # Route A P3.6 — Independent injections and scale verification
 
+The [P3.6 follow-up](../p3.6-follow-up/README.md) closes the four flagged repeat-seed checks and adds an expanded high-frequency source convergence test. This directory retains the original uniform-budget evidence.
+
 **The registered engineering campaign and scale checks are complete.** All 28 observation pairs and 69 scheduled sampler attempts returned valid weighted posteriors, including 63 primary fits and six seed repeats. All primary fits passed the ESS threshold. Four of the six repeat comparisons exceeded the P3.5 quantile stability limits. Sampling variability is a material limitation of this short configuration.
 
 [Configuration](../../../../configs/research/route-a/p3.6-independent-injections.json) · [Coverage and seed checks](verification.json) · [Per-injection posterior statistics](posterior-diagnostics.csv) · [Run and seed index](run-index.json) · [Run log excerpts](sampling-events.txt)

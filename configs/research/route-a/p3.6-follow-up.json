@@ -1,0 +1,26 @@
+{
+  "reference_revision": "994a7abfe926db07473d95b622aeebb1087f3cd6",
+  "audit_jobs": [
+    ["fixed-00", "P_original"],
+    ["fixed-00", "P_matched"],
+    ["fixed-00", "G_matched_control"],
+    ["prior-00", "P_matched"]
+  ],
+  "sampler": {
+    "nlive": 512,
+    "walks": 32,
+    "dlogz": 0.2,
+    "sample": "rwalk_dynesty",
+    "bound": "multi",
+    "proposals": ["volumetric"],
+    "update_interval": 100,
+    "npool": 1,
+    "check_point_delta_t": 30,
+    "n_check_point": 32768
+  },
+  "expanded_source_edges_hz": [0.0056, 0.0062, 0.007, 0.008, 0.0086, 0.0092, 0.0104],
+  "extension_rank_seed": 2603602,
+  "nested_per_interval": [32, 64, 128],
+  "guard_relative_tolerance": 0.01,
+  "expanded_injections": 4
+}
