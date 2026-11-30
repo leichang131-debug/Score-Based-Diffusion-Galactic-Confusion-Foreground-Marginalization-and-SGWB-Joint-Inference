@@ -11,3 +11,5 @@
 [p4.4-probability-flow.json](p4.4-probability-flow.json) fixes the reference ODE settings, Gaussian endpoints, posterior grid and acceptance thresholds. [P4.4 evidence](../../../results/research/route-b/p4.4-probability-flow/README.md)
 
 [p4.5-error-budget.json](p4.5-error-budget.json) fixes observations, perturbation controls, reference and trial tolerances, endpoints and acceptance gates. [P4.5 evidence](../../../results/research/route-b/p4.5-error-budget/README.md)
+
+[p4.5-stress-audit.json](p4.5-stress-audit.json) pins the original marginal-axis stress probes and their higher-precision reference settings. [P4.5 stress audit](../../../results/research/route-b/p4.5-stress-audit/README.md)
