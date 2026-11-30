@@ -4,3 +4,4 @@
 - [P4.1 frozen analytic controls, candidate registry and numerical evidence](p4.1-analytic-controls/README.md)
 - [P4.2 analytic VP Gaussian reference, numeric checks and failure statuses](p4.2-vp-reference/README.md)
 - [P4.3 residual score interface and divergence checks](p4.3-residual-score/README.md)
+- [P4.4 probability-flow likelihood, analytic density and posterior-grid checks](p4.4-probability-flow/README.md)

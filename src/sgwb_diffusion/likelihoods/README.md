@@ -7,3 +7,5 @@
 [gaussian_reference.py](gaussian_reference.py) prepares the fixed-coordinate A-matched Gaussian VP reference and returns analytic score, divergence and normalized log density. [P4.2 interface and verification](../../../results/research/route-b/p4.2-vp-reference/README.md)
 
 [residual_reference.py](residual_reference.py) adds a prepared residual to the Gaussian VP reference and provides the Gaussian-difference control. [P4.3 verification](../../../results/research/route-b/p4.3-residual-score/README.md)
+
+[probability_flow.py](probability_flow.py) integrates a prepared VP score to an explicit normalized terminal density and returns the corrected likelihood and solver diagnostics. [P4.4 verification](../../../results/research/route-b/p4.4-probability-flow/README.md)

@@ -7,3 +7,5 @@
 [verify-p4-2-vp-reference.py](verify-p4-2-vp-reference.py) checks the VP marginal, normalized Gaussian score and divergence against independent calculations. [Replay command and evidence](../../../results/research/route-b/p4.2-vp-reference/README.md)
 
 [verify-p4-3-residual-score.py](verify-p4-3-residual-score.py) replays P4.2 and checks the residual field and divergence against automatic differentiation. [Replay command and evidence](../../../results/research/route-b/p4.3-residual-score/README.md)
+
+[verify-p4-4-probability-flow.py](verify-p4-4-probability-flow.py) checks probability-flow density and a normalized posterior grid against analytic controls. [Replay command and evidence](../../../results/research/route-b/p4.4-probability-flow/README.md)

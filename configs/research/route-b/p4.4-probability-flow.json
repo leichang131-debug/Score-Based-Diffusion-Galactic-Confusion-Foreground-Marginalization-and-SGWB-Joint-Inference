@@ -1,0 +1,35 @@
+{
+  "phase": "P4.4",
+  "scope": "Normalized VP probability-flow density on analytic controls",
+  "source_revision": "19d3faa26ce707ad0303c6f1c2c71927723afaa7",
+  "inputs": {
+    "p4_2_config": {
+      "path": "configs/research/route-b/p4.2-vp-reference.json",
+      "sha256": "327261a2399e19aaab361bafb9d784aea6799b9aaf5b15656151f8000431a4a0"
+    },
+    "p4_2_report": {
+      "path": "results/research/route-b/p4.2-vp-reference/verification.json",
+      "sha256": "5ed0bb375cad8312ed0f0714cfa35c2751b277538c7d95ebd16e409ea2137ce0"
+    },
+    "p4_3_report": {
+      "path": "results/research/route-b/p4.3-residual-score/verification.json",
+      "sha256": "9dbb510f4bba2fa8a176042575eca57ac9d20b3eea94172141c7696e206f24e1"
+    },
+    "analytic_fixtures": {
+      "path": "results/research/route-b/p4.1-analytic-controls/analytic-fixtures.json",
+      "sha256": "adb5cfad512db3a77a3552fa32baeb4b237e608cd1eb225dddf3ee07dc70178b"
+    }
+  },
+  "solver": {"rtol": 1e-10, "state_atol": 1e-12, "integral_atol": 1e-12},
+  "control_terminal_times": [0.1, 1.0],
+  "linear_control": {"initial": [1.0, -0.5], "rate": 0.7, "terminal_time": 0.5},
+  "posterior_grid": {
+    "correlation_bounds": [-0.75, 0.75],
+    "mean_bounds": [-1.0, 1.0],
+    "grid_counts": [11, 9],
+    "observation": [1.5, -0.6],
+    "variances": [1.0, 1.75],
+    "terminal_time": 1.0
+  },
+  "tolerances": {"absolute": 1e-8, "posterior_total_variation": 1e-9, "min_negative_control_gap": 0.05}
+}

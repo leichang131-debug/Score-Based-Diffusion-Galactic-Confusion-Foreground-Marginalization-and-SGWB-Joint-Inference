@@ -7,3 +7,5 @@
 [p4.2-vp-reference.json](p4.2-vp-reference.json) freezes the VP schedule, diagnostic times and numeric gates for the analytic Gaussian reference. [P4.2 evidence](../../../results/research/route-b/p4.2-vp-reference/README.md)
 
 [p4.3-residual-score.json](p4.3-residual-score.json) fixes the residual structure, probe states and acceptance thresholds. [P4.3 evidence](../../../results/research/route-b/p4.3-residual-score/README.md)
+
+[p4.4-probability-flow.json](p4.4-probability-flow.json) fixes the reference ODE settings, Gaussian endpoints, posterior grid and acceptance thresholds. [P4.4 evidence](../../../results/research/route-b/p4.4-probability-flow/README.md)
