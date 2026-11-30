@@ -1,3 +1,5 @@
 # Route B execution
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
+
+[verify-p4-1-analytic-controls.py](verify-p4-1-analytic-controls.py) replays P3.8, checks fixed Gaussian and affine controls, and records the registered physical candidates and pilot density regressions. [Replay command and evidence](../../../results/research/route-b/p4.1-analytic-controls/README.md)

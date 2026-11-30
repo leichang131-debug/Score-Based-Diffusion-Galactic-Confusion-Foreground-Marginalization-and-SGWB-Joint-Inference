@@ -1,0 +1,65 @@
+{
+  "phase": "P4.1",
+  "scope": "Equal-arm fit_081 analytic controls and four/eight-day engineering regression",
+  "source_revision": "659f4491102ca58b24712d6b47e8aa3383e0cd45",
+  "inputs": {
+    "handoff_config": {
+      "path": "configs/research/route-b/p3.8-handoff.json",
+      "sha256": "cd6d62468ad34b790a32feb8ca496bdeec1082b4532bf7e51a54c77ff014348c"
+    },
+    "handoff_verifier": {
+      "path": "scripts/research/route-b/verify-p3-8-handoff.py",
+      "sha256": "1c7ecf154b34de0806e04128538f62bd5f804e6b01c38a25c386cc4eac6fddde"
+    },
+    "handoff_report": {
+      "path": "results/research/route-b/p3.8-handoff/verification.json",
+      "sha256": "58a4aa957249b730ee43b07303797ca34ec040a10f8af592e3b937379a985f8c"
+    },
+    "handoff_fixtures": {
+      "path": "results/research/route-b/p3.8-handoff/route-b-convention-fixtures.npz",
+      "sha256": "8df4944e43992b7b0a2b97e4055faec889305085153963e9079583508f70c1d0"
+    },
+    "exposed_e5_samples": {
+      "path": "results/research/route-a/p3.5-diagnostic-fits/first-pass/E5-260084/samples.npz",
+      "sha256": "0fce2501581f0d6055026dc2798e2be5b8128912b3be8650945e0cd5c042088d"
+    }
+  },
+  "candidate_registration": {
+    "anchor": "injection",
+    "include_all_handoff_points": true,
+    "boundary_offset_fraction": 0.02,
+    "ridge_coordinates": ["log_Omega_0", "log_fp"],
+    "ridge_steps_prior_scaled_sd": [-1.0, 1.0],
+    "tail_log_fp": [-2.95, -0.75],
+    "outside_prior_probe": {"coordinate": "N_acc_amp", "fraction_below_lower_edge": 0.01}
+  },
+  "analytic_cases": {
+    "coordinates": "Two six-channel blocks in packed feature order, concatenated block by block",
+    "variances": [1.0, 1.5, 0.75, 2.0, 0.8, 1.2, 1.4, 0.65, 1.75, 1.1, 0.9, 2.3],
+    "cross_block_pairs": [
+      {"indices": [0, 6], "correlation": 0.6},
+      {"indices": [2, 10], "correlation": -0.45}
+    ],
+    "probes": {
+      "joint_excursion": [1.0, -0.6, 0.5, 0.0, -0.9, 0.2, 1.6, -0.4, 0.9, 0.4, -0.8, 2.0],
+      "opposite_excursion": [1.0, -0.6, 0.5, 0.0, -0.9, 0.2, -1.6, -0.4, 0.9, 0.4, 0.8, 2.0]
+    }
+  },
+  "test_affine_map": {
+    "matrix": [
+      [1.0, 0.0, 0.0, 0.1, 0.0, 0.0],
+      [0.0, 1.2, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.9, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 1.1, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.95, 0.1],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 1.05]
+    ],
+    "scaled_center": [0.5, -0.3, 0.4, -0.2, 0.7, -0.6],
+    "pilot_scale": 1e19
+  },
+  "tolerances": {
+    "toy_log_density_absolute": 1e-12,
+    "pilot_log_density_absolute": 1e-5,
+    "minimum_negative_control_error": 0.1
+  }
+}

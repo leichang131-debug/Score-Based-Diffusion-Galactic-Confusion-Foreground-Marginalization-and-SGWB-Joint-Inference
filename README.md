@@ -27,7 +27,7 @@ The [Route A/B implementation plan v1.1](docs/research-plan/route-ab/README.md) 
 | Route B | Conditional residual score training, probability-flow likelihood and corrected posterior sampling | [Configuration](configs/research/route-b/README.md) · [Evidence](results/research/route-b/README.md) |
 | Paired comparison | Posterior recovery, injection calibration, component spectra and compute cost | [Evidence index](results/research/comparison/README.md) |
 
-**Route A has passed P1 for the equal-arm time-domain pilot using `fit_081`.** The shared conventions, catalogue and amplitude-mapping checks, production Gaussian comparison and A800 timings are in the [P1 acceptance and P2 handoff](results/research/shared/p1.8-acceptance/README.md). [Research execution](scripts/research/README.md) lists the reproducible checks.
+**Route A has passed P3 for the equal-arm time-domain engineering pilot using `fit_081`.** The [P3.8 handoff](results/research/route-b/p3.8-handoff/README.md) freezes the A-matched reference for Route B. The [P4.1 analytic controls](results/research/route-b/p4.1-analytic-controls/README.md) are verified. [Research execution](scripts/research/README.md) lists the reproducible checks.
 
 ## Repository layout
 

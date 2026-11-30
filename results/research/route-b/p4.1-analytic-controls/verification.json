@@ -1,0 +1,858 @@
+{
+  "status": "pass_p4_1_frozen_analytic_controls",
+  "scope": "Equal-arm fit_081 analytic controls and four/eight-day engineering regression",
+  "source_revision": "659f4491102ca58b24712d6b47e8aa3383e0cd45",
+  "config_sha256": "43e901c1eda2e374d8332d5acda68d53c34fe7984b2a417a7e71cecc33378c46",
+  "verifier_sha256": "200d0b7d247ff6b16d5386c67d48184746a37b7a6f07a08126021a0ddf30a3a8",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "jax": "0.4.30",
+    "backend": "cpu",
+    "machine": "arm64"
+  },
+  "p3_8_replay": {
+    "status": "pass_p3_8_engineering_handoff_ready_for_p4",
+    "checked_input_count": 24,
+    "fixture_arrays_exactly_replayed": 14,
+    "known_gaussian_direct_error": 0.0
+  },
+  "candidate_count_in_prior": 33,
+  "outside_prior_probe_count": 1,
+  "toy_probe_count": 2,
+  "maximum_pilot_absolute_log_density_error": 2.3178290575742722e-07,
+  "pilot_checks": {
+    "P": {
+      "shape": [
+        6,
+        4,
+        396
+      ],
+      "points": {
+        "injection": {
+          "matched_gaussian_loglike": 400253.3029334476,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": 0.0
+        },
+        "instrument_noise": {
+          "matched_gaussian_loglike": 400249.914075817,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -3.3888576306053437
+        },
+        "galactic_shape": {
+          "matched_gaussian_loglike": 400253.41546369775,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": 0.11253025016048923
+        },
+        "astrophysical_background": {
+          "matched_gaussian_loglike": 400246.61933445703,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -6.683598990552127
+        },
+        "sound_wave_background": {
+          "matched_gaussian_loglike": 400252.2563651175,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -1.046568330086302
+        },
+        "near_lower_acc_boundary": {
+          "matched_gaussian_loglike": 398651.07371794403,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -1602.2292155035539
+        },
+        "near_upper_oms_boundary": {
+          "matched_gaussian_loglike": 398164.3987079983,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -2088.9042254493106
+        },
+        "near_lower_sound_wave_boundary": {
+          "matched_gaussian_loglike": 400236.49590935337,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -16.807024094217923
+        },
+        "near_upper_astrophysical_slope_boundary": {
+          "matched_gaussian_loglike": 397302.8076438985,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2950.495289549115
+        },
+        "edge_N_acc_amp_lower": {
+          "matched_gaussian_loglike": 398764.4159379228,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -1488.8869955248083
+        },
+        "edge_N_acc_amp_upper": {
+          "matched_gaussian_loglike": 393816.0835235681,
+          "packed_absolute_error": 3.4924596548080444e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -6437.219409879472
+        },
+        "edge_delta_x_amp_lower": {
+          "matched_gaussian_loglike": 352516.8710338982,
+          "packed_absolute_error": 6.880145519971848e-08,
+          "affine_absolute_error": 9.522773325443268e-08,
+          "delta_log_g_from_anchor": -47736.43189954938
+        },
+        "edge_delta_x_amp_upper": {
+          "matched_gaussian_loglike": 398206.0975281706,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -2047.2054052769672
+        },
+        "edge_log_A1_lower": {
+          "matched_gaussian_loglike": 400143.69387793815,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -109.60905550944153
+        },
+        "edge_log_A1_upper": {
+          "matched_gaussian_loglike": 399259.65379022434,
+          "packed_absolute_error": 1.6007106751203537e-08,
+          "affine_absolute_error": 6.693881005048752e-09,
+          "delta_log_g_from_anchor": -993.6491432232433
+        },
+        "edge_alpha1_lower": {
+          "matched_gaussian_loglike": 400110.0749806514,
+          "packed_absolute_error": 6.868503987789154e-09,
+          "affine_absolute_error": 1.1408701539039612e-08,
+          "delta_log_g_from_anchor": -143.22795279620914
+        },
+        "edge_alpha1_upper": {
+          "matched_gaussian_loglike": 400132.9088989627,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -120.394034484867
+        },
+        "edge_log_A2_lower": {
+          "matched_gaussian_loglike": 400223.0570117217,
+          "packed_absolute_error": 2.6193447411060333e-09,
+          "affine_absolute_error": 2.9103830456733704e-10,
+          "delta_log_g_from_anchor": -30.245921725872904
+        },
+        "edge_log_A2_upper": {
+          "matched_gaussian_loglike": 400133.0620619951,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -120.2408714524936
+        },
+        "edge_alpha2_lower": {
+          "matched_gaussian_loglike": 400155.3732852403,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -97.92964820726775
+        },
+        "edge_alpha2_upper": {
+          "matched_gaussian_loglike": 400222.8338854809,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 3.4924596548080444e-10,
+          "delta_log_g_from_anchor": -30.469047966704238
+        },
+        "edge_log_Omega_ast_lower": {
+          "matched_gaussian_loglike": 399955.9102749621,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -297.3926584855071
+        },
+        "edge_log_Omega_ast_upper": {
+          "matched_gaussian_loglike": 389679.07319370774,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 9.89530235528946e-10,
+          "delta_log_g_from_anchor": -10574.22973973985
+        },
+        "edge_alpha_ast_lower": {
+          "matched_gaussian_loglike": 400051.736568612,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 1.7462298274040222e-10,
+          "delta_log_g_from_anchor": -201.5663648355985
+        },
+        "edge_alpha_ast_upper": {
+          "matched_gaussian_loglike": 397379.5574450843,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2873.74548836326
+        },
+        "edge_log_Omega_0_lower": {
+          "matched_gaussian_loglike": 400236.5955065739,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -16.707426873676013
+        },
+        "edge_log_Omega_0_upper": {
+          "matched_gaussian_loglike": 398800.4816868994,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -1452.8212465482065
+        },
+        "edge_log_fp_lower": {
+          "matched_gaussian_loglike": 400237.6696057111,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -15.63332773646107
+        },
+        "edge_log_fp_upper": {
+          "matched_gaussian_loglike": 400235.283803935,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 1.7462298274040222e-10,
+          "delta_log_g_from_anchor": -18.019129512598738
+        },
+        "e5_sound_wave_ridge_minus": {
+          "matched_gaussian_loglike": 400246.32961513975,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -6.973318307835143
+        },
+        "e5_sound_wave_ridge_plus": {
+          "matched_gaussian_loglike": 400241.7958788677,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -11.507054579909891
+        },
+        "e5_peak_frequency_tail_lower": {
+          "matched_gaussian_loglike": 400247.13073108136,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -6.172202366229612
+        },
+        "e5_peak_frequency_tail_upper": {
+          "matched_gaussian_loglike": 400240.20777329186,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -13.095160155731719
+        }
+      }
+    },
+    "G_matched": {
+      "shape": [
+        6,
+        4,
+        396
+      ],
+      "points": {
+        "injection": {
+          "matched_gaussian_loglike": 400256.5502198319,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": 0.0
+        },
+        "instrument_noise": {
+          "matched_gaussian_loglike": 400253.09454997216,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -3.4556698597152717
+        },
+        "galactic_shape": {
+          "matched_gaussian_loglike": 400256.4038635153,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -0.14635631657438353
+        },
+        "astrophysical_background": {
+          "matched_gaussian_loglike": 400249.8481215894,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -6.702098242472857
+        },
+        "sound_wave_background": {
+          "matched_gaussian_loglike": 400255.4623158919,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -1.0879039399442263
+        },
+        "near_lower_acc_boundary": {
+          "matched_gaussian_loglike": 398653.89990575623,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -1602.6503140756395
+        },
+        "near_upper_oms_boundary": {
+          "matched_gaussian_loglike": 398167.9636014661,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2088.586618365778
+        },
+        "near_lower_sound_wave_boundary": {
+          "matched_gaussian_loglike": 400239.5947764191,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -16.955443412763998
+        },
+        "near_upper_astrophysical_slope_boundary": {
+          "matched_gaussian_loglike": 397307.08375036274,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2949.466469469131
+        },
+        "edge_N_acc_amp_lower": {
+          "matched_gaussian_loglike": 398767.3912661879,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -1489.158953643986
+        },
+        "edge_N_acc_amp_upper": {
+          "matched_gaussian_loglike": 393816.8004871075,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -6439.749732724391
+        },
+        "edge_delta_x_amp_lower": {
+          "matched_gaussian_loglike": 352520.053985947,
+          "packed_absolute_error": 7.177004590630531e-08,
+          "affine_absolute_error": 9.225914254784584e-08,
+          "delta_log_g_from_anchor": -47736.496233884885
+        },
+        "edge_delta_x_amp_upper": {
+          "matched_gaussian_loglike": 398209.6592502469,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2046.890969584987
+        },
+        "edge_log_A1_lower": {
+          "matched_gaussian_loglike": 400183.3475286214,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -73.20269121049205
+        },
+        "edge_log_A1_upper": {
+          "matched_gaussian_loglike": 399259.8203700704,
+          "packed_absolute_error": 1.6239937394857407e-08,
+          "affine_absolute_error": 6.577465683221817e-09,
+          "delta_log_g_from_anchor": -996.7298497614684
+        },
+        "edge_alpha1_lower": {
+          "matched_gaussian_loglike": 400109.7116203596,
+          "packed_absolute_error": 6.9267116487026215e-09,
+          "affine_absolute_error": 1.1350493878126144e-08,
+          "delta_log_g_from_anchor": -146.83859947224846
+        },
+        "edge_alpha1_upper": {
+          "matched_gaussian_loglike": 400175.54030831595,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -81.00991151592461
+        },
+        "edge_log_A2_lower": {
+          "matched_gaussian_loglike": 400222.97339754406,
+          "packed_absolute_error": 2.561137080192566e-09,
+          "affine_absolute_error": 3.4924596548080444e-10,
+          "delta_log_g_from_anchor": -33.5768222878105
+        },
+        "edge_log_A2_upper": {
+          "matched_gaussian_loglike": 400175.651613101,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -80.89860673085786
+        },
+        "edge_alpha2_lower": {
+          "matched_gaussian_loglike": 400191.8181755988,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -64.73204423306743
+        },
+        "edge_alpha2_upper": {
+          "matched_gaussian_loglike": 400222.7551209808,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 1.7462298274040222e-10,
+          "delta_log_g_from_anchor": -33.79509885108564
+        },
+        "edge_log_Omega_ast_lower": {
+          "matched_gaussian_loglike": 399958.5953695584,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -297.95485027349787
+        },
+        "edge_log_Omega_ast_upper": {
+          "matched_gaussian_loglike": 389680.01374502596,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 9.89530235528946e-10,
+          "delta_log_g_from_anchor": -10576.536474805907
+        },
+        "edge_alpha_ast_lower": {
+          "matched_gaussian_loglike": 400054.436681061,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -202.11353877087822
+        },
+        "edge_alpha_ast_upper": {
+          "matched_gaussian_loglike": 397383.82845488295,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2872.7217649489176
+        },
+        "edge_log_Omega_0_lower": {
+          "matched_gaussian_loglike": 400239.69485841325,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -16.855361418623943
+        },
+        "edge_log_Omega_0_upper": {
+          "matched_gaussian_loglike": 398804.4530626063,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -1452.0971572255949
+        },
+        "edge_log_fp_lower": {
+          "matched_gaussian_loglike": 400240.62479269475,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -15.925427137117367
+        },
+        "edge_log_fp_upper": {
+          "matched_gaussian_loglike": 400238.37687060604,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -18.17334922583541
+        },
+        "e5_sound_wave_ridge_minus": {
+          "matched_gaussian_loglike": 400246.45364518795,
+          "packed_absolute_error": 2.9103830456733704e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -10.096574643917847
+        },
+        "e5_sound_wave_ridge_plus": {
+          "matched_gaussian_loglike": 400241.882488314,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -14.66773151786765
+        },
+        "e5_peak_frequency_tail_lower": {
+          "matched_gaussian_loglike": 400247.10653287015,
+          "packed_absolute_error": 3.4924596548080444e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -9.443686961720232
+        },
+        "e5_peak_frequency_tail_upper": {
+          "matched_gaussian_loglike": 400240.2878103841,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -16.262409447750542
+        }
+      }
+    },
+    "expanded-00": {
+      "shape": [
+        6,
+        8,
+        602
+      ],
+      "points": {
+        "injection": {
+          "matched_gaussian_loglike": 1205881.7766595632,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": 0.0
+        },
+        "instrument_noise": {
+          "matched_gaussian_loglike": 1205862.4272481985,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -19.349411364644766
+        },
+        "galactic_shape": {
+          "matched_gaussian_loglike": 1205881.492690187,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -0.28396937623620033
+        },
+        "astrophysical_background": {
+          "matched_gaussian_loglike": 1205874.7735712407,
+          "packed_absolute_error": 4.656612873077393e-10,
+          "affine_absolute_error": 4.656612873077393e-10,
+          "delta_log_g_from_anchor": -7.003088322468102
+        },
+        "sound_wave_background": {
+          "matched_gaussian_loglike": 1205880.9648907408,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -0.8117688223719597
+        },
+        "near_lower_acc_boundary": {
+          "matched_gaussian_loglike": 1202680.6221866573,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -3201.1544729059096
+        },
+        "near_upper_oms_boundary": {
+          "matched_gaussian_loglike": 1198507.914588242,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -7373.862071321113
+        },
+        "near_lower_sound_wave_boundary": {
+          "matched_gaussian_loglike": 1205841.2066339466,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -40.57002561655827
+        },
+        "near_upper_astrophysical_slope_boundary": {
+          "matched_gaussian_loglike": 1192828.8416249712,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -13052.935034591937
+        },
+        "edge_N_acc_amp_lower": {
+          "matched_gaussian_loglike": 1202910.5241027628,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -2971.2525568003766
+        },
+        "edge_N_acc_amp_upper": {
+          "matched_gaussian_loglike": 1189698.0044805976,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -16183.77217896562
+        },
+        "edge_delta_x_amp_lower": {
+          "matched_gaussian_loglike": 988850.7463371806,
+          "packed_absolute_error": 2.3178290575742722e-07,
+          "affine_absolute_error": 1.2211967259645462e-07,
+          "delta_log_g_from_anchor": -217031.03032238258
+        },
+        "edge_delta_x_amp_upper": {
+          "matched_gaussian_loglike": 1198660.0280508073,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -7221.748608755879
+        },
+        "edge_log_A1_lower": {
+          "matched_gaussian_loglike": 1205711.9563484436,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -169.8203111195471
+        },
+        "edge_log_A1_upper": {
+          "matched_gaussian_loglike": 1201618.7793240559,
+          "packed_absolute_error": 1.7345882952213287e-07,
+          "affine_absolute_error": 8.800998330116272e-08,
+          "delta_log_g_from_anchor": -4262.997335507302
+        },
+        "edge_alpha1_lower": {
+          "matched_gaussian_loglike": 1205555.2643768394,
+          "packed_absolute_error": 7.2177499532699585e-09,
+          "affine_absolute_error": 5.2386894822120667e-08,
+          "delta_log_g_from_anchor": -326.51228272379376
+        },
+        "edge_alpha1_upper": {
+          "matched_gaussian_loglike": 1205693.6579428369,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -188.1187167263124
+        },
+        "edge_log_A2_lower": {
+          "matched_gaussian_loglike": 1205804.271012839,
+          "packed_absolute_error": 3.958120942115784e-09,
+          "affine_absolute_error": 9.080395102500916e-09,
+          "delta_log_g_from_anchor": -77.5056467242539
+        },
+        "edge_log_A2_upper": {
+          "matched_gaussian_loglike": 1205693.799094373,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -187.97756519028917
+        },
+        "edge_alpha2_lower": {
+          "matched_gaussian_loglike": 1205731.407544682,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -150.36911488114856
+        },
+        "edge_alpha2_upper": {
+          "matched_gaussian_loglike": 1205803.7834943694,
+          "packed_absolute_error": 4.889443516731262e-09,
+          "affine_absolute_error": 6.984919309616089e-10,
+          "delta_log_g_from_anchor": -77.9931651938241
+        },
+        "edge_log_Omega_ast_lower": {
+          "matched_gaussian_loglike": 1205114.7729747286,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -767.0036848345771
+        },
+        "edge_log_Omega_ast_upper": {
+          "matched_gaussian_loglike": 1173906.8866126982,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 4.656612873077393e-10,
+          "delta_log_g_from_anchor": -31974.89004686498
+        },
+        "edge_alpha_ast_lower": {
+          "matched_gaussian_loglike": 1205317.6265495503,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -564.1501100128517
+        },
+        "edge_alpha_ast_upper": {
+          "matched_gaussian_loglike": 1193157.419855495,
+          "packed_absolute_error": 4.656612873077393e-10,
+          "affine_absolute_error": 4.656612873077393e-10,
+          "delta_log_g_from_anchor": -12724.3568040682
+        },
+        "edge_log_Omega_0_lower": {
+          "matched_gaussian_loglike": 1205841.4582478693,
+          "packed_absolute_error": 4.656612873077393e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -40.318411693908274
+        },
+        "edge_log_Omega_0_upper": {
+          "matched_gaussian_loglike": 1201559.6600533056,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -4322.116606257623
+        },
+        "edge_log_fp_lower": {
+          "matched_gaussian_loglike": 1205837.9062351647,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -43.870424398453906
+        },
+        "edge_log_fp_upper": {
+          "matched_gaussian_loglike": 1205838.1439513278,
+          "packed_absolute_error": 6.984919309616089e-10,
+          "affine_absolute_error": 6.984919309616089e-10,
+          "delta_log_g_from_anchor": -43.63270823541097
+        },
+        "e5_sound_wave_ridge_minus": {
+          "matched_gaussian_loglike": 1205832.7419284945,
+          "packed_absolute_error": 6.984919309616089e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -49.0347310686484
+        },
+        "e5_sound_wave_ridge_plus": {
+          "matched_gaussian_loglike": 1205829.4069383133,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -52.36972124991007
+        },
+        "e5_peak_frequency_tail_lower": {
+          "matched_gaussian_loglike": 1205832.3088363064,
+          "packed_absolute_error": 6.984919309616089e-10,
+          "affine_absolute_error": 4.656612873077393e-10,
+          "delta_log_g_from_anchor": -49.467823256738484
+        },
+        "e5_peak_frequency_tail_upper": {
+          "matched_gaussian_loglike": 1205822.680323025,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -59.09633653820492
+        }
+      }
+    },
+    "known_gaussian": {
+      "shape": [
+        6,
+        4,
+        396
+      ],
+      "points": {
+        "injection": {
+          "matched_gaussian_loglike": 400173.83202721237,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": 0.0
+        },
+        "instrument_noise": {
+          "matched_gaussian_loglike": 400170.0314978295,
+          "packed_absolute_error": 2.3283064365386963e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -3.8005293828900903
+        },
+        "galactic_shape": {
+          "matched_gaussian_loglike": 400173.7508783559,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 2.3283064365386963e-10,
+          "delta_log_g_from_anchor": -0.08114885649411008
+        },
+        "astrophysical_background": {
+          "matched_gaussian_loglike": 400167.6571510643,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -6.174876148055773
+        },
+        "sound_wave_background": {
+          "matched_gaussian_loglike": 400172.5508195888,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 1.7462298274040222e-10,
+          "delta_log_g_from_anchor": -1.2812076235422865
+        },
+        "near_lower_acc_boundary": {
+          "matched_gaussian_loglike": 398450.16079783445,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -1723.6712293779128
+        },
+        "near_upper_oms_boundary": {
+          "matched_gaussian_loglike": 398150.05065925006,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -2023.7813679623068
+        },
+        "near_lower_sound_wave_boundary": {
+          "matched_gaussian_loglike": 400154.7085086476,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -19.123518564738333
+        },
+        "near_upper_astrophysical_slope_boundary": {
+          "matched_gaussian_loglike": 397219.6203454757,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2954.2116817366914
+        },
+        "edge_N_acc_amp_lower": {
+          "matched_gaussian_loglike": 398575.180049201,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -1598.6519780113595
+        },
+        "edge_N_acc_amp_upper": {
+          "matched_gaussian_loglike": 393790.72179538436,
+          "packed_absolute_error": 2.9103830456733704e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -6383.110231828003
+        },
+        "edge_delta_x_amp_lower": {
+          "matched_gaussian_loglike": 350926.77920149354,
+          "packed_absolute_error": 4.243338480591774e-08,
+          "affine_absolute_error": 1.210719347000122e-07,
+          "delta_log_g_from_anchor": -49247.05282571883
+        },
+        "edge_delta_x_amp_upper": {
+          "matched_gaussian_loglike": 398191.4337133161,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -1982.3983138962649
+        },
+        "edge_log_A1_lower": {
+          "matched_gaussian_loglike": 400146.48963287903,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -27.342394333332777
+        },
+        "edge_log_A1_upper": {
+          "matched_gaussian_loglike": 399185.3836361254,
+          "packed_absolute_error": 1.8451828509569168e-08,
+          "affine_absolute_error": 3.568129613995552e-08,
+          "delta_log_g_from_anchor": -988.4483910869458
+        },
+        "edge_alpha1_lower": {
+          "matched_gaussian_loglike": 400025.59860739624,
+          "packed_absolute_error": 1.0884832590818405e-08,
+          "affine_absolute_error": 6.984919309616089e-09,
+          "delta_log_g_from_anchor": -148.23341981612612
+        },
+        "edge_alpha1_upper": {
+          "matched_gaussian_loglike": 400143.95233583776,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -29.87969137460459
+        },
+        "edge_log_A2_lower": {
+          "matched_gaussian_loglike": 400139.56152034004,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 1.862645149230957e-09,
+          "delta_log_g_from_anchor": -34.27050687232986
+        },
+        "edge_log_A2_upper": {
+          "matched_gaussian_loglike": 400143.9879161279,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -29.844111084472388
+        },
+        "edge_alpha2_lower": {
+          "matched_gaussian_loglike": 400149.0613596606,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -24.770667551783845
+        },
+        "edge_alpha2_upper": {
+          "matched_gaussian_loglike": 400139.33999051346,
+          "packed_absolute_error": 1.5133991837501526e-09,
+          "affine_absolute_error": 1.3969838619232178e-09,
+          "delta_log_g_from_anchor": -34.49203669890994
+        },
+        "edge_log_Omega_ast_lower": {
+          "matched_gaussian_loglike": 399872.72048563825,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 1.1641532182693481e-10,
+          "delta_log_g_from_anchor": -301.1115415741224
+        },
+        "edge_log_Omega_ast_upper": {
+          "matched_gaussian_loglike": 389609.8200875733,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -10564.011939639051
+        },
+        "edge_alpha_ast_lower": {
+          "matched_gaussian_loglike": 399968.5802807244,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -205.25174648797838
+        },
+        "edge_alpha_ast_upper": {
+          "matched_gaussian_loglike": 397296.59469683474,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -2877.2373303776258
+        },
+        "edge_log_Omega_0_lower": {
+          "matched_gaussian_loglike": 400154.8165741445,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -19.01545306784101
+        },
+        "edge_log_Omega_0_upper": {
+          "matched_gaussian_loglike": 398719.1666655598,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -1454.6653616525582
+        },
+        "edge_log_fp_lower": {
+          "matched_gaussian_loglike": 400155.5548428357,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 5.820766091346741e-11,
+          "delta_log_g_from_anchor": -18.27718437666772
+        },
+        "edge_log_fp_upper": {
+          "matched_gaussian_loglike": 400153.3946327192,
+          "packed_absolute_error": 0.0,
+          "affine_absolute_error": 0.0,
+          "delta_log_g_from_anchor": -20.437394493143074
+        },
+        "e5_sound_wave_ridge_minus": {
+          "matched_gaussian_loglike": 400155.1376739866,
+          "packed_absolute_error": 1.1641532182693481e-10,
+          "affine_absolute_error": 3.4924596548080444e-10,
+          "delta_log_g_from_anchor": -18.694353225757368
+        },
+        "e5_sound_wave_ridge_plus": {
+          "matched_gaussian_loglike": 400151.12258666835,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 1.7462298274040222e-10,
+          "delta_log_g_from_anchor": -22.709440544014797
+        },
+        "e5_peak_frequency_tail_lower": {
+          "matched_gaussian_loglike": 400157.177743599,
+          "packed_absolute_error": 1.7462298274040222e-10,
+          "affine_absolute_error": 3.4924596548080444e-10,
+          "delta_log_g_from_anchor": -16.65428361337399
+        },
+        "e5_peak_frequency_tail_upper": {
+          "matched_gaussian_loglike": 400149.4428097851,
+          "packed_absolute_error": 5.820766091346741e-11,
+          "affine_absolute_error": 2.9103830456733704e-10,
+          "delta_log_g_from_anchor": -24.38921742729144
+        }
+      }
+    }
+  },
+  "artifact_sha256": {
+    "analytic-fixtures.json": "adb5cfad512db3a77a3552fa32baeb4b237e608cd1eb225dddf3ee07dc70178b",
+    "candidate-points.json": "afcce118a6be1e65b27c711055dd97ff0c09faef87d28f3e71c1508372abed06"
+  }
+}
