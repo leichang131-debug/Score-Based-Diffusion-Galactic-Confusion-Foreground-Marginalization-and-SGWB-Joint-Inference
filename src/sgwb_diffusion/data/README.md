@@ -5,3 +5,5 @@
 DWD source weights, coherent source sums, signal and noise combination, and physical-realization splits will use the same observation contract.
 
 [route_b_features.py](route_b_features.py) defines the shared complex-to-real XYZ coordinate convention and lifts the proper-complex reference covariance to the six stored FFT coordinates. [P3.8 handoff](../../../results/research/route-b/p3.8-handoff/README.md)
+
+- [tdcii_preprocessing.py](tdcii_preprocessing.py) transforms [frozen TDC II windows](tdcii_windows.py) to raw FFT, left-conjugated outer products and Route B coordinates. [P1-TDCII.6 validation](../../../results/research/shared/p1-tdcii-preprocessing/README.md).

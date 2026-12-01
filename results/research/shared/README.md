@@ -19,3 +19,5 @@ The [P1 acceptance and P2 handoff](p1.8-acceptance/README.md) integrates the che
 - [P1-TDCII.4 unequal-arm HDF5 endpoint follow-up](p1-tdcii-hdf5-orbit/README.md)
 
 - [P1-TDCII.5 observation-window and frequency-mask verification](p1-tdcii-observation-windows/README.md)
+
+- [P1-TDCII.6 shared preprocessing and FFT normalization](p1-tdcii-preprocessing/README.md)
