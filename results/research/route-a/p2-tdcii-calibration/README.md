@@ -24,7 +24,7 @@ The configured parameter box covers the paper injection and a separate perturbat
 
 ## Artifacts for P2.5
 
-The [verification report](controlled.json) records band support, effective source count, maximum single-source power fraction, amplitude weights, post-weight screening SNR and error checks. The pool archive in the ignored run directory carries original row IDs, band indices, bin edges, base band powers and unweighted screening SNR. The report records the pool archive SHA-256 and the ordered row-payload SHA-256.
+The [verification report](controlled.json) records band support, effective source count, maximum single-source power fraction, amplitude weights, post-weight screening SNR and error checks. The pool archive in the ignored run directory carries original row IDs, band indices, bin edges, base band powers and unweighted screening SNR. The report records the pool archive SHA-256 and the ordered row-payload SHA-256. The [independent replay](replay.json) reproduced the row membership, band indices, base powers and weights exactly. Screening SNR differed by at most 1.43e-14 in absolute units, which changes the full archive hash.
 
 For source-count or frequency-halo convergence, register the candidate subset and recompute the band base powers for that subset. Reapply the effective-count and post-weight SNR gates before using new weights. This two-day controlled calibration does not certify a 90-day or unequal-arm foreground, the full original prior, the official released foreground identity, or multi-realization G/P covariance matching.
 
