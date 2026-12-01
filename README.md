@@ -18,7 +18,7 @@ The three full fits supply the joint posteriors. Each matched null fit supplies 
 
 ## Active research program
 
-The [Route A/B implementation plan v1.1](docs/research-plan/route-ab/README.md) specifies the shared ten-parameter physical model, numerical acceptance gates, and planned figures. Both routes use the same priors and locked test observations for paired evaluation.
+The active [Route A/B implementation plan v1.2](docs/research-plan/route-ab/README.md) uses official TDC II data and source catalogues. It defines the official-data benchmark and the controlled ten-parameter injection study. Each paired A/B comparison shares the same observation, priors and preprocessing.
 
 | Workstream | Scope | Configuration and evidence |
 | --- | --- | --- |

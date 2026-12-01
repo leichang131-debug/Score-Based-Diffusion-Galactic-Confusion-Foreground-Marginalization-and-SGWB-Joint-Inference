@@ -1,10 +1,29 @@
 # Route A and Route B implementation plan
 
-The v1.1 plan defines the ten-parameter study based on Liang et al.'s full-covariance Taiji framework. It specifies the shared physical model and validation, Route A Gaussian inference, Route B score-based likelihood correction and sampling, and the evidence and figure requirements for paired comparisons.
+**v1.2 is the active execution plan.** It uses the official TDC II training release, the associated Galactic binary catalogue and the Triangle simulation toolkit. The official data benchmark retains the released foreground. The controlled ten-parameter experiment builds source-level foreground realizations with the official catalogue and injects the two SGWB components and ACC/OMS under the Full-Covariance parameter contract.
 
-- [Implementation and acceptance plan (PDF)](route-ab-implementation-plan-v1.1.pdf)
-- [Editable LaTeX source](route-ab-implementation-plan-v1.1.tex)
+- [v1.2 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.2.pdf)
+- [v1.2 editable LaTeX source](route-ab-implementation-plan-v1.2.tex)
+- [v1.1 historical plan (PDF)](route-ab-implementation-plan-v1.1.pdf) · [Historical LaTeX source](route-ab-implementation-plan-v1.1.tex)
 
-The plan is written in Chinese. Route A P1 passed for the equal-arm pilot using `fit_081`. See the [P1 acceptance and P2 handoff](../../../results/research/shared/p1.8-acceptance/README.md) for the current scope and the [research results index](../../../results/research/README.md) for both routes.
+## Data migration and evidence
 
-The [P1.2 implementation record](../../../results/research/shared/p1.2-ten-parameter-contract/README.md) gives the exact Figure 8 campaign injection used for executable experiments and explains the rounding difference in the archived plan.
+| Area | Action under v1.2 |
+| --- | --- |
+| Data and catalogue | Verify the official `2.8_EQ` candidate product, corresponding catalogue entry, observation grid, orbit support, units, and component closure. The [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md) provides a starting case. |
+| Route A | Rebuild the TDC II source response and the A-matched covariance cache. Run A-original and A-matched on the same newly registered pilot used for Route B. |
+| Route B | Reuse the [P4 analytic and ODE evidence](../../../results/research/route-b/p4.7-b2-handoff/README.md) and the [P5 preflight interfaces](../../../results/research/route-b/p5-interface-preflight/README.md). Validate sample coordinates, normalization, whitening and likelihood on TDC II before physical training. |
+| Release gate | The Sangria runs are archived engineering preflight evidence. Register the TDC II 64/16 physical cohort after source-level injection and the new-domain baseline pass. Split complete independent observations and fit whitening on training data. |
+
+Sangria-based P1–P5 engineering evidence and the original Figure 8 reproduction remain archived. The [ten-parameter reference record](../../../results/research/shared/p1.2-ten-parameter-contract/README.md) documents the exact original injection. The v1.2 controlled experiment retains that parameter definition. The official 2.8 and 2.9 products have their own injection and noise contracts.
+
+[Official TDC II training release](https://zenodo.org/records/17538642) · [Official scripts](https://github.com/TriangleDataCenter/TDCII_Training_Sets)
+
+## Rebuild the PDF
+
+Run from the repository root with XeLaTeX, latexmk and the CJK fonts specified in the source.
+
+```sh
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=/tmp/route-ab-v1.2 \
+  docs/research-plan/route-ab/route-ab-implementation-plan-v1.2.tex
+```

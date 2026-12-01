@@ -1,6 +1,6 @@
 # Route B P5 interface preflight
 
-The four-day `fit_081` observation, whitening, training, likelihood and baseline MH interfaces are connected. This preflight uses seven freshly generated physical observation pairs and short synthetic controls. The physical learner, proxy acceleration and the four-chain science run have separate P5 acceptance gates.
+The four-day `fit_081` observation, whitening, training, likelihood and baseline MH interfaces are connected. This preflight uses seven freshly generated physical observation pairs and short synthetic controls. The physical learner, proxy acceleration and the four-chain science run have separate P5 acceptance gates. The [active v1.2 plan](../../../../docs/research-plan/route-ab/README.md) calls for a TDC II input and generator audit before registration of the formal 64/16 physical cohort. The Sangria replay here remains engineering evidence.
 
 [Configuration](../../../../configs/research/route-b/p5-preflight.json) · [Data builder](../../../../scripts/research/route-b/prepare-p5-observations.py) · [Verifier](../../../../scripts/research/route-b/verify-p5-preflight.py) · [P4 handoff](../p4.7-b2-handoff/P5-interface.md)
 
