@@ -42,3 +42,5 @@ environments/taiji-sgwb-time-domain/.venv/bin/python \
 ```
 
 The map stays in the run directory. The verifier checks the pinned file hashes, current catalogue SHA-256 values, full bright-subset relation, same-data FFT hashes and likelihood coordinate agreement. The report contains the SHA-256 of the reproducible mapping payload.
+
+The [TDC II P2 pilot](../../route-a/p2-tdcii-pilot/README.md) records the response replay and the full-band carrier-support gate.

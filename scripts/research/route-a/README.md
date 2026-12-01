@@ -35,3 +35,5 @@ Route A simulation, fit and plotting entry points belong here as they are implem
 The [P3.6 follow-up](../../../results/research/route-a/p3.6-follow-up/README.md) provides the audit refits, exact prior recombination, nested source-convergence study and expanded injection replay commands.
 
 [plot-p3-7-results.py](plot-p3-7-results.py) verifies and renders [A3–A5 and their source tables](../../../results/research/route-a/p3.7-results/README.md).
+
+The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/README.md) documents the TDC II response, source-frame calibration and release checks. Its reported scope is distinct from the older Sangria-based P2 runs above.
