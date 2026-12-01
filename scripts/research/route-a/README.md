@@ -37,3 +37,5 @@ The [P3.6 follow-up](../../../results/research/route-a/p3.6-follow-up/README.md)
 [plot-p3-7-results.py](plot-p3-7-results.py) verifies and renders [A3–A5 and their source tables](../../../results/research/route-a/p3.7-results/README.md).
 
 The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/README.md) documents the TDC II response, source-frame calibration and release checks. Its reported scope is distinct from the older Sangria-based P2 runs above.
+
+[calibrate-tdcii-p2-controlled.py](calibrate-tdcii-p2-controlled.py) builds the [P2-TDCII.4 two-day calibrated source pool](../../../results/research/route-a/p2-tdcii-calibration/README.md) from the official full catalogue. It records the original-catalogue row IDs and band power normalization needed by the next convergence tests.

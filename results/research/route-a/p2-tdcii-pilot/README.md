@@ -1,14 +1,14 @@
 # P2 TDC II simulator acceptance and catalogue support
 
-**P2-TDCII.1–.3 pass the frozen engineering acceptance gates. The full-band physical injection and P3 handoff are blocked at P2-TDCII.4 by the support of the registered bright-excluded source pool.** The run used the pinned Triangle Simulator, original TDC II catalogue files and P1 time/frequency contracts. The archived observations were used for the separately labelled release diagnostic.
+**P2-TDCII.1–.3 pass the frozen engineering acceptance gates. The release-style bright-excluded source pool still lacks carrier support at the high end. [P2-TDCII.4 passes on the separately registered two-day controlled pool](../p2-tdcii-calibration/README.md). The P3 handoff still requires the convergence and G/P checks.** The run used the pinned Triangle Simulator, original TDC II catalogue files and P1 time/frequency contracts. The archived observations were used for the separately labelled release diagnostic.
 
 | Gate | Finding | Evidence |
 | --- | --- | --- |
 | P2-TDCII.1 | Frozen geometry, catalogue, source selection, seeds, presets and absolute/relative tolerances. The run manifest collects input, RNG and artifact fingerprints. Pilot carrier selection spans 1–3.2 mHz and FFT evaluation spans 1–5.6 mHz. | [Configuration](../../../../configs/research/route-a/tdcii-p2-pilot.json) |
 | P2-TDCII.2 | One and two sources across midnight pass in both arm geometries. Direct and blocked samples agree across the tested seam. The single-source sum agrees with the two-source batch. Deliberately resetting source phase at midnight is detected in both geometries. | [Response report](response.json) |
 | P2-TDCII.3 | Equal-arm 64 sources × 1 day and 256 sources × 2 days pass. The daily FFT and matrix dimensions are 395 × 3 and 395 × 3 × 3. Time blocks retain global TCB. Reversed source order preserves phases and the aggregate response within tolerance. All seams, stage timings and artifact readback are recorded. | [Response report](response.json) |
-| P2-TDCII.4 | The three configured Galactic parameter vectors pass the source-frame polarization and independent power-integral checks over supported calibration bands. Several high-frequency bands lack sufficient or any carriers. | [Calibration and full-catalogue scan](calibration.json) |
-| P2-TDCII.5 | The engineering time-halo comparison passes. Scientific frequency-halo and source-pool convergence are pending a physical source-pool definition for the target band. | [Response report](response.json) |
+| P2-TDCII.4 | The release-mask audit below diagnoses empty carrier bands. The separate two-day controlled pool passes the source-frame mapping and response checks across its 12 calibrated bands. | [Release-mask audit](calibration.json) · [Controlled calibration](../p2-tdcii-calibration/README.md) |
+| P2-TDCII.5 | The engineering time-halo comparison passes. Scientific frequency-halo and source-count convergence are pending on the new two-day controlled pool. | [Response report](response.json) |
 | P2-TDCII.6–.8 | The formal G/P pair, multi-realization G/P tests and P3 physical cohort remain gated. The published-product slice and per-band self/cross spectra are available for comparison. | [Release diagnostic](released-foreground.json) |
 
 ## Acceptance rule and run manifest
@@ -28,7 +28,7 @@ In both single/dual-source geometries the nominal midnight seam residual was zer
 
 These are local engineering measurements. Source selection and input verification are shared run-level timings. Each orbit-load measurement is shared within its geometry and preset. Peak RSS was about 777 MB for the complete six-case verifier, including the reference calculations. All six archives were re-opened and their arrays checked. The archives also carry the sample-by-sample three-channel seam residuals and their time axes.
 
-## Source-pool support
+## Historical release-mask support audit
 
 The full scan checks the original 45,798,127 rows and removes the 18,984 matched bright rows before accumulating source-frame power. The highest surviving carrier in the scanned range is approximately 3.515 mHz. The source-count and power-effective-count gates support calibration bands up through 3.2 mHz under this partition.
 
