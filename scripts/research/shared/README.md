@@ -10,3 +10,5 @@ This directory holds shared research entry points. Observation simulation, compl
 - `verify-foreground-reweighting.py` verifies the [P1.5 Galactic foreground amplitude calibration](../../../results/research/shared/p1.5-foreground-reweighting/README.md).
 - `verify-gaussian-baseline.py` runs the [P1.6 original Gaussian comparison](../../../results/research/shared/p1.6-gaussian-baseline/README.md).
 - `benchmark-server-p17.py` runs the [P1.7 bounded A800 server benchmark](../../../results/research/shared/p1.7-server-benchmark/README.md).
+
+- `verify-tdcii-p1-inputs.py` checks the [TDC II configuration contract and runtime inputs](../../../results/research/shared/p1-tdcii-input-contract/README.md).

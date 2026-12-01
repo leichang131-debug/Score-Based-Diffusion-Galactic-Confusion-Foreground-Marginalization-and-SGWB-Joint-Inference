@@ -1,0 +1,74 @@
+{
+  "contract_version": 1,
+  "active_plan": "docs/research-plan/route-ab/route-ab-implementation-plan-v1.2.tex",
+  "parameter_contract": "configs/research/shared/parameters.json",
+  "reference_observation_contract": "configs/research/shared/observation.json",
+  "reference_provenance": "results/research/shared/p1.1-figure-8-provenance/audit.json",
+  "triangle_simulator_commit": "ab796358e9a36c8987f6bb53a97230d603bfdfd5",
+  "channels": ["X", "Y", "Z"],
+  "tdi_generation": 2,
+  "data_roots": {
+    "local_training": "data/raw/tdcii-training",
+    "local_legacy": "data/raw/taiji-sgwb",
+    "local_orbits": "external/triangle-simulator/OrbitData",
+    "a800_training": "/home/disk/sgwb-research/data/tdcii-training",
+    "a800_legacy": "/home/disk/sgwb-research/data/taiji-sgwb",
+    "a800_orbits": "/home/disk/sgwb-research/research-repository/external/triangle-simulator/OrbitData"
+  },
+  "configurations": {
+    "static_equal_arm_fd": {
+      "figure_8_fit": "fit_079",
+      "role": "analytic_frequency_domain_control",
+      "frequency_source": "Figure 8 retained rFFT grid and analytic static equal-arm tables",
+      "tdcii_product": null
+    },
+    "equal_arm_td": {
+      "figure_8_fit": "fit_081",
+      "role": "primary_controlled_injection",
+      "tdcii_product": "TDCII2.8_EQ.h5",
+      "product_root": "training",
+      "orbit_subdirectory": "TaijiEqualArmOrbit",
+      "transfer_table": "one_year_avg_transfer_function_data_equal.pkl",
+      "tdcii_sample_interval_s": 5
+    },
+    "unequal_arm_td": {
+      "figure_8_fit": "fit_083",
+      "role": "transfer_validation",
+      "tdcii_product": "TDCII2.8.h5",
+      "product_root": "legacy",
+      "orbit_subdirectory": "MicroSateOrbitEclipticTCB",
+      "orbit_hdf5": "MicroSateOrbitEclipticTCB/MicroSateOrbit.hdf5",
+      "transfer_table": "one_year_avg_transfer_function_data_unequal.pkl",
+      "tdcii_sample_interval_s": 5
+    }
+  },
+  "published_benchmark": {
+    "primary": "equal_arm_td",
+    "secondary": "unequal_arm_td",
+    "observation": "released full XYZ with released foreground",
+    "truth_source": "data/parameters in each HDF5",
+    "noise": "six ACC and six OMS link amplitudes",
+    "sgwb": "released astrophysical power law"
+  },
+  "controlled_injection": {
+    "primary": "equal_arm_td",
+    "secondary": "unequal_arm_td",
+    "truth_source": "reference injection values in the ten-parameter contract",
+    "noise": "one global ACC and one global OMS amplitude",
+    "galactic": "source-level TDC II catalogue with four spectral parameters",
+    "sgwb": "independent AST power law and two-parameter sound-wave spectrum",
+    "status": "registered_for_future_generation"
+  },
+  "input_probe": {"first_sample_zero_based": 17276, "sample_count": 128},
+  "catalogue_members": {
+    "full": "TDCII1.1/GB_Catalog_Alternative.npy",
+    "bright": "TDCII1.1/Bright_GB_Catalog_Alternative.npy"
+  },
+  "references": {
+    "training_manifest": "results/research/shared/tdcii-training-inputs/manifest.json",
+    "training_validation": "results/research/shared/tdcii-training-inputs/validation.json",
+    "training_a800_hashes": "results/research/shared/tdcii-training-inputs/server-verification.json",
+    "legacy_download": "results/taiji-sgwb/data/download.json",
+    "legacy_validation": "results/taiji-sgwb/data/hdf5-inventory.json"
+  }
+}

@@ -9,3 +9,5 @@ The [P1 acceptance and P2 handoff](p1.8-acceptance/README.md) integrates the che
 - [P1.5 Galactic foreground amplitude calibration](p1.5-foreground-reweighting/README.md)
 - [P1.6 original Gaussian baseline comparison](p1.6-gaussian-baseline/README.md)
 - [P1.7 bounded A800 server benchmark](p1.7-server-benchmark/README.md)
+
+- [TDC II P1.1–P1.2 configuration and runtime input acceptance](p1-tdcii-input-contract/README.md)

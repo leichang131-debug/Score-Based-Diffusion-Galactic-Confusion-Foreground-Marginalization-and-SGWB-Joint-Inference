@@ -1,0 +1,211 @@
+{
+  "status": "pass",
+  "configuration_sha256": "6551c7f62e75af2f1ac2cc26eb68b2414230ea09fac16948be3a49cad429813c",
+  "parameter_contract_sha256": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77",
+  "parameters": [
+    {
+      "name": "N_acc_amp",
+      "paper_symbol": "N_{\\rm acc}",
+      "component": "instrument_noise",
+      "paper_unit": "m s^-2 Hz^-1/2",
+      "paper_value_per_code_unit": 1e-15,
+      "prior_bounds_code": [
+        0,
+        20
+      ],
+      "injection_code": 3
+    },
+    {
+      "name": "delta_x_amp",
+      "paper_symbol": "\\delta x",
+      "component": "instrument_noise",
+      "paper_unit": "m Hz^-1/2",
+      "paper_value_per_code_unit": 1e-12,
+      "prior_bounds_code": [
+        0,
+        20
+      ],
+      "injection_code": 8
+    },
+    {
+      "name": "log_A1",
+      "paper_symbol": "\\log_{10} A_1",
+      "component": "galactic_dwd",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -18,
+        -12
+      ],
+      "injection_code": -15.4
+    },
+    {
+      "name": "alpha1",
+      "paper_symbol": "\\alpha_1",
+      "component": "galactic_dwd",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -8,
+        -2
+      ],
+      "injection_code": -5.7
+    },
+    {
+      "name": "log_A2",
+      "paper_symbol": "\\log_{10} A_2",
+      "component": "galactic_dwd",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -10,
+        -2
+      ],
+      "injection_code": -6.32
+    },
+    {
+      "name": "alpha2",
+      "paper_symbol": "\\alpha_2",
+      "component": "galactic_dwd",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -8,
+        -2
+      ],
+      "injection_code": -6.2
+    },
+    {
+      "name": "log_Omega_ast",
+      "paper_symbol": "\\log_{10}\\Omega_{\\rm AST}",
+      "component": "astrophysical_sgwb",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -14,
+        -9
+      ],
+      "injection_code": -11.5
+    },
+    {
+      "name": "alpha_ast",
+      "paper_symbol": "\\varepsilon",
+      "component": "astrophysical_sgwb",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -1,
+        3
+      ],
+      "injection_code": 0.6666666666666666
+    },
+    {
+      "name": "log_Omega_0",
+      "paper_symbol": "\\log_{10}\\Omega_0",
+      "component": "sound_wave_sgwb",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -13,
+        -10
+      ],
+      "injection_code": -11.5
+    },
+    {
+      "name": "log_fp",
+      "paper_symbol": "\\log_{10}(f_p/\\mathrm{Hz})",
+      "component": "sound_wave_sgwb",
+      "paper_unit": "1",
+      "paper_value_per_code_unit": 1,
+      "prior_bounds_code": [
+        -3,
+        -0.5
+      ],
+      "injection_code": -2.25
+    }
+  ],
+  "reference_frequency": {
+    "count": 3419,
+    "range_hz": [
+      0.00010477299185098952,
+      0.13989522700814902
+    ],
+    "array_sha256": "abb10c2153cf0fbd3996f6cbce78b97b7827cbac4e9d5169b803a17140c60c36"
+  },
+  "configurations": {
+    "static_equal_arm_fd": {
+      "figure_8_fit": "fit_079",
+      "role": "analytic_frequency_domain_control",
+      "frequency_source": "Figure 8 retained rFFT grid and analytic static equal-arm tables",
+      "tdcii_product": null,
+      "author_archive_verified": true,
+      "frequency_check": "exact_archived_grid_match",
+      "reference_response": {
+        "source_phase": "fd_equal",
+        "generation": "complex_gaussian_AET_then_rotate_to_XYZ",
+        "orbit_type": "equal",
+        "orbit_dir_template": null,
+        "pn_order": null,
+        "table_segment_independent": true,
+        "tables_shape": [
+          3419,
+          3,
+          3
+        ]
+      },
+      "historical_likelihood_check_pass": true
+    },
+    "equal_arm_td": {
+      "figure_8_fit": "fit_081",
+      "role": "primary_controlled_injection",
+      "tdcii_product": "TDCII2.8_EQ.h5",
+      "product_root": "training",
+      "orbit_subdirectory": "TaijiEqualArmOrbit",
+      "transfer_table": "one_year_avg_transfer_function_data_equal.pkl",
+      "tdcii_sample_interval_s": 5,
+      "author_archive_verified": true,
+      "frequency_check": "exact_archived_grid_match",
+      "reference_response": {
+        "source_phase": "td_equal",
+        "generation": "daily_time_domain_TDI_then_CSD",
+        "orbit_type": "equal",
+        "orbit_dir_template": "data/orbit_equal_360day/seg{chunk1}",
+        "pn_order": 0,
+        "table_segment_independent": true,
+        "tables_shape": [
+          3419,
+          3,
+          3
+        ]
+      },
+      "historical_likelihood_check_pass": true
+    },
+    "unequal_arm_td": {
+      "figure_8_fit": "fit_083",
+      "role": "transfer_validation",
+      "tdcii_product": "TDCII2.8.h5",
+      "product_root": "legacy",
+      "orbit_subdirectory": "MicroSateOrbitEclipticTCB",
+      "orbit_hdf5": "MicroSateOrbitEclipticTCB/MicroSateOrbit.hdf5",
+      "transfer_table": "one_year_avg_transfer_function_data_unequal.pkl",
+      "tdcii_sample_interval_s": 5,
+      "author_archive_verified": true,
+      "frequency_check": "grid_rebuilt_from_reference_contract",
+      "reference_response": {
+        "source_phase": "td_unequal",
+        "generation": "daily_time_domain_TDI_then_CSD",
+        "orbit_type": "unequal",
+        "orbit_dir_template": "data/orbit_unequal_360day/seg{chunk1}",
+        "pn_order": 2,
+        "table_segment_independent": false,
+        "tables_shape": [
+          360,
+          3419,
+          3,
+          3
+        ]
+      },
+      "historical_likelihood_check_pass": true
+    }
+  }
+}
