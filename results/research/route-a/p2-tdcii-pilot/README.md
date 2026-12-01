@@ -1,6 +1,6 @@
 # P2 TDC II simulator acceptance and catalogue support
 
-**P2-TDCII.1–.3 pass the frozen engineering acceptance gates. The release-style bright-excluded source pool still lacks carrier support at the high end. [P2-TDCII.4 passes on the separately registered two-day controlled pool](../p2-tdcii-calibration/README.md). The P3 handoff still requires the convergence and G/P checks.** The run used the pinned Triangle Simulator, original TDC II catalogue files and P1 time/frequency contracts. The archived observations were used for the separately labelled release diagnostic.
+**P2-TDCII.1–.3 pass the frozen engineering acceptance gates. The release-style bright-excluded source pool still lacks carrier support at the high end. [P2-TDCII.4 passes on the separately registered two-day controlled pool](../p2-tdcii-calibration/README.md). The P3 handoff still requires the G/P checks.** The run used the pinned Triangle Simulator, original TDC II catalogue files and P1 time/frequency contracts. The archived observations were used for the separately labelled release diagnostic.
 
 | Gate | Finding | Evidence |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | P2-TDCII.2 | One and two sources across midnight pass in both arm geometries. Direct and blocked samples agree across the tested seam. The single-source sum agrees with the two-source batch. Deliberately resetting source phase at midnight is detected in both geometries. | [Response report](response.json) |
 | P2-TDCII.3 | Equal-arm 64 sources × 1 day and 256 sources × 2 days pass. The daily FFT and matrix dimensions are 395 × 3 and 395 × 3 × 3. Time blocks retain global TCB. Reversed source order preserves phases and the aggregate response within tolerance. All seams, stage timings and artifact readback are recorded. | [Response report](response.json) |
 | P2-TDCII.4 | The release-mask audit below diagnoses empty carrier bands. The separate two-day controlled pool passes the source-frame mapping and response checks across its 12 calibrated bands. | [Release-mask audit](calibration.json) · [Controlled calibration](../p2-tdcii-calibration/README.md) |
-| P2-TDCII.5 | The engineering time-halo comparison passes. Scientific frequency-halo and source-count convergence are pending on the new two-day controlled pool. | [Response report](response.json) |
+| P2-TDCII.5 | The time-halo, carrier-guard and source-count comparisons pass for the registered two-day equal-arm pilot. | [Convergence report](../p2-tdcii-convergence/README.md) |
 | P2-TDCII.6–.8 | The formal G/P pair, multi-realization G/P tests and P3 physical cohort remain gated. The published-product slice and per-band self/cross spectra are available for comparison. | [Release diagnostic](released-foreground.json) |
 
 ## Acceptance rule and run manifest
