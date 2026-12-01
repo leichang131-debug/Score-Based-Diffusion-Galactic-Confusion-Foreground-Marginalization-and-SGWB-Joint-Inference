@@ -13,3 +13,5 @@ The [P1 acceptance and P2 handoff](p1.8-acceptance/README.md) integrates the che
 - [TDC II P1.1–P1.2 configuration and runtime input acceptance](p1-tdcii-input-contract/README.md)
 
 - [TDC II P1.3 source fields and phase-epoch validation](p1-tdcii-catalogue/README.md)
+
+- [TDC II P1.4 detector validation](p1-tdcii-detector/README.md)

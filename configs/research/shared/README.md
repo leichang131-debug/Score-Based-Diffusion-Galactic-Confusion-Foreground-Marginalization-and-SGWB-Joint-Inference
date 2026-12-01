@@ -15,3 +15,5 @@ Simulation seeds and locked test-set definitions belong here as their contracts 
 - [TDC II P1 three-configuration and input-path contract](tdcii-p1-input-contract.json)
 
 - [TDC II source catalogue and relative phase-epoch contract](tdcii-gb-catalogue.json)
+
+- [TDC II detector, orbit and TDI contract](tdcii-detector-contract.json)

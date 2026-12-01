@@ -14,3 +14,5 @@ This directory holds shared research entry points. Observation simulation, compl
 - `verify-tdcii-p1-inputs.py` checks the [TDC II configuration contract and runtime inputs](../../../results/research/shared/p1-tdcii-input-contract/README.md).
 
 - `verify-tdcii-gb-catalogue.py` replays the [TDC II catalogue mapping and Triangle phase probe](../../../results/research/shared/p1-tdcii-catalogue/README.md).
+
+- `verify-tdcii-detector.py` replays the [TDC II detector and TDI checks](../../../results/research/shared/p1-tdcii-detector/README.md).

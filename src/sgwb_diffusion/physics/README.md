@@ -9,3 +9,5 @@
 Astrophysical SGWB, sound-wave spectra and additional shared physical interfaces belong here as they are implemented.
 
 - [tdcii_gb.py](tdcii_gb.py) maps the official TDC II 1.1 source rows to the pinned Triangle TDIFlyGB parameters. [P1-TDCII.3 field and epoch evidence](../../../results/research/shared/p1-tdcii-catalogue/README.md).
+
+- [tdcii_detector.py](tdcii_detector.py) provides the TDC II XYZ order and segment-midpoint spectral response. [P1-TDCII.4 validation](../../../results/research/shared/p1-tdcii-detector/README.md).

@@ -1,0 +1,547 @@
+{
+  "status": "pass",
+  "configuration_sha256": "f07c64520ea01ec8bbee1a6fd76730ae3a9d77453236b4258ca55699dc23af18",
+  "triangle_simulator_commit": "ab796358e9a36c8987f6bb53a97230d603bfdfd5",
+  "static_fd": {
+    "analytic_nulls_hz": [
+      0.024982704833333334,
+      0.04996540966666667,
+      0.0749481145
+    ],
+    "null_to_off_null_peak_ratio": {
+      "response": [
+        9.567812330266764e-31,
+        9.047944614805698e-60,
+        8.60992856036807e-30
+      ],
+      "acc_transfer": [
+        8.828231182918576e-31,
+        9.42433842740675e-60,
+        8.356630971205816e-30
+      ],
+      "oms_transfer": [
+        8.849568583999702e-31,
+        9.405241988186087e-60,
+        8.389561549775786e-30
+      ]
+    },
+    "fit_079_retained_bins": 3419,
+    "fit_079_closest_null_distance_hz": 0.010000166998641832,
+    "fit_079_notch_halfwidth_hz": 0.01,
+    "archived_matrices": {
+      "response": {
+        "shape": [
+          3419,
+          3,
+          3
+        ],
+        "relative_hermitian_defect": 0.0,
+        "minimum_scaled_eigenvalue": 4.3032075948138213e-13
+      },
+      "acc_transfer": {
+        "shape": [
+          3419,
+          3,
+          3
+        ],
+        "relative_hermitian_defect": 0.0,
+        "minimum_scaled_eigenvalue": 2.354154648998019e-10
+      },
+      "oms_transfer": {
+        "shape": [
+          3419,
+          3,
+          3
+        ],
+        "relative_hermitian_defect": 0.0,
+        "minimum_scaled_eigenvalue": 2.1698412705939418e-05
+      }
+    }
+  },
+  "deterministic_tdi": {
+    "impulse_sample_spacing_s": 5.0,
+    "channels": {
+      "X2": {
+        "nonzero_samples": 16,
+        "matches_p_string": true
+      },
+      "Y2": {
+        "nonzero_samples": 16,
+        "matches_p_string": true
+      },
+      "Z2": {
+        "nonzero_samples": 16,
+        "matches_p_string": true
+      }
+    },
+    "explicit_x2_path_sign_relative_to_fast": 1,
+    "affine_delay_path": "12131",
+    "affine_ramp_max_error_s": 1.5916157281026244e-12
+  },
+  "time_domain": {
+    "equal_arm_td": {
+      "pn_order": 0,
+      "orbit": {
+        "orbit_nodes": 2192,
+        "common_interpolation_support_tcb_s": [
+          10.006922855944566,
+          189302400.0
+        ],
+        "light_time_range_s": [
+          10.006922855944449,
+          10.006922855944662
+        ],
+        "interpolation_probe_step_s": 3600,
+        "guard_samples_each_side": 33,
+        "safe_input_sample_range_tcb_s": [
+          180.0,
+          189302230.0
+        ],
+        "windows": {
+          "published_full": {
+            "requested_tcb_s": [
+              0.0,
+              31558140.0
+            ],
+            "inside_guarded_range": false,
+            "left_margin_from_safe_start_s": -180.0,
+            "right_margin_to_safe_end_s": 157744090.0
+          },
+          "first_midnight_probe": {
+            "requested_tcb_s": [
+              85120.0,
+              87675.0
+            ],
+            "inside_guarded_range": true,
+            "left_margin_from_safe_start_s": 84940.0,
+            "right_margin_to_safe_end_s": 189214555.0
+          },
+          "guarded_90_day_candidate": {
+            "requested_tcb_s": [
+              180.0,
+              7776175.0
+            ],
+            "inside_guarded_range": true,
+            "left_margin_from_safe_start_s": 0.0,
+            "right_margin_to_safe_end_s": 181526055.0
+          }
+        }
+      },
+      "response": {
+        "frequency_hz": [
+          0.001,
+          0.003,
+          0.005623413251903491,
+          0.01,
+          0.02
+        ],
+        "sky_quadrature_nodes": 128,
+        "relative_day_0_to_89_change": {
+          "response": 0.00014355684161126395,
+          "acc_transfer": 9.7050556259014e-15,
+          "oms_transfer": 9.17860796732702e-15
+        },
+        "zero_based_segments": {
+          "0": {
+            "midpoint_tcb_s": 43380.0,
+            "directed_light_times_s": {
+              "12": 10.006922855944563,
+              "13": 10.006922855944557,
+              "23": 10.006922855944582,
+              "21": 10.006922855944563,
+              "31": 10.006922855944557,
+              "32": 10.006922855944582
+            },
+            "checks": {
+              "response": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 0.0,
+                "minimum_scaled_eigenvalue": 5.1126352064359295e-11
+              },
+              "acc_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 4.5101261717536427e-17,
+                "minimum_scaled_eigenvalue": 1.9561569685744296e-06
+              },
+              "oms_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 4.941159001781814e-17,
+                "minimum_scaled_eigenvalue": 0.0019760037519515605
+              }
+            },
+            "left_conjugate_xy_at_3mHz": {
+              "response": [
+                -0.0008051308696157448,
+                1.5389856782140153e-08
+              ],
+              "acc_transfer": [
+                -1.949664703232596e-14,
+                3.55788281818796e-29
+              ],
+              "oms_transfer": [
+                -7.099596295542169e-22,
+                1.2342690683634019e-36
+              ]
+            }
+          },
+          "1": {
+            "midpoint_tcb_s": 129780.0,
+            "directed_light_times_s": {
+              "12": 10.006922855944536,
+              "13": 10.00692285594453,
+              "23": 10.00692285594457,
+              "21": 10.006922855944536,
+              "31": 10.00692285594453,
+              "32": 10.00692285594457
+            },
+            "checks": {
+              "response": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 0.0,
+                "minimum_scaled_eigenvalue": 5.1125768979010437e-11
+              },
+              "acc_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 1.110223931658055e-16,
+                "minimum_scaled_eigenvalue": 1.956156968392845e-06
+              },
+              "oms_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 5.503354238988486e-17,
+                "minimum_scaled_eigenvalue": 0.001976003751951276
+              }
+            },
+            "left_conjugate_xy_at_3mHz": {
+              "response": [
+                -0.0008051308558793925,
+                1.5835508677422156e-08
+              ],
+              "acc_transfer": [
+                -1.9496647032325822e-14,
+                3.9692157165781684e-29
+              ],
+              "oms_transfer": [
+                -7.099596295542118e-22,
+                1.504632769052528e-36
+              ]
+            }
+          },
+          "89": {
+            "midpoint_tcb_s": 7732980.0,
+            "directed_light_times_s": {
+              "12": 10.006922855944547,
+              "13": 10.006922855944554,
+              "23": 10.006922855944559,
+              "21": 10.006922855944547,
+              "31": 10.006922855944554,
+              "32": 10.006922855944559
+            },
+            "checks": {
+              "response": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 0.0,
+                "minimum_scaled_eigenvalue": 5.112633251525594e-11
+              },
+              "acc_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 4.887753734712654e-17,
+                "minimum_scaled_eigenvalue": 1.9561569683662627e-06
+              },
+              "oms_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 3.4065353975820854e-17,
+                "minimum_scaled_eigenvalue": 0.0019760037519511303
+              }
+            },
+            "left_conjugate_xy_at_3mHz": {
+              "response": [
+                -0.0008051308668727103,
+                2.6598795998559713e-08
+              ],
+              "acc_transfer": [
+                -1.9496647032325885e-14,
+                -3.513769271961966e-30
+              ],
+              "oms_transfer": [
+                -7.09959629554214e-22,
+                -1.410593220986745e-37
+              ]
+            }
+          }
+        }
+      }
+    },
+    "unequal_arm_td": {
+      "pn_order": 2,
+      "orbit": {
+        "orbit_nodes": 365,
+        "common_interpolation_support_tcb_s": [
+          10.008138133169565,
+          31449600.0
+        ],
+        "light_time_range_s": [
+          9.889226363544418,
+          10.040124688287085
+        ],
+        "interpolation_probe_step_s": 3600,
+        "guard_samples_each_side": 33,
+        "safe_input_sample_range_tcb_s": [
+          180.0,
+          31449430.0
+        ],
+        "windows": {
+          "published_full": {
+            "requested_tcb_s": [
+              0.0,
+              31558140.0
+            ],
+            "inside_guarded_range": false,
+            "left_margin_from_safe_start_s": -180.0,
+            "right_margin_to_safe_end_s": -108710.0
+          },
+          "first_midnight_probe": {
+            "requested_tcb_s": [
+              85120.0,
+              87675.0
+            ],
+            "inside_guarded_range": true,
+            "left_margin_from_safe_start_s": 84940.0,
+            "right_margin_to_safe_end_s": 31361755.0
+          },
+          "guarded_90_day_candidate": {
+            "requested_tcb_s": [
+              180.0,
+              7776175.0
+            ],
+            "inside_guarded_range": true,
+            "left_margin_from_safe_start_s": 0.0,
+            "right_margin_to_safe_end_s": 23673255.0
+          }
+        },
+        "separate_hdf5_orbit_grid": {
+          "time_range_tcb_s": [
+            0.0,
+            32227200.0
+          ],
+          "sha256": "eaf3491df20a0eb55dfcee7559048f483e06018286062733ab032626a2ba0946",
+          "used_for_triangle_text_orbit_lookup": false
+        }
+      },
+      "response": {
+        "frequency_hz": [
+          0.001,
+          0.003,
+          0.005623413251903491,
+          0.01,
+          0.02
+        ],
+        "sky_quadrature_nodes": 128,
+        "relative_day_0_to_89_change": {
+          "response": 0.013802013285326063,
+          "acc_transfer": 0.010435462349820792,
+          "oms_transfer": 0.009314421736037226
+        },
+        "zero_based_segments": {
+          "0": {
+            "midpoint_tcb_s": 43380.0,
+            "directed_light_times_s": {
+              "12": 9.970883653708077,
+              "13": 9.971929608151573,
+              "23": 10.00812811656853,
+              "21": 9.971323922934884,
+              "31": 9.97115291566138,
+              "32": 10.006893992534986
+            },
+            "checks": {
+              "response": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 0.0,
+                "minimum_scaled_eigenvalue": 5.0340189252588386e-11
+              },
+              "acc_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 4.9712501489542215e-17,
+                "minimum_scaled_eigenvalue": 1.9330265796322524e-06
+              },
+              "oms_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 2.608091940383422e-17,
+                "minimum_scaled_eigenvalue": 0.001961861533597108
+              }
+            },
+            "left_conjugate_xy_at_3mHz": {
+              "response": [
+                -0.0007965608498193702,
+                1.086800283919019e-06
+              ],
+              "acc_transfer": [
+                -1.9333837941832724e-14,
+                2.629749030378856e-17
+              ],
+              "oms_transfer": [
+                -7.040310264778524e-22,
+                9.576085797381855e-25
+              ]
+            }
+          },
+          "1": {
+            "midpoint_tcb_s": 129780.0,
+            "directed_light_times_s": {
+              "12": 9.970369411668235,
+              "13": 9.972403184312421,
+              "23": 10.008098883998123,
+              "21": 9.970831018145498,
+              "31": 9.97165251620525,
+              "32": 10.006869447007867
+            },
+            "checks": {
+              "response": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 0.0,
+                "minimum_scaled_eigenvalue": 5.0337681013590994e-11
+              },
+              "acc_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 1.1178203268234443e-16,
+                "minimum_scaled_eigenvalue": 1.9328270067961892e-06
+              },
+              "oms_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 5.377642775528102e-17,
+                "minimum_scaled_eigenvalue": 0.0019616645501407807
+              }
+            },
+            "left_conjugate_xy_at_3mHz": {
+              "response": [
+                -0.0007966517316161771,
+                1.071824315939999e-06
+              ],
+              "acc_transfer": [
+                -1.933424977348717e-14,
+                2.5927672403537213e-17
+              ],
+              "oms_transfer": [
+                -7.040460231000074e-22,
+                9.441418652293708e-25
+              ]
+            }
+          },
+          "89": {
+            "midpoint_tcb_s": 7732980.0,
+            "directed_light_times_s": {
+              "12": 9.944723212377058,
+              "13": 10.0034765784055,
+              "23": 9.984665098340667,
+              "21": 9.945851326280405,
+              "31": 10.004969589223613,
+              "32": 9.985012799704053
+            },
+            "checks": {
+              "response": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 0.0,
+                "minimum_scaled_eigenvalue": 5.0081711091068813e-11
+              },
+              "acc_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 5.58348740447276e-17,
+                "minimum_scaled_eigenvalue": 1.9210285484454776e-06
+              },
+              "oms_transfer": {
+                "shape": [
+                  5,
+                  3,
+                  3
+                ],
+                "relative_hermitian_defect": 5.366800753803247e-17,
+                "minimum_scaled_eigenvalue": 0.0019517333994383001
+              }
+            },
+            "left_conjugate_xy_at_3mHz": {
+              "response": [
+                -0.0007981713958798107,
+                -5.663018044121729e-07
+              ],
+              "acc_transfer": [
+                -1.93164232077716e-14,
+                -1.3910385428784494e-17
+              ],
+              "oms_transfer": [
+                -7.033968785588631e-22,
+                -5.065389997368972e-25
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "contract_version": 1,
+  "input_contract": "configs/research/shared/tdcii-p1-input-contract.json",
+  "tdi_generation": 2,
+  "channels": ["X", "Y", "Z"],
+  "link_index_order": "receiver_then_sender",
+  "fractional_frequency_observable": "y = delta_nu / nu0",
+  "fly_waveform_convention": "use released TDIFlyGB P strings for controlled GB synthesis",
+  "frozen_eta_p_string_sign_relative_to_fast_michelson": 1,
+  "static_fd": {
+    "nominal_arm_length_m": 3000000000.0,
+    "first_null_indices": [1, 2, 3],
+    "off_null_offset_hz": 0.001
+  },
+  "time_domain": {
+    "equal_arm_td": {
+      "pn_order": 0,
+      "official_noise_notebook": "https://github.com/TriangleDataCenter/TDCII_Training_Sets/blob/main/Scripts/TDCII2.8_EQ/Noise.ipynb",
+      "notebook_git_blob_sha1": "de36528f2df8c5b2c17560a030e969540696640c"
+    },
+    "unequal_arm_td": {
+      "pn_order": 2,
+      "official_noise_notebook": "https://github.com/TriangleDataCenter/TDCII_Training_Sets/blob/main/Scripts/TDCII2.8/Noise.ipynb",
+      "notebook_git_blob_sha1": "cf2ada1c50c029c3d2d4509a25ff86880c2c8df7"
+    }
+  },
+  "coverage_probe": {
+    "orbit_tstart_s": 0,
+    "cadence_s": 5,
+    "delay_sampling_s": 3600,
+    "maximum_path_delays": 7,
+    "additional_emission_delays": 1,
+    "order31_interpolation_half_stencil_samples": 16,
+    "light_time_margin_fraction": 0.01
+  },
+  "response_probe": {
+    "day_indices_zero_based": [0, 1, 89],
+    "segment_seconds": 86400,
+    "frequency_hz": [0.001, 0.003, 0.005623413251903491, 0.01, 0.02]
+  }
+}
