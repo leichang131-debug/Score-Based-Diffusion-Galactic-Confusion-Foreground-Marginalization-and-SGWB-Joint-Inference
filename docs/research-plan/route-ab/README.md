@@ -10,7 +10,7 @@
 
 | Area | Action under v1.2 |
 | --- | --- |
-| Data and catalogue | Verify the official `2.8_EQ` candidate product, corresponding catalogue entry, observation grid, orbit support, units, and component closure. The [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md) provides a starting case. |
+| Data and catalogue | Verify the official `2.8_EQ` candidate product, corresponding catalogue entry, observation grid, orbit support, units, and component closure. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |
 | Route A | Rebuild the TDC II source response and the A-matched covariance cache. Run A-original and A-matched on the same newly registered pilot used for Route B. |
 | Route B | Reuse the [P4 analytic and ODE evidence](../../../results/research/route-b/p4.7-b2-handoff/README.md) and the [P5 preflight interfaces](../../../results/research/route-b/p5-interface-preflight/README.md). Validate sample coordinates, normalization, whitening and likelihood on TDC II before physical training. |
 | Release gate | The Sangria runs are archived engineering preflight evidence. Register the TDC II 64/16 physical cohort after source-level injection and the new-domain baseline pass. Split complete independent observations and fit whitening on training data. |
