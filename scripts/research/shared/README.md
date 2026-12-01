@@ -18,3 +18,5 @@ This directory holds shared research entry points. Observation simulation, compl
 - `verify-tdcii-detector.py` replays the [TDC II detector and TDI checks](../../../results/research/shared/p1-tdcii-detector/README.md).
 
 - `verify-tdcii-hdf5-orbit.py` checks the [unequal-arm HDF5 orbit endpoint and overlap](../../../results/research/shared/p1-tdcii-hdf5-orbit/README.md).
+
+- `verify-tdcii-windows.py` replays the [frozen TDC II time windows and frequency masks](../../../results/research/shared/p1-tdcii-observation-windows/README.md).

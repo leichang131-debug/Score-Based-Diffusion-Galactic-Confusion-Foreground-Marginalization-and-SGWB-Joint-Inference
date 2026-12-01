@@ -1,0 +1,35 @@
+{
+  "contract_version": 1,
+  "input_contract": "configs/research/shared/tdcii-p1-input-contract.json",
+  "detector_contract": "configs/research/shared/tdcii-detector-contract.json",
+  "detector_evidence": "results/research/shared/p1-tdcii-detector/verification.json",
+  "td": {
+    "channels": ["X", "Y", "Z"],
+    "tdi_channels": ["X2", "Y2", "Z2"],
+    "observable": "fractional_frequency",
+    "cadence_s": 5,
+    "regular_start_tcb_s": 180,
+    "seconds_per_day": 86400,
+    "crop_samples_each_end": 33,
+    "segment_overlap_samples": 0,
+    "preprocessing_order": ["crop", "subtract_retained_mean", "symmetric_hann", "unscaled_forward_rfft", "frequency_mask"],
+    "frequency_mask": {
+      "exclude_dc": true,
+      "exclude_nyquist": true,
+      "band": "inclusive",
+      "nominal_arm_null_rule": "n*c/(4*L), n >= 1",
+      "notch_half_width_hz_inclusive": 0.01
+    },
+    "orbital_backend": {
+      "equal_arm_td": "Triangle equal-arm text orbit",
+      "unequal_arm_td": "Triangle unequal-arm text orbit"
+    }
+  },
+  "presets": {
+    "midnight_smoke": {"start_tcb_s": 85120, "raw_samples_per_segment": 512, "segments": 1, "band_hz": [0.001, 0.0056]},
+    "p2_one_day": {"segments": 1, "band_hz": [0.001, 0.0056]},
+    "p2_two_day": {"segments": 2, "band_hz": [0.001, 0.0056]},
+    "p3_four_day": {"segments": 4, "band_hz": [0.001, 0.0056]},
+    "p3_eight_day": {"segments": 8, "band_hz": [0.001, 0.012]}
+  }
+}

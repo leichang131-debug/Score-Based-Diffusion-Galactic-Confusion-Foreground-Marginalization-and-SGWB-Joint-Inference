@@ -17,3 +17,5 @@ Simulation seeds and locked test-set definitions belong here as their contracts 
 - [TDC II source catalogue and relative phase-epoch contract](tdcii-gb-catalogue.json)
 
 - [TDC II detector, orbit and TDI contract](tdcii-detector-contract.json)
+
+- [TDC II observation windows and frequency masks](tdcii-observation-windows.json)
