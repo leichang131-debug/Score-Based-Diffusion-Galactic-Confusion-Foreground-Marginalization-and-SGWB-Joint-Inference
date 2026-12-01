@@ -16,3 +16,5 @@ This directory holds shared research entry points. Observation simulation, compl
 - `verify-tdcii-gb-catalogue.py` replays the [TDC II catalogue mapping and Triangle phase probe](../../../results/research/shared/p1-tdcii-catalogue/README.md).
 
 - `verify-tdcii-detector.py` replays the [TDC II detector and TDI checks](../../../results/research/shared/p1-tdcii-detector/README.md).
+
+- `verify-tdcii-hdf5-orbit.py` checks the [unequal-arm HDF5 orbit endpoint and overlap](../../../results/research/shared/p1-tdcii-hdf5-orbit/README.md).

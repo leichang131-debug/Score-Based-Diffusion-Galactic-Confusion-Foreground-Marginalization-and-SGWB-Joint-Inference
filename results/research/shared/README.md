@@ -15,3 +15,5 @@ The [P1 acceptance and P2 handoff](p1.8-acceptance/README.md) integrates the che
 - [TDC II P1.3 source fields and phase-epoch validation](p1-tdcii-catalogue/README.md)
 
 - [TDC II P1.4 detector validation](p1-tdcii-detector/README.md)
+
+- [P1-TDCII.4 unequal-arm HDF5 endpoint follow-up](p1-tdcii-hdf5-orbit/README.md)
