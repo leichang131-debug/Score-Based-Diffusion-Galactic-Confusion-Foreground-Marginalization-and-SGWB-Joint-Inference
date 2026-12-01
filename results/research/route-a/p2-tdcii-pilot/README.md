@@ -9,7 +9,8 @@
 | P2-TDCII.3 | Equal-arm 64 sources × 1 day and 256 sources × 2 days pass. The daily FFT and matrix dimensions are 395 × 3 and 395 × 3 × 3. Time blocks retain global TCB. Reversed source order preserves phases and the aggregate response within tolerance. All seams, stage timings and artifact readback are recorded. | [Response report](response.json) |
 | P2-TDCII.4 | The release-mask audit below diagnoses empty carrier bands. The separate two-day controlled pool passes the source-frame mapping and response checks across its 12 calibrated bands. | [Release-mask audit](calibration.json) · [Controlled calibration](../p2-tdcii-calibration/README.md) |
 | P2-TDCII.5 | The time-halo, carrier-guard and source-count comparisons pass for the registered two-day equal-arm pilot. | [Convergence report](../p2-tdcii-convergence/README.md) |
-| P2-TDCII.6–.8 | The formal G/P pair, multi-realization G/P tests and P3 physical cohort remain gated. The published-product slice and per-band self/cross spectra are available for comparison. | [Release diagnostic](released-foreground.json) |
+| P2-TDCII.6 | The first controlled G/P pair passes component closure, matched second-moment checks and HDF5 readback. | [Paired observations](../p2-tdcii-paired/README.md) |
+| P2-TDCII.7–.8 | Multi-realization G/P tests and the P3 physical cohort remain pending. | [Release diagnostic](released-foreground.json) |
 
 ## Acceptance rule and run manifest
 

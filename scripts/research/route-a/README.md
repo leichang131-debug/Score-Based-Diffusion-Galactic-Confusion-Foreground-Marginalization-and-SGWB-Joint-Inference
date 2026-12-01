@@ -41,3 +41,5 @@ The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/R
 [calibrate-tdcii-p2-controlled.py](calibrate-tdcii-p2-controlled.py) builds the [P2-TDCII.4 two-day calibrated source pool](../../../results/research/route-a/p2-tdcii-calibration/README.md) from the official full catalogue. It records the original-catalogue row IDs and band power normalization needed by the next convergence tests.
 
 [verify-tdcii-p2-convergence.py](verify-tdcii-p2-convergence.py) runs the [P2-TDCII.5 time padding, carrier guard and source-count checks](../../../results/research/route-a/p2-tdcii-convergence/README.md) against the registered two-day TDC II pool.
+
+[run-tdcii-p2-paired.py](run-tdcii-p2-paired.py) builds the [P2-TDCII.6 first controlled G/P pair](../../../results/research/route-a/p2-tdcii-paired/README.md) with shared non-foreground draws and a common TDC II source response. A distinct `--realization` selects a separate set of RNG streams.
