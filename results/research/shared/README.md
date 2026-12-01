@@ -23,3 +23,5 @@ The [P1 acceptance and P2 handoff](p1.8-acceptance/README.md) integrates the che
 - [P1-TDCII.6 shared preprocessing and FFT normalization](p1-tdcii-preprocessing/README.md)
 
 - [P1-TDCII.7 three-configuration likelihood smoke](p1-tdcii-likelihood-smoke/README.md)
+
+- [P1-TDCII.8 acceptance and P2 handoff](p1-tdcii-acceptance/README.md)

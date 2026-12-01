@@ -8,6 +8,8 @@
 
 ## Data migration and evidence
 
+The [TDC II P1 acceptance and P2 handoff](../../../results/research/shared/p1-tdcii-acceptance/README.md) registers the equal-arm short pilot, unequal-arm response control and catalogue-selection checks.
+
 | Area | Action under v1.2 |
 | --- | --- |
 | Data and catalogue | Verify the official `2.8_EQ` candidate product, corresponding catalogue entry, observation grid, orbit support, units, and component closure. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |

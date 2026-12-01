@@ -1,0 +1,47 @@
+{
+  "contract_version": 1,
+  "p1_evidence_revision": "e0e25be788ee30a3a362016a73382464dda3ac40",
+  "input_contract": "configs/research/shared/tdcii-p1-input-contract.json",
+  "catalogue_contract": "configs/research/shared/tdcii-gb-catalogue.json",
+  "detector_contract": "configs/research/shared/tdcii-detector-contract.json",
+  "window_contract": "configs/research/shared/tdcii-observation-windows.json",
+  "likelihood_smoke_contract": "configs/research/shared/tdcii-p1-likelihood-smoke.json",
+  "primary_configuration": "equal_arm_td",
+  "short_response_control": "unequal_arm_td",
+  "primary_orbit_backend": "Triangle equal-arm text orbit",
+  "short_control_orbit_backend": "Triangle unequal-arm text orbit",
+  "observable": "fractional_frequency",
+  "channels": ["X2", "Y2", "Z2"],
+  "simulation_epoch_tcb_s": 0,
+  "waveform_source_mapping": "sgwb_diffusion.physics.tdcii_gb.tdifly_parameters",
+  "waveform_response": "Triangle.TDIFly.TDIFlyGB",
+  "preprocessing": "sgwb_diffusion.data.tdcii_preprocessing.tdcii_spectra",
+  "pilot_sequence": [
+    {"preset": "midnight_smoke", "source_counts": [1, 2]},
+    {"preset": "p2_one_day", "source_counts": [64]},
+    {"preset": "p2_two_day", "source_counts": [256]}
+  ],
+  "initial_full_catalogue_rows_zero_based": [1312, 77854],
+  "source_identity": "full-catalogue SHA-256 and zero-based original row",
+  "controlled_bright_exclusion": {
+    "rule": "exclude uniquely matched official bright rows using exact equality of all nine columns",
+    "use": "fixed source pool for the first controlled injection; report post-reweighting detectability separately",
+    "scope": "catalogue subset verified; published EQ foreground reconstruction remains unverified"
+  },
+  "published_benchmark": {"product": "TDCII2.8_EQ.h5", "components": "released XYZ and diagnostic components"},
+  "controlled_pair": {
+    "parameter_contract": "configs/research/shared/parameters.json",
+    "common_components": ["ACC", "OMS", "AST", "SW"],
+    "G": "Gaussian foreground with matched second moments under the declared comparison",
+    "P": "coherent source-level TDC II foreground",
+    "independence": "register independent source-phase, ACC, OMS, AST and SW streams by realization; share non-foreground draws only within each pair"
+  },
+  "required_output_fields": ["theta", "parameter_names", "time_tcb_s", "frequency",
+                             "fft_xyz", "obs_csd_star", "fft_psd_factor", "run_manifest"],
+  "next_gates": [
+    "Verify coherent single- and dual-source response and cross-day phase on global TCB.",
+    "Freeze and verify the catalogue-to-four-parameter power mapping and source-pool support.",
+    "Test guard-band and source-count convergence and compare independent self/cross spectra.",
+    "Create the shared short G/P observation pair and re-estimate simulation costs."
+  ]
+}

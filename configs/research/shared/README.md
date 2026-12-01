@@ -21,3 +21,5 @@ Simulation seeds and locked test-set definitions belong here as their contracts 
 - [TDC II observation windows and frequency masks](tdcii-observation-windows.json)
 
 - [TDC II three-configuration likelihood smoke settings](tdcii-p1-likelihood-smoke.json)
+
+- [TDC II P2 controlled-pilot handoff](tdcii-p2-handoff.json)
