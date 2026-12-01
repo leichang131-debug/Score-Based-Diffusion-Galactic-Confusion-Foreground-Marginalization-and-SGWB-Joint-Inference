@@ -22,3 +22,5 @@ This directory holds shared research entry points. Observation simulation, compl
 - `verify-tdcii-windows.py` replays the [frozen TDC II time windows and frequency masks](../../../results/research/shared/p1-tdcii-observation-windows/README.md).
 
 - `verify-tdcii-preprocessing.py` runs the [TDC II FFT normalization and data checks](../../../results/research/shared/p1-tdcii-preprocessing/README.md).
+
+- `verify-tdcii-likelihood-smoke.py` replays the [three-configuration likelihood and coloured Gaussian tests](../../../results/research/shared/p1-tdcii-likelihood-smoke/README.md).
