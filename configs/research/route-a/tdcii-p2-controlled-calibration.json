@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "calibration_band_edges_hz": [0.0004, 0.00075, 0.001, 0.002, 0.0028, 0.0032, 0.004, 0.0056, 0.0065, 0.008, 0.010, 0.012, 0.013],
+  "parameter_box_code": {
+    "log_A1": [-15.4, -15.0],
+    "alpha1": [-5.7, -5.2],
+    "log_A2": [-6.32, -6.0],
+    "alpha2": [-6.2, -5.7]
+  },
+  "screening": {
+    "geometry": "equal_arm_td",
+    "window": "p2_two_day",
+    "instrument_parameters": "figure_8_injection",
+    "channels": ["A2", "E2"],
+    "snr_threshold": 7.0,
+    "snr_safety_factor": 1.05,
+    "sparse_intervals": 16,
+    "reference_sparse_intervals": 64,
+    "max_refinement_relative_error": 0.005,
+    "max_time_domain_relative_error": 0.02,
+    "batch_sources": 2048,
+    "max_rounds": 64
+  },
+  "minimum_sources_per_band": 100,
+  "minimum_power_effective_sources": 30,
+  "maximum_relative_power_error": 1e-10,
+  "maximum_weighted_response_relative_error": 1e-8
+}
