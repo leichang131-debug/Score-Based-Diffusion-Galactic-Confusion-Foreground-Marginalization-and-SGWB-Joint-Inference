@@ -1,0 +1,46 @@
+{
+  "contract_version": 1,
+  "input_contract": "configs/research/shared/tdcii-p1-input-contract.json",
+  "triangle_simulator_commit": "ab796358e9a36c8987f6bb53a97230d603bfdfd5",
+  "official_notebooks": {
+    "full": {
+      "path": "Scripts/TDCII1.1/GB.ipynb",
+      "git_blob_sha1": "78198285c1b56894aa5df2ca412efba30baf8d75"
+    },
+    "bright": {
+      "path": "Scripts/TDCII2.8/Foreground.ipynb",
+      "git_blob_sha1": "c159f4df1facf50572a32313ed7b9d64a6003633"
+    },
+    "equal_arm_foreground": {
+      "path": "Scripts/TDCII2.8_EQ/Foreground.ipynb",
+      "git_blob_sha1": "16a540c154a7f570ad73a53e9b8d15a161073f7f",
+      "scope": "placeholder; exact published EQ foreground reconstruction is unverified"
+    }
+  },
+  "columns": [
+    {"index": 0, "name": "A", "unit": "dimensionless strain amplitude", "tdifly_input": true},
+    {"index": 1, "name": "f0", "unit": "Hz", "tdifly_input": true},
+    {"index": 2, "name": "fdot0", "unit": "Hz/s", "tdifly_input": true},
+    {"index": 3, "name": "fddot_consistent", "unit": "Hz/s^2", "tdifly_input": false, "interpretation": "numerical identity with (11/3)*fdot0^2/f0; Triangle derives it internally"},
+    {"index": 4, "name": "inclination", "unit": "rad", "tdifly_input": true},
+    {"index": 5, "name": "phase0", "unit": "rad", "tdifly_input": true},
+    {"index": 6, "name": "longitude", "unit": "rad", "tdifly_input": true},
+    {"index": 7, "name": "latitude", "unit": "rad", "tdifly_input": true},
+    {"index": 8, "name": "psi", "unit": "rad", "tdifly_input": true}
+  ],
+  "time": {
+    "source_phase_reference_tcb_s": 0,
+    "input_scale": "SSB TCB seconds relative to the simulation origin",
+    "orbit_grid_tstart_argument_s": 0,
+    "catalogue_absolute_epoch": null,
+    "published_hdf5_time_is_separate_coordinate": true
+  },
+  "probe_rows_zero_based": {"full": [2984, 4334], "bright": [0, 9492]},
+  "probe": {
+    "sample_interval_s": 5,
+    "first_tcb_s": 85120,
+    "sample_count": 512,
+    "sparse_intervals": 128,
+    "drop_points": 1
+  }
+}

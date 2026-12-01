@@ -13,3 +13,5 @@ Simulation seeds and locked test-set definitions belong here as their contracts 
 [gaussian-baseline-check.json](gaussian-baseline-check.json) records the [P1.6 numerical comparison points and tolerances](../../../results/research/shared/p1.6-gaussian-baseline/README.md).
 
 - [TDC II P1 three-configuration and input-path contract](tdcii-p1-input-contract.json)
+
+- [TDC II source catalogue and relative phase-epoch contract](tdcii-gb-catalogue.json)

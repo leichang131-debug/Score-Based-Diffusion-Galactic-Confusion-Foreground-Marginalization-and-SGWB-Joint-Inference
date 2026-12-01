@@ -11,3 +11,5 @@ The [P1 acceptance and P2 handoff](p1.8-acceptance/README.md) integrates the che
 - [P1.7 bounded A800 server benchmark](p1.7-server-benchmark/README.md)
 
 - [TDC II P1.1–P1.2 configuration and runtime input acceptance](p1-tdcii-input-contract/README.md)
+
+- [TDC II P1.3 source fields and phase-epoch validation](p1-tdcii-catalogue/README.md)
