@@ -1,0 +1,16 @@
+{
+  "phase": "P4-TDCII.7",
+  "source_revision": "141df19116e4ab32a9620a1fea690a6854521f23",
+  "figure": {"dpi": 260, "pair_error_floor": 1e-11},
+  "evidence": {
+    "p3_handoff": ["p3-tdcii-handoff/verification.json", "pass_tdcii_p3_8_route_b_gaussian_reference"],
+    "preflight": ["p4-tdcii-interface/verification.json", "pass_tdcii_p4_preflight_shared_reference"],
+    "p4_1": ["p4-tdcii-analytic-controls/verification.json", "pass_tdcii_p4_1_frozen_validation_matrix_and_oracles"],
+    "p4_2": ["p4-tdcii-vp-reference/verification.json", "pass_tdcii_p4_2_analytic_vp_reference_and_adapters"],
+    "p4_3": ["p4-tdcii-residual-score/verification.json", "pass_tdcii_p4_3_residual_interface_and_divergence"],
+    "p4_4": ["p4-tdcii-probability-flow/verification.json", "pass_tdcii_p4_4_probability_flow_and_normalized_likelihood"],
+    "p4_5": ["p4-tdcii-error-budget/verification.json", "pass_tdcii_p4_5_error_budget_and_fast_solver"],
+    "p4_6": ["p4-tdcii-scale-benchmark/verification.json", "pass_tdcii_p4_6_actual_two_day_and_synthetic_scale_benchmark"],
+    "p4_6_followup": ["p4-tdcii-scale-followup/acceptance.json", "pass_followup_readback_and_official_build_replay"]
+  }
+}

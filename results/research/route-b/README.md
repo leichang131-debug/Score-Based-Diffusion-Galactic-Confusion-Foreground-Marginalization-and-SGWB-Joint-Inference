@@ -11,6 +11,7 @@
 - [P4-TDCII.5 error budget, all-candidate-pair audit and selected fast solver](p4-tdcii-error-budget/README.md)
 - [P4-TDCII.6 window input audit, analytic likelihood timing and precision by scale](p4-tdcii-scale-benchmark/README.md)
 - [P4-TDCII.6 follow-up with all registered pairs and published XYZ](p4-tdcii-scale-followup/README.md)
+- [P4-TDCII.7 B2, analytic acceptance and P5 engineering handoff](p4-tdcii-b2-handoff/README.md)
 
 ## Historical Sangria engineering evidence
 

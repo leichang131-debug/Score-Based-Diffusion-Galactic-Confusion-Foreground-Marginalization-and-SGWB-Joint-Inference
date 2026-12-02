@@ -18,6 +18,8 @@
 
 [audit-tdcii-p4-scale.py](audit-tdcii-p4-scale.py) extends the P4.6 benchmark with an independent full-parameter draw, published XYZ and a timing audit. [Results and replay](../../../results/research/route-b/p4-tdcii-scale-followup/README.md)
 
+[build-tdcii-p4-b2-handoff.py](build-tdcii-p4-b2-handoff.py) verifies the P4 evidence and live interface replay, renders B2 and exports the TDC II P5 contract. [Evidence and replay](../../../results/research/route-b/p4-tdcii-b2-handoff/README.md)
+
 ## Historical Sangria engineering commands
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)

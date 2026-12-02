@@ -1,0 +1,147 @@
+{
+  "status": "pass_tdcii_p4_7_b2_and_p5_engineering_handoff",
+  "source_revision": "141df19116e4ab32a9620a1fea690a6854521f23",
+  "accepted_checks": {
+    "P4.1": {
+      "observations": 4,
+      "candidates": 40,
+      "outside_prior_rejections": 80
+    },
+    "P4.2": {
+      "VP_cases": 3360,
+      "DSM_cases": 2880,
+      "maximum_score_relative_error": 2.8493078836700194e-11
+    },
+    "P4.3": {
+      "literal_zero_cases": 3360,
+      "maximum_full_grid_divergence_absolute_error": 3.183231456205249e-12,
+      "divergence_gate": 1e-11
+    },
+    "P4.4": {
+      "one_dimensional_mass_error": 1.5993872892750005e-12,
+      "posterior_grid_TV": 8.400355046331339e-13,
+      "maximum_full_grid_loglikelihood_error": 0.00014741718769073486
+    },
+    "P4.5": {
+      "pair_checks": 6240,
+      "selected": {
+        "label": "precise",
+        "terminal": "standard_normal",
+        "terminal_time": 1.0,
+        "start_time": 0.0,
+        "rtol": 1e-09,
+        "state_atol": 1e-11,
+        "integral_atol": 1e-11
+      },
+      "max_pair_error_vs_direct": 0.09032103419303894,
+      "max_pair_error_vs_strict": 0.09025846421718597,
+      "pair_gate": 0.1
+    },
+    "P4.6": {
+      "replayed_benchmark_calls": 1122,
+      "selected_by_window": {
+        "two_day": "precise",
+        "four_day": "very_precise",
+        "eight_day_narrow": "very_precise",
+        "eight_day_wide": "guarded"
+      },
+      "independent_seed_evaluations": 1500,
+      "published_XYZ_analytic_evaluations": 240
+    }
+  },
+  "scope": {
+    "physical": {
+      "geometry": "equal_arm_td",
+      "preset": "p2_two_day",
+      "block_shape": [
+        2,
+        395,
+        6
+      ]
+    },
+    "extended_scale": "synthetic longer CPU controls",
+    "official_release": "A-original arithmetic comparison on 4/8-day XYZ"
+  },
+  "live_interface_replay_sha256": "1340ae7c2b4ff722beae00d8225c2c92a4944274b9414e73c3fb34d9cc14736b",
+  "input_sha256": {
+    "results/research/route-b/p3-tdcii-handoff/verification.json": "914a0ed494040bd70b37664f25f2549efd97014d70ae7d67a9d775c4531e860e",
+    "scripts/research/route-b/freeze-tdcii-p3-handoff.py": "c3c7d613394443cf09b9ae790b2fd5941fe2bacd3abc32693cacd1e616a3bd1a",
+    "src/sgwb_diffusion/likelihoods/tdcii_route_b_reference.py": "bbb6e3106232e6c773b417fb93d88b60e98329bd5e7fb74f8164218c64cd0a9e",
+    "src/sgwb_diffusion/likelihoods/tdcii_matched.py": "3e4a0fd58e1ae7c780eed04bec9cf1a8c938e741e3f82de720c13ffd23dff217",
+    "src/sgwb_diffusion/likelihoods/matched_gaussian.py": "33de6312a4b7e2248503b45053a5f7a803abdbef3d4c9f5301effc723f9b99ce",
+    "src/sgwb_diffusion/likelihoods/gaussian_reference.py": "9b28b30ed9227ea5fd859b36adfaf1f1dbfa4f794d9d2f65bab0bc430154b780",
+    "src/sgwb_diffusion/likelihoods/tdcii_correlated.py": "293c03df5cfc4a01062b57c558d54a04fa88b024320f68150161d7952f55763a",
+    "src/sgwb_diffusion/likelihoods/tdcii_null_basis.py": "77a10f09787a98bac8cc54af4478c9502c49debdd5ca852aa26d10ceb91be044",
+    "src/sgwb_diffusion/data/route_b_features.py": "c0f2dbc2778a28cb8a7257346b7c54a9eb8ef01b577fec92f18a5362bfd99f6a",
+    "src/sgwb_diffusion/data/route_b_whitening.py": "362554d91e9ca0217876fea8f8787e9b0034bbeab0dfbac137e821a3a0a4e6e1",
+    "results/research/route-b/p4-tdcii-interface/verification.json": "1340ae7c2b4ff722beae00d8225c2c92a4944274b9414e73c3fb34d9cc14736b",
+    "results/research/route-b/p4-tdcii-analytic-controls/verification.json": "6d1559aefd29bcd1613c7e875cdf83c0332570ff510a68c0813666f5e9fd71fd",
+    "results/research/route-b/p4-tdcii-analytic-controls/candidate-registry.json": "64ca366e0a09cc259464751923078181b689dd30993fcc23a61510bd30cdb884",
+    "results/research/route-b/p4-tdcii-analytic-controls/known-answers.json": "6c4081897ba26187155c8f7b7255591a923b11ad433639d142e95a10ccc4b6a8",
+    "results/research/route-b/p4-tdcii-analytic-controls/probe-and-grid-fixtures.npz": "3c5209e87f0eabb352ecda917acc415cbd4437d0694768853e6c79a00b24c125",
+    "scripts/research/route-b/freeze-tdcii-p4-analytic-controls.py": "cd71780e3c16c6fe5cabfa1b733dcc997ce1cfa7e66d508b51a0f80232168c90",
+    "src/sgwb_diffusion/data/tdcii_windows.py": "41c24badcd93f0e2834f27feb7d7f989f3accd672ac8e760f6d95cccccdeae63",
+    "src/sgwb_diffusion/likelihoods/gaussian.py": "49d791708ce9f5b1a657c202b37d36390b42235150a88b37098b770c0bed87f2",
+    "src/sgwb_diffusion/models/vp.py": "0ad3be9fbaa76e10d3fd11105ed0022b94f0e968742e5a255d9e26d3fb6d27ab",
+    "results/research/route-b/p4-tdcii-vp-reference/verification.json": "c5f8491db7211b9dbbf10f2cd6e2963cd1c5457d43715d1cc465d761606350d3",
+    "scripts/research/route-b/verify-tdcii-p4-vp-reference.py": "7bf27d11cb2e71af3034024f0a515dc7e05f964f4933bbcd7c6dec96db6957e7",
+    "src/sgwb_diffusion/inference/route_b_target.py": "954e67f7e6bab255bde703866e09a26004a606a9ce5061e438a885c1b298bb18",
+    "src/sgwb_diffusion/models/residual_training.py": "7f5a72b3af832ed47d73f779e27523e7df46a4ec943dc0dcee745101d1f55fe3",
+    "results/research/route-b/p4-tdcii-residual-score/verification.json": "cd635bcf9a46be46638ac9ee55821843b243000f8224cff50e51b8cdc90ade4e",
+    "scripts/research/route-b/verify-tdcii-p4-residual-score.py": "bd780b8462c2c3a770536284e74fa3954dc265550b7c0fdf6e74ea3919ee17b0",
+    "src/sgwb_diffusion/models/residual_score.py": "616d01cd526c1db081893695eb330aa015f7ffeb04ef7aa074278b785e675a21",
+    "src/sgwb_diffusion/likelihoods/residual_reference.py": "03f9ccfa2c278325f6542252e44dce36c6785c19c682dcb4700cd60c024d3996",
+    "src/sgwb_diffusion/likelihoods/probability_flow.py": "6e38f2b1d4339b5824bc5a391e46792d635640ba08a6464cb42949f422ed7c7b",
+    "results/research/route-b/p4-tdcii-probability-flow/verification.json": "36bcf793c4674e32874d9300059c8bc7709500ab3602c2962a0bc54decc9f066",
+    "results/research/route-b/p4-tdcii-probability-flow/posterior-grid.csv": "de062ca9531e71f0cb4d38f03403cda70038a21b13633cd7ce4da18fd2d0e53c",
+    "results/research/route-b/p4-tdcii-probability-flow/physical-flow.csv": "74064d8f30da409aad001c94ce3bd639399ab1fd8003ebb3e1c13893a2cbaaff",
+    "scripts/research/route-b/verify-p4-4-probability-flow.py": "808a9f00b758cf78ac5ef490a24457f1ef93eebd5f07fa007187dd302c73c205",
+    "scripts/research/route-b/verify-tdcii-p4-probability-flow.py": "7479ce28561d96f55f195e010a6a6d5c70b3506939724224662de85e1af29af1",
+    "results/research/route-b/p4-tdcii-error-budget/verification.json": "e104926a9bda692d5bd56743aa914802092401117a426e366fc1704e80567e53",
+    "results/research/route-b/p4-tdcii-error-budget/strict-reference.csv": "5f4b4bd6800fa89bee933af13aeaf354e0a38cb928b08e28f2d175c4343d6e21",
+    "results/research/route-b/p4-tdcii-error-budget/terminal-scan.csv": "cd4b1c5fe512bd737e38b569d17253441872855fb43a98e9b2b8762f465a3bf4",
+    "results/research/route-b/p4-tdcii-error-budget/start-scan.csv": "a1669039a8d7300d29bc93477c84c6c013c29b6198a5744c48fe6ec9d1765feb",
+    "results/research/route-b/p4-tdcii-error-budget/solver-scan.csv": "b7cbce3e9047e86050f0d79dbe6c9b4db818e2508ae347e461eebc6127a88daa",
+    "scripts/research/route-b/verify-tdcii-p4-error-budget.py": "f895479cd1cf3b9c460671959471ed54f6aaedb1ca54028f02803407aa5374b9",
+    "results/research/route-b/p4-tdcii-scale-benchmark/verification.json": "9dc84210f94cbc1b952ade115a7691041e394a2ca114957bfce58945659006d7",
+    "results/research/route-b/p4-tdcii-scale-benchmark/input-audit.json": "5624889350cb6e6441628b83780e2a68e26379c682787367ec0d9803a7cec12a",
+    "results/research/route-b/p4-tdcii-scale-benchmark/numeric-cases.csv": "020c776faea14ba742024a40e5cf91d30a36c333f625507ab9fc469d25322e47",
+    "results/research/route-b/p4-tdcii-scale-benchmark/timings.csv": "5e0e13798f2222650189ea80d7c4fa09edc32f25c5ab11e938e1fc8ba3d9d6a6",
+    "scripts/research/route-b/benchmark-tdcii-p4-scale.py": "b2ece54a0ba3b1d4e85cf2212b76f3d2c9e00dc6e5b0af5467088fa6cb62e476",
+    "src/sgwb_diffusion/data/tdcii_preprocessing.py": "fa9b7a9f76e8796daccebe80226d78efc35ef53fa5b9c64b9cbf1c9e5de71477",
+    "results/research/route-b/p4-tdcii-scale-followup/acceptance.json": "021ee3828be3489b431533e4f6253bc801f430819a1a2ee3093490a15341dea5",
+    "results/research/route-b/p4-tdcii-interface/replay.json": "870a7eea6b7d3fb704e8e7cbe61ced874923a7a7043f86a0e3238b4417a21fdd",
+    "results/research/route-b/p4-tdcii-residual-score/replay.json": "5534b52627def02a5251f8f49810d7ea040be187bfb38baf71589a782891e684",
+    "results/research/route-b/p4-tdcii-scale-benchmark/replay.json": "0a26b2004feec58e50c7b39a0a5622c6933b6b6f6926c24668085984182056f4",
+    "results/research/route-b/p4-tdcii-analytic-controls/replay.json": "19b60f0c438b48dc6199667751b5ac4737cc076b56a9f8ad642c7ea0b29e5e05",
+    "results/research/route-b/p4-tdcii-vp-reference/replay.json": "58d629377492e43a3b5c610b2b855a082042da3b36f6c331d365544c5f1ec8da",
+    "results/research/route-b/p4-tdcii-vp-reference/vp-cases.csv": "f25dfff52a441e320591393cc7f5f08cd448c67ac73db170361ae85e8e17d8a8",
+    "results/research/route-b/p4-tdcii-probability-flow/replay.json": "094b045638b684c4ca0a3bf4df7deae8d237dc82803b47c1bfb27daabb89158f",
+    "results/research/route-b/p4-tdcii-error-budget/replay.json": "afde9d711b6ebb5aa0d6af34fc8650b9e80ee8287e89345a9caaa007bf32dd57",
+    "results/research/route-b/p4-tdcii-scale-followup/synthetic-verification.json": "f5a9811f219baf7822cb8a237886743eb09c9470c43520ecbb2d9b7aa0e6c462",
+    "results/research/route-b/p4-tdcii-scale-followup/synthetic-cases.csv": "a9873caf212f5e2f895e7f66e7270a70c8e38b267b62a730456c6720bd5fa015",
+    "results/research/route-b/p4-tdcii-scale-followup/published-verification.json": "a35f15756325b262a8e1618a68454ba79d03b1091d0b8a420f2b593765a47797",
+    "results/research/route-b/p4-tdcii-scale-followup/published-cases.csv": "2c88b46afd194538ce0d2c909507802487c8ef1390d2a6e39b325199f4c8f010",
+    "results/research/route-b/p4-tdcii-scale-followup/published-fixture.json": "91201924999ee4713e851cc3dd6260d3e9033b7c4833ea42139394f4a2c18c6b",
+    "results/research/route-b/p4-tdcii-error-budget/timing-summary.json": "80ddc74d373462f3b214238adf704689e60ef700c4b14cd00c75255bb4c26386",
+    "configs/research/route-b/tdcii-p3-handoff.json": "cb8d829a90258686eab2711ccfeca1fce82ad9a612f5bb50a9f48c901a0d3929",
+    "configs/research/shared/parameters.json": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77",
+    "configs/research/route-a/tdcii-p3-experiment-matrix.json": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+    "results/research/route-a/p3-tdcii-matched/band-csd.npz": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+  },
+  "config_sha256": "85d267fe171d6bfb6c45a46b640a4202b43d26cdf5cc7a380a89848356d75dc8",
+  "driver_sha256": "0834dcc0f12789d75cc07846919eb1c0cd3d22a38bfd1f204093349d176dac9d",
+  "rendering": {
+    "matplotlib": "3.10.6",
+    "numpy": "1.26.4",
+    "dpi": 260,
+    "pair_error_floor": 1e-11
+  },
+  "outputs_sha256": {
+    "B2-pairs.csv": "05de39df480fcf491123e83a8df124cdbad671df29b83a877d9185a28da4a127",
+    "B2-source-data.json": "542eaac171a05e7dd8ebcbcbf72af8b5e0025fbed9b0958188ef47c8ccd7991b",
+    "B2_tdcii_validation.pdf": "a17325920afe4d5614e96c23355e7905b060270c447cf30e28f273d187f7733e",
+    "B2_tdcii_validation.png": "a967c442c1e12d4a7bb2c5e90270562093f7298ed04d2188a946b2164c3ab5bc",
+    "p5-interface.json": "687553ae0e172c27cb3458e29e801e85c107b4976eaeeb858b5f0e70a64aa547"
+  }
+}

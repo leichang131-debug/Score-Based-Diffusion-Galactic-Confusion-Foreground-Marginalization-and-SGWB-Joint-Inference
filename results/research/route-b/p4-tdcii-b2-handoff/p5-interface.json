@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "phase": "P4-TDCII.7_to_P5",
+  "source_revision": "141df19116e4ab32a9620a1fea690a6854521f23",
+  "readiness": {
+    "known_answer_and_adapter_smoke": "ready",
+    "controlled_TDCII_training_cohort": "pending",
+    "learned_likelihood_benchmark_and_posterior": "pending"
+  },
+  "observation": {
+    "scope": {
+      "geometry": "equal_arm_td",
+      "preset": "p2_two_day",
+      "block_shape": [
+        2,
+        395,
+        6
+      ]
+    },
+    "input_role": "exposed_engineering_regression_only",
+    "archive_axes": [
+      "feature",
+      "day",
+      "frequency"
+    ],
+    "score_axes": [
+      "day",
+      "frequency",
+      "feature"
+    ],
+    "feature_order": [
+      "Re X",
+      "Re Y",
+      "Re Z",
+      "-Im X",
+      "-Im Y",
+      "-Im Z"
+    ],
+    "fft_psd_factor": 645.4874999999996,
+    "frequency_hz_bounds": [
+      0.001010805158591844,
+      0.005588474497502033
+    ],
+    "cadence_seconds": 5,
+    "fft_samples": 17214,
+    "paths": {
+      "matrix": "configs/research/route-a/tdcii-p3-experiment-matrix.json",
+      "band_cache": "results/research/route-a/p3-tdcii-matched/band-csd.npz",
+      "engineering_fixture": "runs/route-a/tdcii-p2-handoff/p3-engineering-inputs.npz"
+    },
+    "fingerprints": {
+      "expected_matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+      "expected_fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+      "expected_cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+    },
+    "engineering_adapter_selection": {
+      "experiments": [
+        "E3",
+        "E4"
+      ],
+      "selections": [
+        "primary_interior_pair",
+        "secondary_interior_pair"
+      ],
+      "ids": [
+        1000,
+        1127
+      ]
+    }
+  },
+  "parameter_contract": {
+    "names": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ],
+    "bounds_code": [
+      [
+        0.0,
+        20.0
+      ],
+      [
+        0.0,
+        20.0
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14.0,
+        -9.0
+      ],
+      [
+        -1.0,
+        3.0
+      ],
+      [
+        -13.0,
+        -10.0
+      ],
+      [
+        -3.0,
+        -0.5
+      ]
+    ],
+    "paper_value_per_code_unit": [
+      1e-15,
+      1e-12,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "network_mapping": "2 * (theta - lower) / (upper - lower) - 1",
+    "prior": "normalized independent uniform in code coordinates within local TDC II bounds"
+  },
+  "interfaces": {
+    "engineering_load": "RouteBTarget.from_tdcii",
+    "reference": "RouteBTarget.prepare_reference",
+    "dsm_example": "prepare_target_dsm_example",
+    "whitening": "FixedWhitening",
+    "residual": "ScoreField returns state-shaped score and one scalar divergence",
+    "compose": "CorrectedScore",
+    "likelihood": "evaluate_corrected_likelihood",
+    "posterior": "RouteBTarget.log_posterior",
+    "density_values": {
+      "log_g": "normalized reference in raw FFT coordinates",
+      "log_r": "log_b - log_g",
+      "log_b": "normalized corrected likelihood in raw FFT coordinates"
+    },
+    "jacobian": "sum block log absolute determinants in raw-coordinate densities, cancels in log_r",
+    "outside_support": "return negative infinity for prior rejection; propagate numerical failure statuses",
+    "new_window_and_training_adapter": "register dedicated loader, provenance, stable conditioning and equivalence tests"
+  },
+  "vp_schedule": {
+    "beta_start": 0.1,
+    "beta_end": 100.0
+  },
+  "engineering_solver": {
+    "method": "DOP853",
+    "label": "precise",
+    "terminal": "standard_normal",
+    "terminal_time": 1.0,
+    "start_time": 0.0,
+    "rtol": 1e-09,
+    "state_atol": 1e-11,
+    "integral_atol": 1e-11,
+    "strict_exact_terminal_settings": {
+      "rtol": 1e-13,
+      "state_atol": 1e-15,
+      "integral_atol": 1e-15
+    },
+    "tighter_standard_terminal_control": {
+      "label": "very_precise",
+      "start_time": 0.0,
+      "terminal_time": 1.0,
+      "terminal": "standard_normal",
+      "rtol": 1e-10,
+      "state_atol": 1e-12,
+      "integral_atol": 1e-12
+    },
+    "analytic_scope_only": true
+  },
+  "long_window_controls": {
+    "settings_by_window": {
+      "two_day": "precise",
+      "four_day": "very_precise",
+      "eight_day_narrow": "very_precise",
+      "eight_day_wide": "guarded"
+    },
+    "synthetic_timing_windows": [
+      "four_day",
+      "eight_day_narrow",
+      "eight_day_wide"
+    ],
+    "published_XYZ_control": "A-original numerical check on 4/8-day windows",
+    "controlled_matched_qualification": "pending longer G/P generation and accepted A-matched response and cache"
+  },
+  "cohorts": {
+    "namespaces": {
+      "train": 2603812,
+      "validation": 2603813,
+      "locked_test": 2603814
+    },
+    "group_split_unit": "independent complete realization with all its windows and tiles",
+    "training_whitening_fit": "pending independent training cohort",
+    "engineering_whitening_fit": "deterministic midpoint map for analytic checks",
+    "accepted_modes": [
+      "shared",
+      "frequency",
+      "day_frequency"
+    ],
+    "pilot_train_validation_target_counts": [
+      64,
+      16
+    ],
+    "lock_test_before_training": true
+  },
+  "p5_acceptance": {
+    "pairwise_loglikelihood_error_max": 0.1,
+    "recalibrate_learned_terminal_and_start": true,
+    "smoke_recovery_preserves": [
+      "weights",
+      "EMA",
+      "optimizer",
+      "RNG",
+      "step",
+      "split",
+      "whitening",
+      "configuration"
+    ],
+    "A800": [
+      "memory and filesystem resource check",
+      "synchronized cold and steady timings",
+      "NFE",
+      "score and divergence time",
+      "transfer overhead",
+      "peak GPU memory"
+    ],
+    "posterior": {
+      "chains": 4,
+      "rank_normalized_rhat_max": 1.01,
+      "bulk_ess_min": 400,
+      "tail_ess_min": 200,
+      "verify_recovery": true,
+      "report_worst_parameter_ess_per_hour": true
+    }
+  }
+}
