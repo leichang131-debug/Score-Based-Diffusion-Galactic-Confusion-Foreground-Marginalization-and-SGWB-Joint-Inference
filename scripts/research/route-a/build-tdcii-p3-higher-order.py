@@ -171,18 +171,22 @@ def run(args):
     for name,m in deficits.items():
         if not np.isfinite(m).all() or np.any((m<0)|(m>1)):
             raise ValueError(f"Invalid normalized fourth deficit: {name}")
-        ref = m[1,-1,-1]
-        detectable = ref>=cfg["min_fourth_deficit_for_relative_gate"]
-        delta = {
-            "registered_vs_expanded_joint":m[0,0,0]-ref,
-            "source_final_step":m[1,-1,-2]-ref,
-            "guard_final_step":m[1,-2,-1]-ref,
-            "radius_only_at_registered_population":m[0,0,0]-m[1,0,0],
+        comparisons = {
+            "registered_vs_expanded_joint": (m[0,0,0], m[1,-1,-1]),
+            "source_final_step": (m[1,-1,-2], m[1,-1,-1]),
+            "guard_final_step": (m[1,-2,-1], m[1,-1,-1]),
+            "radius_only_at_registered_population": (m[0,0,0], m[1,0,0]),
+            "source_expansion_at_registered_guard": (m[0,0,0], m[0,0,-1]),
+            "guard_expansion_at_registered_source_fraction": (m[0,0,0], m[0,-1,0]),
+            "radius_expansion_at_widest_guard_full_source_fraction": (m[0,-1,-1], m[1,-1,-1]),
         }
         summary[name] = {}
-        for label,d in delta.items():
-            maximum = float(np.max(np.abs(d)))
-            relative = float(np.max(np.abs(d[detectable]/ref[detectable]))) if detectable.any() else None
+        for label,(initial,reference) in comparisons.items():
+            delta = initial-reference
+            relative_scope = reference>=cfg["min_fourth_deficit_for_relative_gate"]
+            maximum = float(np.max(np.abs(delta)))
+            relative = (float(np.max(np.abs(delta[relative_scope]/reference[relative_scope])))
+                        if relative_scope.any() else None)
             summary[name][label] = {"max_absolute_change":maximum,"max_relative_effect_change":relative,
                                    "pass":maximum<=cfg["max_fourth_deficit_absolute_change"] and (
                                        relative is None or relative<=cfg["max_fourth_deficit_relative_change"])}
@@ -204,13 +208,18 @@ def run(args):
         json.dump(report,stream,indent=2,allow_nan=False)
         stream.write("\n")
     print(report["status"],flush=True)
+    return report["status"] == "pass_higher_order_convergence"
 
 
-if __name__=="__main__":
+def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ("fixture","cache","pool","convergence","bright-map","archive","output"):
         parser.add_argument("--"+key,type=Path,required=True)
     args=parser.parse_args()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.archive.parent.mkdir(parents=True,exist_ok=True)
-    run(args)
+    return 0 if run(args) else 1
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

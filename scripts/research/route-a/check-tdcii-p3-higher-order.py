@@ -153,6 +153,17 @@ def official(cfg,fixture,ensemble,manifest):
 def run(args):
     start = perf_counter()
     cfg, analytic_report = read(CONFIG),read(args.analytic_report)
+    gates = analytic_report.get("convergence", {})
+    families = {"foreground_complex_power","total_complex_power","total_whitened_real_power"}
+    comparisons = {
+        "registered_vs_expanded_joint", "source_final_step", "guard_final_step",
+        "radius_only_at_registered_population", "source_expansion_at_registered_guard",
+        "guard_expansion_at_registered_source_fraction", "radius_expansion_at_widest_guard_full_source_fraction",
+    }
+    if (analytic_report.get("status") != "pass_higher_order_convergence" or set(gates) != families
+            or any(set(group) != comparisons or any(check.get("pass") is not True for check in group.values())
+                   for group in gates.values())):
+        raise SystemExit("P3-TDCII.5: analytic convergence did not pass all required checks")
     manifest = read(RESULTS/"p2-tdcii-handoff/verification.json")
     if (file_digest(CONFIG)!=analytic_report["configuration_sha256"]
             or file_digest(args.analytic)!=analytic_report["artifact_sha256"]
@@ -170,6 +181,7 @@ def run(args):
         np.savez_compressed(stream,**arrays)
     report = {"status":"pass_diagnostics_with_reported_resolution",
               "analytic_convergence_status":analytic_report["status"],"configuration_sha256":file_digest(CONFIG),
+              "analytic_report_sha256":file_digest(args.analytic_report),
               "code_sha256":file_digest(Path(__file__).resolve()),"analytic_artifact_sha256":file_digest(args.analytic),
               "precision_archive_sha256":file_digest(args.precision_archive),
               "precision":higher_order,"official":releases,"wall_seconds":perf_counter()-start}

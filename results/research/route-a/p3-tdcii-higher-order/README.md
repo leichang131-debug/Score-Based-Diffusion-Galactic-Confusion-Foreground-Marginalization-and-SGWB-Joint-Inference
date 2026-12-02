@@ -1,6 +1,6 @@
 # P3-TDCII.5 — fourth-moment convergence and official release diagnostics
 
-[Configuration](../../../../configs/research/route-a/tdcii-p3-higher-order.json) · [Analytic convergence](convergence.json) · [Fourth-moment arrays](fourth-moments.npz) · [Monte Carlo and official diagnostics](diagnostics.json) · [Bootstrap arrays](bootstrap-precision.npz) · [Reproduction check](replay.json)
+[Configuration](../../../../configs/research/route-a/tdcii-p3-higher-order.json) · [Analytic convergence](convergence.json) · [Fourth-moment arrays](fourth-moments.npz) · [Monte Carlo and official diagnostics](diagnostics.json) · [Bootstrap arrays](bootstrap-precision.npz) · [Reproduction check](replay.json) · [Acceptance and failure controls](acceptance.json)
 
 ## Fourth-moment convergence
 
@@ -9,6 +9,20 @@ Use the three P2.7 Galactic spectra and the existing five probe frequencies per 
 For a source with FFT contribution `a z + b conj(z)`, the unit-phase and proper-complex Gaussian coefficients have matching second moments. In one complex direction, let `C = |a|² + |b|²` and `P = 2ab`. The source contributes `C² + |P|²/2` to the deficit of the population power variance relative to the Gaussian one. Sum these fourth-order terms over independent sources. The square of the catalogue-to-target power ratio enters the numerator. For any real whitened coordinate, with variance `v_s` from one source, its fourth cumulant is `−3v_s²/2`. The analytic Gaussian power variance in each denominator uses the full second moments of that feature. Adding the independent Gaussian noise and SGWB increases the complete-observation denominator.
 
 Require at most 0.005 absolute change in the normalized fourth deficit. Also require at most 10% relative change for reference deficits of at least 0.01. The registered cohort passes against the widest guard, full power target and wider response radius. The largest absolute changes are 0.000533 for foreground complex power, 0.000108 for total complex power and 0.0000641 for whitened real power. The registered foreground deficits range from approximately 0.092% to 4.64%. They reach 0.544% in the total complex power and 0.349% in the whitened real power. The numerator is evaluated analytically over independent phases, with no phase-seed Monte Carlo error.
+
+## Acceptance summary
+
+The builder retains its scientific report and exits with code 1 if any convergence check fails. The diagnostic command requires a passing report with all 21 checks present and marked as passed. A failed or incomplete analytic report stops the pipeline before the diagnostic products are written. The diagnostic report records the SHA-256 of the convergence report it accepted.
+
+The table isolates each expansion. Values are the largest absolute changes in the normalized deficit across the registered spectra and probe coordinates.
+
+| Expansion | Foreground complex power | Total complex power | Whitened real power |
+| --- | ---: | ---: | ---: |
+| Source power 99.5% → 100%, with guard 50 µHz and radius 28 bins | 5.33 × 10⁻⁴ | 1.08 × 10⁻⁴ | 6.40 × 10⁻⁵ |
+| Guard 50 → 600 µHz per edge, with source power 99.5% and radius 28 bins | 3.96 × 10⁻⁸ | 1.82 × 10⁻⁸ | 8.22 × 10⁻⁸ |
+| Radius 28 → 56 bins, with guard 600 µHz and source power 100% | 9.59 × 10⁻¹¹ | 1.49 × 10⁻¹¹ | 4.55 × 10⁻¹¹ |
+
+Each comparison uses its own expanded setting as the reference for the relative gate. All three expansions pass the existing absolute gate and the applicable relative gate. The precision finding carries forward to P3-TDCII.6. The 128 pairs characterize the pilot's sensitivity, and mixed cross-day or cross-bin fourth moments remain outside this acceptance scope.
 
 ## Measured sensitivity
 
