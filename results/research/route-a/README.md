@@ -7,6 +7,7 @@
 - [P3-TDCII.2 A-original sampling, SIGTERM recovery and numerical validation](p3-tdcii-sampling-smoke/README.md)
 - [P3-TDCII.3 rebuilt band cache and parameter-dependent A-matched for E3/E4](p3-tdcii-matched/README.md)
 - [P3-TDCII.4 finite-window Gaussian reference and A-correlated for E5/E6](p3-tdcii-correlated/README.md)
+- [P3-TDCII.5 fourth-moment convergence and official release diagnostics](p3-tdcii-higher-order/README.md)
 
 ## Historical Sangria engineering evidence
 

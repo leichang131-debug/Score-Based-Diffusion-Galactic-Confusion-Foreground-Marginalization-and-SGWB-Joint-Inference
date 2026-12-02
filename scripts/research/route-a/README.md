@@ -59,3 +59,5 @@ The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/R
 [build-tdcii-p3-finite-window.py](build-tdcii-p3-finite-window.py) builds the correlated cache and [check-tdcii-p3-correlated.py](check-tdcii-p3-correlated.py) validates the three-mode finite-window comparison. [P3-TDCII.4 evidence](../../../results/research/route-a/p3-tdcii-correlated/README.md)
 
 [audit-tdcii-p3-correlated-boundary.py](audit-tdcii-p3-correlated-boundary.py) independently checks the stabilized low-noise likelihood and full Gaussian whitening.
+
+[build-tdcii-p3-higher-order.py](build-tdcii-p3-higher-order.py) computes fourth-moment convergence on the registered probes. [check-tdcii-p3-higher-order.py](check-tdcii-p3-higher-order.py) estimates Monte Carlo resolution and checks two official releases. [P3-TDCII.5 evidence](../../../results/research/route-a/p3-tdcii-higher-order/README.md)

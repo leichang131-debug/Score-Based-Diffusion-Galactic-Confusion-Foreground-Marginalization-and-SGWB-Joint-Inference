@@ -2,6 +2,8 @@
 
 ## Active TDC II
 
+[tdcii-p3-higher-order.json](tdcii-p3-higher-order.json) registers the fourth-moment convergence layers, bootstrap and released-data windows.
+
 [tdcii-p3-correlated.json](tdcii-p3-correlated.json) freezes the common P2 probe coordinates and the E5/E6 finite-window comparison settings.
 
 [tdcii-p3-matched.json](tdcii-p3-matched.json) records the pilot geometry, tolerances and off-anchor validation budget for the [TDC II matched likelihood](../../../results/research/route-a/p3-tdcii-matched/README.md).
