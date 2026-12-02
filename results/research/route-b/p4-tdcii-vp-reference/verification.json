@@ -1,0 +1,154 @@
+{
+  "status": "pass_tdcii_p4_2_analytic_vp_reference_and_adapters",
+  "source_revision": "92678cdaab80c9d88e15a418b215871e0232ce89",
+  "scope": {
+    "geometry": "equal_arm_td",
+    "preset": "p2_two_day",
+    "block_shape": [
+      2,
+      395,
+      6
+    ]
+  },
+  "runtime": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "jax": "0.4.30",
+    "backend": "cpu",
+    "jax_x64": true
+  },
+  "input_sha256": {
+    "results/research/route-b/p4-tdcii-analytic-controls/candidate-registry.json": "64ca366e0a09cc259464751923078181b689dd30993fcc23a61510bd30cdb884",
+    "results/research/route-b/p4-tdcii-analytic-controls/known-answers.json": "6c4081897ba26187155c8f7b7255591a923b11ad433639d142e95a10ccc4b6a8",
+    "results/research/route-b/p4-tdcii-analytic-controls/verification.json": "6d1559aefd29bcd1613c7e875cdf83c0332570ff510a68c0813666f5e9fd71fd",
+    "results/research/route-b/p4-tdcii-analytic-controls/replay.json": "19b60f0c438b48dc6199667751b5ac4737cc076b56a9f8ad642c7ea0b29e5e05",
+    "configs/research/route-b/tdcii-p4-analytic-controls.json": "ddcab96c21592e7c31f86526af3ce2bc463d4531c07df1a9f4a0869d1b3876c3",
+    "configs/research/route-b/tdcii-p3-handoff.json": "cb8d829a90258686eab2711ccfeca1fce82ad9a612f5bb50a9f48c901a0d3929",
+    "results/research/route-b/p3-tdcii-handoff/verification.json": "914a0ed494040bd70b37664f25f2549efd97014d70ae7d67a9d775c4531e860e",
+    "results/research/route-b/p4-tdcii-interface/verification.json": "1340ae7c2b4ff722beae00d8225c2c92a4944274b9414e73c3fb34d9cc14736b",
+    "configs/research/shared/parameters.json": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77",
+    "configs/research/route-a/tdcii-p3-experiment-matrix.json": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+    "results/research/route-a/p3-tdcii-matched/band-csd.npz": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45",
+    "configs/research/route-b/tdcii-p4-vp-reference.json": "207de392296d7f061f2d1cf8e4bf04e9a8d5ea36667f312aa345574c391fe8a6"
+  },
+  "fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+  "code_sha256": {
+    "scripts/research/route-b/verify-tdcii-p4-vp-reference.py": "7bf27d11cb2e71af3034024f0a515dc7e05f964f4933bbcd7c6dec96db6957e7",
+    "src/sgwb_diffusion/inference/route_b_target.py": "954e67f7e6bab255bde703866e09a26004a606a9ce5061e438a885c1b298bb18",
+    "src/sgwb_diffusion/data/route_b_whitening.py": "362554d91e9ca0217876fea8f8787e9b0034bbeab0dfbac137e821a3a0a4e6e1",
+    "src/sgwb_diffusion/likelihoods/tdcii_route_b_reference.py": "bbb6e3106232e6c773b417fb93d88b60e98329bd5e7fb74f8164218c64cd0a9e",
+    "src/sgwb_diffusion/likelihoods/gaussian_reference.py": "9b28b30ed9227ea5fd859b36adfaf1f1dbfa4f794d9d2f65bab0bc430154b780",
+    "src/sgwb_diffusion/models/vp.py": "0ad3be9fbaa76e10d3fd11105ed0022b94f0e968742e5a255d9e26d3fb6d27ab",
+    "src/sgwb_diffusion/models/residual_training.py": "7f5a72b3af832ed47d73f779e27523e7df46a4ec943dc0dcee745101d1f55fe3"
+  },
+  "maxima": {
+    "max_condition": 109573283.24264559,
+    "raw_clean_density_error": 4.6193599700927734e-07,
+    "density_absolute_error": 0.00017727911472320557,
+    "dsm_state_absolute": 1.7763568394002505e-15,
+    "mean_absolute": 3.4833247397614286e-15,
+    "covariance_block_relative": 1.3640584544009513e-13,
+    "score_backward_relative": 1.3022736618708792e-13,
+    "divergence_relative": 7.822111970933925e-14,
+    "endpoint_mean_norm": 8.597639359828272e-11,
+    "endpoint_max_covariance_deviation": 2.9976021664879227e-15
+  },
+  "clean_density_oracle_max_absolute_error": 5.364418029785156e-07,
+  "worst_density_case": {
+    "observation": "primary_interior_pair/E3",
+    "whitening": "day_frequency",
+    "candidate": "joint_low_noise_1",
+    "vp_time": 1e-12,
+    "oracle_logpdf": -68487441.88474777,
+    "density_absolute_error": 0.00017727911472320557,
+    "density_gate": 0.0006849744188474776,
+    "relative_error": 2.588490821741231e-12
+  },
+  "maximum_density_error_fraction_of_gate": 0.5364418029785156,
+  "score_relative_error": 2.8493078836700194e-11,
+  "zero_score_absolute_error": 0.0,
+  "zero_score_checks": 12,
+  "joint_low_noise": {
+    "rows": 336,
+    "raw_clean_absolute_error": 4.6193599700927734e-07,
+    "score_backward_relative": 1.3022736618708792e-13
+  },
+  "frozen_dense_toy": {
+    "mean": 5.421010862427522e-19,
+    "covariance": 1.5543122344752192e-15,
+    "score": 1.3322676295501878e-15,
+    "divergence": 1.7763568394002505e-15,
+    "logpdf": 3.552713678800501e-15
+  },
+  "frozen_dense_toy_comparisons": 28,
+  "coefficients": {
+    "0.0": {
+      "beta": 0.1,
+      "alpha": 1.0,
+      "signal_variance": 1.0,
+      "noise_variance": 0.0
+    },
+    "1e-12": {
+      "beta": 0.1000000000999,
+      "alpha": 0.99999999999995,
+      "signal_variance": 0.9999999999999,
+      "noise_variance": 1.00000000049945e-13
+    },
+    "0.001": {
+      "beta": 0.1999,
+      "alpha": 0.999925027810555,
+      "signal_variance": 0.9998500612419393,
+      "noise_variance": 0.00014993875806066663
+    },
+    "0.01": {
+      "beta": 1.099,
+      "alpha": 0.9970069880177274,
+      "signal_variance": 0.9940229341561808,
+      "noise_variance": 0.00597706584381922
+    },
+    "0.1": {
+      "beta": 10.09,
+      "alpha": 0.7751102513037299,
+      "signal_variance": 0.6007959016761313,
+      "noise_variance": 0.39920409832386866
+    },
+    "0.5": {
+      "beta": 50.05,
+      "alpha": 0.0018945953478586844,
+      "signal_variance": 3.589491532127769e-06,
+      "noise_variance": 0.9999964105084679
+    },
+    "1.0": {
+      "beta": 100.0,
+      "alpha": 1.3545049309192482e-11,
+      "signal_variance": 1.8346836078845572e-22,
+      "noise_variance": 1.0
+    }
+  },
+  "physical_rows": 3360,
+  "dsm_examples": 2880,
+  "invalid_time_nonfinite_candidate_and_outside_prior_rejected": true,
+  "preflight_exact_terminal_inference_cases": 8,
+  "engineering_affine_map": "deterministic from analytic midpoint covariance; no observations used in fitting",
+  "gates": {
+    "schedule_relative": 1e-13,
+    "toy_absolute": 1e-11,
+    "mean_absolute": 1e-12,
+    "covariance_block_relative": 1e-12,
+    "score_relative": 1e-09,
+    "score_near_zero_absolute": 1e-11,
+    "score_near_zero_norm": 1e-06,
+    "score_backward_relative": 1e-12,
+    "divergence_relative": 1e-09,
+    "density_absolute": 1e-07,
+    "noised_log_density_relative": 1e-11,
+    "clean_low_noise_absolute": 1e-06,
+    "dsm_state_absolute": 1e-12,
+    "endpoint_mean_norm": 1e-08,
+    "endpoint_max_covariance_deviation": 1e-08
+  },
+  "csv_sha256": "f25dfff52a441e320591393cc7f5f08cd448c67ac73db170361ae85e8e17d8a8"
+}

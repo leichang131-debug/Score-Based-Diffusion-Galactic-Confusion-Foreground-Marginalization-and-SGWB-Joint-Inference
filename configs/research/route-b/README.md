@@ -4,6 +4,8 @@
 
 [tdcii-p4-analytic-controls.json](tdcii-p4-analytic-controls.json) fixes the current P4.1 validation scope, candidate construction, Gaussian controls and gates. [Frozen matrix and evidence](../../../results/research/route-b/p4-tdcii-analytic-controls/README.md)
 
+[tdcii-p4-vp-reference.json](tdcii-p4-vp-reference.json) fixes the engineering affine modes and VP validation gates. [Validation and replay](../../../results/research/route-b/p4-tdcii-vp-reference/README.md)
+
 ## Historical Sangria engineering configurations
 
 [p3.8-handoff.json](p3.8-handoff.json) pins the A-matched reference, A-original comparator, observation defaults and evaluation contract. It reserves separate seed namespaces for fresh training, validation and test realizations. The diffusion schedule, training cohorts and probability-flow solver settings follow in P4 and later stages. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
