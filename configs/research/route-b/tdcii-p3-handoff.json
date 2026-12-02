@@ -1,0 +1,23 @@
+{
+  "reference_revision": "62ce2ad215ed3ef274f49b4885aae241303c91bf",
+  "status": "freeze_for_p4_analytic_controls",
+  "reference": "A-matched",
+  "paper_comparator": "A-original",
+  "probe_comparator": "A-correlated",
+  "scope": {"geometry": "equal_arm_td", "preset": "p2_two_day", "block_shape": [2, 395, 6]},
+  "feature_order": ["Re X", "Re Y", "Re Z", "-Im X", "-Im Y", "-Im Z"],
+  "archive_axes": ["feature", "day", "frequency"],
+  "score_axes": ["day", "frequency", "feature"],
+  "reference_measure": "normalized Lebesgue density of the raw Hann FFT in packed real coordinates",
+  "whitening": {"fit_status": "pending_fresh_training_cohort", "candidate_dependent": false,
+                "supported_shapes": ["shared", "frequency", "day_frequency"]},
+  "held_out_namespaces": {"train": 2603812, "validation": 2603813, "locked_test": 2603814},
+  "control_seeds": {"block_null": 2603810, "probe_null": 2603811, "interior_candidates": 2603815},
+  "vp_control": {"beta_start": 0.1, "beta_end": 100.0, "times": [0.0, 0.1, 0.5, 1.0]},
+  "absolute_log_density_tolerance": 1e-7,
+  "zero_oms_relative_log_density_tolerance": 1e-11,
+  "low_noise_fractions_of_midpoint": [0.0, 0.000001, 0.01, 0.1],
+  "low_noise_absolute_log_density_tolerance": 0.000001,
+  "relative_score_tolerance": 1e-9,
+  "relative_divergence_tolerance": 1e-9
+}

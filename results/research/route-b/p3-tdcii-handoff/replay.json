@@ -1,0 +1,26 @@
+{
+  "status": "pass_byte_identical_independent_replays",
+  "platform": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "jax": "0.4.30",
+    "backend": "cpu"
+  },
+  "replay_commands": [
+    "JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 environments/taiji-sgwb-time-domain/.venv/bin/python scripts/research/route-b/freeze-tdcii-p3-handoff.py --fixture runs/route-a/tdcii-p2-handoff/p3-engineering-inputs.npz --output runs/route-b/tdcii-p3-handoff-accepted",
+    "JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 environments/taiji-sgwb-time-domain/.venv/bin/python scripts/research/route-b/freeze-tdcii-p3-handoff.py --fixture runs/route-a/tdcii-p2-handoff/p3-engineering-inputs.npz --output runs/route-b/tdcii-p3-handoff-replay"
+  ],
+  "outputs": {
+    "verification.json": {
+      "sha256": "914a0ed494040bd70b37664f25f2549efd97014d70ae7d67a9d775c4531e860e",
+      "byte_identical": true
+    },
+    "reference-fixtures.npz": {
+      "sha256": "bb3cd17f41de9da0711a7c76aae5f130df68940b3cae480178bc330dffabe82e",
+      "byte_identical": true
+    }
+  }
+}

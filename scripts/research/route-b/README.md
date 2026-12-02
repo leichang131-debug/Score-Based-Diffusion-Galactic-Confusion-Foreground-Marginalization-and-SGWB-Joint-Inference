@@ -1,5 +1,9 @@
 # Route B execution
 
+[freeze-tdcii-p3-handoff.py](freeze-tdcii-p3-handoff.py) verifies the active TDC II A-matched reference, fixed affine transforms and independent low-noise controls. [Replay command and evidence](../../../results/research/route-b/p3-tdcii-handoff/README.md)
+
+## Historical Sangria engineering commands
+
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
 
 [verify-p4-1-analytic-controls.py](verify-p4-1-analytic-controls.py) replays P3.8, checks fixed Gaussian and affine controls, and records the registered physical candidates and pilot density regressions. [Replay command and evidence](../../../results/research/route-b/p4.1-analytic-controls/README.md)
