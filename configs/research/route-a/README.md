@@ -2,6 +2,8 @@
 
 ## Active TDC II
 
+[tdcii-p3-correlated.json](tdcii-p3-correlated.json) freezes the common P2 probe coordinates and the E5/E6 finite-window comparison settings.
+
 [tdcii-p3-matched.json](tdcii-p3-matched.json) records the pilot geometry, tolerances and off-anchor validation budget for the [TDC II matched likelihood](../../../results/research/route-a/p3-tdcii-matched/README.md).
 
 [tdcii-p3-sampling-smoke.json](tdcii-p3-sampling-smoke.json) fixes the short A-original sampling settings, checkpoint cadence and numerical acceptance. [P3-TDCII.2 evidence](../../../results/research/route-a/p3-tdcii-sampling-smoke/README.md)
