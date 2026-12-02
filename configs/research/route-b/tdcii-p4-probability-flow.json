@@ -1,0 +1,33 @@
+{
+  "phase": "P4-TDCII.4",
+  "source_revision": "ed8d985d84451f1b718fca6617be424985c84bb5",
+  "scope": {"geometry": "equal_arm_td", "preset": "p2_two_day", "block_shape": [2, 395, 6]},
+  "solver": {"rtol": 1e-10, "state_atol": 1e-12, "integral_atol": 1e-12},
+  "physical_solver": {"rtol": 1e-13, "state_atol": 1e-15, "integral_atol": 1e-15},
+  "control_terminal_times": [0.1, 1.0],
+  "physical_terminal_time": 0.1,
+  "positive_start_probe": 0.1,
+  "probe_terminal_time": 0.5,
+  "physical_affine_mode": "day_frequency",
+  "physical_zero_candidates": ["box_midpoint", "figure_8_injection", "galactic_corner_0", "sw_constant_pivot_plus", "sw_peak_tail_upper", "zero_oms", "joint_low_noise_0", "joint_low_noise_1"],
+  "physical_nonzero_candidates": ["box_midpoint", "sw_constant_pivot_plus"],
+  "physical_shift_in_marginal_sd": [0.07, -0.05, 0.03, -0.02, 0.04, -0.06],
+  "physical_scale_by_feature": [1.04, 0.97, 1.02, 0.95, 1.03, 0.98],
+  "linear_control": {"initial": [1.0, -0.5], "rate": 0.7, "terminal_time": 0.5},
+  "normalization": {"mean": 0.35, "standard_deviation": 1.4, "affine_scale": 1.7, "affine_center": -0.2, "radius_sd": 8.0, "quadrature_tolerance": 1e-9},
+  "posterior_grid": {
+    "correlation_bounds": [-0.75, 0.75],
+    "mean_bounds": [-1.0, 1.0],
+    "grid_counts": [11, 9],
+    "observation": [1.5, -0.6],
+    "variances": [1.0, 1.75],
+    "terminal_time": 1.0
+  },
+  "tolerances": {
+    "absolute": 1e-8,
+    "posterior_total_variation": 1e-9,
+    "normalization_mass_absolute": 1e-6,
+    "physical_absolute": 0.001,
+    "min_negative_control_gap": 0.05
+  }
+}

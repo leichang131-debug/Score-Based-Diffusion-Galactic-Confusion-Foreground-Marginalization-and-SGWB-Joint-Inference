@@ -10,6 +10,8 @@
 
 [verify-tdcii-p4-residual-score.py](verify-tdcii-p4-residual-score.py) verifies the residual and total fields through the frozen TDC II reference, with independent divergence calculations and failure checks. [Validation and replay](../../../results/research/route-b/p4-tdcii-residual-score/README.md)
 
+[verify-tdcii-p4-probability-flow.py](verify-tdcii-p4-probability-flow.py) validates normalization, known Gaussian densities and the actual likelihood entry point. [Verification and replay](../../../results/research/route-b/p4-tdcii-probability-flow/README.md)
+
 ## Historical Sangria engineering commands
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
