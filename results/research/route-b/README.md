@@ -10,6 +10,7 @@
 - [P4-TDCII.4 probability flow, normalized likelihood and known posterior grid](p4-tdcii-probability-flow/README.md)
 - [P4-TDCII.5 error budget, all-candidate-pair audit and selected fast solver](p4-tdcii-error-budget/README.md)
 - [P4-TDCII.6 window input audit, analytic likelihood timing and precision by scale](p4-tdcii-scale-benchmark/README.md)
+- [P4-TDCII.6 follow-up with all registered pairs and published XYZ](p4-tdcii-scale-followup/README.md)
 
 ## Historical Sangria engineering evidence
 

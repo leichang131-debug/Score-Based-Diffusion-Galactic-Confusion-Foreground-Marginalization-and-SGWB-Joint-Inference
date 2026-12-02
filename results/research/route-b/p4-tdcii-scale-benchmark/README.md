@@ -40,6 +40,8 @@ These are single-process CPU measurements of analytic score fields. The longer w
 
 ## Evidence
 
+The [P4.6 follow-up audit](../p4-tdcii-scale-followup/README.md) checks an independent synthetic draw across the full candidate registry, published XYZ under a window-specific analytic model, and the original timing accounting.
+
 - [Benchmark configuration](../../../../configs/research/route-b/tdcii-p4-scale-benchmark.json)
 - [Official release input and window audit](input-audit.json)
 - [Benchmark verification and selected solvers](verification.json)
