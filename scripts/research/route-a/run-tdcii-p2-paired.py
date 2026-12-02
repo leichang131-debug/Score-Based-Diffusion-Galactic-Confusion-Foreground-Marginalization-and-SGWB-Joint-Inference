@@ -23,6 +23,7 @@ from sgwb_diffusion.physics.tdcii_detector import midpoint_sensitivity, snapshot
 from sgwb_diffusion.physics.tdcii_foreground import controlled_band_weights
 from sgwb_diffusion.physics.tdcii_pair import complex_unit_draws, draw_stationary_xyz, sample_foreground_pair
 from sgwb_diffusion.physics.tdcii_population import source_phases
+from sgwb_diffusion.physics.tdcii_sgwb import POLARIZATION_AVERAGE_TO_SUM, sgwb_xyz_psd
 
 SHARED = ROOT / "configs/research/shared"
 ROUTE = ROOT / "configs/research/route-a"
@@ -71,6 +72,35 @@ def gaussian_known_answer():
     return enforce("complex PSD draw known answer", error, 0.08)
 
 
+def check_sgwb_psds(sensitivity, frequencies, sky, theta, hubble, model):
+    """Build independent + and × PSDs on interior frequencies with physical spectra."""
+    indices = np.searchsorted(frequencies, [0.001, 0.002, 0.003, 0.004, 0.0056, 0.010])
+    f = frequencies[indices]
+    operators = [sensitivity.TDI_P_ij(links, f) for links in xyz2_p_strings()]
+    plus = np.zeros((len(f), 3, 3), dtype=np.complex128)
+    cross = np.zeros_like(plus)
+    for lon, lat, weight in sky:
+        p, c = np.moveaxis(np.array([
+            sensitivity.TDI_response_function_plus_cross(lon, lat, f, P_ij=op)
+            for op in operators]), 1, 0)
+        plus += weight * np.einsum("if,jf->fij", p.conj(), p)
+        cross += weight * np.einsum("if,jf->fij", c.conj(), c)
+    x = f / (10**theta[9])
+    spectra = {"AST": 10**theta[6] * (f / 0.001)**theta[7],
+               "SW": 10**theta[8] * x**3 * (7 / (4 + 3 * x**2))**3.5}
+    results = {}
+    for name, omega in spectra.items():
+        strain = (3 * (hubble / np.pi)**2 / 4 * omega / f**3)[:, None, None]
+        expected = (strain * plus) + (strain * cross)
+        observed = model[name][indices]
+        closure = enforce(f"{name} independent polarization sum", rel_peak(observed, expected), 1e-12)
+        if rel_peak(observed / 2, expected) < 0.49:
+            raise ValueError(f"{name} is insensitive to the missing-polarization negative control")
+        results[name] = {"response_psd_relative_peak_error": closure,
+                         "half_power_control_relative_peak_error": rel_peak(observed / 2, expected)}
+    return {"frequency_hz": f.tolist(), "by_component": results}
+
+
 def common_draws(config, orbit, times, theta, layout, hubble):
     length = len(times)
     cadence = layout["cadence_s"]
@@ -83,13 +113,13 @@ def common_draws(config, orbit, times, theta, layout, hubble):
     sensitivity = midpoint_sensitivity(orbit, times[0], length * cadence)
     tables = snapshot_xyz_tables(sensitivity, pos, sky)
     _, ast, sw = spectrum_components(pos, theta)
-    k = 3 * hubble**2 / (4 * np.pi**2 * pos**3)
     model = {
         "ACC": tables["acc_transfer"] * (theta[0] * 1e-15)**2,
         "OMS": tables["oms_transfer"] * (theta[1] * 1e-12)**2,
-        "AST": tables["response"] * (k * ast)[:, None, None],
-        "SW": tables["response"] * (k * sw)[:, None, None],
+        "AST": sgwb_xyz_psd(pos, ast, tables["response"], hubble),
+        "SW": sgwb_xyz_psd(pos, sw, tables["response"], hubble),
     }
+    physical_check = check_sgwb_psds(sensitivity, pos, sky, theta, hubble, model)
     setup = perf_counter() - start
     shape = (len(layout["raw_start_indices"]), layout["raw_samples_per_segment"], 3)
     raw, fft, timing = {}, {}, {}
@@ -98,7 +128,7 @@ def common_draws(config, orbit, times, theta, layout, hubble):
         raw[label] = draw_stationary_xyz(generator(config, label), psd, length, cadence).reshape(shape)
         fft[label] = tdcii_spectra(raw[label], layout)
         timing[label] = perf_counter() - start
-    return raw, fft, timing, setup
+    return raw, fft, timing, setup, physical_check
 
 
 def write_pair(path, groups, audit):
@@ -215,7 +245,10 @@ def main():
         rel_peak(phase_cov[block_index, columns], probe_diag), cov_tolerance)
 
     known_answer = gaussian_known_answer()
-    raw, fft, common_timing, table_seconds = common_draws(config, orbit, times, theta, layout, hubble)
+    likelihood_config = read(ROOT / handoff["likelihood_smoke_contract"])
+    if likelihood_config["sgwb_response_multiplier"] != POLARIZATION_AVERAGE_TO_SUM:
+        raise ValueError("SGWB response convention disagrees with the pinned P1 likelihood contract")
+    raw, fft, common_timing, table_seconds, physical_psd = common_draws(config, orbit, times, theta, layout, hubble)
     common = tdcii_spectra(sum(raw.values()), layout)
     tolerance = config["relative_closure_tolerance"]
     closure = {"shared_fft_linearity": enforce("common FFT", rel_peak(
@@ -253,6 +286,7 @@ def main():
     }
 
     paths = (Path(__file__).resolve(), ROOT / "src/sgwb_diffusion/physics/tdcii_pair.py",
+             ROOT / "src/sgwb_diffusion/physics/tdcii_sgwb.py",
              ROOT / "src/sgwb_diffusion/physics/tdcii_convergence.py",
              ROOT / "src/sgwb_diffusion/physics/tdcii_detector.py", ROOT / "src/sgwb_diffusion/data/tdcii_preprocessing.py")
     manifest = {
@@ -274,6 +308,8 @@ def main():
         "foreground_gaussianization": "identical analytic branches with proper complex unit Gaussian versus unit phasor",
         "matching_scope": "joint real and imaginary covariance of both days, all retained bins and all three channels for the shared finite-window model",
         "common_generator": "one continuous two-day Gaussian draw per component, static response at equal-arm observation midpoint",
+        "sgwb_polarization_average_to_sum": POLARIZATION_AVERAGE_TO_SUM,
+        "sgwb_psd_polarization_gate": physical_psd,
         "array_sha256": {key: {name: digest(model[name], "<c16") for name in
                                 ("fft_xyz", "obs_csd_star", "foreground_fft_xyz")}
                          for key, model in groups.items() if key in ("G", "P")},

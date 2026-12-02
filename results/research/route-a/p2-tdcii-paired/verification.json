@@ -4,8 +4,9 @@
   "p2_5_revision": "c1c9db3d8ec6973b41bbe60ead3614044a9fb10e",
   "configuration_sha256": "070428d390e57759f8d6492705789aa399899a44c6c361707c9e687cb0c5a2a7",
   "local_code_sha256": {
-    "scripts/research/route-a/run-tdcii-p2-paired.py": "cead050c62748007de2a195e414c091a4c68f744c2c935d60a11af7f992448ea",
+    "scripts/research/route-a/run-tdcii-p2-paired.py": "89cbe688ae6f28c892499c518518b85574b89654c5daa18662dfe1b4a831be18",
     "src/sgwb_diffusion/physics/tdcii_pair.py": "6dc577f382d9a225d5417439214d4b1e66f33fd13bfe535cbaca0fd2f98715e0",
+    "src/sgwb_diffusion/physics/tdcii_sgwb.py": "191ae24ef23cedc5f1e73b609a22b908edd383b31a268eb4251e4dfde43f1f13",
     "src/sgwb_diffusion/physics/tdcii_convergence.py": "b45a474d316364f759449f9e48236063acc7a83d55be9b8e1d768d83860b79a7",
     "src/sgwb_diffusion/physics/tdcii_detector.py": "45427a2a6732626b7079acd8be1282e080a6fa5cf240c36b6131758101d3a339",
     "src/sgwb_diffusion/data/tdcii_preprocessing.py": "fa9b7a9f76e8796daccebe80226d78efc35ef53fa5b9c64b9cbf1c9e5de71477"
@@ -122,62 +123,83 @@
       "fft_sha256": "5f1b314d7e3549dbbf37deda5be0ccc670ce233d737d6581b162174bb67b7de6"
     },
     "AST": {
-      "xyz_sha256": "09f8f638b4537d62ec8c92e409b0bd895f7801c459570154eaafbc0da8a4892e",
-      "fft_sha256": "bcf0513e99181caf6fa7d306eb0c919d09f426d6551e85b43f1a64ef6693c643"
+      "xyz_sha256": "14bd182b67922e18b2664f591b2fc30b4224483b1f1ddc57749754c4267fa7f4",
+      "fft_sha256": "f455ee6227c2580c717311082b0a456602cd4a888b49198f46933a179b9bc73c"
     },
     "SW": {
-      "xyz_sha256": "3ca60eb37d015eb629e7a640883da4f14a3cc379db210408ee315ccc488b14ad",
-      "fft_sha256": "c01642dc37dc9e0decbe02909541fb4364c111c113565e57e5856ebcb9700e1c"
+      "xyz_sha256": "1ad7c5be699a811b3766f5f59efc0270694dd176bff485347ff104a8d80ede28",
+      "fft_sha256": "b975b5e4df600bc728b0e2f8c41ed8f7ec9668bbd495e85f8fd9ecca35f265e9"
     }
   },
   "closure_relative_peak": {
-    "shared_fft_linearity": 7.618812466185442e-15,
-    "G_pointwise_fft_component_sum": 7.281838663481396e-15,
-    "P_pointwise_fft_component_sum": 7.180914120135607e-15,
-    "G_minus_P_foreground_only": 1.449015722294436e-16
+    "shared_fft_linearity": 5.950471632823641e-15,
+    "G_pointwise_fft_component_sum": 6.0943417515607866e-15,
+    "P_pointwise_fft_component_sum": 5.5887761427360276e-15,
+    "G_minus_P_foreground_only": 1.5581130700293916e-16
   },
   "foreground_second_moment_gate": {
-    "p2_5_diagonal_frequency_block_replay": 1.6997535320854042e-14,
-    "probe_covariance": 3.0249661469642402e-15,
-    "probe_pseudocovariance_in_covariance_units": 2.0798944672367836e-16,
-    "probe_csd_alignment": 2.0285066903150606e-14
+    "p2_5_diagonal_frequency_block_replay": 1.69975353602643e-14,
+    "probe_covariance": 2.8470269621887733e-15,
+    "probe_pseudocovariance_in_covariance_units": 2.2834751432413495e-16,
+    "probe_csd_alignment": 2.0285066903018793e-14
   },
   "known_answer_common_draw_relative_error": 0.03475056805183363,
   "foreground_gaussianization": "identical analytic branches with proper complex unit Gaussian versus unit phasor",
   "matching_scope": "joint real and imaginary covariance of both days, all retained bins and all three channels for the shared finite-window model",
   "common_generator": "one continuous two-day Gaussian draw per component, static response at equal-arm observation midpoint",
+  "sgwb_polarization_average_to_sum": 2,
+  "sgwb_psd_polarization_gate": {
+    "frequency_hz": [
+      0.0010011574074074074,
+      0.002002314814814815,
+      0.003003472222222222,
+      0.00400462962962963,
+      0.005601851851851852,
+      0.01
+    ],
+    "by_component": {
+      "AST": {
+        "response_psd_relative_peak_error": 4.609775988255404e-16,
+        "half_power_control_relative_peak_error": 0.5000000000000002
+      },
+      "SW": {
+        "response_psd_relative_peak_error": 5.90212361933738e-16,
+        "half_power_control_relative_peak_error": 0.5000000000000003
+      }
+    }
+  },
   "array_sha256": {
     "G": {
-      "fft_xyz": "3cb823d082414023526a37ade664eea9e93989f2e778f9b5f2c3fcf0286618d6",
-      "obs_csd_star": "252f8b26852a8786055d1a4e472e053043ab0b7c187e99391b11de9398365ff2",
-      "foreground_fft_xyz": "7c2ec7d0c55eea2cc24a067d99c7afe550e692d04687f1c5cbface28306467d8"
+      "fft_xyz": "84f1a3ca3c145a5d985d5cd116d2e40b449ac00bb4b9a68de9ed3e8a1b2d43d1",
+      "obs_csd_star": "086f4742e32ee2d11841cf57e18d5284a7c895cb86824b2fd7ceb077cd731997",
+      "foreground_fft_xyz": "b26c9178a3baf0275a09ac6063c41158092781c2bb5744d37d66b74943a2f649"
     },
     "P": {
-      "fft_xyz": "41995bec7921c5cbf25f1446deed25c1dbce0698bfc858378073fd0a0a2a9a95",
-      "obs_csd_star": "347a0e2aa80cf58d495bcd5de490c9c248aae9c8943b78c5cc8a5fbbc3114dfb",
-      "foreground_fft_xyz": "4a00ceb33014fb96354a5f4cdf5a8a681b118cc501a344e961b8d20d01fa2cf4"
+      "fft_xyz": "fb7a3e4d6f03ddbf34c36bff3782a0dc6a5f39572545f9025f1581f6d502ed73",
+      "obs_csd_star": "27b4f7b5065b039dd7501acb97afad7af1925c03bf75c5898d03b502dc52e4ed",
+      "foreground_fft_xyz": "4239c679c5673c0494d11f3b3485b591317271b2f6cbbf367f7ed38e189b0b75"
     }
   },
   "hdf5_artifact": {
-    "filename": "first-pair.h5",
-    "sha256": "c6061ef5adbca1bb95dfde83d6ce8bee1817a456848bc387023b2dff4da1efb6",
-    "bytes": 5199008,
+    "filename": "first-pair-sgwb-v2.h5",
+    "sha256": "7276ede80636b1853e14ab0f5afd0d6724ca63d844b94c8cc8fa708d12a6b3da",
+    "bytes": 5199600,
     "readback": "pass"
   },
   "runtime": {
     "platform": "macOS-27.0-arm64-arm-64bit",
     "python": "3.9.19",
     "numpy": "1.26.4",
-    "foreground_seconds": 25.633580625,
-    "common_tables_seconds": 0.6480304170000011,
+    "foreground_seconds": 26.044319958,
+    "common_tables_seconds": 0.6772974579999982,
     "common_component_seconds": {
-      "ACC": 0.01054508299999668,
-      "OMS": 0.010387249999993742,
-      "AST": 0.011538874999999393,
-      "SW": 0.01151041700000377
+      "ACC": 0.010837833000000074,
+      "OMS": 0.010400790999998577,
+      "AST": 0.01172916700000215,
+      "SW": 0.011694292000001383
     },
-    "hdf5_write_readback_seconds": 0.013570624999999836,
-    "wall_seconds": 41.00393025,
-    "peak_rss_bytes": 4109287424
+    "hdf5_write_readback_seconds": 0.008749749999999779,
+    "wall_seconds": 30.644143542,
+    "peak_rss_bytes": 4121296896
   }
 }
