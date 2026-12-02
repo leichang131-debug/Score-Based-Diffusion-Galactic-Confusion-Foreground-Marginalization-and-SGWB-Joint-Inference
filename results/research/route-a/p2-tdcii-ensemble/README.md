@@ -42,3 +42,5 @@ environments/tdc/.venv/bin/python scripts/research/route-a/run-tdcii-p2-ensemble
 ```
 
 The NPZ is kept under the ignored run directory. It includes both total FFT arrays, both foreground FFT arrays, the four shared component FFT arrays, ten-parameter vectors, time/frequency axes, the FFT PSD factor, realization IDs and analytic covariance diagnostics.
+
+The [P2-TDCII.8 handoff](../p2-tdcii-handoff/README.md) freezes representative cases and verifies the P3 loader and likelihood interface.

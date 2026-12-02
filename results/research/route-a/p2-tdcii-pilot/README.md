@@ -11,7 +11,7 @@
 | P2-TDCII.5 | The time-halo, carrier-guard and source-count comparisons pass for the registered two-day equal-arm pilot. | [Convergence report](../p2-tdcii-convergence/README.md) |
 | P2-TDCII.6 | The corrected first controlled G/P pair passes the absolute AST/SW PSD, component closure, matched second-moment and HDF5 readback checks. | [Paired observations](../p2-tdcii-paired/README.md) |
 | P2-TDCII.7 | Three 128-pair ensembles and the official-product window comparison are archived. | [Ensemble evidence](../p2-tdcii-ensemble/README.md) |
-| P2-TDCII.8 | P3 handoff remains pending. | [Ensemble evidence](../p2-tdcii-ensemble/README.md) |
+| P2-TDCII.8 | The two-day controlled cohort, official diagnostics and P3 smoke fixture are frozen and verified. | [P3 handoff](../p2-tdcii-handoff/README.md) |
 
 ## Acceptance rule and run manifest
 

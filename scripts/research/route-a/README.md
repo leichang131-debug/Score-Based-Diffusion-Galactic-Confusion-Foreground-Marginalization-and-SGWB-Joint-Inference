@@ -47,3 +47,5 @@ The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/R
 [audit-tdcii-p2-validity-scope.py](audit-tdcii-p2-validity-scope.py) checks the [physical scope of the corrected pair](../../../results/research/route-a/p2-tdcii-validity-scope/README.md), including orbit snapshots, source detectability under noise perturbations and peak-frequency coverage.
 
 [run-tdcii-p2-ensemble.py](run-tdcii-p2-ensemble.py) runs the [P2-TDCII.7 multi-pair statistical checks and official-product comparison](../../../results/research/route-a/p2-tdcii-ensemble/README.md).
+
+[freeze-tdcii-p2-handoff.py](freeze-tdcii-p2-handoff.py) and [check-tdcii-p3-handoff.py](check-tdcii-p3-handoff.py) create and verify the [P2-TDCII.8 frozen P3 inputs](../../../results/research/route-a/p2-tdcii-handoff/README.md).

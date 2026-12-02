@@ -1,0 +1,230 @@
+{
+  "status": "frozen_two_day_engineering_inputs",
+  "configuration_sha256": "cfa6a297cccd736803ba7be6b5a4d3e12d99dd11934281eb768cbbcb871baa2d",
+  "p2_evidence_revision": "842943e5fc59b91d1bdade523be2809d216ff2f8",
+  "audited_gates": {
+    "P2-TDCII.1\u2013.3": {
+      "path": "results/research/route-a/p2-tdcii-pilot/response.json",
+      "status": "pass",
+      "sha256": "6b3722e07fbb36e91c80ce26904970627e729790a0c45fce9a335dbf23b3c7a9"
+    },
+    "P2-TDCII.4": {
+      "path": "results/research/route-a/p2-tdcii-calibration/controlled.json",
+      "status": "pass_controlled_two_day_equal_arm",
+      "sha256": "78779dfc77eb377c9896ed315af0a27b17039c9819eba73687c8a7a67e7db856"
+    },
+    "P2-TDCII.5": {
+      "path": "results/research/route-a/p2-tdcii-convergence/verification.json",
+      "status": "pass_two_day_equal_arm",
+      "sha256": "acd16ae95b0864f29fb0f79b8a17e06914636e84754bf19e6103865f88563bb7"
+    },
+    "P2-TDCII.5_archive": {
+      "path": "results/research/route-a/p2-tdcii-convergence/artifact-check.json",
+      "status": "pass",
+      "sha256": "564031a3b53435aba57adc8398c901916e6a473368f0d4783cbe3160bae585ec"
+    },
+    "P2-TDCII.6": {
+      "path": "results/research/route-a/p2-tdcii-paired/verification.json",
+      "status": "pass_first_controlled_gp_pair",
+      "sha256": "31b71b30aa166666e6007529647679d355f3f2b47f68ec4f48cebc03a33f6efd"
+    },
+    "P2-TDCII.6_normalization": {
+      "path": "results/research/route-a/p2-tdcii-paired/sgwb-normalization.json",
+      "status": "pass",
+      "sha256": "408a46f51cf985f9c41952f8a3d8c7503b4bd8ab6c57359e4f6ce587e0bd454a"
+    },
+    "P2-TDCII.6_scope": {
+      "path": "results/research/route-a/p2-tdcii-validity-scope/verification.json",
+      "status": "pass_two_day_engineering_scope",
+      "sha256": "b36db7363e4dadf0d884fb46826fb6f05f9507b43a490b07e08ae7d4da88afa7"
+    },
+    "P2-TDCII.7": {
+      "path": "results/research/route-a/p2-tdcii-ensemble/verification.json",
+      "status": "pass_two_day_ensemble",
+      "sha256": "20498724051cffd3e955b8e50d6ad5393e374d06a1b5270e0ceddb7d42bc0425"
+    },
+    "P2-TDCII.7_replay": {
+      "path": "results/research/route-a/p2-tdcii-ensemble/replay.json",
+      "status": "pass",
+      "sha256": "894327e56acee4e0691134ae054fc23c04e72aa3a39fc332fdcef36878229d26"
+    }
+  },
+  "code_sha256": {
+    "scripts/research/route-a/freeze-tdcii-p2-handoff.py": "2bd158806b68b3d4b2793cde7d34d5ba72c2dc0ffe55858de99b8721fd58b614",
+    "src/sgwb_diffusion/data/tdcii_p3_handoff.py": "788bf894ed37da9a4271f1916ab48e690d8de703339dd8a1faf6a3905897b436"
+  },
+  "parent_input_sha256": {
+    "ensemble": "6ba8ec0c2f30849b2cfecb5aa09fd3c931bf3d063c819232a6306f6636d9496d",
+    "pair": "7276ede80636b1853e14ab0f5afd0d6724ca63d844b94c8cc8fa708d12a6b3da",
+    "convergence": "95859994bd0e346faf21265171a11515ad2a70acfd825d43aef36a66304aabe2"
+  },
+  "conditions": {
+    "geometry": "equal_arm_td",
+    "preset": "p2_two_day",
+    "noise_code": [
+      3.0,
+      8.0
+    ],
+    "frequency_sha256": "6c7d847608d5d04edb74a91080fc0a8efb636b73b923b037c2c18de938d55bd5",
+    "time_sha256": "88576d68ed063786e2e9cb1296e082f8488869b0b62e6857c084a0cabfc940bf",
+    "fft_psd_factor": 645.4874999999996,
+    "sgwb_average_to_sum": 2,
+    "covariance_fft_relative_error_vs_p2_5": 1.0362177582990468e-14
+  },
+  "controlled": {
+    "points": [
+      "figure_8_injection",
+      "box_midpoint",
+      "max_target_box_corner"
+    ],
+    "representative_ids": [
+      1000,
+      1127
+    ],
+    "laws": [
+      "G",
+      "P"
+    ],
+    "full_pairs_per_point_in_parent_archive": 128,
+    "source_rows_sha256": "33b0815f307d86fd6e7d2bc547e2bc2c7a3224b2fb040aad45950c8a17094ca9"
+  },
+  "official_diagnostics": {
+    "physical_definition": {
+      "primary": "equal_arm_td",
+      "secondary": "unequal_arm_td",
+      "observation": "released full XYZ with released foreground",
+      "truth_source": "data/parameters in each HDF5",
+      "noise": "six ACC and six OMS link amplitudes",
+      "sgwb": "released astrophysical power law"
+    },
+    "releases": {
+      "equal_arm_td": {
+        "product": "TDCII2.8_EQ.h5",
+        "sha256": "fc0c4a065665d7a1ba43770f6856b4d466975bcf1b88bebc160197ad1cd7d228",
+        "truth_location": "data/parameters",
+        "synthetic_ten_parameter_truth": null,
+        "relative_fourier_closure": 2.7621369360740642e-15
+      },
+      "unequal_arm_td": {
+        "product": "TDCII2.8.h5",
+        "sha256": "7bcf2d3df221667677628e96492c6bd9591419980c6d2a214914a0084bb5f7d5",
+        "truth_location": "data/parameters",
+        "synthetic_ten_parameter_truth": null,
+        "relative_fourier_closure": 2.6887201172930853e-15
+      }
+    }
+  },
+  "likelihood_scope": {
+    "original": "static midpoint PSD tables with summed polarization",
+    "matched_reference": "three fixed injected parameter points only",
+    "correlated_reference": "probe moments for diagnostics; full likelihood is a P3 task"
+  },
+  "archive": {
+    "file": "p3-engineering-inputs.npz",
+    "sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+    "shapes": {
+      "points": [
+        3
+      ],
+      "realization_ids": [
+        2
+      ],
+      "laws": [
+        2
+      ],
+      "parameter_names": [
+        10
+      ],
+      "theta": [
+        3,
+        10
+      ],
+      "time_tcb_s": [
+        2,
+        17280
+      ],
+      "frequency": [
+        395
+      ],
+      "fft_psd_factor": [],
+      "controlled_fft_xyz": [
+        3,
+        2,
+        2,
+        2,
+        395,
+        3
+      ],
+      "controlled_foreground_fft_xyz": [
+        3,
+        2,
+        2,
+        2,
+        395,
+        3
+      ],
+      "controlled_shared_component_fft_xyz": [
+        3,
+        2,
+        4,
+        2,
+        395,
+        3
+      ],
+      "foreground_csd_star_at_truth": [
+        3,
+        2,
+        395,
+        3,
+        3
+      ],
+      "official_fft_xyz": [
+        2,
+        4,
+        2,
+        395,
+        3
+      ],
+      "official_geometries": [
+        2
+      ],
+      "official_components": [
+        4
+      ],
+      "probe_bin_positions": [
+        5
+      ],
+      "hubble_si": [],
+      "galactic_parameter_box_code": [
+        4,
+        2
+      ],
+      "table_response": [
+        395,
+        3,
+        3
+      ],
+      "table_acc_transfer": [
+        395,
+        3,
+        3
+      ],
+      "table_oms_transfer": [
+        395,
+        3,
+        3
+      ],
+      "probe_covariance": [
+        3,
+        30,
+        30
+      ],
+      "probe_pseudocovariance": [
+        3,
+        30,
+        30
+      ]
+    },
+    "readback": "exact"
+  }
+}
