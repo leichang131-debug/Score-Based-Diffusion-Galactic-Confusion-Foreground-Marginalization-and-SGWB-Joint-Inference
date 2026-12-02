@@ -8,6 +8,7 @@
 - [P4-TDCII.2 verified analytic VP reference and inference/DSM replay](p4-tdcii-vp-reference/README.md)
 - [P4-TDCII.3 residual-score interface, divergence and negative controls](p4-tdcii-residual-score/README.md)
 - [P4-TDCII.4 probability flow, normalized likelihood and known posterior grid](p4-tdcii-probability-flow/README.md)
+- [P4-TDCII.5 error budget, all-candidate-pair audit and selected fast solver](p4-tdcii-error-budget/README.md)
 
 ## Historical Sangria engineering evidence
 

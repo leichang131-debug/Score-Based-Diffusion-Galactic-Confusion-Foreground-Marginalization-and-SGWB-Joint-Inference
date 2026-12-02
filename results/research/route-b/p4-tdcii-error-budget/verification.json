@@ -1,0 +1,1932 @@
+{
+  "status": "pass_tdcii_p4_5_error_budget_and_fast_solver",
+  "source_revision": "ceb1a2bbc9c488461bcff2710d53ca8e95c15fe3",
+  "scope": {
+    "geometry": "equal_arm_td",
+    "preset": "p2_two_day",
+    "block_shape": [
+      2,
+      395,
+      6
+    ]
+  },
+  "runtime": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "jax": "0.4.30",
+    "backend": "cpu",
+    "jax_x64": true
+  },
+  "fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+  "gates": {
+    "strict_absolute": 0.001,
+    "strict_refinement_pair": 0.002,
+    "clean_gaussian_oracle_absolute": 1e-06,
+    "pair_absolute": 0.1
+  },
+  "input_sha256": {
+    "results/research/route-b/p4-tdcii-analytic-controls/verification.json": "6d1559aefd29bcd1613c7e875cdf83c0332570ff510a68c0813666f5e9fd71fd",
+    "results/research/route-b/p4-tdcii-analytic-controls/known-answers.json": "6c4081897ba26187155c8f7b7255591a923b11ad433639d142e95a10ccc4b6a8",
+    "results/research/route-b/p4-tdcii-analytic-controls/candidate-registry.json": "64ca366e0a09cc259464751923078181b689dd30993fcc23a61510bd30cdb884",
+    "configs/research/route-b/tdcii-p4-vp-reference.json": "207de392296d7f061f2d1cf8e4bf04e9a8d5ea36667f312aa345574c391fe8a6",
+    "results/research/route-b/p4-tdcii-vp-reference/verification.json": "c5f8491db7211b9dbbf10f2cd6e2963cd1c5457d43715d1cc465d761606350d3",
+    "results/research/route-b/p4-tdcii-probability-flow/verification.json": "36bcf793c4674e32874d9300059c8bc7709500ab3602c2962a0bc54decc9f066",
+    "results/research/route-b/p4-tdcii-probability-flow/replay.json": "094b045638b684c4ca0a3bf4df7deae8d237dc82803b47c1bfb27daabb89158f",
+    "results/research/route-b/p3-tdcii-handoff/verification.json": "914a0ed494040bd70b37664f25f2549efd97014d70ae7d67a9d775c4531e860e",
+    "configs/research/route-a/tdcii-p3-experiment-matrix.json": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+    "configs/research/shared/parameters.json": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77",
+    "configs/research/route-b/tdcii-p4-error-budget.json": "20649a2f73b1fda3964f1e8816996db8a1b23095055137e13ceceb96061b06e9",
+    "results/research/route-a/p3-tdcii-matched/band-csd.npz": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+  },
+  "code_sha256": {
+    "scripts/research/route-b/verify-tdcii-p4-vp-reference.py": "7bf27d11cb2e71af3034024f0a515dc7e05f964f4933bbcd7c6dec96db6957e7",
+    "scripts/research/route-b/verify-tdcii-p4-error-budget.py": "f895479cd1cf3b9c460671959471ed54f6aaedb1ca54028f02803407aa5374b9",
+    "src/sgwb_diffusion/inference/route_b_target.py": "954e67f7e6bab255bde703866e09a26004a606a9ce5061e438a885c1b298bb18",
+    "src/sgwb_diffusion/likelihoods/probability_flow.py": "6e38f2b1d4339b5824bc5a391e46792d635640ba08a6464cb42949f422ed7c7b",
+    "src/sgwb_diffusion/likelihoods/tdcii_route_b_reference.py": "bbb6e3106232e6c773b417fb93d88b60e98329bd5e7fb74f8164218c64cd0a9e",
+    "src/sgwb_diffusion/likelihoods/residual_reference.py": "03f9ccfa2c278325f6542252e44dce36c6785c19c682dcb4700cd60c024d3996"
+  },
+  "case_counts": {
+    "cases": 320,
+    "pair_groups": 8,
+    "parameter_pairs_per_group": 780,
+    "pairwise_comparisons_per_audit": 6240,
+    "terminal_rows": 120,
+    "start_rows": 160
+  },
+  "reference": {
+    "strict_settings": {
+      "rtol": 1e-13,
+      "state_atol": 1e-15,
+      "integral_atol": 1e-15
+    },
+    "refined_settings": {
+      "rtol": 3e-14,
+      "state_atol": 3e-16,
+      "integral_atol": 3e-16
+    },
+    "strict_max_absolute_error_vs_direct": 0.00014767050743103027,
+    "refined_max_absolute_error_vs_direct": 0.00016768276691436768,
+    "strict_vs_refined_pair": {
+      "group": "primary_interior_pair/E4/zero_residual",
+      "pairs": 780,
+      "maximum_absolute_error": 2.0191073417663574e-05,
+      "worst_pair": [
+        "joint_low_noise_1",
+        "joint_low_noise_2"
+      ],
+      "worst_signed_error": -2.0191073417663574e-05
+    },
+    "strict_vs_direct_pair": {
+      "group": "primary_interior_pair/E4/zero_residual",
+      "pairs": 780,
+      "maximum_absolute_error": 0.00021062791347503662,
+      "worst_pair": [
+        "joint_low_noise_0",
+        "joint_low_noise_1"
+      ],
+      "worst_signed_error": -0.00021062791347503662
+    },
+    "refined_vs_direct_pair": {
+      "group": "primary_interior_pair/E4/zero_residual",
+      "pairs": 780,
+      "maximum_absolute_error": 0.00021119415760040283,
+      "worst_pair": [
+        "joint_low_noise_0",
+        "joint_low_noise_1"
+      ],
+      "worst_signed_error": -0.00021119415760040283
+    }
+  },
+  "terminal_only": {
+    "0.1": {
+      "cases": 40,
+      "maximum_terminal_approximation_absolute_error": 41991917.65421066,
+      "maximum_exact_transport_absolute_error": 3.725290298461914e-07
+    },
+    "0.5": {
+      "cases": 40,
+      "maximum_terminal_approximation_absolute_error": 250.77119053900242,
+      "maximum_exact_transport_absolute_error": 3.725290298461914e-07
+    },
+    "1.0": {
+      "cases": 40,
+      "maximum_terminal_approximation_absolute_error": 1.6391277313232422e-07,
+      "maximum_exact_transport_absolute_error": 3.5762786865234375e-07
+    }
+  },
+  "start_only_and_transported": {
+    "1e-12": {
+      "cases": 40,
+      "ode_restarts": 16,
+      "maximum_same_state_absolute_error": 1.3244698643684387,
+      "maximum_transported_analytic_absolute_error": 4.172325134277344e-07,
+      "maximum_transported_ode_absolute_error": 0.00016757845878601074,
+      "maximum_same_state_ode_marginal_absolute_error": 0.0001674741506576538
+    },
+    "1e-08": {
+      "cases": 40,
+      "ode_restarts": 0,
+      "maximum_same_state_absolute_error": 13239.8557562083,
+      "maximum_transported_analytic_absolute_error": 4.172325134277344e-07,
+      "maximum_transported_ode_absolute_error": null,
+      "maximum_same_state_ode_marginal_absolute_error": null
+    },
+    "0.0001": {
+      "cases": 40,
+      "ode_restarts": 16,
+      "maximum_same_state_absolute_error": 38940044.37820597,
+      "maximum_transported_analytic_absolute_error": 3.5762786865234375e-07,
+      "maximum_transported_ode_absolute_error": 2.682209014892578e-05,
+      "maximum_same_state_ode_marginal_absolute_error": 6.079673767089844e-06
+    },
+    "0.01": {
+      "cases": 40,
+      "ode_restarts": 0,
+      "maximum_same_state_absolute_error": 69765787.74613655,
+      "maximum_transported_analytic_absolute_error": 3.725290298461914e-07,
+      "maximum_transported_ode_absolute_error": null,
+      "maximum_same_state_ode_marginal_absolute_error": null
+    }
+  },
+  "trial_solvers": {
+    "coarse": {
+      "settings": {
+        "rtol": 0.0001,
+        "state_atol": 1e-06,
+        "integral_atol": 1e-06
+      },
+      "failed": 0,
+      "median_nfe": 74.0,
+      "maximum_nfe": 194,
+      "maximum_terminal_offset": 1.4901161193847656e-07,
+      "pairwise_worst": {
+        "solver_only_vs_strict_logpdf": {
+          "group": "secondary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 1451.8066248968244,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -1451.8066248968244
+        },
+        "solver_only_vs_direct_logpdf": {
+          "group": "secondary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 1451.8066499978304,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -1451.8066499978304
+        },
+        "combined_vs_strict_logpdf": {
+          "group": "secondary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 1451.8066248446703,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -1451.8066248446703
+        },
+        "combined_vs_direct_logpdf": {
+          "group": "secondary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 1451.8066499456763,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -1451.8066499456763
+        }
+      },
+      "per_group": {
+        "solver_only_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1225.317612402141,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1225.317612402141
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1223.1406103223562,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1223.1406103223562
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1327.4035799875855,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1327.4035799875855
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1320.2672412320971,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1320.2672412320971
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1445.8336505964398,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1445.8336505964398
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1451.8066248968244,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1451.8066248968244
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1385.725351266563,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1385.725351266563
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1412.692229628563,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1412.692229628563
+          }
+        },
+        "solver_only_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1225.317674972117,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1225.317674972117
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1223.1406727060676,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1223.1406727060676
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1327.403642900288,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1327.403642900288
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1320.26730453223,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1320.26730453223
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1445.8336754739285,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1445.8336754739285
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1451.8066499978304,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1451.8066499978304
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1385.725375764072,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1385.725375764072
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1412.6922537982464,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1412.6922537982464
+          }
+        },
+        "combined_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1225.3176123797894,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1225.3176123797894
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1223.140610307455,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1223.140610307455
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1327.4035800024867,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1327.4035800024867
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1320.267241306603,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1320.267241306603
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1445.8336504548788,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1445.8336504548788
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1451.8066248446703,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1451.8066248446703
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1385.7253513112664,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1385.7253513112664
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1412.6922296658158,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1412.6922296658158
+          }
+        },
+        "combined_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1225.3176749497652,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1225.3176749497652
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1223.1406726911664,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1223.1406726911664
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1327.4036429151893,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1327.4036429151893
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1320.2673046067357,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1320.2673046067357
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1445.8336753323674,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1445.8336753323674
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1451.8066499456763,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1451.8066499456763
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 1385.7253758087754,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1385.7253758087754
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 1412.6922538354993,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -1412.6922538354993
+          }
+        }
+      },
+      "passed": false
+    },
+    "base": {
+      "settings": {
+        "rtol": 1e-06,
+        "state_atol": 1e-08,
+        "integral_atol": 1e-08
+      },
+      "failed": 0,
+      "median_nfe": 98.0,
+      "maximum_nfe": 302,
+      "maximum_terminal_offset": 1.4901161193847656e-07,
+      "pairwise_worst": {
+        "solver_only_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 19.983882151544094,
+          "worst_pair": [
+            "joint_low_noise_1",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -19.983882151544094
+        },
+        "solver_only_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 19.98393601179123,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -19.98393601179123
+        },
+        "combined_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 19.983882188796997,
+          "worst_pair": [
+            "joint_low_noise_1",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -19.983882188796997
+        },
+        "combined_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E3/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 19.983936078846455,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -19.983936078846455
+        }
+      },
+      "per_group": {
+        "solver_only_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.684429861605167,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.684429861605167
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.983882151544094,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.983882151544094
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.103521175682545,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.103521175682545
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.1790671646595,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.1790671646595
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.095698542892933,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.095698542892933
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.072251357138157,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.072251357138157
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.967831149697304,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.967831149697304
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.998201444745064,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.998201444745064
+          }
+        },
+        "solver_only_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.68448705226183,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.68448705226183
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.98393601179123,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.98393601179123
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.103584088385105,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.103584088385105
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.17913046479225,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.17913046479225
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.095737412571907,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.095737412571907
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.072289139032364,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.072289139032364
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.967870458960533,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.967870458960533
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.99823908507824,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.99823908507824
+          }
+        },
+        "combined_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.684429936110973,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.684429936110973
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.983882188796997,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.983882188796997
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.103521093726158,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.103521093726158
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.179067119956017,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.179067119956017
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.095698565244675,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.095698565244675
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.07225128263235,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.07225128263235
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.967831023037434,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.967831023037434
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.998201489448547,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.998201489448547
+          }
+        },
+        "combined_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.684487126767635,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.684487126767635
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.983936078846455,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.983936078846455
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.10358400642872,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.10358400642872
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.179130420088768,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.179130420088768
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.095737479627132,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.095737479627132
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 19.07228897511959,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -19.07228897511959
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.96787040680647,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.96787040680647
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 18.99823920428753,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -18.99823920428753
+          }
+        }
+      },
+      "passed": false
+    },
+    "tight": {
+      "settings": {
+        "rtol": 1e-08,
+        "state_atol": 1e-10,
+        "integral_atol": 1e-10
+      },
+      "failed": 0,
+      "median_nfe": 182.0,
+      "maximum_nfe": 458,
+      "maximum_terminal_offset": 1.6391277313232422e-07,
+      "pairwise_worst": {
+        "solver_only_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E4/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 0.5673339739441872,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.5673339739441872
+        },
+        "solver_only_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E4/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 0.5673972740769386,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.5673972740769386
+        },
+        "combined_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E4/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 0.5673339366912842,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.5673339366912842
+        },
+        "combined_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E4/known_mean_shift",
+          "pairs": 780,
+          "maximum_absolute_error": 0.5673972368240356,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.5673972368240356
+        }
+      },
+      "per_group": {
+        "solver_only_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5453983247280121,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5453983247280121
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5413788184523582,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5413788184523582
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5671553909778595,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5671553909778595
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5673339739441872,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5673339739441872
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5403353348374367,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5403353348374367
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5417177751660347,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5417177751660347
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5304867699742317,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5304867699742317
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5315281376242638,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5315281376242638
+          }
+        },
+        "solver_only_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.545460894703865,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.545460894703865
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5414412021636963,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5414412021636963
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5672180205583572,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5672180205583572
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5673972740769386,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5673972740769386
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5403786599636078,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5403786599636078
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5417606234550476,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5417606234550476
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5305293127894402,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5305293127894402
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5315698906779289,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5315698906779289
+          }
+        },
+        "combined_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5453983172774315,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5453983172774315
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5413788333535194,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5413788333535194
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5671554356813431,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5671554356813431
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5673339366912842,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5673339366912842
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5403353944420815,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5403353944420815
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5417178124189377,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5417178124189377
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5304869040846825,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5304869040846825
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5315279960632324,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5315279960632324
+          }
+        },
+        "combined_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5454608872532845,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5454608872532845
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5414412170648575,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5414412170648575
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5672179013490677,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5672179013490677
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5673972368240356,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5673972368240356
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5403787195682526,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5403787195682526
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5417605563998222,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5417605563998222
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.530529297888279,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.530529297888279
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.5315698087215424,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.5315698087215424
+          }
+        }
+      },
+      "passed": false
+    },
+    "precise": {
+      "settings": {
+        "rtol": 1e-09,
+        "state_atol": 1e-11,
+        "integral_atol": 1e-11
+      },
+      "failed": 0,
+      "median_nfe": 230.0,
+      "maximum_nfe": 566,
+      "maximum_terminal_offset": 1.4901161193847656e-07,
+      "pairwise_worst": {
+        "solver_only_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.09025846421718597,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.09025846421718597
+        },
+        "solver_only_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.09032103419303894,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.09032103419303894
+        },
+        "combined_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.09025846421718597,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.09025846421718597
+        },
+        "combined_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.09032103419303894,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.09032103419303894
+        }
+      },
+      "per_group": {
+        "solver_only_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.09025846421718597,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.09025846421718597
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08970919251441956,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08970919251441956
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08915352076292038,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08915352076292038
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08931683748960495,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08931683748960495
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.0896468386054039,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.0896468386054039
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08967788517475128,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08967788517475128
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08823602646589279,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08823602646589279
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08822258561849594,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08822258561849594
+          }
+        },
+        "solver_only_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.09032103419303894,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.09032103419303894
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08977139741182327,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08977139741182327
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.0892164334654808,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.0892164334654808
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08938013762235641,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08938013762235641
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08969016373157501,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08969016373157501
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08972109109163284,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08972109109163284
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08827906101942062,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08827906101942062
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08826515823602676,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08826515823602676
+          }
+        },
+        "combined_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.09025846421718597,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.09025846421718597
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08970918506383896,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08970918506383896
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.0891534835100174,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.0891534835100174
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08931677788496017,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08931677788496017
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08964688330888748,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08964688330888748
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08967781066894531,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08967781066894531
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08823598176240921,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08823598176240921
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08822247385978699,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08822247385978699
+          }
+        },
+        "combined_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.09032103419303894,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.09032103419303894
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08977141976356506,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08977141976356506
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08921639621257782,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08921639621257782
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08938007801771164,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08938007801771164
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.0896902084350586,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.0896902084350586
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08972101658582687,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08972101658582687
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08827909082174301,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08827909082174301
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.08826503157615662,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.08826503157615662
+          }
+        }
+      },
+      "passed": true
+    },
+    "very_precise": {
+      "settings": {
+        "rtol": 1e-10,
+        "state_atol": 1e-12,
+        "integral_atol": 1e-12
+      },
+      "failed": 0,
+      "median_nfe": 290.0,
+      "maximum_nfe": 710,
+      "maximum_terminal_offset": 1.6391277313232422e-07,
+      "pairwise_worst": {
+        "solver_only_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.013291329145431519,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.013291329145431519
+        },
+        "solver_only_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.013353899121284485,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.013353899121284485
+        },
+        "combined_vs_strict_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.013291418552398682,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.013291418552398682
+        },
+        "combined_vs_direct_logpdf": {
+          "group": "primary_interior_pair/E3/zero_residual",
+          "pairs": 780,
+          "maximum_absolute_error": 0.013353988528251648,
+          "worst_pair": [
+            "joint_low_noise_0",
+            "joint_low_noise_2"
+          ],
+          "worst_signed_error": -0.013353988528251648
+        }
+      },
+      "per_group": {
+        "solver_only_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013291329145431519,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013291329145431519
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013249628245830536,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013249628245830536
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013156965374946594,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013156965374946594
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013155370950698853,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013155370950698853
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013006187975406647,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013006187975406647
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013098828494548798,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013098828494548798
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012777529656887054,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012777529656887054
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012782171368598938,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012782171368598938
+          }
+        },
+        "solver_only_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013353899121284485,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013353899121284485
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013311460614204407,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013311460614204407
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013219878077507019,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013219878077507019
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013218596577644348,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013218596577644348
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013049513101577759,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013049513101577759
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013142034411430359,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013142034411430359
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012821026146411896,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012821026146411896
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012825101613998413,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012825101613998413
+          }
+        },
+        "combined_vs_strict_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013291418552398682,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013291418552398682
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013249605894088745,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013249605894088745
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013156875967979431,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013156875967979431
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013155393302440643,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013155393302440643
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013006262481212616,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013006262481212616
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.01309879869222641,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.01309879869222641
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012777432799339294,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012777432799339294
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012782171368598938,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012782171368598938
+          }
+        },
+        "combined_vs_direct_logpdf": {
+          "primary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013353988528251648,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013353988528251648
+          },
+          "primary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013311617076396942,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013311617076396942
+          },
+          "primary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013219788670539856,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013219788670539856
+          },
+          "primary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013218455016613007,
+            "worst_pair": [
+              "joint_low_noise_0",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013218455016613007
+          },
+          "secondary_interior_pair/E3/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013049587607383728,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013049587607383728
+          },
+          "secondary_interior_pair/E3/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.013142004609107971,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.013142004609107971
+          },
+          "secondary_interior_pair/E4/zero_residual": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012821033596992493,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012821033596992493
+          },
+          "secondary_interior_pair/E4/known_mean_shift": {
+            "pairs": 780,
+            "maximum_absolute_error": 0.012824967503547668,
+            "worst_pair": [
+              "joint_low_noise_1",
+              "joint_low_noise_2"
+            ],
+            "worst_signed_error": -0.012824967503547668
+          }
+        }
+      },
+      "passed": true
+    }
+  },
+  "selected": {
+    "label": "precise",
+    "terminal": "standard_normal",
+    "terminal_time": 1.0,
+    "start_time": 0.0,
+    "rtol": 1e-09,
+    "state_atol": 1e-11,
+    "integral_atol": 1e-11
+  },
+  "outputs_sha256": {
+    "strict-reference.csv": "5f4b4bd6800fa89bee933af13aeaf354e0a38cb928b08e28f2d175c4343d6e21",
+    "terminal-scan.csv": "cd4b1c5fe512bd737e38b569d17253441872855fb43a98e9b2b8762f465a3bf4",
+    "start-scan.csv": "a1669039a8d7300d29bc93477c84c6c013c29b6198a5744c48fe6ec9d1765feb",
+    "solver-scan.csv": "b7cbce3e9047e86050f0d79dbe6c9b4db818e2508ae347e461eebc6127a88daa"
+  }
+}

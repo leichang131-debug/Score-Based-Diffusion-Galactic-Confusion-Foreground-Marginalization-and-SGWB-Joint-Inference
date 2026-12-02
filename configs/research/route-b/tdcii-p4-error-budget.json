@@ -1,0 +1,24 @@
+{
+  "phase": "P4-TDCII.5",
+  "source_revision": "ceb1a2bbc9c488461bcff2710d53ca8e95c15fe3",
+  "scope": {"geometry": "equal_arm_td", "preset": "p2_two_day", "block_shape": [2, 395, 6]},
+  "affine_mode": "day_frequency",
+  "controls": ["zero_residual", "known_mean_shift"],
+  "mean_shift_in_marginal_sd": [0.010, -0.008, 0.006, -0.004, 0.002, -0.010],
+  "sentinels": ["box_midpoint", "sw_constant_pivot_plus", "sw_peak_tail_upper", "joint_low_noise_0", "joint_low_noise_1"],
+  "terminal_scan": [0.1, 0.5, 1.0],
+  "start_scan": [1e-12, 1e-8, 1e-4, 1e-2],
+  "restart_ode_sentinels": ["box_midpoint", "joint_low_noise_1"],
+  "restart_ode_times": [1e-12, 1e-4],
+  "strict": {"rtol": 1e-13, "state_atol": 1e-15, "integral_atol": 1e-15},
+  "refined": {"rtol": 3e-14, "state_atol": 3e-16, "integral_atol": 3e-16},
+  "fast_solvers": [
+    {"label": "coarse", "rtol": 1e-4, "state_atol": 1e-6, "integral_atol": 1e-6},
+    {"label": "base", "rtol": 1e-6, "state_atol": 1e-8, "integral_atol": 1e-8},
+    {"label": "tight", "rtol": 1e-8, "state_atol": 1e-10, "integral_atol": 1e-10},
+    {"label": "precise", "rtol": 1e-9, "state_atol": 1e-11, "integral_atol": 1e-11},
+    {"label": "very_precise", "rtol": 1e-10, "state_atol": 1e-12, "integral_atol": 1e-12}
+  ],
+  "fast_selection": "first registered solver whose exact and standard terminal variants both pass every pair against strict and direct answers",
+  "gates": {"strict_absolute": 0.001, "strict_refinement_pair": 0.002, "clean_gaussian_oracle_absolute": 1e-6, "pair_absolute": 0.1}
+}

@@ -10,6 +10,8 @@
 
 [tdcii-p4-probability-flow.json](tdcii-p4-probability-flow.json) specifies the TDC II flow controls, solver configuration and likelihood acceptance gates. [Verification and replay](../../../results/research/route-b/p4-tdcii-probability-flow/README.md)
 
+[tdcii-p4-error-budget.json](tdcii-p4-error-budget.json) registers the TDC II strict and trial solvers, endpoint scans and all-pair gates. [Results and replay](../../../results/research/route-b/p4-tdcii-error-budget/README.md)
+
 ## Historical Sangria engineering configurations
 
 [p3.8-handoff.json](p3.8-handoff.json) pins the A-matched reference, A-original comparator, observation defaults and evaluation contract. It reserves separate seed namespaces for fresh training, validation and test realizations. The diffusion schedule, training cohorts and probability-flow solver settings follow in P4 and later stages. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)

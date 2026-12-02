@@ -12,6 +12,8 @@
 
 [verify-tdcii-p4-probability-flow.py](verify-tdcii-p4-probability-flow.py) validates normalization, known Gaussian densities and the actual likelihood entry point. [Verification and replay](../../../results/research/route-b/p4-tdcii-probability-flow/README.md)
 
+[verify-tdcii-p4-error-budget.py](verify-tdcii-p4-error-budget.py) separates endpoint errors and audits solver settings on the full TDC II pair registry. [Results and replay](../../../results/research/route-b/p4-tdcii-error-budget/README.md)
+
 ## Historical Sangria engineering commands
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
