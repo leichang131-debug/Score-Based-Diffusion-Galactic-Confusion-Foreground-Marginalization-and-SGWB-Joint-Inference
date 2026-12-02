@@ -36,4 +36,4 @@ environments/taiji-sgwb-time-domain/.venv/bin/python scripts/research/route-a/fr
   --output results/research/route-a/p3-tdcii-experiment-matrix/verification.json
 ```
 
-All six experiment entries were read for both representative pairs. The independent replay produced the same manifest bytes. Sampling and checkpoint recovery are the next P3.2 gate. This matrix registers the diagnostic sampler seeds and leaves the runtime budget for that gate.
+All six experiment entries were read for both representative pairs. The independent replay produced the same manifest bytes. This matrix registers the diagnostic sampler seeds. The [P3-TDCII.2 sampling and recovery evidence](../p3-tdcii-sampling-smoke/README.md) records the smoke budget and measured runtime.

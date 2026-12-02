@@ -2,6 +2,8 @@
 
 ## Active TDC II
 
+[tdcii-p3-sampling-smoke.json](tdcii-p3-sampling-smoke.json) fixes the short A-original sampling settings, checkpoint cadence and numerical acceptance. [P3-TDCII.2 evidence](../../../results/research/route-a/p3-tdcii-sampling-smoke/README.md)
+
 [tdcii-p3-experiment-matrix.json](tdcii-p3-experiment-matrix.json) registers the six comparisons, shared prior and observation selections. [P3-TDCII.1 acceptance](../../../results/research/route-a/p3-tdcii-experiment-matrix/README.md)
 
 ## Historical Sangria configuration

@@ -1,0 +1,1476 @@
+{
+  "status": "pass_tdcii_a_original_short_sampling_and_sigterm_restart",
+  "matrix_revision": "3b1611e0a6dbe0e3bb45c3d74efe3cc714939565",
+  "matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+  "config_sha256": "aa052b5851a98278628ca953cd6f3700b69688b208b3f77f4f04382af30c9aa0",
+  "runner_sha256": "ccd317d8bb2be2ea1ce6a6d5ff691ed67e994f909a02ad41d2f59b57e4995172",
+  "fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+  "scope": {
+    "geometry": "equal_arm_td",
+    "preset": "p2_two_day",
+    "source_count": 218547,
+    "source_guard_each_edge_hz": 5e-05,
+    "source_screening_noise_code": [
+      3.0,
+      8.0
+    ],
+    "days": 2,
+    "cadence_seconds": 5,
+    "retained_bins_per_day": 395,
+    "requested_band_hz": [
+      0.001,
+      0.0056
+    ],
+    "fft_psd_factor": 645.4875,
+    "sgwb_polarization_average_to_sum": 2,
+    "output_coordinate": "raw Hann FFT with left-conjugated CSD"
+  },
+  "sampler": {
+    "nlive": 48,
+    "walks": 16,
+    "dlogz": 5.0,
+    "sample": "rwalk_dynesty",
+    "bound": "multi",
+    "proposals": [
+      "volumetric"
+    ],
+    "update_interval": 100,
+    "npool": 1,
+    "n_check_point": 128
+  },
+  "seed": 260311,
+  "continuation_checkpoint_seconds": 600,
+  "tolerances": {
+    "absolute": 1e-07,
+    "zero_oms_boundary_relative": 1e-11
+  },
+  "environment": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.12.14",
+    "jax_backend": "cpu",
+    "jax_x64": true,
+    "versions": {
+      "bilby": "2.6.0",
+      "dynesty": "2.1.5",
+      "jax": "0.4.30",
+      "jaxlib": "0.4.30",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "dill": "0.4.1"
+    }
+  },
+  "p2_replay": {
+    "cases": 12,
+    "max_absolute_difference": 4.656612873077393e-10
+  },
+  "stages": {
+    "e1-stop": {
+      "pid": 4968,
+      "experiment": "E1",
+      "observation": {
+        "point": "box_midpoint",
+        "realization_id": 1000
+      },
+      "law": "G",
+      "truth_code": [
+        3.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "truth_log_likelihood": 211609.6274941199,
+      "truth_numpy_log_likelihood": 211609.62749412013,
+      "boundary_checks": [
+        {
+          "parameter": "N_acc_amp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211354.40329781218,
+          "numpy": 211354.4032978123,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 142526.21691838553,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211354.40329781218,
+          "numpy": 211354.4032978123,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 142526.21691838553,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 209680.69823670952,
+          "numpy": 209680.6982367092,
+          "absolute_error": 3.2014213502407074e-10,
+          "max_covariance_condition_number": 452495.84156360955,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 209680.6982367095,
+          "numpy": 209680.6982367093,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 452495.8415930937,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 185880.0230075904,
+          "numpy": 185880.02300825063,
+          "absolute_error": 6.602203939110041e-07,
+          "max_covariance_condition_number": 6466469.580651853,
+          "relative_tolerance": 1e-11
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 185880.0230075904,
+          "numpy": 185880.02300825063,
+          "absolute_error": 6.602203939110041e-07,
+          "max_covariance_condition_number": 6466469.580651853,
+          "relative_tolerance": 1e-11
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 210629.52199260853,
+          "numpy": 210629.5219926085,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 26230.480870186144,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 210629.52199260853,
+          "numpy": 210629.5219926085,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 26230.480870219286,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211351.02269348715,
+          "numpy": 211351.0226934873,
+          "absolute_error": 1.4551915228366852e-10,
+          "max_covariance_condition_number": 106552.29442827734,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211351.02269348697,
+          "numpy": 211351.0226934873,
+          "absolute_error": 3.2014213502407074e-10,
+          "max_covariance_condition_number": 106552.29442759485,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211760.197609371,
+          "numpy": 211760.1976093713,
+          "absolute_error": 2.9103830456733704e-10,
+          "max_covariance_condition_number": 236469.3647680638,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211760.1976093711,
+          "numpy": 211760.19760937127,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 236469.36477172127,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211767.14309779665,
+          "numpy": 211767.14309779668,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 292271.77085333585,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211767.14309779633,
+          "numpy": 211767.14309779674,
+          "absolute_error": 4.0745362639427185e-10,
+          "max_covariance_condition_number": 292271.77085630526,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211286.22508393967,
+          "numpy": 211286.22508393985,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 88900.24828518945,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211286.2250839397,
+          "numpy": 211286.2250839398,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 88900.24828490477,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211639.02732109636,
+          "numpy": 211639.02732109657,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 209450.20745801044,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211639.02732109645,
+          "numpy": 211639.0273210966,
+          "absolute_error": 1.4551915228366852e-10,
+          "max_covariance_condition_number": 209450.20745638994,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211556.427657287,
+          "numpy": 211556.42765728716,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 117697.70462244708,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211556.42765728707,
+          "numpy": 211556.42765728716,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 117697.70462002832,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211510.219716209,
+          "numpy": 211510.2197162092,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 92311.86202957103,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211510.21971620907,
+          "numpy": 211510.2197162092,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 92311.86203051977,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211645.41026908517,
+          "numpy": 211645.4102690853,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 268722.0708846103,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211645.41026908535,
+          "numpy": 211645.4102690851,
+          "absolute_error": 2.3283064365386963e-10,
+          "max_covariance_condition_number": 268722.0708897761,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211426.86136596196,
+          "numpy": 211426.86136596213,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 154727.26810355275,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211426.86136596196,
+          "numpy": 211426.86136596213,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 154727.26810355275,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 207449.29263454402,
+          "numpy": 207449.29263454437,
+          "absolute_error": 3.4924596548080444e-10,
+          "max_covariance_condition_number": 816227.3657067828,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 207449.2926345442,
+          "numpy": 207449.29263454356,
+          "absolute_error": 6.402842700481415e-10,
+          "max_covariance_condition_number": 816227.3656606022,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211472.76952215924,
+          "numpy": 211472.7695221593,
+          "absolute_error": 5.820766091346741e-11,
+          "max_covariance_condition_number": 156775.43408769215,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211472.76952215924,
+          "numpy": 211472.76952215933,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 156775.43408769215,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 210406.83466017013,
+          "numpy": 210406.83466017037,
+          "absolute_error": 2.3283064365386963e-10,
+          "max_covariance_condition_number": 156865.69281210873,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 210406.83466017008,
+          "numpy": 210406.83466017037,
+          "absolute_error": 2.9103830456733704e-10,
+          "max_covariance_condition_number": 156865.69281210873,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211589.23247312507,
+          "numpy": 211589.23247312527,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 156736.41243671486,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211589.23247312507,
+          "numpy": 211589.23247312527,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 156736.41243671486,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211110.60978238613,
+          "numpy": 211110.6097823863,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 159220.91362694438,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211110.60978238587,
+          "numpy": 211110.6097823864,
+          "absolute_error": 5.238689482212067e-10,
+          "max_covariance_condition_number": 159220.91362694438,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211603.39698665385,
+          "numpy": 211603.39698665406,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 158810.49696247882,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211603.39698665385,
+          "numpy": 211603.3969866541,
+          "absolute_error": 2.3283064365386963e-10,
+          "max_covariance_condition_number": 158810.49696247882,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211588.30410941652,
+          "numpy": 211588.30410941693,
+          "absolute_error": 4.0745362639427185e-10,
+          "max_covariance_condition_number": 156733.92592524592,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211588.30410941652,
+          "numpy": 211588.30410941693,
+          "absolute_error": 4.0745362639427185e-10,
+          "max_covariance_condition_number": 156733.92592524592,
+          "relative_tolerance": 0
+        }
+      ],
+      "adjacent_exterior_points_rejected": 20,
+      "first_call_seconds": 0.07969420900008117,
+      "stable_batch_seconds": [
+        0.007995292000487098,
+        0.008002374999705353,
+        0.007981666999512527,
+        0.007941959000163479,
+        0.007974457999807782
+      ],
+      "calls_per_batch": 64,
+      "median_stable_calls_per_second": 8018.375109348553,
+      "process_wall_seconds": 0.8323872080000001,
+      "exit_code": -15
+    },
+    "e1-resume": {
+      "pid": 4972,
+      "experiment": "E1",
+      "observation": {
+        "point": "box_midpoint",
+        "realization_id": 1000
+      },
+      "law": "G",
+      "truth_code": [
+        3.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "truth_log_likelihood": 211609.6274941199,
+      "truth_numpy_log_likelihood": 211609.62749412013,
+      "boundary_checks": [
+        {
+          "parameter": "N_acc_amp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211354.40329781218,
+          "numpy": 211354.4032978123,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 142526.21691838553,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211354.40329781218,
+          "numpy": 211354.4032978123,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 142526.21691838553,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 209680.69823670952,
+          "numpy": 209680.6982367092,
+          "absolute_error": 3.2014213502407074e-10,
+          "max_covariance_condition_number": 452495.84156360955,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 209680.6982367095,
+          "numpy": 209680.6982367093,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 452495.8415930937,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 185880.0230075904,
+          "numpy": 185880.02300825063,
+          "absolute_error": 6.602203939110041e-07,
+          "max_covariance_condition_number": 6466469.580651853,
+          "relative_tolerance": 1e-11
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 185880.0230075904,
+          "numpy": 185880.02300825063,
+          "absolute_error": 6.602203939110041e-07,
+          "max_covariance_condition_number": 6466469.580651853,
+          "relative_tolerance": 1e-11
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 210629.52199260853,
+          "numpy": 210629.5219926085,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 26230.480870186144,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 210629.52199260853,
+          "numpy": 210629.5219926085,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 26230.480870219286,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211351.02269348715,
+          "numpy": 211351.0226934873,
+          "absolute_error": 1.4551915228366852e-10,
+          "max_covariance_condition_number": 106552.29442827734,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211351.02269348697,
+          "numpy": 211351.0226934873,
+          "absolute_error": 3.2014213502407074e-10,
+          "max_covariance_condition_number": 106552.29442759485,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211760.197609371,
+          "numpy": 211760.1976093713,
+          "absolute_error": 2.9103830456733704e-10,
+          "max_covariance_condition_number": 236469.3647680638,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211760.1976093711,
+          "numpy": 211760.19760937127,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 236469.36477172127,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211767.14309779665,
+          "numpy": 211767.14309779668,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 292271.77085333585,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211767.14309779633,
+          "numpy": 211767.14309779674,
+          "absolute_error": 4.0745362639427185e-10,
+          "max_covariance_condition_number": 292271.77085630526,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211286.22508393967,
+          "numpy": 211286.22508393985,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 88900.24828518945,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211286.2250839397,
+          "numpy": 211286.2250839398,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 88900.24828490477,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211639.02732109636,
+          "numpy": 211639.02732109657,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 209450.20745801044,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211639.02732109645,
+          "numpy": 211639.0273210966,
+          "absolute_error": 1.4551915228366852e-10,
+          "max_covariance_condition_number": 209450.20745638994,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211556.427657287,
+          "numpy": 211556.42765728716,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 117697.70462244708,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211556.42765728707,
+          "numpy": 211556.42765728716,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 117697.70462002832,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211510.219716209,
+          "numpy": 211510.2197162092,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 92311.86202957103,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211510.21971620907,
+          "numpy": 211510.2197162092,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 92311.86203051977,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211645.41026908517,
+          "numpy": 211645.4102690853,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 268722.0708846103,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211645.41026908535,
+          "numpy": 211645.4102690851,
+          "absolute_error": 2.3283064365386963e-10,
+          "max_covariance_condition_number": 268722.0708897761,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211426.86136596196,
+          "numpy": 211426.86136596213,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 154727.26810355275,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211426.86136596196,
+          "numpy": 211426.86136596213,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 154727.26810355275,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 207449.29263454402,
+          "numpy": 207449.29263454437,
+          "absolute_error": 3.4924596548080444e-10,
+          "max_covariance_condition_number": 816227.3657067828,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 207449.2926345442,
+          "numpy": 207449.29263454356,
+          "absolute_error": 6.402842700481415e-10,
+          "max_covariance_condition_number": 816227.3656606022,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211472.76952215924,
+          "numpy": 211472.7695221593,
+          "absolute_error": 5.820766091346741e-11,
+          "max_covariance_condition_number": 156775.43408769215,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211472.76952215924,
+          "numpy": 211472.76952215933,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 156775.43408769215,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 210406.83466017013,
+          "numpy": 210406.83466017037,
+          "absolute_error": 2.3283064365386963e-10,
+          "max_covariance_condition_number": 156865.69281210873,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 210406.83466017008,
+          "numpy": 210406.83466017037,
+          "absolute_error": 2.9103830456733704e-10,
+          "max_covariance_condition_number": 156865.69281210873,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211589.23247312507,
+          "numpy": 211589.23247312527,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 156736.41243671486,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211589.23247312507,
+          "numpy": 211589.23247312527,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 156736.41243671486,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211110.60978238613,
+          "numpy": 211110.6097823863,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 159220.91362694438,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211110.60978238587,
+          "numpy": 211110.6097823864,
+          "absolute_error": 5.238689482212067e-10,
+          "max_covariance_condition_number": 159220.91362694438,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211603.39698665385,
+          "numpy": 211603.39698665406,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 158810.49696247882,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211603.39698665385,
+          "numpy": 211603.3969866541,
+          "absolute_error": 2.3283064365386963e-10,
+          "max_covariance_condition_number": 158810.49696247882,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211588.30410941652,
+          "numpy": 211588.30410941693,
+          "absolute_error": 4.0745362639427185e-10,
+          "max_covariance_condition_number": 156733.92592524592,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211588.30410941652,
+          "numpy": 211588.30410941693,
+          "absolute_error": 4.0745362639427185e-10,
+          "max_covariance_condition_number": 156733.92592524592,
+          "relative_tolerance": 0
+        }
+      ],
+      "adjacent_exterior_points_rejected": 20,
+      "first_call_seconds": 0.09361300000000483,
+      "stable_batch_seconds": [
+        0.009165040999505436,
+        0.008758082999520411,
+        0.008331791999808047,
+        0.008572042000196234,
+        0.008260541999334237
+      ],
+      "calls_per_batch": 64,
+      "median_stable_calls_per_second": 7466.13234029125,
+      "process_wall_seconds": 2.158745832999557,
+      "exit_code": 0
+    },
+    "e2-start": {
+      "pid": 4975,
+      "experiment": "E2",
+      "observation": {
+        "point": "box_midpoint",
+        "realization_id": 1000
+      },
+      "law": "P",
+      "truth_code": [
+        3.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "truth_log_likelihood": 211689.28804602585,
+      "truth_numpy_log_likelihood": 211689.28804602593,
+      "boundary_checks": [
+        {
+          "parameter": "N_acc_amp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211470.954927684,
+          "numpy": 211470.95492768404,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 142526.21691838553,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211470.954927684,
+          "numpy": 211470.95492768404,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 142526.21691838553,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 209684.28802491064,
+          "numpy": 209684.2880249103,
+          "absolute_error": 3.4924596548080444e-10,
+          "max_covariance_condition_number": 452495.84156360955,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "N_acc_amp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 209684.28802491067,
+          "numpy": 209684.28802491038,
+          "absolute_error": 2.9103830456733704e-10,
+          "max_covariance_condition_number": 452495.8415930937,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 185979.701439918,
+          "numpy": 185979.70144057716,
+          "absolute_error": 6.591726560145617e-07,
+          "max_covariance_condition_number": 6466469.580651853,
+          "relative_tolerance": 1e-11
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 185979.701439918,
+          "numpy": 185979.70144057716,
+          "absolute_error": 6.591726560145617e-07,
+          "max_covariance_condition_number": 6466469.580651853,
+          "relative_tolerance": 1e-11
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 210677.70568179447,
+          "numpy": 210677.70568179447,
+          "absolute_error": 0.0,
+          "max_covariance_condition_number": 26230.480870186144,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "delta_x_amp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 210677.70568179447,
+          "numpy": 210677.70568179447,
+          "absolute_error": 0.0,
+          "max_covariance_condition_number": 26230.480870219286,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211433.95856912353,
+          "numpy": 211433.95856912364,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 106552.29442827734,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211433.95856912353,
+          "numpy": 211433.95856912364,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 106552.29442759485,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211832.68448391015,
+          "numpy": 211832.68448391045,
+          "absolute_error": 2.9103830456733704e-10,
+          "max_covariance_condition_number": 236469.3647680638,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A1",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211832.68448391036,
+          "numpy": 211832.68448391042,
+          "absolute_error": 5.820766091346741e-11,
+          "max_covariance_condition_number": 236469.36477172127,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211841.39989409642,
+          "numpy": 211841.3998940965,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 292271.77085333585,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211841.3998940964,
+          "numpy": 211841.39989409657,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 292271.77085630526,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211365.6078653575,
+          "numpy": 211365.6078653576,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 88900.24828518945,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha1",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211365.6078653576,
+          "numpy": 211365.60786535754,
+          "absolute_error": 5.820766091346741e-11,
+          "max_covariance_condition_number": 88900.24828490477,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211721.0399217776,
+          "numpy": 211721.03992177767,
+          "absolute_error": 5.820766091346741e-11,
+          "max_covariance_condition_number": 209450.20745801044,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211721.0399217777,
+          "numpy": 211721.03992177767,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 209450.20745638994,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211632.81731477642,
+          "numpy": 211632.81731477656,
+          "absolute_error": 1.4551915228366852e-10,
+          "max_covariance_condition_number": 117697.70462244708,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_A2",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211632.8173147763,
+          "numpy": 211632.81731477656,
+          "absolute_error": 2.6193447411060333e-10,
+          "max_covariance_condition_number": 117697.70462002832,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211584.4954729111,
+          "numpy": 211584.49547291122,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 92311.86202957103,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211584.49547291122,
+          "numpy": 211584.4954729112,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 92311.86203051977,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211728.34935636853,
+          "numpy": 211728.34935636874,
+          "absolute_error": 2.0372681319713593e-10,
+          "max_covariance_condition_number": 268722.0708846103,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha2",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211728.34935636856,
+          "numpy": 211728.34935636856,
+          "absolute_error": 0.0,
+          "max_covariance_condition_number": 268722.0708897761,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211538.5799976269,
+          "numpy": 211538.579997627,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 154727.26810355275,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211538.5799976269,
+          "numpy": 211538.579997627,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 154727.26810355275,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 207448.643914772,
+          "numpy": 207448.64391477226,
+          "absolute_error": 2.6193447411060333e-10,
+          "max_covariance_condition_number": 816227.3657067828,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_ast",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 207448.6439147722,
+          "numpy": 207448.64391477144,
+          "absolute_error": 7.566995918750763e-10,
+          "max_covariance_condition_number": 816227.3656606022,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211578.9136608524,
+          "numpy": 211578.91366085256,
+          "absolute_error": 1.4551915228366852e-10,
+          "max_covariance_condition_number": 156775.43408769215,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211578.9136608524,
+          "numpy": 211578.9136608526,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 156775.43408769215,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 210418.09357435274,
+          "numpy": 210418.09357435277,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 156865.69281210873,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "alpha_ast",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 210418.0935743527,
+          "numpy": 210418.0935743528,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 156865.69281210873,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211675.5458744325,
+          "numpy": 211675.54587443246,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 156736.41243671486,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211675.5458744325,
+          "numpy": 211675.54587443246,
+          "absolute_error": 2.9103830456733704e-11,
+          "max_covariance_condition_number": 156736.41243671486,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211129.33836643564,
+          "numpy": 211129.33836643587,
+          "absolute_error": 2.3283064365386963e-10,
+          "max_covariance_condition_number": 159220.91362694438,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_Omega_0",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211129.33836643578,
+          "numpy": 211129.33836643596,
+          "absolute_error": 1.7462298274040222e-10,
+          "max_covariance_condition_number": 159220.91362694438,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "lower",
+          "point": "boundary",
+          "jax": 211688.29026583678,
+          "numpy": 211688.29026583687,
+          "absolute_error": 8.731149137020111e-11,
+          "max_covariance_condition_number": 158810.49696247882,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "lower",
+          "point": "adjacent_inside",
+          "jax": 211688.29026583678,
+          "numpy": 211688.2902658369,
+          "absolute_error": 1.1641532182693481e-10,
+          "max_covariance_condition_number": 158810.49696247882,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "upper",
+          "point": "boundary",
+          "jax": 211674.85487842446,
+          "numpy": 211674.8548784248,
+          "absolute_error": 3.4924596548080444e-10,
+          "max_covariance_condition_number": 156733.92592524592,
+          "relative_tolerance": 0
+        },
+        {
+          "parameter": "log_fp",
+          "edge": "upper",
+          "point": "adjacent_inside",
+          "jax": 211674.85487842446,
+          "numpy": 211674.8548784248,
+          "absolute_error": 3.4924596548080444e-10,
+          "max_covariance_condition_number": 156733.92592524592,
+          "relative_tolerance": 0
+        }
+      ],
+      "adjacent_exterior_points_rejected": 20,
+      "first_call_seconds": 0.07980579200011562,
+      "stable_batch_seconds": [
+        0.008093541000562254,
+        0.007970124999701511,
+        0.008012749999579682,
+        0.007983708000210754,
+        0.007994708000296669
+      ],
+      "calls_per_batch": 64,
+      "median_stable_calls_per_second": 8005.2955026781565,
+      "process_wall_seconds": 1.9489535840002645,
+      "exit_code": 0
+    }
+  },
+  "E1": {
+    "nested_iterations": 653,
+    "sampler_likelihood_calls": 9515,
+    "pre_live_delta_logz": 4.963156934743145,
+    "added_live_points": true,
+    "log_evidence": 211803.34713329445,
+    "log_evidence_error": 1.903317343627112,
+    "weighted_posterior_ess": 16.562234131979288,
+    "posterior_rows": 9,
+    "cumulative_sampler_seconds": 1.011897
+  },
+  "E2": {
+    "nested_iterations": 607,
+    "sampler_likelihood_calls": 8812,
+    "pre_live_delta_logz": 4.995256521401456,
+    "added_live_points": true,
+    "log_evidence": 211865.47086201177,
+    "log_evidence_error": 2.0624488555987073,
+    "weighted_posterior_ess": 10.207339835153343,
+    "posterior_rows": 3,
+    "cumulative_sampler_seconds": 0.783694
+  },
+  "restart": {
+    "saved_nested_iterations": 63,
+    "saved_likelihood_calls": 186,
+    "exact_preserved_sample_and_log_likelihood_rows": 63,
+    "signal": "SIGTERM"
+  },
+  "artifacts": {
+    "e1-resume-timing.json": {
+      "sha256": "be26c161dd111c995a6c6460a30be094a3811c1d3d2f7784b9d9067d1095a576",
+      "bytes": 12877
+    },
+    "e1-resume.log": {
+      "sha256": "7fc8405f2e18b8a6e7299c4fee444d3c3131e24daf120c52662da061b2f26b6c",
+      "bytes": 3836
+    },
+    "e1-stop-timing.json": {
+      "sha256": "f4712fa77a8881d9e9dbca89ed197c554c9ccf70a7907d20e8ed55ca3f0404a4",
+      "bytes": 12878
+    },
+    "e1-stop.log": {
+      "sha256": "c0e843596d2089c255b89b3930ad9a58ff6533a727bfb274cb77d002b415d7cc",
+      "bytes": 3395
+    },
+    "e1_dynesty.pickle": {
+      "sha256": "bc7c6c548ac83f248ccb6b263537e9549437699f97fc26b661d2d6164322206e",
+      "bytes": 164363
+    },
+    "e1_interrupted_resume.pickle": {
+      "sha256": "af63659def94f491dc9fc4b64886612c9c2846fbb6250018cb274f32d946f124",
+      "bytes": 39208
+    },
+    "e1_result.json": {
+      "sha256": "cef4ae66cbdef4d31c24e5bb4ac8256fbd076f8f011df7ee1e6950006bedb5fc",
+      "bytes": 251229
+    },
+    "e1_resume.pickle": {
+      "sha256": "e70d02315b2817e7eb4649cbf809f7ccc6c5965d49e42d0c0ceb8719037b06e2",
+      "bytes": 266390
+    },
+    "e2-start-timing.json": {
+      "sha256": "c3dea2046c185f370b00ce3fc2d709669cdaccdce7a713a2187478f9355cedf8",
+      "bytes": 12814
+    },
+    "e2-start.log": {
+      "sha256": "e33988db9c21a00664f8d3d136343b323491b2edcf83fc2ef8167bd3f369b45a",
+      "bytes": 3632
+    },
+    "e2_dynesty.pickle": {
+      "sha256": "1e86a7f8dfb768cfe7940d928b85619dac917231489cbf956991a73222f1f5e9",
+      "bytes": 153611
+    },
+    "e2_result.json": {
+      "sha256": "d7effaa670b1c8a9f1f97f06fbd73fdda4d8042488f68dc4b1471bdce88e612e",
+      "bytes": 281952
+    },
+    "e2_resume.pickle": {
+      "sha256": "dd9d9475b2700948fb955c155d8f2dbd32debd610f4490a63c714626b5556dd3",
+      "bytes": 249966
+    },
+    "p2-likelihood-replay.json": {
+      "sha256": "6445da8dab8465e47391cce3c8b80b70051d35dfec0f21a208128a6a0bc0abc5",
+      "bytes": 4206
+    },
+    "sampling-events.txt": {
+      "sha256": "d46dcd3ad6caf73a97bcee0213d872171a63f96525fe13859d767f76dc738bd0",
+      "bytes": 953
+    },
+    "smoke-samples.npz": {
+      "sha256": "3d28e4c87feb256f6e6ac37de5ee65248c442a2bb650566e39c70f69f1bc24c1",
+      "bytes": 121581
+    }
+  }
+}

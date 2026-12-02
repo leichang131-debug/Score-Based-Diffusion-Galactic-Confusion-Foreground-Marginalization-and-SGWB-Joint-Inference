@@ -4,6 +4,7 @@
 
 - [P2.8 frozen two-day equal-arm data](p2-tdcii-handoff/README.md)
 - [P3-TDCII.1 frozen matrix and prior](p3-tdcii-experiment-matrix/README.md)
+- [P3-TDCII.2 A-original sampling, SIGTERM recovery and numerical validation](p3-tdcii-sampling-smoke/README.md)
 
 ## Historical Sangria engineering evidence
 

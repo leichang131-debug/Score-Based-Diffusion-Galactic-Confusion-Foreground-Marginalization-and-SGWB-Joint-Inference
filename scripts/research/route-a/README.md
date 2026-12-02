@@ -51,3 +51,5 @@ The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/R
 [freeze-tdcii-p2-handoff.py](freeze-tdcii-p2-handoff.py) and [check-tdcii-p3-handoff.py](check-tdcii-p3-handoff.py) create and verify the [P2-TDCII.8 frozen P3 inputs](../../../results/research/route-a/p2-tdcii-handoff/README.md).
 
 [freeze-tdcii-p3-matrix.py](freeze-tdcii-p3-matrix.py) verifies the [P3-TDCII.1 matrix and parameter domain](../../../results/research/route-a/p3-tdcii-experiment-matrix/README.md).
+
+[run-tdcii-p3-sampling-smoke.py](run-tdcii-p3-sampling-smoke.py) runs E1 and E2, interrupts E1 after a written checkpoint, and verifies [recovery and sampler products](../../../results/research/route-a/p3-tdcii-sampling-smoke/README.md).
