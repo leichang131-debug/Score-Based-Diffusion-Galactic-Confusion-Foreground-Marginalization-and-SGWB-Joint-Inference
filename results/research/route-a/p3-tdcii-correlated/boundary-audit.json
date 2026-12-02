@@ -1,0 +1,6001 @@
+{
+  "status": "pass_correlated_low_noise_grid_and_joint_gaussian_whitening",
+  "fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+  "cache_sha256": "ea9c3d1462bb88e0e96896b99dbcc9de996794e5a565b85944a214a0408c060a",
+  "ensemble_sha256": "6ba8ec0c2f30849b2cfecb5aa09fd3c931bf3d063c819232a6306f6636d9496d",
+  "frozen_coordinate_count_real": 60,
+  "code_sha256": {
+    "scripts/research/route-a/audit-tdcii-p3-correlated-boundary.py": "40e25cc6f3f7cb0a6bc17f844dc3cdb0b60efe57874315e4e1bbe81c2cfc766c",
+    "scripts/research/route-a/check-tdcii-p3-correlated.py": "8d5d9841e842752a5212db1237758ee1bfa4f7c3b7bf75e23bc4efcae579b0da",
+    "src/sgwb_diffusion/likelihoods/tdcii_correlated.py": "293c03df5cfc4a01062b57c558d54a04fa88b024320f68150161d7952f55763a",
+    "src/sgwb_diffusion/likelihoods/tdcii_null_basis.py": "77a10f09787a98bac8cc54af4478c9502c49debdd5ca852aa26d10ceb91be044"
+  },
+  "oracle_scope": "Decimal 60-digit basis sums and Cholesky applied to the published float64 transfer and moment tables; independent NumPy Fourier projection",
+  "boundary_fractions_of_truth": [
+    0,
+    1e-06,
+    0.0001,
+    0.01,
+    0.1,
+    1
+  ],
+  "regular_error_limit": 1e-07,
+  "scalar_density_comparisons": 720,
+  "cache_negative_controls": [
+    "wrong SHA-256",
+    "wrong stationary frequency grid",
+    "zero uncut catalogue power"
+  ],
+  "max_end_to_end_absolute_error": 4.842877388000488e-08,
+  "max_solver_only_absolute_error": 5.587935447692871e-08,
+  "max_double_zero_absolute_error": 4.842877388000488e-08,
+  "gaussian_joint_whitening": {
+    "local_psd_diagonal": {
+      "gaussian_realizations": 128,
+      "dimension": 60,
+      "frobenius_error": 6.959007634996117,
+      "reference_percentile": 1.0
+    },
+    "finite_window_diagonal_blocks": {
+      "gaussian_realizations": 128,
+      "dimension": 60,
+      "frobenius_error": 6.9584962345979475,
+      "reference_percentile": 1.0
+    },
+    "finite_window_correlated": {
+      "gaussian_realizations": 128,
+      "dimension": 60,
+      "frobenius_error": 5.381844576677309,
+      "reference_percentile": 0.5166015625
+    }
+  },
+  "cases": [
+    "primary_interior_pair/E5",
+    "primary_interior_pair/E6",
+    "secondary_interior_pair/E5",
+    "secondary_interior_pair/E6"
+  ],
+  "grid_results": [
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.1886080503463745e-08,
+      "max_end_to_end_absolute_error": 2.2817403078079224e-08,
+      "actual_loglike": [
+        -3502248.0958093265,
+        -3500258.408507443,
+        -2255410.372109034,
+        -2259371.26025131
+      ],
+      "decimal_oracle_loglike": [
+        -3502248.0958093265,
+        -3500258.408507466,
+        -2255410.3721090388,
+        -2259371.260251305
+      ],
+      "scaled_condition_number": 9.271739806853942
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.2351741790771484e-08,
+      "max_end_to_end_absolute_error": 2.3748725652694702e-08,
+      "actual_loglike": [
+        -3501769.7771546952,
+        -3499780.371243551,
+        -2255099.6629936597,
+        -2259060.0176366526
+      ],
+      "decimal_oracle_loglike": [
+        -3501769.777154697,
+        -3499780.3712435747,
+        -2255099.6629936663,
+        -2259060.0176366484
+      ],
+      "scaled_condition_number": 9.270627307267292
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.7695128917694092e-08,
+      "max_end_to_end_absolute_error": 1.7695128917694092e-08,
+      "actual_loglike": [
+        -4814093.469767163,
+        -4817053.440882075,
+        -5417746.140108858,
+        -5424366.359269269
+      ],
+      "decimal_oracle_loglike": [
+        -4814093.469767165,
+        -4817053.440882092,
+        -5417746.140108876,
+        -5424366.359269283
+      ],
+      "scaled_condition_number": 58.84245077815917
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 1e-06,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.514570951461792e-08,
+      "max_end_to_end_absolute_error": 2.561137080192566e-08,
+      "actual_loglike": [
+        -3502246.0992429554,
+        -3500256.412895529,
+        -2255409.0134068006,
+        -2259369.8991423678
+      ],
+      "decimal_oracle_loglike": [
+        -3502246.0992429573,
+        -3500256.4128955547,
+        -2255409.013406805,
+        -2259369.899142363
+      ],
+      "scaled_condition_number": 9.271734792984036
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.3748725652694702e-08,
+      "max_end_to_end_absolute_error": 2.3748725652694702e-08,
+      "actual_loglike": [
+        -3501767.7805065652,
+        -3499778.3755499236,
+        -2255098.3042404503,
+        -2259058.6564766346
+      ],
+      "decimal_oracle_loglike": [
+        -3501767.7805065652,
+        -3499778.3755499474,
+        -2255098.304240456,
+        -2259058.656476631
+      ],
+      "scaled_condition_number": 9.270622293262507
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.4901161193847656e-08,
+      "max_end_to_end_absolute_error": 1.7695128917694092e-08,
+      "actual_loglike": [
+        -4814090.181349546,
+        -4817050.149563165,
+        -5417742.745170756,
+        -5424362.960709638
+      ],
+      "decimal_oracle_loglike": [
+        -4814090.181349549,
+        -4817050.149563183,
+        -5417742.745170758,
+        -5424362.960709638
+      ],
+      "scaled_condition_number": 58.84240968704161
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.0001,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.1420419216156006e-08,
+      "max_end_to_end_absolute_error": 2.2817403078079224e-08,
+      "actual_loglike": [
+        -3482410.5767473085,
+        -3480430.3767820452,
+        -2241912.10669556,
+        -2245849.0849933345
+      ],
+      "decimal_oracle_loglike": [
+        -3482410.576747309,
+        -3480430.376782068,
+        -2241912.106695565,
+        -2245849.08499333
+      ],
+      "scaled_condition_number": 9.221933145531732
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.2351741790771484e-08,
+      "max_end_to_end_absolute_error": 2.3283064365386963e-08,
+      "actual_loglike": [
+        -3481931.469266556,
+        -3479951.551144514,
+        -2241600.9070691285,
+        -2245537.350913058
+      ],
+      "decimal_oracle_loglike": [
+        -3481931.4692665567,
+        -3479951.551144537,
+        -2241600.9070691327,
+        -2245537.3509130534
+      ],
+      "scaled_condition_number": 9.220819362665448
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.30385160446167e-08,
+      "max_end_to_end_absolute_error": 1.6763806343078613e-08,
+      "actual_loglike": [
+        -4781456.134720437,
+        -4784387.348138342,
+        -5384017.015356559,
+        -5390601.209502539
+      ],
+      "decimal_oracle_loglike": [
+        -4781456.13472044,
+        -4784387.348138358,
+        -5384017.015356564,
+        -5390601.209502539
+      ],
+      "scaled_condition_number": 58.43494512067409
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.4924596548080444e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -104179.36291652989,
+        -104101.66566935508,
+        -57753.74483293831,
+        -57862.2103349648
+      ],
+      "decimal_oracle_loglike": [
+        -104179.36291652994,
+        -104101.66566935541,
+        -57753.7448329384,
+        -57862.21033496473
+      ],
+      "scaled_condition_number": 1.425111213197088
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -104159.07189187304,
+        -104081.38886350517,
+        -57741.56711168726,
+        -57850.01199096532
+      ],
+      "decimal_oracle_loglike": [
+        -104159.07189187309,
+        -104081.3888635055,
+        -57741.56711168736,
+        -57850.01199096525
+      ],
+      "scaled_condition_number": 1.4250437627366068
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.1827872842550278e-10,
+      "max_end_to_end_absolute_error": 2.3283064365386963e-10,
+      "actual_loglike": [
+        -110019.84652487516,
+        -110026.83180560601,
+        -104159.64690251186,
+        -104301.81299543497
+      ],
+      "decimal_oracle_loglike": [
+        -110019.84652487526,
+        -110026.83180560624,
+        -104159.64690251208,
+        -104301.8129954351
+      ],
+      "scaled_condition_number": 7.747491426963912
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.183231456205249e-12,
+      "max_end_to_end_absolute_error": 3.183231456205249e-12,
+      "actual_loglike": [
+        1582.3210584866001,
+        1588.1852196224024,
+        2118.7109010275817,
+        2102.3161614615638
+      ],
+      "decimal_oracle_loglike": [
+        1582.3210584866001,
+        1588.1852196223992,
+        2118.7109010275813,
+        2102.3161614615647
+      ],
+      "scaled_condition_number": 1.1702214685485712
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 4.092726157978177e-12,
+      "max_end_to_end_absolute_error": 4.092726157978177e-12,
+      "actual_loglike": [
+        1582.530826732353,
+        1588.3947333689503,
+        2118.835493574684,
+        2102.4410884018325
+      ],
+      "decimal_oracle_loglike": [
+        1582.530826732352,
+        1588.3947333689462,
+        2118.8354935746825,
+        2102.441088401833
+      ],
+      "scaled_condition_number": 1.1702195330668732
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.5011104298755527e-12,
+      "max_end_to_end_absolute_error": 2.2737367544323206e-12,
+      "actual_loglike": [
+        1547.87187684631,
+        1554.0561708303871,
+        1654.5945173726407,
+        1638.991659174704
+      ],
+      "decimal_oracle_loglike": [
+        1547.8718768463098,
+        1554.0561708303856,
+        1654.5945173726384,
+        1638.9916591747033
+      ],
+      "scaled_condition_number": 6.482536753106273
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2693.5012937628326,
+        2696.4587831837407,
+        2725.21808942073,
+        2711.1415130260066
+      ],
+      "decimal_oracle_loglike": [
+        2693.5012937628326,
+        2696.4587831837407,
+        2725.21808942073,
+        2711.141513026007
+      ],
+      "scaled_condition_number": 1.1652431607210136
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 9.094947017729282e-13,
+      "max_end_to_end_absolute_error": 9.094947017729282e-13,
+      "actual_loglike": [
+        2693.5019912126104,
+        2696.4593449710014,
+        2725.2175270062203,
+        2711.1410970249863
+      ],
+      "decimal_oracle_loglike": [
+        2693.5019912126095,
+        2696.4593449710005,
+        2725.2175270062194,
+        2711.141097024986
+      ],
+      "scaled_condition_number": 1.1652424108565709
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 0.0,
+      "max_end_to_end_absolute_error": 0.0,
+      "actual_loglike": [
+        2705.3305682710857,
+        2709.7751773406694,
+        2724.4050644256854,
+        2711.430160342016
+      ],
+      "decimal_oracle_loglike": [
+        2705.3305682710857,
+        2709.7751773406694,
+        2724.4050644256854,
+        2711.430160342016
+      ],
+      "scaled_condition_number": 6.350965132595957
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.421438694000244e-08,
+      "max_end_to_end_absolute_error": 2.514570951461792e-08,
+      "actual_loglike": [
+        -3502248.0458390783,
+        -3500258.358560967,
+        -2255410.338072403,
+        -2259371.226154377
+      ],
+      "decimal_oracle_loglike": [
+        -3502248.04583908,
+        -3500258.358560992,
+        -2255410.3380724085,
+        -2259371.226154373
+      ],
+      "scaled_condition_number": 9.271739680742645
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.2351741790771484e-08,
+      "max_end_to_end_absolute_error": 2.2817403078079224e-08,
+      "actual_loglike": [
+        -3501769.7271689083,
+        -3499780.3212815425,
+        -2255099.6289464897,
+        -2259059.983529161
+      ],
+      "decimal_oracle_loglike": [
+        -3501769.727168908,
+        -3499780.3212815654,
+        -2255099.6289464957,
+        -2259059.9835291575
+      ],
+      "scaled_condition_number": 9.270627181117966
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.1420419216156006e-08,
+      "max_end_to_end_absolute_error": 2.2351741790771484e-08,
+      "actual_loglike": [
+        -4814093.387519813,
+        -4817053.358561598,
+        -5417746.055162589,
+        -5424366.274232452
+      ],
+      "decimal_oracle_loglike": [
+        -4814093.387519821,
+        -4817053.35856162,
+        -5417746.055162607,
+        -5424366.274232469
+      ],
+      "scaled_condition_number": 58.84244975078738
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 1e-06,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.468004822731018e-08,
+      "max_end_to_end_absolute_error": 2.6542693376541138e-08,
+      "actual_loglike": [
+        -3502246.049272773,
+        -3500256.36294912,
+        -2255408.9793702136,
+        -2259369.8650454795
+      ],
+      "decimal_oracle_loglike": [
+        -3502246.0492727766,
+        -3500256.3629491464,
+        -2255408.97937022,
+        -2259369.8650454767
+      ],
+      "scaled_condition_number": 9.271734666872913
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.2351741790771484e-08,
+      "max_end_to_end_absolute_error": 2.3748725652694702e-08,
+      "actual_loglike": [
+        -3501767.73052084,
+        -3499778.3255879795,
+        -2255098.2701933244,
+        -2259058.6223691893
+      ],
+      "decimal_oracle_loglike": [
+        -3501767.7305208407,
+        -3499778.3255880033,
+        -2255098.27019333,
+        -2259058.622369185
+      ],
+      "scaled_condition_number": 9.270622167113364
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.0489096641540527e-08,
+      "max_end_to_end_absolute_error": 1.5832483768463135e-08,
+      "actual_loglike": [
+        -4814090.099102325,
+        -4817050.067242818,
+        -5417742.660224586,
+        -5424362.875672923
+      ],
+      "decimal_oracle_loglike": [
+        -4814090.099102327,
+        -4817050.067242834,
+        -5417742.660224602,
+        -5424362.875672936
+      ],
+      "scaled_condition_number": 58.84240865967141
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.0001,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.1420419216156006e-08,
+      "max_end_to_end_absolute_error": 2.2351741790771484e-08,
+      "actual_loglike": [
+        -3482410.52741442,
+        -3480430.3274726495,
+        -2241912.073101465,
+        -2245849.0513397222
+      ],
+      "decimal_oracle_loglike": [
+        -3482410.527414421,
+        -3480430.327472672,
+        -2241912.0731014707,
+        -2245849.0513397176
+      ],
+      "scaled_condition_number": 9.221933021085329
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.1886080503463745e-08,
+      "max_end_to_end_absolute_error": 2.2817403078079224e-08,
+      "actual_loglike": [
+        -3481931.4199184435,
+        -3479951.5018199026,
+        -2241600.8734647105,
+        -2245537.3172491053
+      ],
+      "decimal_oracle_loglike": [
+        -3481931.4199184463,
+        -3479951.5018199254,
+        -2241600.8734647166,
+        -2245537.317249101
+      ],
+      "scaled_condition_number": 9.220819238181809
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.5832483768463135e-08,
+      "max_end_to_end_absolute_error": 2.0489096641540527e-08,
+      "actual_loglike": [
+        -4781456.053701601,
+        -4784387.26704766,
+        -5384016.931508827,
+        -5390601.12556521
+      ],
+      "decimal_oracle_loglike": [
+        -4781456.0537016075,
+        -4784387.267047681,
+        -5384016.93150884,
+        -5390601.125565219
+      ],
+      "scaled_condition_number": 58.43494411026757
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.2014213502407074e-10,
+      "actual_loglike": [
+        -104179.36288970672,
+        -104101.66564255442,
+        -57753.74481847975,
+        -57862.21032048204
+      ],
+      "decimal_oracle_loglike": [
+        -104179.36288970674,
+        -104101.66564255474,
+        -57753.74481847983,
+        -57862.210320481965
+      ],
+      "scaled_condition_number": 1.4251112131451056
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.2014213502407074e-10,
+      "max_end_to_end_absolute_error": 3.2014213502407074e-10,
+      "actual_loglike": [
+        -104159.07186505252,
+        -104081.38883670719,
+        -57741.56709722992,
+        -57850.0119764838
+      ],
+      "decimal_oracle_loglike": [
+        -104159.07186505257,
+        -104081.38883670751,
+        -57741.567097230014,
+        -57850.01197648372
+      ],
+      "scaled_condition_number": 1.4250437626846302
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.6193447411060333e-10,
+      "max_end_to_end_absolute_error": 2.6193447411060333e-10,
+      "actual_loglike": [
+        -110019.84649670406,
+        -110026.83177743561,
+        -104159.64687672285,
+        -104301.81296961376
+      ],
+      "decimal_oracle_loglike": [
+        -110019.84649670408,
+        -110026.8317774358,
+        -104159.64687672311,
+        -104301.8129696139
+      ],
+      "scaled_condition_number": 7.7474914266902735
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.9558577807620168e-12,
+      "max_end_to_end_absolute_error": 2.9558577807620168e-12,
+      "actual_loglike": [
+        1582.3210584897515,
+        1588.1852196255463,
+        2118.710901029243,
+        2102.316161463232
+      ],
+      "decimal_oracle_loglike": [
+        1582.3210584897517,
+        1588.1852196255434,
+        2118.7109010292425,
+        2102.3161614632336
+      ],
+      "scaled_condition_number": 1.1702214685485377
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.410605131648481e-12,
+      "max_end_to_end_absolute_error": 3.637978807091713e-12,
+      "actual_loglike": [
+        1582.5308267355035,
+        1588.3947333720935,
+        2118.8354935763446,
+        2102.4410884035005
+      ],
+      "decimal_oracle_loglike": [
+        1582.530826735503,
+        1588.3947333720898,
+        2118.8354935763437,
+        2102.441088403502
+      ],
+      "scaled_condition_number": 1.170219533066839
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.7284841053187847e-12,
+      "max_end_to_end_absolute_error": 2.9558577807620168e-12,
+      "actual_loglike": [
+        1547.8718768495316,
+        1554.0561708336043,
+        1654.594517375452,
+        1638.9916591775236
+      ],
+      "decimal_oracle_loglike": [
+        1547.8718768495312,
+        1554.0561708336022,
+        1654.594517375449,
+        1638.991659177522
+      ],
+      "scaled_condition_number": 6.4825367531052995
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 9.094947017729282e-13,
+      "max_end_to_end_absolute_error": 9.094947017729282e-13,
+      "actual_loglike": [
+        2693.501293762841,
+        2696.4587831837466,
+        2725.2180894207286,
+        2711.1415130260093
+      ],
+      "decimal_oracle_loglike": [
+        2693.5012937628403,
+        2696.4587831837457,
+        2725.218089420728,
+        2711.1415130260084
+      ],
+      "scaled_condition_number": 1.16524316072099
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2693.5019912126177,
+        2696.459344971006,
+        2725.2175270062176,
+        2711.1410970249876
+      ],
+      "decimal_oracle_loglike": [
+        2693.501991212617,
+        2696.4593449710055,
+        2725.2175270062176,
+        2711.141097024987
+      ],
+      "scaled_condition_number": 1.1652424108565471
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3e-06,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1e-06,
+      "oms_fraction": 1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 0.0,
+      "max_end_to_end_absolute_error": 0.0,
+      "actual_loglike": [
+        2705.3305682710916,
+        2709.7751773406726,
+        2724.405064425684,
+        2711.4301603420176
+      ],
+      "decimal_oracle_loglike": [
+        2705.3305682710916,
+        2709.7751773406726,
+        2724.405064425684,
+        2711.4301603420176
+      ],
+      "scaled_condition_number": 6.3509651325957455
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.421438694000244e-08,
+      "max_end_to_end_absolute_error": 2.561137080192566e-08,
+      "actual_loglike": [
+        -3501748.4736229386,
+        -3499759.0240141205,
+        -2255070.0616862187,
+        -2259030.3469128613
+      ],
+      "decimal_oracle_loglike": [
+        -3501748.4736229405,
+        -3499759.024014146,
+        -2255070.061686225,
+        -2259030.346912857
+      ],
+      "scaled_condition_number": 9.270478905393077
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.2351741790771484e-08,
+      "max_end_to_end_absolute_error": 2.3748725652694702e-08,
+      "actual_loglike": [
+        -3501269.99960382,
+        -3499280.8314598156,
+        -2254759.2472142866,
+        -2258718.998752791
+      ],
+      "decimal_oracle_loglike": [
+        -3501269.999603821,
+        -3499280.8314598394,
+        -2254759.2472142917,
+        -2258718.998752786
+      ],
+      "scaled_condition_number": 9.269366025686814
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.3969838619232178e-08,
+      "max_end_to_end_absolute_error": 1.6763806343078613e-08,
+      "actual_loglike": [
+        -4813271.1514957445,
+        -4816230.391505999,
+        -5416896.816200663,
+        -5423516.130032355
+      ],
+      "decimal_oracle_loglike": [
+        -4813271.151495747,
+        -4816230.391506015,
+        -5416896.816200672,
+        -5423516.130032359
+      ],
+      "scaled_condition_number": 58.83217920698984
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 1e-06,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.2817403078079224e-08,
+      "max_end_to_end_absolute_error": 2.421438694000244e-08,
+      "actual_loglike": [
+        -3501746.4777000565,
+        -3499757.029045413,
+        -2255068.7034308277,
+        -2259028.9862515545
+      ],
+      "decimal_oracle_loglike": [
+        -3501746.4777000565,
+        -3499757.029045437,
+        -2255068.7034308333,
+        -2259028.986251549
+      ],
+      "scaled_condition_number": 9.27047389320445
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.1886080503463745e-08,
+      "max_end_to_end_absolute_error": 2.3283064365386963e-08,
+      "actual_loglike": [
+        -3501268.003599497,
+        -3499278.8364097145,
+        -2254757.8889081385,
+        -2258717.638040627
+      ],
+      "decimal_oracle_loglike": [
+        -3501268.003599498,
+        -3499278.836409738,
+        -2254757.888908144,
+        -2258717.6380406227
+      ],
+      "scaled_condition_number": 9.26936101336412
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.0489096641540527e-08,
+      "max_end_to_end_absolute_error": 1.7695128917694092e-08,
+      "actual_loglike": [
+        -4813267.864320638,
+        -4816227.101430897,
+        -5416893.422371762,
+        -5423512.732582882
+      ],
+      "decimal_oracle_loglike": [
+        -4813267.86432064,
+        -4816227.101430914,
+        -5416893.422371777,
+        -5423512.732582893
+      ],
+      "scaled_condition_number": 58.83213813304661
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.0001,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.2351741790771484e-08,
+      "max_end_to_end_absolute_error": 2.2817403078079224e-08,
+      "actual_loglike": [
+        -3481917.326589673,
+        -3479937.3615093203,
+        -2241576.220535826,
+        -2245512.6037536687
+      ],
+      "decimal_oracle_loglike": [
+        -3481917.3265896724,
+        -3479937.361509343,
+        -2241576.22053583,
+        -2245512.603753664
+      ],
+      "scaled_condition_number": 9.220688888868917
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.0954757928848267e-08,
+      "max_end_to_end_absolute_error": 2.1886080503463745e-08,
+      "actual_loglike": [
+        -3481438.066939414,
+        -3479458.383774848,
+        -2241264.91773339,
+        -2245200.766312428
+      ],
+      "decimal_oracle_loglike": [
+        -3481438.066939413,
+        -3479458.38377487,
+        -2241264.9177333945,
+        -2245200.766312422
+      ],
+      "scaled_condition_number": 9.219574733724764
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.5832483768463135e-08,
+      "max_end_to_end_absolute_error": 1.955777406692505e-08,
+      "actual_loglike": [
+        -4780646.098022033,
+        -4783576.593150981,
+        -5383178.674109617,
+        -5389761.972416305
+      ],
+      "decimal_oracle_loglike": [
+        -4780646.098022037,
+        -4783576.593151,
+        -5383178.674109625,
+        -5389761.972416308
+      ],
+      "scaled_condition_number": 58.424843151681415
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.637978807091713e-10,
+      "max_end_to_end_absolute_error": 3.637978807091713e-10,
+      "actual_loglike": [
+        -104179.09468513931,
+        -104101.39766325013,
+        -57753.600247501985,
+        -57862.06550763058
+      ],
+      "decimal_oracle_loglike": [
+        -104179.09468513935,
+        -104101.3976632505,
+        -57753.60024750207,
+        -57862.0655076305
+      ],
+      "scaled_condition_number": 1.4251106934542528
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.4924596548080444e-10,
+      "actual_loglike": [
+        -104158.80368729941,
+        -104081.12088418732,
+        -57741.42253864122,
+        -57849.867176041225
+      ],
+      "decimal_oracle_loglike": [
+        -104158.80368729947,
+        -104081.12088418767,
+        -57741.42253864132,
+        -57849.86717604114
+      ],
+      "scaled_condition_number": 1.4250432429721789
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.3283064365386963e-10,
+      "max_end_to_end_absolute_error": 2.473825588822365e-10,
+      "actual_loglike": [
+        -110019.56481376091,
+        -110026.55010183099,
+        -104159.38901357907,
+        -104301.55478402834
+      ],
+      "decimal_oracle_loglike": [
+        -110019.56481376092,
+        -110026.5501018312,
+        -104159.38901357932,
+        -104301.55478402849
+      ],
+      "scaled_condition_number": 7.747488690618919
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.865352482534945e-12,
+      "max_end_to_end_absolute_error": 3.865352482534945e-12,
+      "actual_loglike": [
+        1582.3210900032773,
+        1588.185251063689,
+        2118.71091764037,
+        2102.316178150367
+      ],
+      "decimal_oracle_loglike": [
+        1582.3210900032764,
+        1588.1852510636852,
+        2118.7109176403683,
+        2102.316178150367
+      ],
+      "scaled_condition_number": 1.17022146820826
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.183231456205249e-12,
+      "max_end_to_end_absolute_error": 3.183231456205249e-12,
+      "actual_loglike": [
+        1582.5308582458033,
+        1588.3947648070152,
+        2118.835510185965,
+        2102.441105089126
+      ],
+      "decimal_oracle_loglike": [
+        1582.530858245803,
+        1588.394764807012,
+        2118.8355101859643,
+        2102.4411050891267
+      ],
+      "scaled_condition_number": 1.1702195327265588
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.8189894035458565e-12,
+      "max_end_to_end_absolute_error": 1.8189894035458565e-12,
+      "actual_loglike": [
+        1547.8719090614118,
+        1554.056203000416,
+        1654.5945454815896,
+        1638.9916873642007
+      ],
+      "decimal_oracle_loglike": [
+        1547.8719090614122,
+        1554.0562030004148,
+        1654.5945454815878,
+        1638.9916873642007
+      ],
+      "scaled_condition_number": 6.4825367433340215
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 0.0,
+      "max_end_to_end_absolute_error": 0.0,
+      "actual_loglike": [
+        2693.50129384109,
+        2696.4587832318653,
+        2725.218089398175,
+        2711.1415130409514
+      ],
+      "decimal_oracle_loglike": [
+        2693.50129384109,
+        2696.4587832318653,
+        2725.218089398175,
+        2711.1415130409514
+      ],
+      "scaled_condition_number": 1.16524316048399
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 9.094947017729282e-13,
+      "actual_loglike": [
+        2693.5019912908633,
+        2696.4593450191232,
+        2725.217526983664,
+        2711.141097039929
+      ],
+      "decimal_oracle_loglike": [
+        2693.501991290863,
+        2696.4593450191223,
+        2725.2175269836634,
+        2711.1410970399284
+      ],
+      "scaled_condition_number": 1.1652424106195405
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.00030000000000000003,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.0001,
+      "oms_fraction": 1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2705.3305683282424,
+        2709.7751773702594,
+        2724.4050644097624,
+        2711.43016036232
+      ],
+      "decimal_oracle_loglike": [
+        2705.330568328243,
+        2709.77517737026,
+        2724.405064409763,
+        2711.4301603623203
+      ],
+      "scaled_condition_number": 6.350965130589676
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 7.916241884231567e-09,
+      "max_end_to_end_absolute_error": 8.149072527885437e-09,
+      "actual_loglike": [
+        -1557228.4065455478,
+        -1556231.741050043,
+        -954780.4201456037,
+        -956437.0497404285
+      ],
+      "decimal_oracle_loglike": [
+        -1557228.4065455482,
+        -1556231.741050051,
+        -954780.4201456058,
+        -956437.0497404267
+      ],
+      "scaled_condition_number": 4.530515622736847
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 8.149072527885437e-09,
+      "max_end_to_end_absolute_error": 8.381903171539307e-09,
+      "actual_loglike": [
+        -1556699.32354813,
+        -1555702.9605704655,
+        -954436.5525956209,
+        -956092.5818049579
+      ],
+      "decimal_oracle_loglike": [
+        -1556699.3235481307,
+        -1555702.960570474,
+        -954436.5525956228,
+        -956092.5818049564
+      ],
+      "scaled_condition_number": 4.529277088231279
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 6.05359673500061e-09,
+      "max_end_to_end_absolute_error": 6.05359673500061e-09,
+      "actual_loglike": [
+        -1910451.4345026233,
+        -1911202.795058528,
+        -2166817.210391976,
+        -2169615.163438613
+      ],
+      "decimal_oracle_loglike": [
+        -1910451.4345026258,
+        -1911202.7950585335,
+        -2166817.210391982,
+        -2169615.163438616
+      ],
+      "scaled_condition_number": 25.380752188180022
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 1e-06,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 8.381903171539307e-09,
+      "max_end_to_end_absolute_error": 8.614733815193176e-09,
+      "actual_loglike": [
+        -1557228.098877538,
+        -1556231.433551449,
+        -954780.2190762016,
+        -956436.8483160031
+      ],
+      "decimal_oracle_loglike": [
+        -1557228.0988775385,
+        -1556231.4335514577,
+        -954780.2190762036,
+        -956436.8483160017
+      ],
+      "scaled_condition_number": 4.530514904477186
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 7.683411240577698e-09,
+      "max_end_to_end_absolute_error": 7.916241884231567e-09,
+      "actual_loglike": [
+        -1556699.0160319386,
+        -1555702.6532236128,
+        -954436.3516280906,
+        -956092.380482584
+      ],
+      "decimal_oracle_loglike": [
+        -1556699.0160319393,
+        -1555702.6532236207,
+        -954436.3516280926,
+        -956092.3804825826
+      ],
+      "scaled_condition_number": 4.529276370338764
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 5.122274160385132e-09,
+      "max_end_to_end_absolute_error": 5.820766091346741e-09,
+      "actual_loglike": [
+        -1910451.0147728084,
+        -1911202.375072748,
+        -2166816.7084800303,
+        -2169614.6608899827
+      ],
+      "decimal_oracle_loglike": [
+        -1910451.0147728089,
+        -1911202.3750727538,
+        -2166816.708480035,
+        -2169614.660889985
+      ],
+      "scaled_condition_number": 25.380747757131278
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.0001,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 8.381903171539307e-09,
+      "max_end_to_end_absolute_error": 8.614733815193176e-09,
+      "actual_loglike": [
+        -1554158.8723330083,
+        -1553163.897365395,
+        -952774.5125727062,
+        -954427.6004250818
+      ],
+      "decimal_oracle_loglike": [
+        -1554158.8723330086,
+        -1553163.8973654036,
+        -952774.512572708,
+        -954427.6004250799
+      ],
+      "scaled_condition_number": 4.523350351399659
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 8.614733815193176e-09,
+      "max_end_to_end_absolute_error": 8.614733815193176e-09,
+      "actual_loglike": [
+        -1553631.3030938169,
+        -1552636.6298657465,
+        -952431.6607365198,
+        -954084.1499915882
+      ],
+      "decimal_oracle_loglike": [
+        -1553631.303093817,
+        -1552636.629865755,
+        -952431.6607365217,
+        -954084.1499915867
+      ],
+      "scaled_condition_number": 4.522115477378249
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 5.122274160385132e-09,
+      "max_end_to_end_absolute_error": 5.122274160385132e-09,
+      "actual_loglike": [
+        -1906264.5083317491,
+        -1907013.3166943302,
+        -2161810.249461879,
+        -2164601.8505462445
+      ],
+      "decimal_oracle_loglike": [
+        -1906264.5083317496,
+        -1907013.3166943346,
+        -2161810.249461884,
+        -2164601.8505462473
+      ],
+      "scaled_condition_number": 25.336557900951764
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.2014213502407074e-10,
+      "max_end_to_end_absolute_error": 3.2014213502407074e-10,
+      "actual_loglike": [
+        -101563.6562213296,
+        -101488.15086147522,
+        -56342.86212421169,
+        -56448.969322578894
+      ],
+      "decimal_oracle_loglike": [
+        -101563.65622132963,
+        -101488.15086147554,
+        -56342.86212421179,
+        -56448.969322578814
+      ],
+      "scaled_condition_number": 1.4200231665527328
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -101543.63202883095,
+        -101468.14059519296,
+        -56330.80932356539,
+        -56436.89609969947
+      ],
+      "decimal_oracle_loglike": [
+        -101543.63202883098,
+        -101468.1405951933,
+        -56330.80932356549,
+        -56436.89609969939
+      ],
+      "scaled_condition_number": 1.4199555350782584
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.473825588822365e-10,
+      "max_end_to_end_absolute_error": 2.6193447411060333e-10,
+      "actual_loglike": [
+        -107272.35910109113,
+        -107279.41080097432,
+        -101642.71619213649,
+        -101781.73631569254
+      ],
+      "decimal_oracle_loglike": [
+        -107272.35910109122,
+        -107279.41080097458,
+        -101642.71619213675,
+        -101781.7363156926
+      ],
+      "scaled_condition_number": 7.7206972843116635
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.183231456205249e-12,
+      "max_end_to_end_absolute_error": 3.410605131648481e-12,
+      "actual_loglike": [
+        1582.6361377759295,
+        1588.4995451180698,
+        2118.876984384944,
+        2102.483004872555
+      ],
+      "decimal_oracle_loglike": [
+        1582.636137775929,
+        1588.4995451180664,
+        2118.876984384943,
+        2102.4830048725557
+      ],
+      "scaled_condition_number": 1.1702180657176908
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.410605131648481e-12,
+      "max_end_to_end_absolute_error": 3.410605131648481e-12,
+      "actual_loglike": [
+        1582.8458737755345,
+        1588.7090266667028,
+        2119.0015618752586,
+        2102.607916730703
+      ],
+      "decimal_oracle_loglike": [
+        1582.8458737755336,
+        1588.7090266666994,
+        2119.0015618752573,
+        2102.6079167307034
+      ],
+      "scaled_condition_number": 1.1702161302048013
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.7284841053187847e-12,
+      "max_end_to_end_absolute_error": 2.9558577807620168e-12,
+      "actual_loglike": [
+        1548.1939399596054,
+        1554.377783249347,
+        1654.875534245341,
+        1639.2734814213245
+      ],
+      "decimal_oracle_loglike": [
+        1548.193939959605,
+        1554.3777832493452,
+        1654.875534245338,
+        1639.273481421323
+      ],
+      "scaled_condition_number": 6.482439037199107
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2693.5020762885133,
+        2696.4592643976675,
+        2725.217863863994,
+        2711.141662451472
+      ],
+      "decimal_oracle_loglike": [
+        2693.502076288513,
+        2696.4592643976675,
+        2725.217863863994,
+        2711.141662451472
+      ],
+      "scaled_condition_number": 1.165240790515793
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 0.0,
+      "max_end_to_end_absolute_error": 0.0,
+      "actual_loglike": [
+        2693.5027736965394,
+        2696.459826158527,
+        2725.217301439944,
+        2711.1412464344803
+      ],
+      "decimal_oracle_loglike": [
+        2693.5027736965394,
+        2696.459826158527,
+        2725.217301439944,
+        2711.1412464344803
+      ],
+      "scaled_condition_number": 1.1652400405877503
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.03,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2705.3311398032242,
+        2709.775473216967,
+        2724.4049051950365,
+        2711.4303633678173
+      ],
+      "decimal_oracle_loglike": [
+        2705.3311398032242,
+        2709.775473216967,
+        2724.404905195036,
+        2711.4303633678173
+      ],
+      "scaled_condition_number": 6.35094507017915
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.3096723705530167e-10,
+      "max_end_to_end_absolute_error": 1.2369127944111824e-10,
+      "actual_loglike": [
+        -39587.385503768906,
+        -39564.736521522056,
+        -23043.720735257175,
+        -23093.660337456666
+      ],
+      "decimal_oracle_loglike": [
+        -39587.385503768906,
+        -39564.73652152218,
+        -23043.720735257204,
+        -23093.660337456626
+      ],
+      "scaled_condition_number": 1.2865032485103802
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.3096723705530167e-10,
+      "max_end_to_end_absolute_error": 1.382431946694851e-10,
+      "actual_loglike": [
+        -39575.22228375005,
+        -39552.580181457284,
+        -23035.866278655816,
+        -23085.792355337715
+      ],
+      "decimal_oracle_loglike": [
+        -39575.22228375006,
+        -39552.58018145742,
+        -23035.866278655853,
+        -23085.79235533769
+      ],
+      "scaled_condition_number": 1.2864410447247474
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 8.731149137020111e-11,
+      "max_end_to_end_absolute_error": 8.731149137020111e-11,
+      "actual_loglike": [
+        -42232.4332925273,
+        -42241.909932588904,
+        -41962.05064435318,
+        -42025.98390245328
+      ],
+      "decimal_oracle_loglike": [
+        -42232.43329252731,
+        -42241.90993258897,
+        -41962.050644353265,
+        -42025.98390245331
+      ],
+      "scaled_condition_number": 7.00994952613909
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 1e-06,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.382431946694851e-10,
+      "max_end_to_end_absolute_error": 1.3096723705530167e-10,
+      "actual_loglike": [
+        -39587.38534467334,
+        -39564.736362439755,
+        -23043.72062911247,
+        -23093.660231191858
+      ],
+      "decimal_oracle_loglike": [
+        -39587.38534467335,
+        -39564.736362439886,
+        -23043.7206291125,
+        -23093.660231191825
+      ],
+      "scaled_condition_number": 1.2865032481000975
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.382431946694851e-10,
+      "max_end_to_end_absolute_error": 1.4551915228366852e-10,
+      "actual_loglike": [
+        -39575.22212471952,
+        -39552.58002243998,
+        -23035.86617255427,
+        -23085.79224911615
+      ],
+      "decimal_oracle_loglike": [
+        -39575.22212471953,
+        -39552.580022440125,
+        -23035.86617255431,
+        -23085.792249116123
+      ],
+      "scaled_condition_number": 1.286441044314772
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 8.731149137020111e-11,
+      "max_end_to_end_absolute_error": 9.458744898438454e-11,
+      "actual_loglike": [
+        -42232.43312038084,
+        -42241.90976033136,
+        -41962.050461916995,
+        -42025.98371983091
+      ],
+      "decimal_oracle_loglike": [
+        -42232.433120380854,
+        -42241.909760331444,
+        -41962.05046191709,
+        -42025.983719830954
+      ],
+      "scaled_condition_number": 7.009949523880527
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.0001,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.382431946694851e-10,
+      "max_end_to_end_absolute_error": 1.2369127944111824e-10,
+      "actual_loglike": [
+        -39585.794610349745,
+        -39563.145760744745,
+        -23042.65933426028,
+        -23092.597735533123
+      ],
+      "decimal_oracle_loglike": [
+        -39585.79461034974,
+        -39563.14576074487,
+        -23042.659334260312,
+        -23092.59773553309
+      ],
+      "scaled_condition_number": 1.2864991458263935
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.2369127944111824e-10,
+      "max_end_to_end_absolute_error": 1.2369127944111824e-10,
+      "actual_loglike": [
+        -39573.63204059007,
+        -39550.990070610766,
+        -23034.805309265983,
+        -23084.730185763503
+      ],
+      "decimal_oracle_loglike": [
+        -39573.63204059009,
+        -39550.99007061089,
+        -23034.80530926602,
+        -23084.730185763485
+      ],
+      "scaled_condition_number": 1.2864369451242763
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 8.731149137020111e-11,
+      "max_end_to_end_absolute_error": 8.731149137020111e-11,
+      "actual_loglike": [
+        -42230.71189605329,
+        -42240.187425514145,
+        -41960.22635934671,
+        -42024.157755762244
+      ],
+      "decimal_oracle_loglike": [
+        -42230.711896053304,
+        -42240.18742551423,
+        -41960.226359346794,
+        -42024.157755762266
+      ],
+      "scaled_condition_number": 7.009926941281568
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 9.822542779147625e-11,
+      "max_end_to_end_absolute_error": 9.094947017729282e-11,
+      "actual_loglike": [
+        -28106.135001068807,
+        -28085.754666584813,
+        -15602.222687619036,
+        -15643.219348345112
+      ],
+      "decimal_oracle_loglike": [
+        -28106.135001068815,
+        -28085.754666584904,
+        -15602.222687619063,
+        -15643.21934834509
+      ],
+      "scaled_condition_number": 1.2562416057436963
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.0186340659856796e-10,
+      "max_end_to_end_absolute_error": 1.0186340659856796e-10,
+      "actual_loglike": [
+        -28098.265592414802,
+        -28077.889935884352,
+        -15597.206120810042,
+        -15638.194127481602
+      ],
+      "decimal_oracle_loglike": [
+        -28098.265592414813,
+        -28077.889935884454,
+        -15597.206120810071,
+        -15638.194127481584
+      ],
+      "scaled_condition_number": 1.2562002434732584
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 6.548361852765083e-11,
+      "max_end_to_end_absolute_error": 6.912159733474255e-11,
+      "actual_loglike": [
+        -29860.69663039977,
+        -29863.401395962668,
+        -29080.862456106373,
+        -29131.22844144212
+      ],
+      "decimal_oracle_loglike": [
+        -29860.696630399776,
+        -29863.401395962712,
+        -29080.862456106443,
+        -29131.228441442152
+      ],
+      "scaled_condition_number": 6.842471254175119
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.410605131648481e-12,
+      "max_end_to_end_absolute_error": 3.410605131648481e-12,
+      "actual_loglike": [
+        1612.9866087965524,
+        1618.776449649261,
+        2134.890188570881,
+        2118.570553873444
+      ],
+      "decimal_oracle_loglike": [
+        1612.9866087965513,
+        1618.7764496492575,
+        2134.89018857088,
+        2118.5705538734446
+      ],
+      "scaled_condition_number": 1.1698839252353506
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.9558577807620168e-12,
+      "max_end_to_end_absolute_error": 3.183231456205249e-12,
+      "actual_loglike": [
+        1613.193190089547,
+        1618.9827811696518,
+        2135.0132758782356,
+        2118.693973030004
+      ],
+      "decimal_oracle_loglike": [
+        1613.1931900895463,
+        1618.9827811696487,
+        2135.0132758782347,
+        2118.693973030005
+      ],
+      "scaled_condition_number": 1.1698819872236623
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.2737367544323206e-12,
+      "max_end_to_end_absolute_error": 2.5011104298755527e-12,
+      "actual_loglike": [
+        1579.2312120364222,
+        1585.370802994793,
+        1681.9954991460802,
+        1666.4721665651996
+      ],
+      "decimal_oracle_loglike": [
+        1579.2312120364215,
+        1585.370802994791,
+        1681.9954991460777,
+        1666.472166565198
+      ],
+      "scaled_condition_number": 6.472830600211274
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 0.0,
+      "max_end_to_end_absolute_error": 0.0,
+      "actual_loglike": [
+        2693.5790780562083,
+        2696.5066013264923,
+        2725.1954990386207,
+        2711.1562788049323
+      ],
+      "decimal_oracle_loglike": [
+        2693.5790780562083,
+        2696.5066013264923,
+        2725.1954990386207,
+        2711.1562788049323
+      ],
+      "scaled_condition_number": 1.1650064763837629
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2693.579771356839,
+        2696.5071604897794,
+        2725.1949356741375,
+        2711.155861216892
+      ],
+      "decimal_oracle_loglike": [
+        2693.5797713568395,
+        2696.5071604897794,
+        2725.194935674138,
+        2711.155861216892
+      ],
+      "scaled_condition_number": 1.165005720178853
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        0.30000000000000004,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 0.1,
+      "oms_fraction": 1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2705.387345194305,
+        2709.8045233684416,
+        2724.3890919144446,
+        2711.4502739163468
+      ],
+      "decimal_oracle_loglike": [
+        2705.3873451943045,
+        2709.8045233684416,
+        2724.389091914444,
+        2711.4502739163468
+      ],
+      "scaled_condition_number": 6.348961839138655
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.8189894035458565e-12,
+      "max_end_to_end_absolute_error": 1.8189894035458565e-12,
+      "actual_loglike": [
+        2303.907052917495,
+        2306.1629094540117,
+        2494.3297620093085,
+        2481.997357796135
+      ],
+      "decimal_oracle_loglike": [
+        2303.9070529174946,
+        2306.16290945401,
+        2494.329762009308,
+        2481.997357796135
+      ],
+      "scaled_condition_number": 1.146830452307093
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.3642420526593924e-12,
+      "max_end_to_end_absolute_error": 1.3642420526593924e-12,
+      "actual_loglike": [
+        2304.0271740891117,
+        2306.282935204763,
+        2494.4063237926684,
+        2482.0741695690854
+      ],
+      "decimal_oracle_loglike": [
+        2304.0271740891117,
+        2306.2829352047615,
+        2494.406323792668,
+        2482.074169569086
+      ],
+      "scaled_condition_number": 1.1468283427141823
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 9.094947017729282e-13,
+      "max_end_to_end_absolute_error": 9.094947017729282e-13,
+      "actual_loglike": [
+        2289.811532300433,
+        2293.1956542588237,
+        2308.627697140925,
+        2297.104189392743
+      ],
+      "decimal_oracle_loglike": [
+        2289.8115323004326,
+        2293.1956542588227,
+        2308.6276971409243,
+        2297.104189392743
+      ],
+      "scaled_condition_number": 6.189411917450114
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 1e-06,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.8189894035458565e-12,
+      "max_end_to_end_absolute_error": 1.8189894035458565e-12,
+      "actual_loglike": [
+        2303.907052934579,
+        2306.162909471096,
+        2494.3297620211993,
+        2481.9973578080403
+      ],
+      "decimal_oracle_loglike": [
+        2303.907052934578,
+        2306.1629094710943,
+        2494.3297620211983,
+        2481.99735780804
+      ],
+      "scaled_condition_number": 1.1468304523070294
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.3642420526593924e-12,
+      "max_end_to_end_absolute_error": 1.3642420526593924e-12,
+      "actual_loglike": [
+        2304.027174106189,
+        2306.2829352218405,
+        2494.406323804554,
+        2482.074169580986
+      ],
+      "decimal_oracle_loglike": [
+        2304.0271741061883,
+        2306.282935221839,
+        2494.4063238045537,
+        2482.074169580986
+      ],
+      "scaled_condition_number": 1.1468283427141186
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        8e-06,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 1e-06,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2289.811532318741,
+        2293.195654277146,
+        2308.6276971605103,
+        2297.104189412352
+      ],
+      "decimal_oracle_loglike": [
+        2289.8115323187412,
+        2293.1956542771454,
+        2308.62769716051,
+        2297.104189412352
+      ],
+      "scaled_condition_number": 6.189411917449833
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.0001,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.8189894035458565e-12,
+      "max_end_to_end_absolute_error": 1.8189894035458565e-12,
+      "actual_loglike": [
+        2303.9072237500322,
+        2306.163080295257,
+        2494.329880910323,
+        2481.9974768440047
+      ],
+      "decimal_oracle_loglike": [
+        2303.9072237500313,
+        2306.163080295255,
+        2494.3298809103217,
+        2481.9974768440043
+      ],
+      "scaled_condition_number": 1.1468304516672767
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.3642420526593924e-12,
+      "max_end_to_end_absolute_error": 1.3642420526593924e-12,
+      "actual_loglike": [
+        2304.027344856167,
+        2306.2831059805603,
+        2494.4064426502946,
+        2482.0742885734844
+      ],
+      "decimal_oracle_loglike": [
+        2304.027344856167,
+        2306.283105980559,
+        2494.4064426502946,
+        2482.0742885734853
+      ],
+      "scaled_condition_number": 1.1468283420749075
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.0008,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.0001,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 9.094947017729282e-13,
+      "max_end_to_end_absolute_error": 9.094947017729282e-13,
+      "actual_loglike": [
+        2289.8117153859675,
+        2293.19583748581,
+        2308.6278929941645,
+        2297.1043854773707
+      ],
+      "decimal_oracle_loglike": [
+        2289.811715385967,
+        2293.195837485809,
+        2308.6278929941636,
+        2297.1043854773707
+      ],
+      "scaled_condition_number": 6.1894119145739355
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.8189894035458565e-12,
+      "max_end_to_end_absolute_error": 1.8189894035458565e-12,
+      "actual_loglike": [
+        2305.608039352519,
+        2307.8639762367625,
+        2495.5127537787384,
+        2483.1818138009885
+      ],
+      "decimal_oracle_loglike": [
+        2305.608039352518,
+        2307.8639762367607,
+        2495.5127537787375,
+        2483.181813800988
+      ],
+      "scaled_condition_number": 1.1468240789354365
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.3642420526593924e-12,
+      "max_end_to_end_absolute_error": 1.3642420526593924e-12,
+      "actual_loglike": [
+        2305.7275090311437,
+        2307.98335083242,
+        2495.588883907598,
+        2483.2581930940573
+      ],
+      "decimal_oracle_loglike": [
+        2305.7275090311446,
+        2307.9833508324195,
+        2495.5888839075983,
+        2483.2581930940587
+      ],
+      "scaled_condition_number": 1.1468219747313573
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.08,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2291.634488612422,
+        2295.0200133374633,
+        2310.577112417722,
+        2299.055910649788
+      ],
+      "decimal_oracle_loglike": [
+        2291.634488612422,
+        2295.020013337463,
+        2310.5771124177218,
+        2299.055910649788
+      ],
+      "scaled_condition_number": 6.189383267994699
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.3642420526593924e-12,
+      "max_end_to_end_absolute_error": 1.3642420526593924e-12,
+      "actual_loglike": [
+        2424.0931343039524,
+        2426.326016932288,
+        2573.945587337199,
+        2561.7259162011096
+      ],
+      "decimal_oracle_loglike": [
+        2424.093134303952,
+        2426.3260169322866,
+        2573.9455873371985,
+        2561.725916201109
+      ],
+      "scaled_condition_number": 1.1463692441856417
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2424.1700832021183,
+        2426.4028930351305,
+        2573.993663756797,
+        2561.774188278683
+      ],
+      "decimal_oracle_loglike": [
+        2424.170083202119,
+        2426.40289303513,
+        2573.9936637567976,
+        2561.7741882786836
+      ],
+      "scaled_condition_number": 1.146367488644827
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        0.8,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 0.1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 9.094947017729282e-13,
+      "max_end_to_end_absolute_error": 9.094947017729282e-13,
+      "actual_loglike": [
+        2418.3628803532615,
+        2421.820394536137,
+        2443.032131330492,
+        2431.6805804875057
+      ],
+      "decimal_oracle_loglike": [
+        2418.362880353261,
+        2421.820394536136,
+        2443.032131330491,
+        2431.680580487505
+      ],
+      "scaled_condition_number": 6.187341190104868
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 1,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2698.1855205614766,
+        2699.2391937906023,
+        2722.8147176069465,
+        2711.4944841041834
+      ],
+      "decimal_oracle_loglike": [
+        2698.1855205614766,
+        2699.2391937906023,
+        2722.814717606947,
+        2711.4944841041834
+      ],
+      "scaled_condition_number": 1.1445147522513157
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 1,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2698.1859566820226,
+        2699.239586077472,
+        2722.81408277966,
+        2711.4939658707444
+      ],
+      "decimal_oracle_loglike": [
+        2698.185956682022,
+        2699.2395860774714,
+        2722.81408277966,
+        2711.4939658707444
+      ],
+      "scaled_condition_number": 1.1445135275986897
+    },
+    {
+      "family": "truth_spectrum",
+      "theta_code": [
+        3.0,
+        8.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        0.6666666666666666,
+        -11.5,
+        -2.25
+      ],
+      "acc_fraction": 1,
+      "oms_fraction": 1,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 4.547473508864641e-13,
+      "max_end_to_end_absolute_error": 4.547473508864641e-13,
+      "actual_loglike": [
+        2708.549759413196,
+        2711.1630366426266,
+        2722.555979761254,
+        2712.228159125377
+      ],
+      "decimal_oracle_loglike": [
+        2708.549759413196,
+        2711.163036642627,
+        2722.555979761254,
+        2712.228159125377
+      ],
+      "scaled_condition_number": 6.176300827522254
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.119249380029128,
+        -5.307348406604701,
+        -6.205337886149504,
+        -5.968132075080698,
+        -10.652125019268672,
+        2.215256264415592,
+        -12.936426740507962,
+        -2.8426996000078684
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.280568540096283e-08,
+      "max_end_to_end_absolute_error": 1.234002411365509e-08,
+      "actual_loglike": [
+        -1831964.3078295577,
+        -1831142.2073491788,
+        -1222317.0097481837,
+        -1224704.9409523995
+      ],
+      "decimal_oracle_loglike": [
+        -1831964.3078295568,
+        -1831142.2073491912,
+        -1222317.0097481867,
+        -1224704.9409523967
+      ],
+      "scaled_condition_number": 5.052822311582754
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.119249380029128,
+        -5.307348406604701,
+        -6.205337886149504,
+        -5.968132075080698,
+        -10.652125019268672,
+        2.215256264415592,
+        -12.936426740507962,
+        -2.8426996000078684
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.3969838619232178e-08,
+      "max_end_to_end_absolute_error": 1.3969838619232178e-08,
+      "actual_loglike": [
+        -1830473.2775748838,
+        -1829651.9124888284,
+        -1221299.1256509083,
+        -1223685.2286490062
+      ],
+      "decimal_oracle_loglike": [
+        -1830473.2775748845,
+        -1829651.9124888424,
+        -1221299.1256509118,
+        -1223685.2286490037
+      ],
+      "scaled_condition_number": 5.049832536399983
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.119249380029128,
+        -5.307348406604701,
+        -6.205337886149504,
+        -5.968132075080698,
+        -10.652125019268672,
+        2.215256264415592,
+        -12.936426740507962,
+        -2.8426996000078684
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 8.381903171539307e-09,
+      "max_end_to_end_absolute_error": 8.381903171539307e-09,
+      "actual_loglike": [
+        -2512585.603939439,
+        -2514560.4853816913,
+        -3196406.9302548687,
+        -3201408.989360015
+      ],
+      "decimal_oracle_loglike": [
+        -2512585.603939441,
+        -2514560.4853816996,
+        -3196406.9302548743,
+        -3201408.989360017
+      ],
+      "scaled_condition_number": 29.041505726128342
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.119249380029128,
+        -5.307348406604701,
+        -6.205337886149504,
+        -5.968132075080698,
+        -10.652125019268672,
+        2.215256264415592,
+        -12.936426740507962,
+        -2.8426996000078684
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.9831426218152046e-10,
+      "max_end_to_end_absolute_error": 2.9831426218152046e-10,
+      "actual_loglike": [
+        -54604.47501232043,
+        -54571.64049501922,
+        -32315.973649370753,
+        -32398.551579647443
+      ],
+      "decimal_oracle_loglike": [
+        -54604.47501232042,
+        -54571.64049501952,
+        -32315.97364937083,
+        -32398.551579647374
+      ],
+      "scaled_condition_number": 1.3546403868527064
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.119249380029128,
+        -5.307348406604701,
+        -6.205337886149504,
+        -5.968132075080698,
+        -10.652125019268672,
+        2.215256264415592,
+        -12.936426740507962,
+        -2.8426996000078684
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.2014213502407074e-10,
+      "max_end_to_end_absolute_error": 3.128661774098873e-10,
+      "actual_loglike": [
+        -54587.153210031065,
+        -54554.331042027756,
+        -32305.06573620563,
+        -32387.623225349416
+      ],
+      "decimal_oracle_loglike": [
+        -54587.15321003108,
+        -54554.33104202807,
+        -32305.0657362057,
+        -32387.62322534936
+      ],
+      "scaled_condition_number": 1.354567242635353
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.119249380029128,
+        -5.307348406604701,
+        -6.205337886149504,
+        -5.968132075080698,
+        -10.652125019268672,
+        2.215256264415592,
+        -12.936426740507962,
+        -2.8426996000078684
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.7462298274040222e-10,
+      "max_end_to_end_absolute_error": 2.0372681319713593e-10,
+      "actual_loglike": [
+        -66158.69376878078,
+        -66189.59707378894,
+        -79776.55391187257,
+        -79920.06017930008
+      ],
+      "decimal_oracle_loglike": [
+        -66158.69376878087,
+        -66189.59707378915,
+        -79776.55391187272,
+        -79920.06017930013
+      ],
+      "scaled_condition_number": 7.301867250649297
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.291048620428134,
+        -5.692995074770125,
+        -6.204845941427816,
+        -6.0648317500088496,
+        -11.96609380613232,
+        1.0564515311116436,
+        -12.689981448387892,
+        -2.4944002426745295
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.909211277961731e-08,
+      "max_end_to_end_absolute_error": 1.909211277961731e-08,
+      "actual_loglike": [
+        -3506157.452306745,
+        -3504059.4348709662,
+        -2160320.7400294463,
+        -2163625.3166098446
+      ],
+      "decimal_oracle_loglike": [
+        -3506157.4523067465,
+        -3504059.4348709853,
+        -2160320.74002945,
+        -2163625.31660984
+      ],
+      "scaled_condition_number": 10.319238797372726
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.291048620428134,
+        -5.692995074770125,
+        -6.204845941427816,
+        -6.0648317500088496,
+        -11.96609380613232,
+        1.0564515311116436,
+        -12.689981448387892,
+        -2.4944002426745295
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.0023435354232788e-08,
+      "max_end_to_end_absolute_error": 2.0489096641540527e-08,
+      "actual_loglike": [
+        -3505929.25215626,
+        -3503831.402053982,
+        -2160193.1393612823,
+        -2163497.5582905253
+      ],
+      "decimal_oracle_loglike": [
+        -3505929.252156262,
+        -3503831.4020540025,
+        -2160193.139361287,
+        -2163497.5582905216
+      ],
+      "scaled_condition_number": 10.318829156333772
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.291048620428134,
+        -5.692995074770125,
+        -6.204845941427816,
+        -6.0648317500088496,
+        -11.96609380613232,
+        1.0564515311116436,
+        -12.689981448387892,
+        -2.4944002426745295
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.5832483768463135e-08,
+      "max_end_to_end_absolute_error": 1.5832483768463135e-08,
+      "actual_loglike": [
+        -4643135.718386426,
+        -4645626.461737331,
+        -4793879.595297098,
+        -4799154.872299656
+      ],
+      "decimal_oracle_loglike": [
+        -4643135.718386429,
+        -4645626.461737347,
+        -4793879.595297111,
+        -4799154.872299667
+      ],
+      "scaled_condition_number": 67.28411524034705
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.291048620428134,
+        -5.692995074770125,
+        -6.204845941427816,
+        -6.0648317500088496,
+        -11.96609380613232,
+        1.0564515311116436,
+        -12.689981448387892,
+        -2.4944002426745295
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.2014213502407074e-10,
+      "max_end_to_end_absolute_error": 3.055902197957039e-10,
+      "actual_loglike": [
+        -105015.52225749983,
+        -104940.38604720631,
+        -58278.46188611456,
+        -58362.39195772807
+      ],
+      "decimal_oracle_loglike": [
+        -105015.52225749986,
+        -104940.38604720662,
+        -58278.46188611466,
+        -58362.391957727996
+      ],
+      "scaled_condition_number": 1.4867202936447454
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.291048620428134,
+        -5.692995074770125,
+        -6.204845941427816,
+        -6.0648317500088496,
+        -11.96609380613232,
+        1.0564515311116436,
+        -12.689981448387892,
+        -2.4944002426745295
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.2014213502407074e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -104995.48718312992,
+        -104920.36376791932,
+        -58266.42029844763,
+        -58350.33286582661
+      ],
+      "decimal_oracle_loglike": [
+        -104995.48718312997,
+        -104920.36376791965,
+        -58266.420298447716,
+        -58350.332865826545
+      ],
+      "scaled_condition_number": 1.486638974422781
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.291048620428134,
+        -5.692995074770125,
+        -6.204845941427816,
+        -6.0648317500088496,
+        -11.96609380613232,
+        1.0564515311116436,
+        -12.689981448387892,
+        -2.4944002426745295
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.1827872842550278e-10,
+      "max_end_to_end_absolute_error": 2.3283064365386963e-10,
+      "actual_loglike": [
+        -110270.14329395379,
+        -110282.81343274763,
+        -103247.23735914951,
+        -103367.58950434411
+      ],
+      "decimal_oracle_loglike": [
+        -110270.14329395385,
+        -110282.81343274783,
+        -103247.23735914975,
+        -103367.58950434423
+      ],
+      "scaled_condition_number": 8.577263752663065
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.068112417676497,
+        -5.690043379838634,
+        -6.152232842319726,
+        -5.994115076346185,
+        -9.937311179603707,
+        -0.24711139430204287,
+        -12.118028339610895,
+        -0.6400352323341938
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.4924596548080444e-09,
+      "max_end_to_end_absolute_error": 3.4924596548080444e-09,
+      "actual_loglike": [
+        -549262.8917362919,
+        -549007.9615995742,
+        -353667.1886177877,
+        -354414.82821021706
+      ],
+      "decimal_oracle_loglike": [
+        -549262.8917362918,
+        -549007.9615995777,
+        -353667.1886177885,
+        -354414.82821021636
+      ],
+      "scaled_condition_number": 3.788894683774701
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.068112417676497,
+        -5.690043379838634,
+        -6.152232842319726,
+        -5.994115076346185,
+        -9.937311179603707,
+        -0.24711139430204287,
+        -12.118028339610895,
+        -0.6400352323341938
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.725290298461914e-09,
+      "max_end_to_end_absolute_error": 3.4924596548080444e-09,
+      "actual_loglike": [
+        -548989.1523475493,
+        -548734.3499794636,
+        -353485.4961380079,
+        -354232.76631979394
+      ],
+      "decimal_oracle_loglike": [
+        -548989.1523475491,
+        -548734.3499794671,
+        -353485.4961380086,
+        -354232.7663197931
+      ],
+      "scaled_condition_number": 3.7876640056388697
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.068112417676497,
+        -5.690043379838634,
+        -6.152232842319726,
+        -5.994115076346185,
+        -9.937311179603707,
+        -0.24711139430204287,
+        -12.118028339610895,
+        -0.6400352323341938
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.979060471057892e-09,
+      "max_end_to_end_absolute_error": 1.280568540096283e-09,
+      "actual_loglike": [
+        -712259.7913063295,
+        -712809.2028629059,
+        -878749.0235090327,
+        -880316.5080022423
+      ],
+      "decimal_oracle_loglike": [
+        -712259.7913063283,
+        -712809.2028629069,
+        -878749.0235090331,
+        -880316.5080022421
+      ],
+      "scaled_condition_number": 21.03676026980431
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.068112417676497,
+        -5.690043379838634,
+        -6.152232842319726,
+        -5.994115076346185,
+        -9.937311179603707,
+        -0.24711139430204287,
+        -12.118028339610895,
+        -0.6400352323341938
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.9103830456733704e-10,
+      "max_end_to_end_absolute_error": 2.9103830456733704e-10,
+      "actual_loglike": [
+        -71386.96468255075,
+        -71339.35596374632,
+        -40653.16881281522,
+        -40747.369974815185
+      ],
+      "decimal_oracle_loglike": [
+        -71386.96468255075,
+        -71339.35596374661,
+        -40653.168812815304,
+        -40747.36997481513
+      ],
+      "scaled_condition_number": 1.53015737310522
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.068112417676497,
+        -5.690043379838634,
+        -6.152232842319726,
+        -5.994115076346185,
+        -9.937311179603707,
+        -0.24711139430204287,
+        -12.118028339610895,
+        -0.6400352323341938
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.764863893389702e-10,
+      "max_end_to_end_absolute_error": 2.764863893389702e-10,
+      "actual_loglike": [
+        -71369.41450146286,
+        -71321.81690332471,
+        -40642.25892993381,
+        -40736.43762000885
+      ],
+      "decimal_oracle_loglike": [
+        -71369.41450146289,
+        -71321.81690332499,
+        -40642.25892993388,
+        -40736.43762000878
+      ],
+      "scaled_condition_number": 1.5300505341214825
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.068112417676497,
+        -5.690043379838634,
+        -6.152232842319726,
+        -5.994115076346185,
+        -9.937311179603707,
+        -0.24711139430204287,
+        -12.118028339610895,
+        -0.6400352323341938
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.8917489796876907e-10,
+      "max_end_to_end_absolute_error": 1.7462298274040222e-10,
+      "actual_loglike": [
+        -79761.61844255592,
+        -79788.02707923201,
+        -83971.4680748879,
+        -84126.74080534493
+      ],
+      "decimal_oracle_loglike": [
+        -79761.61844255589,
+        -79788.02707923211,
+        -83971.46807488808,
+        -84126.74080534498
+      ],
+      "scaled_condition_number": 8.135658244163658
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.318876236646123,
+        -5.26593029747405,
+        -6.2809580354168775,
+        -5.709729739326003,
+        -13.546219942787243,
+        2.074934885999287,
+        -11.192758672677702,
+        -2.147645668199583
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.073364496231079e-08,
+      "max_end_to_end_absolute_error": 3.073364496231079e-08,
+      "actual_loglike": [
+        -5398201.209445144,
+        -5394830.779929301,
+        -3341018.266965218,
+        -3346475.67361618
+      ],
+      "decimal_oracle_loglike": [
+        -5398201.209445144,
+        -5394830.7799293315,
+        -3341018.2669652253,
+        -3346475.673616174
+      ],
+      "scaled_condition_number": 10.661583807210608
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.318876236646123,
+        -5.26593029747405,
+        -6.2809580354168775,
+        -5.709729739326003,
+        -13.546219942787243,
+        2.074934885999287,
+        -11.192758672677702,
+        -2.147645668199583
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.073364496231079e-08,
+      "max_end_to_end_absolute_error": 3.073364496231079e-08,
+      "actual_loglike": [
+        -5397917.79628352,
+        -5394547.643638666,
+        -3340882.3571233326,
+        -3346339.6019331045
+      ],
+      "decimal_oracle_loglike": [
+        -5397917.796283519,
+        -5394547.6436386965,
+        -3340882.357123339,
+        -3346339.6019330975
+      ],
+      "scaled_condition_number": 10.661442126359397
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.318876236646123,
+        -5.26593029747405,
+        -6.2809580354168775,
+        -5.709729739326003,
+        -13.546219942787243,
+        2.074934885999287,
+        -11.192758672677702,
+        -2.147645668199583
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.3969838619232178e-08,
+      "max_end_to_end_absolute_error": 1.5832483768463135e-08,
+      "actual_loglike": [
+        -7135338.617120968,
+        -7139019.916628614,
+        -7387046.671960918,
+        -7395126.433389903
+      ],
+      "decimal_oracle_loglike": [
+        -7135338.6171209635,
+        -7139019.916628627,
+        -7387046.671960934,
+        -7395126.433389914
+      ],
+      "scaled_condition_number": 69.2632704280473
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.318876236646123,
+        -5.26593029747405,
+        -6.2809580354168775,
+        -5.709729739326003,
+        -13.546219942787243,
+        2.074934885999287,
+        -11.192758672677702,
+        -2.147645668199583
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -106522.52056605008,
+        -106435.61996773626,
+        -58989.87263443803,
+        -59095.48863963381
+      ],
+      "decimal_oracle_loglike": [
+        -106522.52056605011,
+        -106435.6199677366,
+        -58989.87263443812,
+        -59095.488639633724
+      ],
+      "scaled_condition_number": 1.3951800872917541
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.318876236646123,
+        -5.26593029747405,
+        -6.2809580354168775,
+        -5.709729739326003,
+        -13.546219942787243,
+        2.074934885999287,
+        -11.192758672677702,
+        -2.147645668199583
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -106502.13269343536,
+        -106415.24591867262,
+        -58977.64725945128,
+        -59083.24447312482
+      ],
+      "decimal_oracle_loglike": [
+        -106502.13269343541,
+        -106415.24591867295,
+        -58977.64725945137,
+        -59083.24447312474
+      ],
+      "scaled_condition_number": 1.3951205543899738
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.318876236646123,
+        -5.26593029747405,
+        -6.2809580354168775,
+        -5.709729739326003,
+        -13.546219942787243,
+        2.074934885999287,
+        -11.192758672677702,
+        -2.147645668199583
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.0372681319713593e-10,
+      "max_end_to_end_absolute_error": 2.1827872842550278e-10,
+      "actual_loglike": [
+        -111573.06797524518,
+        -111574.03888764272,
+        -104213.58254258838,
+        -104351.85930525388
+      ],
+      "decimal_oracle_loglike": [
+        -111573.06797524524,
+        -111574.03888764292,
+        -104213.5825425886,
+        -104351.85930525395
+      ],
+      "scaled_condition_number": 7.678565411396562
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.256767663557836,
+        -5.25724431885511,
+        -6.078111438493474,
+        -5.89726013534929,
+        -10.21665615955487,
+        0.27809005994513525,
+        -12.132944429009624,
+        -0.9671528261506732
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 9.080395102500916e-09,
+      "max_end_to_end_absolute_error": 9.080395102500916e-09,
+      "actual_loglike": [
+        -1313178.0072168107,
+        -1312761.7688917501,
+        -859124.3459413124,
+        -861187.3822588527
+      ],
+      "decimal_oracle_loglike": [
+        -1313178.0072168112,
+        -1312761.7688917592,
+        -859124.3459413144,
+        -861187.3822588511
+      ],
+      "scaled_condition_number": 2.7539722588947484
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.256767663557836,
+        -5.25724431885511,
+        -6.078111438493474,
+        -5.89726013534929,
+        -10.21665615955487,
+        0.27809005994513525,
+        -12.132944429009624,
+        -0.9671528261506732
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 9.080395102500916e-09,
+      "max_end_to_end_absolute_error": 9.546056389808655e-09,
+      "actual_loglike": [
+        -1312146.0639031823,
+        -1311730.1978308582,
+        -858440.6482593179,
+        -860502.1063478308
+      ],
+      "decimal_oracle_loglike": [
+        -1312146.0639031827,
+        -1311730.1978308677,
+        -858440.64825932,
+        -860502.1063478288
+      ],
+      "scaled_condition_number": 2.753059663084818
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.256767663557836,
+        -5.25724431885511,
+        -6.078111438493474,
+        -5.89726013534929,
+        -10.21665615955487,
+        0.27809005994513525,
+        -12.132944429009624,
+        -0.9671528261506732
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 4.6566128730773926e-09,
+      "max_end_to_end_absolute_error": 6.984919309616089e-09,
+      "actual_loglike": [
+        -1725645.312848879,
+        -1727482.6978792218,
+        -2214469.229716997,
+        -2219443.577199069
+      ],
+      "decimal_oracle_loglike": [
+        -1725645.3128488797,
+        -1727482.697879226,
+        -2214469.229717004,
+        -2219443.5771990726
+      ],
+      "scaled_condition_number": 14.895893307830118
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.256767663557836,
+        -5.25724431885511,
+        -6.078111438493474,
+        -5.89726013534929,
+        -10.21665615955487,
+        0.27809005994513525,
+        -12.132944429009624,
+        -0.9671528261506732
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.055902197957039e-10,
+      "max_end_to_end_absolute_error": 3.055902197957039e-10,
+      "actual_loglike": [
+        -74043.2021652415,
+        -73999.39788480531,
+        -41945.6879519777,
+        -42062.50961344601
+      ],
+      "decimal_oracle_loglike": [
+        -74043.20216524153,
+        -73999.39788480561,
+        -41945.68795197779,
+        -42062.50961344594
+      ],
+      "scaled_condition_number": 1.242422695922677
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.256767663557836,
+        -5.25724431885511,
+        -6.078111438493474,
+        -5.89726013534929,
+        -10.21665615955487,
+        0.27809005994513525,
+        -12.132944429009624,
+        -0.9671528261506732
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -74024.54467935933,
+        -73980.75221984964,
+        -41934.15494104959,
+        -42050.95021580402
+      ],
+      "decimal_oracle_loglike": [
+        -74024.54467935939,
+        -73980.75221984998,
+        -41934.154941049674,
+        -42050.950215803976
+      ],
+      "scaled_condition_number": 1.2423944262713071
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.256767663557836,
+        -5.25724431885511,
+        -6.078111438493474,
+        -5.89726013534929,
+        -10.21665615955487,
+        0.27809005994513525,
+        -12.132944429009624,
+        -0.9671528261506732
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.0372681319713593e-10,
+      "max_end_to_end_absolute_error": 2.0372681319713593e-10,
+      "actual_loglike": [
+        -82816.45842353742,
+        -82856.17645662962,
+        -87712.23707348653,
+        -87917.18325343654
+      ],
+      "decimal_oracle_loglike": [
+        -82816.45842353745,
+        -82856.17645662982,
+        -87712.23707348673,
+        -87917.18325343663
+      ],
+      "scaled_condition_number": 6.497386012212263
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.124040939734659,
+        -5.305906753989315,
+        -6.174425178468458,
+        -6.111723527478766,
+        -9.361183434024664,
+        2.6897871658639017,
+        -12.882274350064234,
+        -2.149956142804121
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.0372681319713593e-09,
+      "max_end_to_end_absolute_error": 2.0372681319713593e-09,
+      "actual_loglike": [
+        -285236.68796605885,
+        -285222.4202464668,
+        -187368.52255787727,
+        -187965.7012757521
+      ],
+      "decimal_oracle_loglike": [
+        -285236.6879660589,
+        -285222.42024646886,
+        -187368.52255787785,
+        -187965.70127575175
+      ],
+      "scaled_condition_number": 3.329936052351395
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.124040939734659,
+        -5.305906753989315,
+        -6.174425178468458,
+        -6.111723527478766,
+        -9.361183434024664,
+        2.6897871658639017,
+        -12.882274350064234,
+        -2.149956142804121
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.9208528101444244e-09,
+      "max_end_to_end_absolute_error": 1.6298145055770874e-09,
+      "actual_loglike": [
+        -284536.2162492308,
+        -284522.2011954555,
+        -186876.74208368096,
+        -187472.48802300726
+      ],
+      "decimal_oracle_loglike": [
+        -284536.2162492307,
+        -284522.20119545714,
+        -186876.74208368157,
+        -187472.48802300697
+      ],
+      "scaled_condition_number": 3.328275656314445
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.124040939734659,
+        -5.305906753989315,
+        -6.174425178468458,
+        -6.111723527478766,
+        -9.361183434024664,
+        2.6897871658639017,
+        -12.882274350064234,
+        -2.149956142804121
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.1059455573558807e-09,
+      "max_end_to_end_absolute_error": 1.4551915228366852e-09,
+      "actual_loglike": [
+        -378026.0594030281,
+        -378650.4356373117,
+        -497609.5378803264,
+        -499290.35833811876
+      ],
+      "decimal_oracle_loglike": [
+        -378026.05940302665,
+        -378650.43563731085,
+        -497609.5378803265,
+        -499290.35833811824
+      ],
+      "scaled_condition_number": 16.731099549757563
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.124040939734659,
+        -5.305906753989315,
+        -6.174425178468458,
+        -6.111723527478766,
+        -9.361183434024664,
+        2.6897871658639017,
+        -12.882274350064234,
+        -2.149956142804121
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.9103830456733704e-10,
+      "max_end_to_end_absolute_error": 2.9103830456733704e-10,
+      "actual_loglike": [
+        -36082.813856534216,
+        -36078.202007104286,
+        -23100.609192932734,
+        -23181.588344720072
+      ],
+      "decimal_oracle_loglike": [
+        -36082.81385653421,
+        -36078.20200710458,
+        -23100.609192932807,
+        -23181.58834472001
+      ],
+      "scaled_condition_number": 1.5754745418946174
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.124040939734659,
+        -5.305906753989315,
+        -6.174425178468458,
+        -6.111723527478766,
+        -9.361183434024664,
+        2.6897871658639017,
+        -12.882274350064234,
+        -2.149956142804121
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 2.837623469531536e-10,
+      "max_end_to_end_absolute_error": 2.764863893389702e-10,
+      "actual_loglike": [
+        -36059.42182928824,
+        -36054.8230185853,
+        -23084.44986566709,
+        -23165.38628534662
+      ],
+      "decimal_oracle_loglike": [
+        -36059.421829288236,
+        -36054.82301858558,
+        -23084.44986566716,
+        -23165.38628534656
+      ],
+      "scaled_condition_number": 1.5756927161199341
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.124040939734659,
+        -5.305906753989315,
+        -6.174425178468458,
+        -6.111723527478766,
+        -9.361183434024664,
+        2.6897871658639017,
+        -12.882274350064234,
+        -2.149956142804121
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.1827872842550278e-10,
+      "max_end_to_end_absolute_error": 1.8917489796876907e-10,
+      "actual_loglike": [
+        -48017.760835298184,
+        -48095.47760337785,
+        -65680.19188876057,
+        -65906.9437715575
+      ],
+      "decimal_oracle_loglike": [
+        -48017.76083529816,
+        -48095.477603377985,
+        -65680.19188876076,
+        -65906.94377155756
+      ],
+      "scaled_condition_number": 7.970583252515604
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.131617331986492,
+        -5.647915314961942,
+        -6.22639783781038,
+        -5.823452110644697,
+        -13.010392889053334,
+        1.9786087951457683,
+        -11.538308468542777,
+        -1.065618106377073
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.0244548320770264e-08,
+      "max_end_to_end_absolute_error": 1.1641532182693481e-08,
+      "actual_loglike": [
+        -3491866.323231062,
+        -3489879.8488293923,
+        -1870343.2209090884,
+        -1871081.5388311183
+      ],
+      "decimal_oracle_loglike": [
+        -3491866.3232310647,
+        -3489879.848829404,
+        -1870343.2209090923,
+        -1871081.538831117
+      ],
+      "scaled_condition_number": 10.738527119872225
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.131617331986492,
+        -5.647915314961942,
+        -6.22639783781038,
+        -5.823452110644697,
+        -13.010392889053334,
+        1.9786087951457683,
+        -11.538308468542777,
+        -1.065618106377073
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 9.313225746154785e-09,
+      "max_end_to_end_absolute_error": 1.0710209608078003e-08,
+      "actual_loglike": [
+        -3491658.9830839597,
+        -3489672.6377358334,
+        -1870250.0263951318,
+        -1870988.4321333708
+      ],
+      "decimal_oracle_loglike": [
+        -3491658.983083963,
+        -3489672.637735844,
+        -1870250.0263951358,
+        -1870988.4321333691
+      ],
+      "scaled_condition_number": 10.73850250203779
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.131617331986492,
+        -5.647915314961942,
+        -6.22639783781038,
+        -5.823452110644697,
+        -13.010392889053334,
+        1.9786087951457683,
+        -11.538308468542777,
+        -1.065618106377073
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 9.313225746154785e-09,
+      "max_end_to_end_absolute_error": 1.1641532182693481e-08,
+      "actual_loglike": [
+        -4118213.2474489426,
+        -4119388.0072624795,
+        -2993851.842078221,
+        -2995519.1120110974
+      ],
+      "decimal_oracle_loglike": [
+        -4118213.2474489477,
+        -4119388.007262491,
+        -2993851.8420782303,
+        -2995519.1120111058
+      ],
+      "scaled_condition_number": 77.56958982178548
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.131617331986492,
+        -5.647915314961942,
+        -6.22639783781038,
+        -5.823452110644697,
+        -13.010392889053334,
+        1.9786087951457683,
+        -11.538308468542777,
+        -1.065618106377073
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.2014213502407074e-10,
+      "actual_loglike": [
+        -106820.34034817886,
+        -106752.41855747059,
+        -59217.267990245746,
+        -59261.7235354299
+      ],
+      "decimal_oracle_loglike": [
+        -106820.34034817888,
+        -106752.41855747091,
+        -59217.26799024585,
+        -59261.72353542983
+      ],
+      "scaled_condition_number": 1.7258309576858781
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.131617331986492,
+        -5.647915314961942,
+        -6.22639783781038,
+        -5.823452110644697,
+        -13.010392889053334,
+        1.9786087951457683,
+        -11.538308468542777,
+        -1.065618106377073
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -106800.6801342924,
+        -106732.76899760636,
+        -59205.49428678996,
+        -59249.93690535968
+      ],
+      "decimal_oracle_loglike": [
+        -106800.68013429246,
+        -106732.76899760669,
+        -59205.49428679006,
+        -59249.9369053596
+      ],
+      "scaled_condition_number": 1.7256965782479
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.131617331986492,
+        -5.647915314961942,
+        -6.22639783781038,
+        -5.823452110644697,
+        -13.010392889053334,
+        1.9786087951457683,
+        -11.538308468542777,
+        -1.065618106377073
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.3283064365386963e-10,
+      "max_end_to_end_absolute_error": 2.1827872842550278e-10,
+      "actual_loglike": [
+        -111650.2163343875,
+        -111670.57317314405,
+        -103103.78616208782,
+        -103194.24366949791
+      ],
+      "decimal_oracle_loglike": [
+        -111650.21633438756,
+        -111670.5731731442,
+        -103103.78616208804,
+        -103194.24366949797
+      ],
+      "scaled_condition_number": 11.695218284395061
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.309605665213097,
+        -5.375596073310992,
+        -6.156438665537762,
+        -6.095848874864978,
+        -13.520402888054218,
+        1.7382285426159396,
+        -12.541289247471209,
+        -1.7414562848184314
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 5.587935447692871e-08,
+      "max_end_to_end_absolute_error": 4.842877388000488e-08,
+      "actual_loglike": [
+        -14039032.849832244,
+        -14031761.75619024,
+        -8055688.436225529,
+        -8061075.701429588
+      ],
+      "decimal_oracle_loglike": [
+        -14039032.84983224,
+        -14031761.756190289,
+        -8055688.436225537,
+        -8061075.701429572
+      ],
+      "scaled_condition_number": 10.724137734316063
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.309605665213097,
+        -5.375596073310992,
+        -6.156438665537762,
+        -6.095848874864978,
+        -13.520402888054218,
+        1.7382285426159396,
+        -12.541289247471209,
+        -1.7414562848184314
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 5.4016709327697754e-08,
+      "max_end_to_end_absolute_error": 4.6566128730773926e-08,
+      "actual_loglike": [
+        -14038545.837828444,
+        -14031275.011225764,
+        -8055457.3504097015,
+        -8060844.829002425
+      ],
+      "decimal_oracle_loglike": [
+        -14038545.837828446,
+        -14031275.01122581,
+        -8055457.350409713,
+        -8060844.829002412
+      ],
+      "scaled_condition_number": 10.72409767793111
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.309605665213097,
+        -5.375596073310992,
+        -6.156438665537762,
+        -6.095848874864978,
+        -13.520402888054218,
+        1.7382285426159396,
+        -12.541289247471209,
+        -1.7414562848184314
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 5.587935447692871e-08,
+      "max_end_to_end_absolute_error": 4.470348358154297e-08,
+      "actual_loglike": [
+        -18263656.839242283,
+        -18271568.321004175,
+        -15180044.453995327,
+        -15192031.676816268
+      ],
+      "decimal_oracle_loglike": [
+        -18263656.839242283,
+        -18271568.321004212,
+        -15180044.453995371,
+        -15192031.676816303
+      ],
+      "scaled_condition_number": 82.389757139975
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.309605665213097,
+        -5.375596073310992,
+        -6.156438665537762,
+        -6.095848874864978,
+        -13.520402888054218,
+        1.7382285426159396,
+        -12.541289247471209,
+        -1.7414562848184314
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.7834979593753815e-10,
+      "max_end_to_end_absolute_error": 3.7834979593753815e-10,
+      "actual_loglike": [
+        -109733.72807666604,
+        -109636.80695859606,
+        -61009.10301922309,
+        -61087.26341596219
+      ],
+      "decimal_oracle_loglike": [
+        -109733.72807666613,
+        -109636.80695859644,
+        -61009.10301922318,
+        -61087.26341596213
+      ],
+      "scaled_condition_number": 1.4512494405869099
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.309605665213097,
+        -5.375596073310992,
+        -6.156438665537762,
+        -6.095848874864978,
+        -13.520402888054218,
+        1.7382285426159396,
+        -12.541289247471209,
+        -1.7414562848184314
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.2014213502407074e-10,
+      "max_end_to_end_absolute_error": 3.2014213502407074e-10,
+      "actual_loglike": [
+        -109713.17381196526,
+        -109616.26377214814,
+        -60996.76694793887,
+        -61074.913917142956
+      ],
+      "decimal_oracle_loglike": [
+        -109713.17381196529,
+        -109616.26377214846,
+        -60996.76694793896,
+        -61074.9139171429
+      ],
+      "scaled_condition_number": 1.4512380875874173
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.309605665213097,
+        -5.375596073310992,
+        -6.156438665537762,
+        -6.095848874864978,
+        -13.520402888054218,
+        1.7382285426159396,
+        -12.541289247471209,
+        -1.7414562848184314
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.3283064365386963e-10,
+      "max_end_to_end_absolute_error": 2.473825588822365e-10,
+      "actual_loglike": [
+        -114528.20843422382,
+        -114523.39938429001,
+        -106371.5745493602,
+        -106496.51651705703
+      ],
+      "decimal_oracle_loglike": [
+        -114528.2084342239,
+        -114523.39938429018,
+        -106371.57454936045,
+        -106496.51651705713
+      ],
+      "scaled_condition_number": 11.888486237814437
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.199459618732208,
+        -5.470847683701506,
+        -6.305689993751199,
+        -6.137505158492398,
+        -10.768851587408406,
+        2.0510939355522284,
+        -10.871733084504935,
+        -1.459122174983384
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.6065314412117004e-08,
+      "max_end_to_end_absolute_error": 1.4901161193847656e-08,
+      "actual_loglike": [
+        -2003914.9732021478,
+        -2002973.9221360588,
+        -1338085.3476803342,
+        -1340631.2777924768
+      ],
+      "decimal_oracle_loglike": [
+        -2003914.9732021473,
+        -2002973.9221360737,
+        -1338085.3476803377,
+        -1340631.277792474
+      ],
+      "scaled_condition_number": 5.891019244802239
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.199459618732208,
+        -5.470847683701506,
+        -6.305689993751199,
+        -6.137505158492398,
+        -10.768851587408406,
+        2.0510939355522284,
+        -10.871733084504935,
+        -1.459122174983384
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.4202669262886047e-08,
+      "max_end_to_end_absolute_error": 1.3969838619232178e-08,
+      "actual_loglike": [
+        -2002612.1141342875,
+        -2001671.717037346,
+        -1337197.2243634346,
+        -1339741.5798449698
+      ],
+      "decimal_oracle_loglike": [
+        -2002612.1141342884,
+        -2001671.71703736,
+        -1337197.2243634379,
+        -1339741.5798449672
+      ],
+      "scaled_condition_number": 5.8880211650493814
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.199459618732208,
+        -5.470847683701506,
+        -6.305689993751199,
+        -6.137505158492398,
+        -10.768851587408406,
+        2.0510939355522284,
+        -10.871733084504935,
+        -1.459122174983384
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.0244548320770264e-08,
+      "max_end_to_end_absolute_error": 1.210719347000122e-08,
+      "actual_loglike": [
+        -2777064.028584048,
+        -2779158.8120358917,
+        -3489112.782800062,
+        -3494256.899697717
+      ],
+      "decimal_oracle_loglike": [
+        -2777064.028584054,
+        -2779158.812035904,
+        -3489112.7828000714,
+        -3494256.8996977233
+      ],
+      "scaled_condition_number": 34.5251736513556
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.199459618732208,
+        -5.470847683701506,
+        -6.305689993751199,
+        -6.137505158492398,
+        -10.768851587408406,
+        2.0510939355522284,
+        -10.871733084504935,
+        -1.459122174983384
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 2.9103830456733704e-10,
+      "max_end_to_end_absolute_error": 2.9103830456733704e-10,
+      "actual_loglike": [
+        -60491.80344362912,
+        -60450.58427826588,
+        -34964.516206717184,
+        -35052.20458991954
+      ],
+      "decimal_oracle_loglike": [
+        -60491.80344362913,
+        -60450.58427826617,
+        -34964.516206717264,
+        -35052.204589919456
+      ],
+      "scaled_condition_number": 1.3810266170965537
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.199459618732208,
+        -5.470847683701506,
+        -6.305689993751199,
+        -6.137505158492398,
+        -10.768851587408406,
+        2.0510939355522284,
+        -10.871733084504935,
+        -1.459122174983384
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.2741809263825417e-10,
+      "max_end_to_end_absolute_error": 3.2741809263825417e-10,
+      "actual_loglike": [
+        -60473.85275946891,
+        -60432.64670472011,
+        -34953.38219617865,
+        -35041.04939141502
+      ],
+      "decimal_oracle_loglike": [
+        -60473.85275946893,
+        -60432.646704720435,
+        -34953.38219617874,
+        -35041.049391414956
+      ],
+      "scaled_condition_number": 1.3809522264417666
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.199459618732208,
+        -5.470847683701506,
+        -6.305689993751199,
+        -6.137505158492398,
+        -10.768851587408406,
+        2.0510939355522284,
+        -10.871733084504935,
+        -1.459122174983384
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.0372681319713593e-10,
+      "max_end_to_end_absolute_error": 2.1827872842550278e-10,
+      "actual_loglike": [
+        -71285.78862699901,
+        -71308.80617882167,
+        -82178.72323892055,
+        -82320.4595015436
+      ],
+      "decimal_oracle_loglike": [
+        -71285.7886269991,
+        -71308.80617882189,
+        -82178.7232389207,
+        -82320.45950154366
+      ],
+      "scaled_condition_number": 7.474228952227807
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.253695685003045,
+        -5.647593132757749,
+        -6.053163491814966,
+        -6.067994907325117,
+        -10.094328340251682,
+        0.026243483651748,
+        -11.096657450234458,
+        -2.963028329755222
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 5.9371814131736755e-09,
+      "max_end_to_end_absolute_error": 5.9371814131736755e-09,
+      "actual_loglike": [
+        -853484.4073581916,
+        -853168.3344507812,
+        -554297.6889501716,
+        -555575.0516286853
+      ],
+      "decimal_oracle_loglike": [
+        -853484.4073581916,
+        -853168.3344507872,
+        -554297.6889501729,
+        -555575.0516286843
+      ],
+      "scaled_condition_number": 2.9725811281411785
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.253695685003045,
+        -5.647593132757749,
+        -6.053163491814966,
+        -6.067994907325117,
+        -10.094328340251682,
+        0.026243483651748,
+        -11.096657450234458,
+        -2.963028329755222
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 5.820766091346741e-09,
+      "max_end_to_end_absolute_error": 5.820766091346741e-09,
+      "actual_loglike": [
+        -852913.4875093932,
+        -852597.6402225402,
+        -553919.5263483103,
+        -555196.0493672478
+      ],
+      "decimal_oracle_loglike": [
+        -852913.4875093932,
+        -852597.6402225461,
+        -553919.5263483117,
+        -555196.0493672469
+      ],
+      "scaled_condition_number": 2.971596062099251
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.253695685003045,
+        -5.647593132757749,
+        -6.053163491814966,
+        -6.067994907325117,
+        -10.094328340251682,
+        0.026243483651748,
+        -11.096657450234458,
+        -2.963028329755222
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 3.958120942115784e-09,
+      "max_end_to_end_absolute_error": 5.587935447692871e-09,
+      "actual_loglike": [
+        -1114426.5855720397,
+        -1115497.754812404,
+        -1410899.1959839074,
+        -1413853.5382831
+      ],
+      "decimal_oracle_loglike": [
+        -1114426.5855720392,
+        -1115497.7548124064,
+        -1410899.195983913,
+        -1413853.538283104
+      ],
+      "scaled_condition_number": 16.178061866570086
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.253695685003045,
+        -5.647593132757749,
+        -6.053163491814966,
+        -6.067994907325117,
+        -10.094328340251682,
+        0.026243483651748,
+        -11.096657450234458,
+        -2.963028329755222
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.055902197957039e-10,
+      "max_end_to_end_absolute_error": 3.055902197957039e-10,
+      "actual_loglike": [
+        -73233.02335371225,
+        -73187.3476912335,
+        -41599.56381893918,
+        -41706.382287566885
+      ],
+      "decimal_oracle_loglike": [
+        -73233.02335371231,
+        -73187.34769123381,
+        -41599.56381893926,
+        -41706.38228756683
+      ],
+      "scaled_condition_number": 1.3254338100987675
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.253695685003045,
+        -5.647593132757749,
+        -6.053163491814966,
+        -6.067994907325117,
+        -10.094328340251682,
+        0.026243483651748,
+        -11.096657450234458,
+        -2.963028329755222
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -73214.69977152687,
+        -73169.03558734148,
+        -41588.19891718478,
+        -41694.9923445063
+      ],
+      "decimal_oracle_loglike": [
+        -73214.69977152688,
+        -73169.03558734182,
+        -41588.198917184876,
+        -41694.992344506245
+      ],
+      "scaled_condition_number": 1.3253827914514247
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.253695685003045,
+        -5.647593132757749,
+        -6.053163491814966,
+        -6.067994907325117,
+        -10.094328340251682,
+        0.026243483651748,
+        -11.096657450234458,
+        -2.963028329755222
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 1.8917489796876907e-10,
+      "max_end_to_end_absolute_error": 2.1827872842550278e-10,
+      "actual_loglike": [
+        -81828.47332824681,
+        -81863.70446627143,
+        -86418.93580524079,
+        -86604.6194421235
+      ],
+      "decimal_oracle_loglike": [
+        -81828.47332824684,
+        -81863.70446627159,
+        -86418.93580524101,
+        -86604.6194421236
+      ],
+      "scaled_condition_number": 6.975178109299989
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.179052229196467,
+        -5.679800219828738,
+        -6.174442685697363,
+        -5.795926098055429,
+        -12.611343779713906,
+        2.4855917016947733,
+        -12.27295528755878,
+        -1.9811192193446423
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.1641532182693481e-08,
+      "max_end_to_end_absolute_error": 1.257285475730896e-08,
+      "actual_loglike": [
+        -2119980.5259162528,
+        -2118563.794966016,
+        -1249031.8503118334,
+        -1250843.2562839137
+      ],
+      "decimal_oracle_loglike": [
+        -2119980.5259162537,
+        -2118563.7949660285,
+        -1249031.850311836,
+        -1250843.2562839119
+      ],
+      "scaled_condition_number": 10.704544679847688
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.179052229196467,
+        -5.679800219828738,
+        -6.174442685697363,
+        -5.795926098055429,
+        -12.611343779713906,
+        2.4855917016947733,
+        -12.27295528755878,
+        -1.9811192193446423
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.0710209608078003e-08,
+      "max_end_to_end_absolute_error": 1.1641532182693481e-08,
+      "actual_loglike": [
+        -2119840.966054147,
+        -2118424.367066334,
+        -1248969.3972636727,
+        -1250780.7709134195
+      ],
+      "decimal_oracle_loglike": [
+        -2119840.9660541485,
+        -2118424.3670663456,
+        -1248969.397263676,
+        -1250780.7709134181
+      ],
+      "scaled_condition_number": 10.704468298833675
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.179052229196467,
+        -5.679800219828738,
+        -6.174442685697363,
+        -5.795926098055429,
+        -12.611343779713906,
+        2.4855917016947733,
+        -12.27295528755878,
+        -1.9811192193446423
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 9.778887033462524e-09,
+      "max_end_to_end_absolute_error": 1.3969838619232178e-08,
+      "actual_loglike": [
+        -2682348.570211312,
+        -2683479.2036420396,
+        -2581666.777579823,
+        -2584315.7775610127
+      ],
+      "decimal_oracle_loglike": [
+        -2682348.570211319,
+        -2683479.2036420535,
+        -2581666.7775798305,
+        -2584315.7775610215
+      ],
+      "scaled_condition_number": 69.69484625053312
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.179052229196467,
+        -5.679800219828738,
+        -6.174442685697363,
+        -5.795926098055429,
+        -12.611343779713906,
+        2.4855917016947733,
+        -12.27295528755878,
+        -1.9811192193446423
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -102681.69369334137,
+        -102607.8798525001,
+        -56248.918106017256,
+        -56324.29312252305
+      ],
+      "decimal_oracle_loglike": [
+        -102681.69369334143,
+        -102607.87985250044,
+        -56248.91810601736,
+        -56324.29312252298
+      ],
+      "scaled_condition_number": 1.7019052286814915
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.179052229196467,
+        -5.679800219828738,
+        -6.174442685697363,
+        -5.795926098055429,
+        -12.611343779713906,
+        2.4855917016947733,
+        -12.27295528755878,
+        -1.9811192193446423
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.055902197957039e-10,
+      "max_end_to_end_absolute_error": 3.055902197957039e-10,
+      "actual_loglike": [
+        -102661.97029033961,
+        -102588.16877973567,
+        -56237.1068457993,
+        -56312.4656926329
+      ],
+      "decimal_oracle_loglike": [
+        -102661.97029033967,
+        -102588.16877973598,
+        -56237.10684579939,
+        -56312.465692632824
+      ],
+      "scaled_condition_number": 1.7017760067070415
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.179052229196467,
+        -5.679800219828738,
+        -6.174442685697363,
+        -5.795926098055429,
+        -12.611343779713906,
+        2.4855917016947733,
+        -12.27295528755878,
+        -1.9811192193446423
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.3283064365386963e-10,
+      "max_end_to_end_absolute_error": 2.1827872842550278e-10,
+      "actual_loglike": [
+        -107947.75151868259,
+        -107960.96357062482,
+        -100423.45280718201,
+        -100534.88548157776
+      ],
+      "decimal_oracle_loglike": [
+        -107947.75151868266,
+        -107960.96357062503,
+        -100423.45280718223,
+        -100534.88548157785
+      ],
+      "scaled_condition_number": 9.409376805365309
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.21487257508144,
+        -5.6655170884512485,
+        -6.101259116949235,
+        -5.844171143495102,
+        -13.443660963149684,
+        -0.34445281317730103,
+        -12.663335842041022,
+        -2.2250550438952628
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 1.5832483768463135e-08,
+      "max_end_to_end_absolute_error": 1.4901161193847656e-08,
+      "actual_loglike": [
+        -7328352.487504893,
+        -7324749.542841384,
+        -4154512.721314671,
+        -4154310.601201165
+      ],
+      "decimal_oracle_loglike": [
+        -7328352.487504896,
+        -7324749.542841399,
+        -4154512.721314676,
+        -4154310.601201162
+      ],
+      "scaled_condition_number": 12.004057958000065
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.21487257508144,
+        -5.6655170884512485,
+        -6.101259116949235,
+        -5.844171143495102,
+        -13.443660963149684,
+        -0.34445281317730103,
+        -12.663335842041022,
+        -2.2250550438952628
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 1.5832483768463135e-08,
+      "max_end_to_end_absolute_error": 1.4901161193847656e-08,
+      "actual_loglike": [
+        -7328205.392675587,
+        -7324602.520672635,
+        -4154436.1234296244,
+        -4154234.0779955364
+      ],
+      "decimal_oracle_loglike": [
+        -7328205.39267559,
+        -7324602.52067265,
+        -4154436.1234296304,
+        -4154234.077995533
+      ],
+      "scaled_condition_number": 12.003768329716438
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.0,
+        0.0,
+        -15.21487257508144,
+        -5.6655170884512485,
+        -6.101259116949235,
+        -5.844171143495102,
+        -13.443660963149684,
+        -0.34445281317730103,
+        -12.663335842041022,
+        -2.2250550438952628
+      ],
+      "acc_fraction": 0,
+      "oms_fraction": 0,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.60770320892334e-08,
+      "max_end_to_end_absolute_error": 1.6763806343078613e-08,
+      "actual_loglike": [
+        -9665395.762066815,
+        -9667416.268844541,
+        -5726757.625116143,
+        -5728288.429099029
+      ],
+      "decimal_oracle_loglike": [
+        -9665395.76206682,
+        -9667416.268844558,
+        -5726757.625116158,
+        -5728288.42909904
+      ],
+      "scaled_condition_number": 98.55496825370454
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.21487257508144,
+        -5.6655170884512485,
+        -6.101259116949235,
+        -5.844171143495102,
+        -13.443660963149684,
+        -0.34445281317730103,
+        -12.663335842041022,
+        -2.2250550438952628
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "local_psd_diagonal",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.4924596548080444e-10,
+      "actual_loglike": [
+        -108779.59657209962,
+        -108688.66463879001,
+        -60502.83635987811,
+        -60548.323151802
+      ],
+      "decimal_oracle_loglike": [
+        -108779.59657209969,
+        -108688.66463879036,
+        -60502.83635987821,
+        -60548.32315180193
+      ],
+      "scaled_condition_number": 1.6057423645304985
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.21487257508144,
+        -5.6655170884512485,
+        -6.101259116949235,
+        -5.844171143495102,
+        -13.443660963149684,
+        -0.34445281317730103,
+        -12.663335842041022,
+        -2.2250550438952628
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_diagonal_blocks",
+      "solver_max_abs_error_at_same_covariance": 3.346940502524376e-10,
+      "max_end_to_end_absolute_error": 3.346940502524376e-10,
+      "actual_loglike": [
+        -108759.5901633724,
+        -108668.66881932746,
+        -60490.846388228325,
+        -60536.32084866822
+      ],
+      "decimal_oracle_loglike": [
+        -108759.59016337244,
+        -108668.6688193278,
+        -60490.84638822842,
+        -60536.320848668154
+      ],
+      "scaled_condition_number": 1.6056899892493017
+    },
+    {
+      "family": "off_anchor_spectrum",
+      "theta_code": [
+        0.03,
+        0.08,
+        -15.21487257508144,
+        -5.6655170884512485,
+        -6.101259116949235,
+        -5.844171143495102,
+        -13.443660963149684,
+        -0.34445281317730103,
+        -12.663335842041022,
+        -2.2250550438952628
+      ],
+      "acc_fraction": 0.01,
+      "oms_fraction": 0.01,
+      "mode": "finite_window_correlated",
+      "solver_max_abs_error_at_same_covariance": 2.3283064365386963e-10,
+      "max_end_to_end_absolute_error": 2.3283064365386963e-10,
+      "actual_loglike": [
+        -113565.45583300534,
+        -113567.59879723494,
+        -104917.30641801884,
+        -105010.57194955336
+      ],
+      "decimal_oracle_loglike": [
+        -113565.45583300536,
+        -113567.59879723513,
+        -104917.30641801907,
+        -105010.57194955343
+      ],
+      "scaled_condition_number": 13.053481089480458
+    }
+  ],
+  "wall_seconds": 12.631762041000002
+}

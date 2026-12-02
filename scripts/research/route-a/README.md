@@ -57,3 +57,5 @@ The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/R
 [build-tdcii-p3-band-cache.py](build-tdcii-p3-band-cache.py) reconstructs the fixed source-band blocks. [check-tdcii-p3-matched.py](check-tdcii-p3-matched.py) verifies their parameter-dependent use in E3/E4. [P3-TDCII.3 evidence](../../../results/research/route-a/p3-tdcii-matched/README.md)
 
 [build-tdcii-p3-finite-window.py](build-tdcii-p3-finite-window.py) builds the correlated cache and [check-tdcii-p3-correlated.py](check-tdcii-p3-correlated.py) validates the three-mode finite-window comparison. [P3-TDCII.4 evidence](../../../results/research/route-a/p3-tdcii-correlated/README.md)
+
+[audit-tdcii-p3-correlated-boundary.py](audit-tdcii-p3-correlated-boundary.py) independently checks the stabilized low-noise likelihood and full Gaussian whitening.
