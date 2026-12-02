@@ -1,5 +1,11 @@
 # Route A configuration
 
+## Active TDC II
+
+[tdcii-p3-experiment-matrix.json](tdcii-p3-experiment-matrix.json) registers the six comparisons, shared prior and observation selections. [P3-TDCII.1 acceptance](../../../results/research/route-a/p3-tdcii-experiment-matrix/README.md)
+
+## Historical Sangria configuration
+
 [p2.1-equal-arm-pilot.json](p2.1-equal-arm-pilot.json) defines the first equal-arm population pilot and the nested source selection. It references the [shared configuration](../shared/README.md) for parameters, observation and catalogue conventions. [Frozen pilot evidence](../../../results/research/route-a/p2.1-pilot-configuration/README.md)
 
 [p2.4-frequency-guard.json](p2.4-frequency-guard.json) defines the nested source guards, spectral regions and acceptance tolerance. [Provisional pilot mask and verification](../../../results/research/route-a/p2.4-frequency-guard/README.md)
