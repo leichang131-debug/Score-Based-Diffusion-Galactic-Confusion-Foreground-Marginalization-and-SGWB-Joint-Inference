@@ -1,0 +1,147 @@
+{
+  "status": "pass_tdcii_p3_band_cache",
+  "reference_revision": "1de01063df894880f23481332144337fb5c7a087",
+  "config_sha256": "4d9bd1d7c6fd4cf5bbe2b52f21002a68ba7a22ef0028756f8221b3bb91586cc4",
+  "code_sha256": {
+    "scripts/research/route-a/build-tdcii-p3-band-cache.py": "ee70915ae4d4c07caddeba55195c95c36828eca5b0c43efe00a079f6c85fd121",
+    "src/sgwb_diffusion/physics/tdcii_band_cache.py": "1649e094f0cee6747a3890f977e902ed9010a153e2fdc147d8a3a640a14ccd65"
+  },
+  "pinned_inputs": {
+    "p2_5": "acd16ae95b0864f29fb0f79b8a17e06914636e84754bf19e6103865f88563bb7",
+    "p2_7": "20498724051cffd3e955b8e50d6ad5393e374d06a1b5270e0ceddb7d42bc0425",
+    "p2_8": "cd4dcbb1c41fa3e447bc56aa30885460385a7762e2dc2a9bd333f641fa523393",
+    "p3_1": "bf0628ab649d158ca1f3059674046f84d8d5f7830d0b0cdf9aff589dfa3f6968",
+    "calibration": "78779dfc77eb377c9896ed315af0a27b17039c9819eba73687c8a7a67e7db856",
+    "engine": "318a23a61996b9ae945b5f135b2d75f981a7a1ac92afd73fed590f16ac4207d6",
+    "matrix": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771"
+  },
+  "fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+  "convergence_sha256": "95859994bd0e346faf21265171a11515ad2a70acfd825d43aef36a66304aabe2",
+  "source_rows_sha256": "33b0815f307d86fd6e7d2bc547e2bc2c7a3224b2fb040aad45950c8a17094ca9",
+  "source_count": 218547,
+  "sources_with_window_support": 218547,
+  "catalogue_sha256": "7b0ee179a7aedb33047180bf1f12806523ef599560b24afa90a35c8ee7953474",
+  "overlap_with_official_one_year_bright_list": 13640,
+  "band_counts": [
+    0,
+    24501,
+    155935,
+    22480,
+    5137,
+    5708,
+    4699,
+    87,
+    0,
+    0,
+    0,
+    0
+  ],
+  "band_edges_hz": [
+    0.0004,
+    0.00075,
+    0.001,
+    0.002,
+    0.0028,
+    0.0032,
+    0.004,
+    0.0056,
+    0.0065,
+    0.008,
+    0.01,
+    0.012,
+    0.013
+  ],
+  "populated_band_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "hubble_si": 2.18429e-18,
+  "reference_frequency_hz": 0.016,
+  "quadrature_order": 64,
+  "fft_psd_factor": 645.4874999999996,
+  "frequency_sha256": "6c7d847608d5d04edb74a91080fc0a8efb636b73b923b037c2c18de938d55bd5",
+  "time_sha256": "88576d68ed063786e2e9cb1296e082f8488869b0b62e6857c084a0cabfc940bf",
+  "engine": {
+    "envelope_samples": 16,
+    "half_period_harmonics": 3,
+    "radius_bins": 28,
+    "batch_size": 512,
+    "time_reference_relative_tolerance": 0.002,
+    "tail_bound_relative_tolerance": 0.001
+  },
+  "anchor_csd_relative_errors": {
+    "p2_5": {
+      "figure_8_injection": {
+        "peak": 9.729623639063057e-15,
+        "day_peaks": [
+          9.671863361128051e-15,
+          9.729623639063057e-15
+        ]
+      },
+      "box_midpoint": {
+        "peak": 9.706674573883492e-15,
+        "day_peaks": [
+          9.651831048189121e-15,
+          9.706674573883492e-15
+        ]
+      },
+      "max_target_box_corner": {
+        "peak": 9.891169538351571e-15,
+        "day_peaks": [
+          9.952505291594882e-15,
+          9.812668192511549e-15
+        ]
+      }
+    },
+    "p2_8": {
+      "figure_8_injection": {
+        "peak": 1.2123197079315819e-15,
+        "day_peaks": [
+          1.2198193446666636e-15,
+          9.377952025332884e-16
+        ]
+      },
+      "box_midpoint": {
+        "peak": 1.3675259697344303e-15,
+        "day_peaks": [
+          1.375987420377133e-15,
+          1.0277659045988333e-15
+        ]
+      },
+      "max_target_box_corner": {
+        "peak": 1.256021914327347e-15,
+        "day_peaks": [
+          1.1058340991496408e-15,
+          1.256021914327347e-15
+        ]
+      }
+    }
+  },
+  "max_hermitian_residual_over_block_scale": 0.0,
+  "min_eigenvalue_over_block_scale": 9.090226602594238e-12,
+  "archive": {
+    "name": "band-csd.npz",
+    "sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45",
+    "shape": [
+      7,
+      2,
+      395,
+      3,
+      3
+    ],
+    "bytes": 113698
+  },
+  "runtime": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.9.19",
+    "numpy": "1.26.4",
+    "aggregation_seconds": 21.846107333000003,
+    "elapsed_seconds": 35.118363875,
+    "peak_rss_bytes": 3534225408
+  }
+}

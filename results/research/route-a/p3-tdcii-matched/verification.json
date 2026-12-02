@@ -1,0 +1,2191 @@
+{
+  "status": "pass_tdcii_parameter_dependent_a_matched",
+  "fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+  "cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45",
+  "cache_build_report_sha256": "516175a7202ee896a940ea0186e65d4279e9f01c4fba643e523baf13219d7681",
+  "matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+  "standalone_log_likelihood_reference": "adaptive SciPy quadrature and normalized proper-complex NumPy solve",
+  "code_sha256": {
+    "scripts/research/route-a/check-tdcii-p3-matched.py": "b91259291f432d8fcbcd404c048290415a4bc76c892add4dc453ebf33d9fa2bb",
+    "src/sgwb_diffusion/likelihoods/tdcii_matched.py": "3e4a0fd58e1ae7c780eed04bec9cf1a8c938e741e3f82de720c13ffd23dff217",
+    "src/sgwb_diffusion/likelihoods/matched_gaussian.py": "33de6312a4b7e2248503b45053a5f7a803abdbef3d4c9f5301effc723f9b99ce"
+  },
+  "environment": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.12.14",
+    "jax": "0.4.30",
+    "numpy": "1.26.4",
+    "backend": "cpu",
+    "x64": true
+  },
+  "case_comparisons": 104,
+  "incompatible_fft_normalization_rejected": true,
+  "p2_truth_density_sha256": "6445da8dab8465e47391cce3c8b80b70051d35dfec0f21a208128a6a0bc0abc5",
+  "p2_truth_density_absolute_errors": {
+    "primary_interior_pair/E3": 3.7834979593753815e-10,
+    "primary_interior_pair/E4": 5.238689482212067e-10,
+    "secondary_interior_pair/E3": 7.275957614183426e-10,
+    "secondary_interior_pair/E4": 5.529727786779404e-10
+  },
+  "same_fft_and_prior_as_e1_e2": true,
+  "outside_prior_rejected_in_all_cases": true,
+  "max_covariance_relative_error": 9.74869732911533e-15,
+  "minimum_scaled_covariance_eigenvalue": 2.474291884179794e-07,
+  "max_regular_log_likelihood_absolute_error": 1.8917489796876907e-08,
+  "max_zero_oms_log_likelihood_absolute_error": 2.1178857423365116e-07,
+  "day_to_day_foreground_relative_difference": 0.006149366278641895,
+  "galactic_parameter_perturbations": {
+    "log_A1": {
+      "max_covariance_change_fft": 5.778814673723999e-40,
+      "relative_error": 1.0727181255327914e-14
+    },
+    "alpha1": {
+      "max_covariance_change_fft": 6.446120834057221e-40,
+      "relative_error": 5.5675615611138115e-15
+    },
+    "log_A2": {
+      "max_covariance_change_fft": 2.8709437857340497e-40,
+      "relative_error": 9.091511300810955e-15
+    },
+    "alpha2": {
+      "max_covariance_change_fft": 5.658048853853541e-40,
+      "relative_error": 4.036473743495537e-15
+    }
+  },
+  "timing": {
+    "primary_interior_pair/E3": {
+      "first_call_seconds": 0.11821937500008062,
+      "stable_calls_per_second": [
+        3700.161569929022,
+        3694.3768985472834,
+        3660.26286523362,
+        3644.1627659172673,
+        3678.2490706728336
+      ],
+      "median_stable_calls_per_second": 3678.2490706728336
+    },
+    "primary_interior_pair/E4": {
+      "first_call_seconds": 0.09812250000049971,
+      "stable_calls_per_second": [
+        3686.5032220822463,
+        3693.621911474756,
+        3683.0557853295713,
+        3646.481171410746,
+        3663.8686732144356
+      ],
+      "median_stable_calls_per_second": 3683.0557853295713
+    },
+    "secondary_interior_pair/E3": {
+      "first_call_seconds": 0.09325108300072316,
+      "stable_calls_per_second": [
+        3666.2124381623044,
+        3678.310588743149,
+        3684.4604998724367,
+        3717.5712340289538,
+        3712.5480759103125
+      ],
+      "median_stable_calls_per_second": 3684.4604998724367
+    },
+    "secondary_interior_pair/E4": {
+      "first_call_seconds": 0.09217770800023573,
+      "stable_calls_per_second": [
+        3672.795893559068,
+        3665.1538363026957,
+        3717.8500369238627,
+        3682.7732755700836,
+        3706.0538736596
+      ],
+      "median_stable_calls_per_second": 3682.7732755700836
+    }
+  },
+  "details": {
+    "primary_interior_pair/E3": [
+      {
+        "point": "truth",
+        "theta": [
+          3.0,
+          8.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.508682903048786e-15,
+        "min_eigenvalue_over_block_scale": 1.0036323631656657e-05,
+        "jax": 211887.91593132453,
+        "numpy": 211887.91593132468,
+        "log_likelihood_absolute_error": 1.4551915228366852e-10
+      },
+      {
+        "point": "zero_oms",
+        "theta": [
+          3.0,
+          0.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.617875294081834e-15,
+        "min_eigenvalue_over_block_scale": 2.474291884179794e-07,
+        "jax": 186191.22732180465,
+        "numpy": 186191.22732162118,
+        "log_likelihood_absolute_error": 1.8347054719924927e-07
+      },
+      {
+        "point": "galactic_corner_00",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 3.882372236766324e-15,
+        "min_eigenvalue_over_block_scale": 1.026686447207968e-05,
+        "jax": 211887.59072809306,
+        "numpy": 211887.59072809308,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "galactic_corner_01",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 4.999133907082675e-15,
+        "min_eigenvalue_over_block_scale": 4.685309178990928e-06,
+        "jax": 211803.87892068241,
+        "numpy": 211803.8789206824,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "galactic_corner_02",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 3.7750820547572235e-15,
+        "min_eigenvalue_over_block_scale": 1.653830126621575e-05,
+        "jax": 211824.89242545853,
+        "numpy": 211824.8924254587,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "galactic_corner_03",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 4.215183926679517e-15,
+        "min_eigenvalue_over_block_scale": 7.167261020180833e-06,
+        "jax": 211868.99039738136,
+        "numpy": 211868.99039738136,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "galactic_corner_04",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 2.5981078131684254e-15,
+        "min_eigenvalue_over_block_scale": 2.710364331010592e-05,
+        "jax": 211503.7668140317,
+        "numpy": 211503.76681403187,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "galactic_corner_05",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 3.2257470182536333e-15,
+        "min_eigenvalue_over_block_scale": 1.4679962497611009e-05,
+        "jax": 211792.0586622198,
+        "numpy": 211792.05866222,
+        "log_likelihood_absolute_error": 2.0372681319713593e-10
+      },
+      {
+        "point": "galactic_corner_06",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 2.5372631911900195e-15,
+        "min_eigenvalue_over_block_scale": 3.744141777012414e-05,
+        "jax": 211121.6054876982,
+        "numpy": 211121.6054876983,
+        "log_likelihood_absolute_error": 1.1641532182693481e-10
+      },
+      {
+        "point": "galactic_corner_07",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 2.9327161573915123e-15,
+        "min_eigenvalue_over_block_scale": 2.071936683068777e-05,
+        "jax": 211677.3395271873,
+        "numpy": 211677.33952718732,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "galactic_corner_08",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 8.78088450701753e-15,
+        "min_eigenvalue_over_block_scale": 4.455951974349229e-06,
+        "jax": 211741.98570981532,
+        "numpy": 211741.98570981572,
+        "log_likelihood_absolute_error": 4.0745362639427185e-10
+      },
+      {
+        "point": "galactic_corner_09",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 9.74869732911533e-15,
+        "min_eigenvalue_over_block_scale": 1.9384455240100377e-06,
+        "jax": 211526.89348624292,
+        "numpy": 211526.89348624405,
+        "log_likelihood_absolute_error": 1.1350493878126144e-09
+      },
+      {
+        "point": "galactic_corner_10",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 8.685899827194735e-15,
+        "min_eigenvalue_over_block_scale": 7.596323714346742e-06,
+        "jax": 211833.45839438227,
+        "numpy": 211833.4583943824,
+        "log_likelihood_absolute_error": 1.4551915228366852e-10
+      },
+      {
+        "point": "galactic_corner_11",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 9.381558823227652e-15,
+        "min_eigenvalue_over_block_scale": 3.0282326030738328e-06,
+        "jax": 211651.67523624166,
+        "numpy": 211651.675236241,
+        "log_likelihood_absolute_error": 6.693881005048752e-10
+      },
+      {
+        "point": "galactic_corner_12",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 6.94581868776064e-15,
+        "min_eigenvalue_over_block_scale": 1.3805134767469873e-05,
+        "jax": 211864.52896238357,
+        "numpy": 211864.52896238357,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "galactic_corner_13",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.500078059656093e-15,
+        "min_eigenvalue_over_block_scale": 6.628246098176552e-06,
+        "jax": 211860.468220579,
+        "numpy": 211860.4682205787,
+        "log_likelihood_absolute_error": 2.9103830456733704e-10
+      },
+      {
+        "point": "galactic_corner_14",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 6.5902167935216595e-15,
+        "min_eigenvalue_over_block_scale": 2.1345536257907603e-05,
+        "jax": 211726.50790491764,
+        "numpy": 211726.50790491776,
+        "log_likelihood_absolute_error": 1.1641532182693481e-10
+      },
+      {
+        "point": "galactic_corner_15",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.526973065673364e-15,
+        "min_eigenvalue_over_block_scale": 9.901632463181428e-06,
+        "jax": 211887.93133769013,
+        "numpy": 211887.93133769036,
+        "log_likelihood_absolute_error": 2.3283064365386963e-10
+      },
+      {
+        "point": "interior_00",
+        "theta": [
+          11.865722867609529,
+          5.658423366499337,
+          -15.128944665071417,
+          -5.442452175194881,
+          -6.318497683571396,
+          -6.061361344398299,
+          -10.330191771314015,
+          2.283956128413904,
+          -11.948767002986262,
+          -1.3110198204205488
+        ],
+        "covariance_max_block_relative_error": 8.68521552617593e-16,
+        "min_eigenvalue_over_block_scale": 2.8326653218116705e-06,
+        "jax": 208560.69393147863,
+        "numpy": 208560.69393147895,
+        "log_likelihood_absolute_error": 3.2014213502407074e-10
+      },
+      {
+        "point": "interior_01",
+        "theta": [
+          11.198456195673426,
+          9.50622975015283,
+          -15.208771712091929,
+          -5.534829537914369,
+          -6.030161820712083,
+          -5.742912836510893,
+          -12.179372189004507,
+          1.9418965698566293,
+          -11.857402729755778,
+          -1.8634595441529986
+        ],
+        "covariance_max_block_relative_error": 2.10846687641384e-15,
+        "min_eigenvalue_over_block_scale": 6.005983924821212e-06,
+        "jax": 210869.34599360847,
+        "numpy": 210869.3459936085,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_02",
+        "theta": [
+          11.584137806327773,
+          2.29010766982237,
+          -15.25879433851354,
+          -5.6522517749095424,
+          -6.191895205764514,
+          -6.09900965747667,
+          -13.998761679815845,
+          0.4581244825579325,
+          -10.255810919768452,
+          -2.8422999322401927
+        ],
+        "covariance_max_block_relative_error": 1.724985044547447e-15,
+        "min_eigenvalue_over_block_scale": 1.5110599153327673e-06,
+        "jax": 210709.29494248307,
+        "numpy": 210709.29494248456,
+        "log_likelihood_absolute_error": 1.4842953532934189e-09
+      },
+      {
+        "point": "interior_03",
+        "theta": [
+          8.165362174136119,
+          4.449349567404695,
+          -15.067574795589671,
+          -5.304894630254574,
+          -6.038726079059748,
+          -5.768926516867161,
+          -12.957720762113835,
+          -0.49629478004883953,
+          -10.906753476083324,
+          -0.9815550263342057
+        ],
+        "covariance_max_block_relative_error": 2.742223543987595e-15,
+        "min_eigenvalue_over_block_scale": 2.7239770365488585e-06,
+        "jax": 211445.7547766736,
+        "numpy": 211445.75477667493,
+        "log_likelihood_absolute_error": 1.3387762010097504e-09
+      },
+      {
+        "point": "interior_04",
+        "theta": [
+          9.351275976517554,
+          17.447007952537167,
+          -15.116029078040292,
+          -5.567347047976224,
+          -6.310214231178566,
+          -5.924840989375538,
+          -12.05861043958308,
+          1.8755717922612725,
+          -12.620516117160264,
+          -1.4371107121642874
+        ],
+        "covariance_max_block_relative_error": 3.441404961802491e-15,
+        "min_eigenvalue_over_block_scale": 1.6173761823097677e-05,
+        "jax": 210346.7615314662,
+        "numpy": 210346.7615314662,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "interior_05",
+        "theta": [
+          2.285010428687446,
+          1.8402102400908649,
+          -15.363023274718307,
+          -5.556106971417826,
+          -6.300353084598062,
+          -6.026405920003018,
+          -13.865505558055537,
+          -0.2805471344364121,
+          -11.658278340107488,
+          -1.7281736324687103
+        ],
+        "covariance_max_block_relative_error": 7.12764555269904e-15,
+        "min_eigenvalue_over_block_scale": 7.193200240353838e-07,
+        "jax": 202075.10251262996,
+        "numpy": 202075.10251261105,
+        "log_likelihood_absolute_error": 1.8917489796876907e-08
+      },
+      {
+        "point": "interior_06",
+        "theta": [
+          7.7158240658014225,
+          17.534140965907508,
+          -15.378179807384644,
+          -5.202638330643162,
+          -6.1244925984445775,
+          -5.73800566710351,
+          -12.516360483214637,
+          0.5033930488841838,
+          -10.306002212378804,
+          -1.5474635020962
+        ],
+        "covariance_max_block_relative_error": 2.106630015416643e-15,
+        "min_eigenvalue_over_block_scale": 4.018655336255345e-05,
+        "jax": 210810.49214177878,
+        "numpy": 210810.4921417788,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_07",
+        "theta": [
+          9.761461240542683,
+          12.254030939357506,
+          -15.125473189737209,
+          -5.255582003935417,
+          -6.174420986241335,
+          -6.155730731415592,
+          -9.204843437500458,
+          1.150115309151568,
+          -10.163626098800552,
+          -0.8315429226221536
+        ],
+        "covariance_max_block_relative_error": 8.821346388290564e-16,
+        "min_eigenvalue_over_block_scale": 5.7445077913459475e-06,
+        "jax": 206945.90277877304,
+        "numpy": 206945.90277877336,
+        "log_likelihood_absolute_error": 3.2014213502407074e-10
+      },
+      {
+        "point": "interior_08",
+        "theta": [
+          10.748404815823951,
+          15.32208300973512,
+          -15.377119629509972,
+          -5.3354740869196515,
+          -6.130692921156272,
+          -5.758899409154892,
+          -13.365147334276752,
+          0.7452507061293221,
+          -12.656553705393035,
+          -2.481824574442081
+        ],
+        "covariance_max_block_relative_error": 1.3748236788774823e-15,
+        "min_eigenvalue_over_block_scale": 1.8643925501958736e-05,
+        "jax": 210607.26441845365,
+        "numpy": 210607.26441845368,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_09",
+        "theta": [
+          6.365946691213582,
+          4.966941594167668,
+          -15.016401169487452,
+          -5.254256707069253,
+          -6.229380398405721,
+          -5.975702184405796,
+          -9.220444266562248,
+          -0.450324974405953,
+          -11.711192522372391,
+          -2.937132024233878
+        ],
+        "covariance_max_block_relative_error": 2.4999602183686495e-15,
+        "min_eigenvalue_over_block_scale": 1.2214658696892818e-06,
+        "jax": 209593.91246853728,
+        "numpy": 209593.91246853716,
+        "log_likelihood_absolute_error": 1.1641532182693481e-10
+      },
+      {
+        "point": "interior_10",
+        "theta": [
+          5.399218336981553,
+          5.349409953264899,
+          -15.26903811184794,
+          -5.626737091140136,
+          -6.114923455677975,
+          -6.031190078585542,
+          -9.211800520861361,
+          0.008582283653319589,
+          -12.631944627878445,
+          -1.0329485541515941
+        ],
+        "covariance_max_block_relative_error": 1.101548285718841e-15,
+        "min_eigenvalue_over_block_scale": 1.3049556886878593e-06,
+        "jax": 208961.7431904202,
+        "numpy": 208961.74319041808,
+        "log_likelihood_absolute_error": 2.1245796233415604e-09
+      },
+      {
+        "point": "interior_11",
+        "theta": [
+          11.461251253938972,
+          9.069342340730607,
+          -15.291403017123708,
+          -5.359259717743457,
+          -6.066930036053845,
+          -6.19581651434608,
+          -9.113500666895906,
+          0.35013920755931194,
+          -10.047536697633179,
+          -1.8695120983348126
+        ],
+        "covariance_max_block_relative_error": 7.817722452369021e-16,
+        "min_eigenvalue_over_block_scale": 2.9819343286687175e-06,
+        "jax": 208077.43605462668,
+        "numpy": 208077.43605462645,
+        "log_likelihood_absolute_error": 2.3283064365386963e-10
+      },
+      {
+        "point": "interior_12",
+        "theta": [
+          14.070324714739845,
+          17.571628744692273,
+          -15.386662059085802,
+          -5.292253200679164,
+          -6.054269470071235,
+          -5.860193800799427,
+          -9.963288036713479,
+          2.648611934621037,
+          -12.687661501265442,
+          -0.596724626080448
+        ],
+        "covariance_max_block_relative_error": 8.851699395809487e-16,
+        "min_eigenvalue_over_block_scale": 1.5117590012676309e-05,
+        "jax": 206335.1318620167,
+        "numpy": 206335.1318620169,
+        "log_likelihood_absolute_error": 2.0372681319713593e-10
+      },
+      {
+        "point": "interior_13",
+        "theta": [
+          12.341222518981539,
+          3.6166607167167886,
+          -15.327352923839083,
+          -5.232740333861554,
+          -6.188519920231613,
+          -5.813598434867418,
+          -13.015282918570422,
+          0.637019469826885,
+          -11.83915106994535,
+          -0.5144475280515195
+        ],
+        "covariance_max_block_relative_error": 8.665650512091321e-16,
+        "min_eigenvalue_over_block_scale": 2.460591383130904e-06,
+        "jax": 210981.4057173036,
+        "numpy": 210981.40571730322,
+        "log_likelihood_absolute_error": 3.7834979593753815e-10
+      },
+      {
+        "point": "interior_14",
+        "theta": [
+          13.103488750132758,
+          17.50192239204839,
+          -15.010608165411805,
+          -5.641220629834594,
+          -6.165302048863345,
+          -5.721175200327022,
+          -13.20661768627929,
+          2.9901353610067063,
+          -12.280410337306428,
+          -1.0153406179134432
+        ],
+        "covariance_max_block_relative_error": 2.4833534250288267e-15,
+        "min_eigenvalue_over_block_scale": 9.333199491178653e-06,
+        "jax": 209746.4692257002,
+        "numpy": 209746.46922570022,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_15",
+        "theta": [
+          3.0123325446914206,
+          18.434234015315287,
+          -15.091741938475291,
+          -5.362222516332498,
+          -6.163109037657035,
+          -5.925322914856756,
+          -10.407804304367044,
+          1.8788290281814506,
+          -11.904352883516465,
+          -2.60526211041505
+        ],
+        "covariance_max_block_relative_error": 2.330514948651934e-15,
+        "min_eigenvalue_over_block_scale": 4.169894851296314e-05,
+        "jax": 208849.89851736662,
+        "numpy": 208849.89851736667,
+        "log_likelihood_absolute_error": 5.820766091346741e-11
+      },
+      {
+        "point": "interior_16",
+        "theta": [
+          0.48506127316596537,
+          15.857232655567564,
+          -15.093434111350078,
+          -5.537107040350223,
+          -6.314605779780022,
+          -6.192937948477415,
+          -12.509164455648744,
+          1.9199295249633117,
+          -12.009438135056808,
+          -0.6716019537992262
+        ],
+        "covariance_max_block_relative_error": 6.109883410742168e-15,
+        "min_eigenvalue_over_block_scale": 3.317037879956119e-05,
+        "jax": 211305.6578050255,
+        "numpy": 211305.65780502552,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_17",
+        "theta": [
+          18.39707259047443,
+          13.845038547679355,
+          -15.234475585530504,
+          -5.336553898611791,
+          -6.316581216621854,
+          -5.758767057629989,
+          -12.703376971374459,
+          0.5923643544093471,
+          -11.431514297786595,
+          -0.7492483812553785
+        ],
+        "covariance_max_block_relative_error": 1.1422023142368623e-15,
+        "min_eigenvalue_over_block_scale": 6.999088260319071e-06,
+        "jax": 209511.7627963327,
+        "numpy": 209511.7627963328,
+        "log_likelihood_absolute_error": 8.731149137020111e-11
+      },
+      {
+        "point": "interior_18",
+        "theta": [
+          9.83473720790452,
+          15.331488108370905,
+          -15.112301219219418,
+          -5.4469134548029015,
+          -6.304495225355274,
+          -5.761593921670633,
+          -12.681419173008639,
+          0.3113476848652805,
+          -11.944713082232692,
+          -2.080407963141928
+        ],
+        "covariance_max_block_relative_error": 3.0160762483035276e-15,
+        "min_eigenvalue_over_block_scale": 1.2620636244319351e-05,
+        "jax": 210592.44243582204,
+        "numpy": 210592.4424358222,
+        "log_likelihood_absolute_error": 1.4551915228366852e-10
+      },
+      {
+        "point": "interior_19",
+        "theta": [
+          5.376756700786862,
+          3.3277804609830874,
+          -15.009858472852455,
+          -5.301976281436703,
+          -6.291664107219498,
+          -5.833691664995128,
+          -10.945440592823763,
+          2.715295618086935,
+          -12.18329434526325,
+          -2.4307864529712804
+        ],
+        "covariance_max_block_relative_error": 1.7006702829999225e-15,
+        "min_eigenvalue_over_block_scale": 1.3820264207361447e-06,
+        "jax": 208612.26961591718,
+        "numpy": 208612.26961591348,
+        "log_likelihood_absolute_error": 3.6961864680051804e-09
+      },
+      {
+        "point": "interior_20",
+        "theta": [
+          0.7447604777253769,
+          6.412615914655852,
+          -15.17753889177781,
+          -5.339069048622203,
+          -6.198508637088763,
+          -5.908606551658523,
+          -10.176850434739444,
+          -0.24933173475749104,
+          -12.298133803584312,
+          -2.371085152588967
+        ],
+        "covariance_max_block_relative_error": 4.1870464964080835e-15,
+        "min_eigenvalue_over_block_scale": 5.81902928562437e-06,
+        "jax": 211596.72370573875,
+        "numpy": 211596.72370573846,
+        "log_likelihood_absolute_error": 2.9103830456733704e-10
+      },
+      {
+        "point": "interior_21",
+        "theta": [
+          8.3903630143914,
+          16.84449298794354,
+          -15.119850970646729,
+          -5.411368085416965,
+          -6.125201780814883,
+          -5.957956521700536,
+          -9.740954099267112,
+          -0.9246937269859155,
+          -10.700345811935133,
+          -1.7530547609379064
+        ],
+        "covariance_max_block_relative_error": 1.6162203805744252e-15,
+        "min_eigenvalue_over_block_scale": 1.763760297140784e-05,
+        "jax": 210266.31118416187,
+        "numpy": 210266.3111841619,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_22",
+        "theta": [
+          17.195113920912924,
+          4.083606840882141,
+          -15.301808536347833,
+          -5.4473840995032035,
+          -6.312570942018428,
+          -6.0589926710317,
+          -13.985830380042914,
+          1.4980609319621774,
+          -10.218081100517407,
+          -1.422048868645068
+        ],
+        "covariance_max_block_relative_error": 1.7574403255929342e-15,
+        "min_eigenvalue_over_block_scale": 2.297689295669241e-06,
+        "jax": 210265.12460983996,
+        "numpy": 210265.12460983978,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "interior_23",
+        "theta": [
+          0.46133551755209057,
+          3.1699513348085695,
+          -15.273396072135663,
+          -5.3448676169689335,
+          -6.0598034151627385,
+          -5.775470611248214,
+          -13.311185170624118,
+          2.672767391749834,
+          -10.278982830350111,
+          -0.5463255536147726
+        ],
+        "covariance_max_block_relative_error": 5.529745757168521e-15,
+        "min_eigenvalue_over_block_scale": 2.3335681562892182e-06,
+        "jax": 207062.35512990263,
+        "numpy": 207062.35512991747,
+        "log_likelihood_absolute_error": 1.4842953532934189e-08
+      },
+      {
+        "point": "interior_24",
+        "theta": [
+          5.2516933734533495,
+          3.2788106853704946,
+          -15.341500728348647,
+          -5.341474720451415,
+          -6.197707402202966,
+          -5.7002196109567596,
+          -9.280605707476171,
+          2.866057732473753,
+          -12.251670061438782,
+          -1.478826290679709
+        ],
+        "covariance_max_block_relative_error": 6.735244872251333e-16,
+        "min_eigenvalue_over_block_scale": 5.962239532270087e-07,
+        "jax": 203837.4878387799,
+        "numpy": 203837.4878387625,
+        "log_likelihood_absolute_error": 1.7404090613126755e-08
+      },
+      {
+        "point": "interior_25",
+        "theta": [
+          19.426615687284276,
+          11.561837115043112,
+          -15.198366393603054,
+          -5.46317550213253,
+          -6.1880301018038635,
+          -5.7347784179782035,
+          -11.110536498757268,
+          1.6390597070479025,
+          -12.694419802249044,
+          -1.8030713672851126
+        ],
+        "covariance_max_block_relative_error": 1.016911945709832e-15,
+        "min_eigenvalue_over_block_scale": 4.823265294215978e-06,
+        "jax": 209240.6447291228,
+        "numpy": 209240.64472912255,
+        "log_likelihood_absolute_error": 2.6193447411060333e-10
+      },
+      {
+        "point": "interior_26",
+        "theta": [
+          19.65228702335941,
+          4.745679267777114,
+          -15.329378895815212,
+          -5.426702745944073,
+          -6.100663875579077,
+          -6.195561297057852,
+          -13.963621173571976,
+          1.6199031712444518,
+          -10.685259618906343,
+          -0.8625444083449691
+        ],
+        "covariance_max_block_relative_error": 6.483934713329723e-16,
+        "min_eigenvalue_over_block_scale": 2.5599654535236747e-06,
+        "jax": 209911.94749095442,
+        "numpy": 209911.94749095436,
+        "log_likelihood_absolute_error": 5.820766091346741e-11
+      },
+      {
+        "point": "interior_27",
+        "theta": [
+          17.013793398725735,
+          9.291496188334623,
+          -15.272109782240587,
+          -5.394213735950039,
+          -6.091809879784269,
+          -5.710281783264064,
+          -12.365224569523333,
+          -0.6005670651584016,
+          -11.597118348870893,
+          -0.8141662912671541
+        ],
+        "covariance_max_block_relative_error": 2.3600450233070582e-15,
+        "min_eigenvalue_over_block_scale": 4.500243254792323e-06,
+        "jax": 210061.74695557886,
+        "numpy": 210061.74695557888,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_28",
+        "theta": [
+          17.297085653298083,
+          1.0954039124623804,
+          -15.380629149038016,
+          -5.530396292337326,
+          -6.312845222666768,
+          -6.029307118729562,
+          -12.507571211103253,
+          0.8749318334350034,
+          -11.537138183870312,
+          -1.617733169757043
+        ],
+        "covariance_max_block_relative_error": 8.748825674442806e-16,
+        "min_eigenvalue_over_block_scale": 1.7580250649078889e-06,
+        "jax": 210237.24862857087,
+        "numpy": 210237.2486285705,
+        "log_likelihood_absolute_error": 3.7834979593753815e-10
+      },
+      {
+        "point": "interior_29",
+        "theta": [
+          15.740996104913874,
+          17.390162934154542,
+          -15.32473317034058,
+          -5.273835257297202,
+          -6.083110589103639,
+          -6.02474801367246,
+          -10.365615336537006,
+          0.3581979982993717,
+          -11.585946526014826,
+          -2.0375378751732454
+        ],
+        "covariance_max_block_relative_error": 8.779012391969784e-16,
+        "min_eigenvalue_over_block_scale": 1.4029109473418002e-05,
+        "jax": 209381.59622244412,
+        "numpy": 209381.59622244418,
+        "log_likelihood_absolute_error": 5.820766091346741e-11
+      },
+      {
+        "point": "interior_30",
+        "theta": [
+          2.1608759565361035,
+          18.053848223747543,
+          -15.148233587122386,
+          -5.350777038411429,
+          -6.017695424570373,
+          -5.956725686782812,
+          -12.598510670376857,
+          1.524125108063167,
+          -12.412402489723435,
+          -1.138902932341787
+        ],
+        "covariance_max_block_relative_error": 3.2358629037394925e-15,
+        "min_eigenvalue_over_block_scale": 7.424300726215572e-05,
+        "jax": 211074.36707105488,
+        "numpy": 211074.3670710549,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_31",
+        "theta": [
+          1.9289095342843043,
+          5.973395768668157,
+          -15.042885409565255,
+          -5.280374261025319,
+          -6.263612298907521,
+          -5.804901246122752,
+          -10.073507937641493,
+          1.638006829026752,
+          -12.425774793889687,
+          -2.8431843117613136
+        ],
+        "covariance_max_block_relative_error": 2.84111984540364e-15,
+        "min_eigenvalue_over_block_scale": 3.3768245579766337e-06,
+        "jax": 208971.4485590302,
+        "numpy": 208971.44855902973,
+        "log_likelihood_absolute_error": 4.656612873077393e-10
+      }
+    ],
+    "primary_interior_pair/E4": [
+      {
+        "point": "truth",
+        "theta": [
+          3.0,
+          8.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.508682903048786e-15,
+        "min_eigenvalue_over_block_scale": 1.0036323631656657e-05,
+        "jax": 211948.41639275878,
+        "numpy": 211948.41639275907,
+        "log_likelihood_absolute_error": 2.9103830456733704e-10
+      },
+      {
+        "point": "zero_oms",
+        "theta": [
+          3.0,
+          0.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.617875294081834e-15,
+        "min_eigenvalue_over_block_scale": 2.474291884179794e-07,
+        "jax": 186264.1356273068,
+        "numpy": 186264.13562712184,
+        "log_likelihood_absolute_error": 1.8495484255254269e-07
+      },
+      {
+        "point": "galactic_corner_00",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 3.882372236766324e-15,
+        "min_eigenvalue_over_block_scale": 1.026686447207968e-05,
+        "jax": 211948.02932768836,
+        "numpy": 211948.02932768853,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "galactic_corner_01",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 4.999133907082675e-15,
+        "min_eigenvalue_over_block_scale": 4.685309178990928e-06,
+        "jax": 211867.6912981231,
+        "numpy": 211867.69129812327,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "galactic_corner_02",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 3.7750820547572235e-15,
+        "min_eigenvalue_over_block_scale": 1.653830126621575e-05,
+        "jax": 211881.4753760311,
+        "numpy": 211881.47537603125,
+        "log_likelihood_absolute_error": 1.4551915228366852e-10
+      },
+      {
+        "point": "galactic_corner_03",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.7,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 4.215183926679517e-15,
+        "min_eigenvalue_over_block_scale": 7.167261020180833e-06,
+        "jax": 211931.62501948327,
+        "numpy": 211931.62501948344,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "galactic_corner_04",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 2.5981078131684254e-15,
+        "min_eigenvalue_over_block_scale": 2.710364331010592e-05,
+        "jax": 211570.5910553266,
+        "numpy": 211570.59105532663,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "galactic_corner_05",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 3.2257470182536333e-15,
+        "min_eigenvalue_over_block_scale": 1.4679962497611009e-05,
+        "jax": 211871.62203389523,
+        "numpy": 211871.6220338956,
+        "log_likelihood_absolute_error": 3.7834979593753815e-10
+      },
+      {
+        "point": "galactic_corner_06",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 2.5372631911900195e-15,
+        "min_eigenvalue_over_block_scale": 3.744141777012414e-05,
+        "jax": 211174.88066399132,
+        "numpy": 211174.88066399147,
+        "log_likelihood_absolute_error": 1.4551915228366852e-10
+      },
+      {
+        "point": "galactic_corner_07",
+        "theta": [
+          3.0,
+          8.0,
+          -15.4,
+          -5.2,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 2.9327161573915123e-15,
+        "min_eigenvalue_over_block_scale": 2.071936683068777e-05,
+        "jax": 211751.49511795773,
+        "numpy": 211751.49511795808,
+        "log_likelihood_absolute_error": 3.4924596548080444e-10
+      },
+      {
+        "point": "galactic_corner_08",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 8.78088450701753e-15,
+        "min_eigenvalue_over_block_scale": 4.455951974349229e-06,
+        "jax": 211785.66318952368,
+        "numpy": 211785.6631895241,
+        "log_likelihood_absolute_error": 4.0745362639427185e-10
+      },
+      {
+        "point": "galactic_corner_09",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 9.74869732911533e-15,
+        "min_eigenvalue_over_block_scale": 1.9384455240100377e-06,
+        "jax": 211571.6768720031,
+        "numpy": 211571.67687200414,
+        "log_likelihood_absolute_error": 1.0477378964424133e-09
+      },
+      {
+        "point": "galactic_corner_10",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 8.685899827194735e-15,
+        "min_eigenvalue_over_block_scale": 7.596323714346742e-06,
+        "jax": 211875.98658290383,
+        "numpy": 211875.98658290412,
+        "log_likelihood_absolute_error": 2.9103830456733704e-10
+      },
+      {
+        "point": "galactic_corner_11",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.7,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 9.381558823227652e-15,
+        "min_eigenvalue_over_block_scale": 3.0282326030738328e-06,
+        "jax": 211696.16363138825,
+        "numpy": 211696.1636313877,
+        "log_likelihood_absolute_error": 5.529727786779404e-10
+      },
+      {
+        "point": "galactic_corner_12",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.32,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 6.94581868776064e-15,
+        "min_eigenvalue_over_block_scale": 1.3805134767469873e-05,
+        "jax": 211921.8801564848,
+        "numpy": 211921.88015648493,
+        "log_likelihood_absolute_error": 1.1641532182693481e-10
+      },
+      {
+        "point": "galactic_corner_13",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.32,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.500078059656093e-15,
+        "min_eigenvalue_over_block_scale": 6.628246098176552e-06,
+        "jax": 211922.87005247423,
+        "numpy": 211922.87005247417,
+        "log_likelihood_absolute_error": 5.820766091346741e-11
+      },
+      {
+        "point": "galactic_corner_14",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.0,
+          -6.2,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 6.5902167935216595e-15,
+        "min_eigenvalue_over_block_scale": 2.1345536257907603e-05,
+        "jax": 211778.0257243242,
+        "numpy": 211778.02572432446,
+        "log_likelihood_absolute_error": 2.6193447411060333e-10
+      },
+      {
+        "point": "galactic_corner_15",
+        "theta": [
+          3.0,
+          8.0,
+          -15.0,
+          -5.2,
+          -6.0,
+          -5.7,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.526973065673364e-15,
+        "min_eigenvalue_over_block_scale": 9.901632463181428e-06,
+        "jax": 211948.40669747174,
+        "numpy": 211948.40669747224,
+        "log_likelihood_absolute_error": 4.94765117764473e-10
+      },
+      {
+        "point": "interior_00",
+        "theta": [
+          11.865722867609529,
+          5.658423366499337,
+          -15.128944665071417,
+          -5.442452175194881,
+          -6.318497683571396,
+          -6.061361344398299,
+          -10.330191771314015,
+          2.283956128413904,
+          -11.948767002986262,
+          -1.3110198204205488
+        ],
+        "covariance_max_block_relative_error": 8.68521552617593e-16,
+        "min_eigenvalue_over_block_scale": 2.8326653218116705e-06,
+        "jax": 208560.5232252998,
+        "numpy": 208560.52322530025,
+        "log_likelihood_absolute_error": 4.3655745685100555e-10
+      },
+      {
+        "point": "interior_01",
+        "theta": [
+          11.198456195673426,
+          9.50622975015283,
+          -15.208771712091929,
+          -5.534829537914369,
+          -6.030161820712083,
+          -5.742912836510893,
+          -12.179372189004507,
+          1.9418965698566293,
+          -11.857402729755778,
+          -1.8634595441529986
+        ],
+        "covariance_max_block_relative_error": 2.10846687641384e-15,
+        "min_eigenvalue_over_block_scale": 6.005983924821212e-06,
+        "jax": 210882.82331590474,
+        "numpy": 210882.82331590485,
+        "log_likelihood_absolute_error": 1.1641532182693481e-10
+      },
+      {
+        "point": "interior_02",
+        "theta": [
+          11.584137806327773,
+          2.29010766982237,
+          -15.25879433851354,
+          -5.6522517749095424,
+          -6.191895205764514,
+          -6.09900965747667,
+          -13.998761679815845,
+          0.4581244825579325,
+          -10.255810919768452,
+          -2.8422999322401927
+        ],
+        "covariance_max_block_relative_error": 1.724985044547447e-15,
+        "min_eigenvalue_over_block_scale": 1.5110599153327673e-06,
+        "jax": 210721.64048331074,
+        "numpy": 210721.6404833123,
+        "log_likelihood_absolute_error": 1.57160684466362e-09
+      },
+      {
+        "point": "interior_03",
+        "theta": [
+          8.165362174136119,
+          4.449349567404695,
+          -15.067574795589671,
+          -5.304894630254574,
+          -6.038726079059748,
+          -5.768926516867161,
+          -12.957720762113835,
+          -0.49629478004883953,
+          -10.906753476083324,
+          -0.9815550263342057
+        ],
+        "covariance_max_block_relative_error": 2.742223543987595e-15,
+        "min_eigenvalue_over_block_scale": 2.7239770365488585e-06,
+        "jax": 211473.39735244983,
+        "numpy": 211473.39735245117,
+        "log_likelihood_absolute_error": 1.3387762010097504e-09
+      },
+      {
+        "point": "interior_04",
+        "theta": [
+          9.351275976517554,
+          17.447007952537167,
+          -15.116029078040292,
+          -5.567347047976224,
+          -6.310214231178566,
+          -5.924840989375538,
+          -12.05861043958308,
+          1.8755717922612725,
+          -12.620516117160264,
+          -1.4371107121642874
+        ],
+        "covariance_max_block_relative_error": 3.441404961802491e-15,
+        "min_eigenvalue_over_block_scale": 1.6173761823097677e-05,
+        "jax": 210362.71285812452,
+        "numpy": 210362.71285812458,
+        "log_likelihood_absolute_error": 5.820766091346741e-11
+      },
+      {
+        "point": "interior_05",
+        "theta": [
+          2.285010428687446,
+          1.8402102400908649,
+          -15.363023274718307,
+          -5.556106971417826,
+          -6.300353084598062,
+          -6.026405920003018,
+          -13.865505558055537,
+          -0.2805471344364121,
+          -11.658278340107488,
+          -1.7281736324687103
+        ],
+        "covariance_max_block_relative_error": 7.12764555269904e-15,
+        "min_eigenvalue_over_block_scale": 7.193200240353838e-07,
+        "jax": 202253.4708262934,
+        "numpy": 202253.47082627605,
+        "log_likelihood_absolute_error": 1.7345882952213287e-08
+      },
+      {
+        "point": "interior_06",
+        "theta": [
+          7.7158240658014225,
+          17.534140965907508,
+          -15.378179807384644,
+          -5.202638330643162,
+          -6.1244925984445775,
+          -5.73800566710351,
+          -12.516360483214637,
+          0.5033930488841838,
+          -10.306002212378804,
+          -1.5474635020962
+        ],
+        "covariance_max_block_relative_error": 2.106630015416643e-15,
+        "min_eigenvalue_over_block_scale": 4.018655336255345e-05,
+        "jax": 210831.34037189852,
+        "numpy": 210831.3403718986,
+        "log_likelihood_absolute_error": 8.731149137020111e-11
+      },
+      {
+        "point": "interior_07",
+        "theta": [
+          9.761461240542683,
+          12.254030939357506,
+          -15.125473189737209,
+          -5.255582003935417,
+          -6.174420986241335,
+          -6.155730731415592,
+          -9.204843437500458,
+          1.150115309151568,
+          -10.163626098800552,
+          -0.8315429226221536
+        ],
+        "covariance_max_block_relative_error": 8.821346388290564e-16,
+        "min_eigenvalue_over_block_scale": 5.7445077913459475e-06,
+        "jax": 206944.96991773657,
+        "numpy": 206944.96991773683,
+        "log_likelihood_absolute_error": 2.6193447411060333e-10
+      },
+      {
+        "point": "interior_08",
+        "theta": [
+          10.748404815823951,
+          15.32208300973512,
+          -15.377119629509972,
+          -5.3354740869196515,
+          -6.130692921156272,
+          -5.758899409154892,
+          -13.365147334276752,
+          0.7452507061293221,
+          -12.656553705393035,
+          -2.481824574442081
+        ],
+        "covariance_max_block_relative_error": 1.3748236788774823e-15,
+        "min_eigenvalue_over_block_scale": 1.8643925501958736e-05,
+        "jax": 210620.25020891114,
+        "numpy": 210620.25020891114,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "interior_09",
+        "theta": [
+          6.365946691213582,
+          4.966941594167668,
+          -15.016401169487452,
+          -5.254256707069253,
+          -6.229380398405721,
+          -5.975702184405796,
+          -9.220444266562248,
+          -0.450324974405953,
+          -11.711192522372391,
+          -2.937132024233878
+        ],
+        "covariance_max_block_relative_error": 2.4999602183686495e-15,
+        "min_eigenvalue_over_block_scale": 1.2214658696892818e-06,
+        "jax": 209597.00259454446,
+        "numpy": 209597.0025945447,
+        "log_likelihood_absolute_error": 2.3283064365386963e-10
+      },
+      {
+        "point": "interior_10",
+        "theta": [
+          5.399218336981553,
+          5.349409953264899,
+          -15.26903811184794,
+          -5.626737091140136,
+          -6.114923455677975,
+          -6.031190078585542,
+          -9.211800520861361,
+          0.008582283653319589,
+          -12.631944627878445,
+          -1.0329485541515941
+        ],
+        "covariance_max_block_relative_error": 1.101548285718841e-15,
+        "min_eigenvalue_over_block_scale": 1.3049556886878593e-06,
+        "jax": 208962.97637315845,
+        "numpy": 208962.9763731563,
+        "log_likelihood_absolute_error": 2.153683453798294e-09
+      },
+      {
+        "point": "interior_11",
+        "theta": [
+          11.461251253938972,
+          9.069342340730607,
+          -15.291403017123708,
+          -5.359259717743457,
+          -6.066930036053845,
+          -6.19581651434608,
+          -9.113500666895906,
+          0.35013920755931194,
+          -10.047536697633179,
+          -1.8695120983348126
+        ],
+        "covariance_max_block_relative_error": 7.817722452369021e-16,
+        "min_eigenvalue_over_block_scale": 2.9819343286687175e-06,
+        "jax": 208077.05637437908,
+        "numpy": 208077.05637437914,
+        "log_likelihood_absolute_error": 5.820766091346741e-11
+      },
+      {
+        "point": "interior_12",
+        "theta": [
+          14.070324714739845,
+          17.571628744692273,
+          -15.386662059085802,
+          -5.292253200679164,
+          -6.054269470071235,
+          -5.860193800799427,
+          -9.963288036713479,
+          2.648611934621037,
+          -12.687661501265442,
+          -0.596724626080448
+        ],
+        "covariance_max_block_relative_error": 8.851699395809487e-16,
+        "min_eigenvalue_over_block_scale": 1.5117590012676309e-05,
+        "jax": 206332.595179285,
+        "numpy": 206332.59517928518,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "interior_13",
+        "theta": [
+          12.341222518981539,
+          3.6166607167167886,
+          -15.327352923839083,
+          -5.232740333861554,
+          -6.188519920231613,
+          -5.813598434867418,
+          -13.015282918570422,
+          0.637019469826885,
+          -11.83915106994535,
+          -0.5144475280515195
+        ],
+        "covariance_max_block_relative_error": 8.665650512091321e-16,
+        "min_eigenvalue_over_block_scale": 2.460591383130904e-06,
+        "jax": 210992.802177255,
+        "numpy": 210992.80217725475,
+        "log_likelihood_absolute_error": 2.6193447411060333e-10
+      },
+      {
+        "point": "interior_14",
+        "theta": [
+          13.103488750132758,
+          17.50192239204839,
+          -15.010608165411805,
+          -5.641220629834594,
+          -6.165302048863345,
+          -5.721175200327022,
+          -13.20661768627929,
+          2.9901353610067063,
+          -12.280410337306428,
+          -1.0153406179134432
+        ],
+        "covariance_max_block_relative_error": 2.4833534250288267e-15,
+        "min_eigenvalue_over_block_scale": 9.333199491178653e-06,
+        "jax": 209756.63415238433,
+        "numpy": 209756.6341523844,
+        "log_likelihood_absolute_error": 5.820766091346741e-11
+      },
+      {
+        "point": "interior_15",
+        "theta": [
+          3.0123325446914206,
+          18.434234015315287,
+          -15.091741938475291,
+          -5.362222516332498,
+          -6.163109037657035,
+          -5.925322914856756,
+          -10.407804304367044,
+          1.8788290281814506,
+          -11.904352883516465,
+          -2.60526211041505
+        ],
+        "covariance_max_block_relative_error": 2.330514948651934e-15,
+        "min_eigenvalue_over_block_scale": 4.169894851296314e-05,
+        "jax": 208852.09233960818,
+        "numpy": 208852.09233960818,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "interior_16",
+        "theta": [
+          0.48506127316596537,
+          15.857232655567564,
+          -15.093434111350078,
+          -5.537107040350223,
+          -6.314605779780022,
+          -6.192937948477415,
+          -12.509164455648744,
+          1.9199295249633117,
+          -12.009438135056808,
+          -0.6716019537992262
+        ],
+        "covariance_max_block_relative_error": 6.109883410742168e-15,
+        "min_eigenvalue_over_block_scale": 3.317037879956119e-05,
+        "jax": 211362.28244518623,
+        "numpy": 211362.28244518623,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "interior_17",
+        "theta": [
+          18.39707259047443,
+          13.845038547679355,
+          -15.234475585530504,
+          -5.336553898611791,
+          -6.316581216621854,
+          -5.758767057629989,
+          -12.703376971374459,
+          0.5923643544093471,
+          -11.431514297786595,
+          -0.7492483812553785
+        ],
+        "covariance_max_block_relative_error": 1.1422023142368623e-15,
+        "min_eigenvalue_over_block_scale": 6.999088260319071e-06,
+        "jax": 209516.64469137858,
+        "numpy": 209516.6446913787,
+        "log_likelihood_absolute_error": 1.1641532182693481e-10
+      },
+      {
+        "point": "interior_18",
+        "theta": [
+          9.83473720790452,
+          15.331488108370905,
+          -15.112301219219418,
+          -5.4469134548029015,
+          -6.304495225355274,
+          -5.761593921670633,
+          -12.681419173008639,
+          0.3113476848652805,
+          -11.944713082232692,
+          -2.080407963141928
+        ],
+        "covariance_max_block_relative_error": 3.0160762483035276e-15,
+        "min_eigenvalue_over_block_scale": 1.2620636244319351e-05,
+        "jax": 210609.92925765715,
+        "numpy": 210609.92925765726,
+        "log_likelihood_absolute_error": 1.1641532182693481e-10
+      },
+      {
+        "point": "interior_19",
+        "theta": [
+          5.376756700786862,
+          3.3277804609830874,
+          -15.009858472852455,
+          -5.301976281436703,
+          -6.291664107219498,
+          -5.833691664995128,
+          -10.945440592823763,
+          2.715295618086935,
+          -12.18329434526325,
+          -2.4307864529712804
+        ],
+        "covariance_max_block_relative_error": 1.7006702829999225e-15,
+        "min_eigenvalue_over_block_scale": 1.3820264207361447e-06,
+        "jax": 208618.4224029374,
+        "numpy": 208618.4224029337,
+        "log_likelihood_absolute_error": 3.6961864680051804e-09
+      },
+      {
+        "point": "interior_20",
+        "theta": [
+          0.7447604777253769,
+          6.412615914655852,
+          -15.17753889177781,
+          -5.339069048622203,
+          -6.198508637088763,
+          -5.908606551658523,
+          -10.176850434739444,
+          -0.24933173475749104,
+          -12.298133803584312,
+          -2.371085152588967
+        ],
+        "covariance_max_block_relative_error": 4.1870464964080835e-15,
+        "min_eigenvalue_over_block_scale": 5.81902928562437e-06,
+        "jax": 211626.62349855303,
+        "numpy": 211626.62349855306,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_21",
+        "theta": [
+          8.3903630143914,
+          16.84449298794354,
+          -15.119850970646729,
+          -5.411368085416965,
+          -6.125201780814883,
+          -5.957956521700536,
+          -9.740954099267112,
+          -0.9246937269859155,
+          -10.700345811935133,
+          -1.7530547609379064
+        ],
+        "covariance_max_block_relative_error": 1.6162203805744252e-15,
+        "min_eigenvalue_over_block_scale": 1.763760297140784e-05,
+        "jax": 210276.69970858746,
+        "numpy": 210276.69970858746,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "interior_22",
+        "theta": [
+          17.195113920912924,
+          4.083606840882141,
+          -15.301808536347833,
+          -5.4473840995032035,
+          -6.312570942018428,
+          -6.0589926710317,
+          -13.985830380042914,
+          1.4980609319621774,
+          -10.218081100517407,
+          -1.422048868645068
+        ],
+        "covariance_max_block_relative_error": 1.7574403255929342e-15,
+        "min_eigenvalue_over_block_scale": 2.297689295669241e-06,
+        "jax": 210270.70793922094,
+        "numpy": 210270.70793922077,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      },
+      {
+        "point": "interior_23",
+        "theta": [
+          0.46133551755209057,
+          3.1699513348085695,
+          -15.273396072135663,
+          -5.3448676169689335,
+          -6.0598034151627385,
+          -5.775470611248214,
+          -13.311185170624118,
+          2.672767391749834,
+          -10.278982830350111,
+          -0.5463255536147726
+        ],
+        "covariance_max_block_relative_error": 5.529745757168521e-15,
+        "min_eigenvalue_over_block_scale": 2.3335681562892182e-06,
+        "jax": 207292.13273665705,
+        "numpy": 207292.13273667154,
+        "log_likelihood_absolute_error": 1.4493707567453384e-08
+      },
+      {
+        "point": "interior_24",
+        "theta": [
+          5.2516933734533495,
+          3.2788106853704946,
+          -15.341500728348647,
+          -5.341474720451415,
+          -6.197707402202966,
+          -5.7002196109567596,
+          -9.280605707476171,
+          2.866057732473753,
+          -12.251670061438782,
+          -1.478826290679709
+        ],
+        "covariance_max_block_relative_error": 6.735244872251333e-16,
+        "min_eigenvalue_over_block_scale": 5.962239532270087e-07,
+        "jax": 203837.50230223726,
+        "numpy": 203837.50230222082,
+        "log_likelihood_absolute_error": 1.6443664208054543e-08
+      },
+      {
+        "point": "interior_25",
+        "theta": [
+          19.426615687284276,
+          11.561837115043112,
+          -15.198366393603054,
+          -5.46317550213253,
+          -6.1880301018038635,
+          -5.7347784179782035,
+          -11.110536498757268,
+          1.6390597070479025,
+          -12.694419802249044,
+          -1.8030713672851126
+        ],
+        "covariance_max_block_relative_error": 1.016911945709832e-15,
+        "min_eigenvalue_over_block_scale": 4.823265294215978e-06,
+        "jax": 209244.15744819085,
+        "numpy": 209244.15744819058,
+        "log_likelihood_absolute_error": 2.6193447411060333e-10
+      },
+      {
+        "point": "interior_26",
+        "theta": [
+          19.65228702335941,
+          4.745679267777114,
+          -15.329378895815212,
+          -5.426702745944073,
+          -6.100663875579077,
+          -6.195561297057852,
+          -13.963621173571976,
+          1.6199031712444518,
+          -10.685259618906343,
+          -0.8625444083449691
+        ],
+        "covariance_max_block_relative_error": 6.483934713329723e-16,
+        "min_eigenvalue_over_block_scale": 2.5599654535236747e-06,
+        "jax": 209915.54846827313,
+        "numpy": 209915.54846827313,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "interior_27",
+        "theta": [
+          17.013793398725735,
+          9.291496188334623,
+          -15.272109782240587,
+          -5.394213735950039,
+          -6.091809879784269,
+          -5.710281783264064,
+          -12.365224569523333,
+          -0.6005670651584016,
+          -11.597118348870893,
+          -0.8141662912671541
+        ],
+        "covariance_max_block_relative_error": 2.3600450233070582e-15,
+        "min_eigenvalue_over_block_scale": 4.500243254792323e-06,
+        "jax": 210067.5738243083,
+        "numpy": 210067.5738243083,
+        "log_likelihood_absolute_error": 0.0
+      },
+      {
+        "point": "interior_28",
+        "theta": [
+          17.297085653298083,
+          1.0954039124623804,
+          -15.380629149038016,
+          -5.530396292337326,
+          -6.312845222666768,
+          -6.029307118729562,
+          -12.507571211103253,
+          0.8749318334350034,
+          -11.537138183870312,
+          -1.617733169757043
+        ],
+        "covariance_max_block_relative_error": 8.748825674442806e-16,
+        "min_eigenvalue_over_block_scale": 1.7580250649078889e-06,
+        "jax": 210242.93019254823,
+        "numpy": 210242.93019254782,
+        "log_likelihood_absolute_error": 4.0745362639427185e-10
+      },
+      {
+        "point": "interior_29",
+        "theta": [
+          15.740996104913874,
+          17.390162934154542,
+          -15.32473317034058,
+          -5.273835257297202,
+          -6.083110589103639,
+          -6.02474801367246,
+          -10.365615336537006,
+          0.3581979982993717,
+          -11.585946526014826,
+          -2.0375378751732454
+        ],
+        "covariance_max_block_relative_error": 8.779012391969784e-16,
+        "min_eigenvalue_over_block_scale": 1.4029109473418002e-05,
+        "jax": 209384.64250270792,
+        "numpy": 209384.642502708,
+        "log_likelihood_absolute_error": 8.731149137020111e-11
+      },
+      {
+        "point": "interior_30",
+        "theta": [
+          2.1608759565361035,
+          18.053848223747543,
+          -15.148233587122386,
+          -5.350777038411429,
+          -6.017695424570373,
+          -5.956725686782812,
+          -12.598510670376857,
+          1.524125108063167,
+          -12.412402489723435,
+          -1.138902932341787
+        ],
+        "covariance_max_block_relative_error": 3.2358629037394925e-15,
+        "min_eigenvalue_over_block_scale": 7.424300726215572e-05,
+        "jax": 211129.73355635934,
+        "numpy": 211129.7335563593,
+        "log_likelihood_absolute_error": 2.9103830456733704e-11
+      },
+      {
+        "point": "interior_31",
+        "theta": [
+          1.9289095342843043,
+          5.973395768668157,
+          -15.042885409565255,
+          -5.280374261025319,
+          -6.263612298907521,
+          -5.804901246122752,
+          -10.073507937641493,
+          1.638006829026752,
+          -12.425774793889687,
+          -2.8431843117613136
+        ],
+        "covariance_max_block_relative_error": 2.84111984540364e-15,
+        "min_eigenvalue_over_block_scale": 3.3768245579766337e-06,
+        "jax": 208972.89521253912,
+        "numpy": 208972.89521253895,
+        "log_likelihood_absolute_error": 1.7462298274040222e-10
+      }
+    ],
+    "secondary_interior_pair/E3": [
+      {
+        "point": "truth",
+        "theta": [
+          3.0,
+          8.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.508682903048786e-15,
+        "min_eigenvalue_over_block_scale": 1.0036323631656657e-05,
+        "jax": 211811.4892572029,
+        "numpy": 211811.4892572024,
+        "log_likelihood_absolute_error": 4.94765117764473e-10
+      },
+      {
+        "point": "zero_oms",
+        "theta": [
+          3.0,
+          0.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.617875294081834e-15,
+        "min_eigenvalue_over_block_scale": 2.474291884179794e-07,
+        "jax": 186727.8811534156,
+        "numpy": 186727.8811532038,
+        "log_likelihood_absolute_error": 2.1178857423365116e-07
+      }
+    ],
+    "secondary_interior_pair/E4": [
+      {
+        "point": "truth",
+        "theta": [
+          3.0,
+          8.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.508682903048786e-15,
+        "min_eigenvalue_over_block_scale": 1.0036323631656657e-05,
+        "jax": 211818.37843746284,
+        "numpy": 211818.37843746255,
+        "log_likelihood_absolute_error": 2.9103830456733704e-10
+      },
+      {
+        "point": "zero_oms",
+        "theta": [
+          3.0,
+          0.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          0.6666666666666666,
+          -11.5,
+          -2.25
+        ],
+        "covariance_max_block_relative_error": 7.617875294081834e-15,
+        "min_eigenvalue_over_block_scale": 2.474291884179794e-07,
+        "jax": 186743.86516583516,
+        "numpy": 186743.86516563318,
+        "log_likelihood_absolute_error": 2.019805833697319e-07
+      }
+    ]
+  }
+}
