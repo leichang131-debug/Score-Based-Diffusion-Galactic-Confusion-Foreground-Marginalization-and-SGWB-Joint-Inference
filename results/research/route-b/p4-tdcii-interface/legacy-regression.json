@@ -1,0 +1,69 @@
+{
+  "status": "pass_p5_interface_preflight",
+  "physical_data_smoke": {
+    "counts": {
+      "train": 4,
+      "validation": 2,
+      "locked_test": 1
+    },
+    "same_observations_on_replay": 7,
+    "whitening": {
+      "shared": {
+        "name": "whitening-shared.npz",
+        "sha256": "228c3aaf029c9fca55aa4af463ed56810987c3bfd4f04986d2e9041aa0d1ba61",
+        "log_abs_det": 388965.6637659623
+      },
+      "frequency": {
+        "name": "whitening-frequency.npz",
+        "sha256": "8feff260b26bb88c76d357f4cea3460c58cdfb505bd7cd4abba49b3db31af152",
+        "log_abs_det": 393980.1657940564
+      },
+      "day_frequency": {
+        "name": "whitening-day_frequency.npz",
+        "sha256": "74cd704bd225eb3c1d067a6997a22bb653d1ba7bc811eab9e0acbcbaa515a1e5",
+        "log_abs_det": 397751.7000287792
+      }
+    },
+    "manifest_sha256": "8b4330518e8569afdf6b0b0b1e1f7263350e7de4f112784008550461731fcdf8"
+  },
+  "physical_dsm_interface": {
+    "shape": [
+      4,
+      396,
+      6
+    ],
+    "absolute_a_matched_density_error": 8.440110832452774e-09,
+    "finite_dsm_example": true,
+    "point_id": "train-900000"
+  },
+  "affine_likelihood_max_errors": {
+    "shared": 1.8260948309034575e-12,
+    "frequency": 9.634959496906959e-12,
+    "day_frequency": 1.0672351891116705e-11
+  },
+  "in_prior_invalid_covariance_surfaces_error": true,
+  "analytic_mixture": {
+    "points": 11,
+    "density_max_abs_error": 1.1958878332052336e-11,
+    "posterior_tv": 1.5691996313460521e-12,
+    "divergence_max_abs_error": 1.326938559031987e-10
+  },
+  "synthesized_training_and_sampler": {
+    "training_steps_before_restart": 4,
+    "training_steps_after_restart": 9,
+    "chain_steps_after_restart": 27,
+    "chain_target_calls": 28,
+    "chain_likelihood_calls": 17,
+    "rejections_in_resumed_chain": 10,
+    "score_trace_autodiff_abs_error": 2.220446049250313e-16,
+    "same_training_weights_ema_optimizer_rng_and_losses": true,
+    "same_chain_transitions_and_rng": true,
+    "frozen_model_likelihood": {
+      "log_g": -28.87800305778171,
+      "log_r": -29.778419961618653,
+      "log_b": -58.656423019400364,
+      "nfe": 74
+    },
+    "frozen_model_mh_steps": 3
+  }
+}

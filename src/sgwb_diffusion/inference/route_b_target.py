@@ -1,7 +1,9 @@
 """Likelihood and posterior adapter for fixed Route B observations."""
 
-from dataclasses import dataclass
-from typing import Callable
+from __future__ import annotations
+
+from dataclasses import dataclass, field, replace
+from typing import TYPE_CHECKING, Callable
 
 import numpy as np
 
@@ -13,23 +15,61 @@ from ..likelihoods.residual_reference import CorrectedScore
 from ..models.vp import VPSchedule
 from ..physics.parameters import ParameterContract
 
+if TYPE_CHECKING:
+    from ..likelihoods.tdcii_route_b_reference import TDCIIRouteBReference
+
 
 @dataclass(frozen=True)
 class RouteBTarget:
     observation: np.ndarray
     whitening: FixedWhitening
-    covariance_at: Callable
+    covariance_at: Callable | None
     parameters: ParameterContract
     fft_factor: float
     schedule: VPSchedule
     settings: FlowSettings
     bind_residual: Callable
     terminal_logpdf: Callable
+    _tdcii_reference: TDCIIRouteBReference | None = field(default=None, repr=False, kw_only=True)
+
+    @classmethod
+    def from_tdcii(cls, matrix, fixture, cache, experiment_id, *, whitening, parameters,
+                   schedule, settings, bind_residual, terminal_logpdf, expected_matrix_sha256,
+                   expected_fixture_sha256, expected_cache_sha256, selection="primary_interior_pair"):
+        """Bind the frozen observation and stable reference to a common local parameter contract."""
+        from ..likelihoods.tdcii_route_b_reference import load_tdcii_route_b_reference
+
+        entry, reference = load_tdcii_route_b_reference(
+            matrix, fixture, cache, experiment_id, selection,
+            expected_matrix_sha256=expected_matrix_sha256,
+            expected_fixture_sha256=expected_fixture_sha256,
+            expected_cache_sha256=expected_cache_sha256,
+        )
+        case = entry["case"]
+        if tuple(case["parameter_names"]) != parameters.names:
+            raise ValueError("Route B parameter order does not match the registered TDC II case")
+        if whitening.shape != reference.data_shape:
+            raise ValueError("Fixed whitening does not match the registered TDC II grid")
+        local_parameters = replace(
+            parameters, prior_bounds=tuple(tuple(row) for row in reference.prior_bounds),
+            injection=tuple(case["parameters_true"]),
+        )
+        return cls(
+            case["data/packed_xyz"], whitening, None, local_parameters, reference.fft_psd_factor,
+            schedule, settings, bind_residual, terminal_logpdf, _tdcii_reference=reference,
+        )
 
     def __post_init__(self):
+        if self.covariance_at is None and self._tdcii_reference is None:
+            raise ValueError("A Route B Gaussian reference is required")
         state = self.whitening.apply(self.observation)
         state.flags.writeable = False
         object.__setattr__(self, "_state", state)
+
+    @property
+    def initial_state(self):
+        """The fixed observation in the same coordinates used by the flow and DSM."""
+        return self._state
 
     def prepare_reference(self, theta):
         """Build the same reference used by DSM and corrected inference."""
@@ -39,6 +79,8 @@ class RouteBTarget:
         lower, upper = np.asarray(self.parameters.prior_bounds).T
         if np.any(theta < lower) or np.any(theta > upper):
             raise ReferenceError("outside_prior", "Candidate outside the registered prior")
+        if self._tdcii_reference is not None:
+            return self._tdcii_reference.prepare(theta, self.schedule, whitening=self.whitening).gaussian
         try:
             physical = fft_real_covariance(self.covariance_at(theta), self.fft_factor)
         except ValueError as error:

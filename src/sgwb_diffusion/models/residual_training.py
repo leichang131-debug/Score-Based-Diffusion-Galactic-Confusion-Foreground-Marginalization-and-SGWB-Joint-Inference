@@ -50,6 +50,13 @@ def prepare_dsm_example(initial, noise, time, theta_net, reference, schedule):
             np.sqrt(schedule.coefficients(time).noise_variance), noise)
 
 
+def prepare_target_dsm_example(target, theta, noise, time):
+    """Build a DSM example with the target's observation, reference and conditioning."""
+    reference = target.prepare_reference(theta)
+    return prepare_dsm_example(target.initial_state, noise, time,
+                               target.parameters.code_to_network(theta), reference, target.schedule)
+
+
 def make_dsm_update(model, *, learning_rate=1e-3, ema_decay=0.99, weight_decay=1e-4):
     """Return one AdamW/EMA update on externally prepared VP training inputs."""
     def loss(weights, states, times, conditions, gaussian_scores, sigma, noise):
