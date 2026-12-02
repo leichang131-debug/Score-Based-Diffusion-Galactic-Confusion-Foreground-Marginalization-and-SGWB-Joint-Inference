@@ -63,3 +63,5 @@ The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/R
 [build-tdcii-p3-higher-order.py](build-tdcii-p3-higher-order.py) computes fourth-moment convergence on the registered probes. [check-tdcii-p3-higher-order.py](check-tdcii-p3-higher-order.py) estimates Monte Carlo resolution and checks two official releases. [P3-TDCII.5 evidence](../../../results/research/route-a/p3-tdcii-higher-order/README.md)
 
 [run-tdcii-p3-diagnostic-fit.py](run-tdcii-p3-diagnostic-fit.py) runs E1–E6. [check-tdcii-p3-diagnostic-fits.py](check-tdcii-p3-diagnostic-fits.py) verifies sampler products and [independent-injection comparisons](../../../results/research/route-a/p3-tdcii-diagnostic-fits/README.md).
+
+[plot-tdcii-p3-results.py](plot-tdcii-p3-results.py) builds [A1–A5](../../../results/research/route-a/p3-tdcii-figures/README.md) from the pinned TDC II archives. [check-tdcii-p3-results.py](check-tdcii-p3-results.py) validates the figure and source-data readback.

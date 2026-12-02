@@ -9,6 +9,7 @@
 - [P3-TDCII.4 finite-window Gaussian reference and A-correlated for E5/E6](p3-tdcii-correlated/README.md)
 - [P3-TDCII.5 fourth-moment convergence and official release diagnostics](p3-tdcii-higher-order/README.md)
 - [P3-TDCII.6 six diagnostic posteriors and independent injection comparisons](p3-tdcii-diagnostic-fits/README.md)
+- [P3-TDCII.7 A1–A5 and pilot acceptance](p3-tdcii-figures/README.md)
 
 ## Historical Sangria engineering evidence
 

@@ -2,6 +2,8 @@
 
 ## Active TDC II
 
+[tdcii-p3-results.json](tdcii-p3-results.json) freezes the A1–A5 observation, plot grid and posterior rendering options.
+
 [tdcii-p3-diagnostic-fits.json](tdcii-p3-diagnostic-fits.json) registers the E1–E6 sampler budget and independent realization choices. [tdcii-p3-diagnostic-refinement.json](tdcii-p3-diagnostic-refinement.json) defines the targeted refits.
 
 [tdcii-p3-higher-order.json](tdcii-p3-higher-order.json) registers the fourth-moment convergence layers, bootstrap and released-data windows.
