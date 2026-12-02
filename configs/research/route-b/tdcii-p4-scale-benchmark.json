@@ -1,0 +1,22 @@
+{
+  "phase": "P4-TDCII.6",
+  "source_revision": "6564bdb0c1c656971aa341d8a5626254386db646",
+  "physical_selection": "primary_interior_pair",
+  "physical_experiment": "E3",
+  "windows": {
+    "two_day": {"preset": "p2_two_day", "input": "controlled_TDCII_G_and_A_matched"},
+    "four_day": {"preset": "p3_four_day", "input": "synthetic_size_control"},
+    "eight_day_narrow": {"preset": "p3_eight_day", "narrow_from": "p3_four_day", "input": "synthetic_size_control"},
+    "eight_day_wide": {"preset": "p3_eight_day", "input": "synthetic_size_control"}
+  },
+  "synthetic_seed": 2604061,
+  "synthetic_covariance_rule": "Repeat the two registered donor days. Copy matching native rFFT bin indices where available and cycle the donor bins above the narrow band. Draw a proper block Gaussian in the conditioned basis at the same anchor, using a common eight-day wide-band latent array across shape controls.",
+  "candidates": ["box_midpoint", "figure_8_injection", "galactic_corner_0", "sw_constant_pivot_plus", "sw_peak_tail_upper", "joint_low_noise_0", "joint_low_noise_1", "joint_low_noise_2"],
+  "controls": ["zero_residual", "known_mean_shift"],
+  "methods": ["direct", "strict", "precise", "very_precise"],
+  "additional_methods": {"eight_day_wide": ["guarded"]},
+  "fallback_solvers": {"guarded": {"rtol": 1e-11, "state_atol": 1e-13, "integral_atol": 1e-13}},
+  "warmup_passes": 1,
+  "steady_passes": 3,
+  "gates": {"official_fft_closure_relative": 1e-12, "clean_direct_absolute": 1e-5, "strict_absolute": 0.005, "strict_pair_absolute": 0.01, "fast_pair_absolute": 0.1, "repeat_absolute": 1e-8}
+}
