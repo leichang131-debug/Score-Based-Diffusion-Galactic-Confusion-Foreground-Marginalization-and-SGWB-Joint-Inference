@@ -4,6 +4,7 @@
 
 - [P3-TDCII.8 normalized A-matched reference and replay evidence](p3-tdcii-handoff/README.md)
 - [P4-TDCII shared reference for the inference and DSM entry points](p4-tdcii-interface/README.md)
+- [P4-TDCII.1 frozen validation matrix, Gaussian oracles and replay](p4-tdcii-analytic-controls/README.md)
 
 ## Historical Sangria engineering evidence
 

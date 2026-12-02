@@ -4,6 +4,8 @@
 
 [verify-tdcii-p4-interface.py](verify-tdcii-p4-interface.py) verifies the shared TDC II reference through inference and DSM entry points. [Replay command and evidence](../../../results/research/route-b/p4-tdcii-interface/README.md)
 
+[freeze-tdcii-p4-analytic-controls.py](freeze-tdcii-p4-analytic-controls.py) builds the frozen TDC II candidate registry, Gaussian oracles and same-coordinate probe comparison. [Replay and evidence](../../../results/research/route-b/p4-tdcii-analytic-controls/README.md)
+
 ## Historical Sangria engineering commands
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
