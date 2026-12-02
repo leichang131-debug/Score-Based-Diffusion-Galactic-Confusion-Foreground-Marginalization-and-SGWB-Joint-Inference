@@ -45,3 +45,5 @@ The [TDC II pilot acceptance](../../../results/research/route-a/p2-tdcii-pilot/R
 [run-tdcii-p2-paired.py](run-tdcii-p2-paired.py) builds the [P2-TDCII.6 first controlled G/P pair](../../../results/research/route-a/p2-tdcii-paired/README.md) with shared non-foreground draws and a common TDC II source response. A distinct `--realization` selects a separate set of RNG streams.
 
 [audit-tdcii-p2-validity-scope.py](audit-tdcii-p2-validity-scope.py) checks the [physical scope of the corrected pair](../../../results/research/route-a/p2-tdcii-validity-scope/README.md), including orbit snapshots, source detectability under noise perturbations and peak-frequency coverage.
+
+[run-tdcii-p2-ensemble.py](run-tdcii-p2-ensemble.py) runs the [P2-TDCII.7 multi-pair statistical checks and official-product comparison](../../../results/research/route-a/p2-tdcii-ensemble/README.md).
