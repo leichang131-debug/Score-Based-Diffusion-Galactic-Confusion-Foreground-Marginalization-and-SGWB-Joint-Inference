@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "p2_handoff_revision": "e9f424d97383486dc8f7c048921abac5d9fda403",
+  "scope": {
+    "geometry": "equal_arm_td",
+    "preset": "p2_two_day",
+    "source_count": 218547,
+    "source_guard_each_edge_hz": 5e-05,
+    "source_screening_noise_code": [
+      3.0,
+      8.0
+    ],
+    "days": 2,
+    "cadence_seconds": 5,
+    "retained_bins_per_day": 395,
+    "requested_band_hz": [
+      0.001,
+      0.0056
+    ],
+    "fft_psd_factor": 645.4875,
+    "sgwb_polarization_average_to_sum": 2,
+    "output_coordinate": "raw Hann FFT with left-conjugated CSD"
+  },
+  "prior": {
+    "type": "independent_uniform_in_code_coordinates",
+    "bounds_code": {
+      "N_acc_amp": [
+        0,
+        20
+      ],
+      "delta_x_amp": [
+        0,
+        20
+      ],
+      "log_A1": [
+        -15.4,
+        -15.0
+      ],
+      "alpha1": [
+        -5.7,
+        -5.2
+      ],
+      "log_A2": [
+        -6.32,
+        -6.0
+      ],
+      "alpha2": [
+        -6.2,
+        -5.7
+      ],
+      "log_Omega_ast": [
+        -14,
+        -9
+      ],
+      "alpha_ast": [
+        -1,
+        3
+      ],
+      "log_Omega_0": [
+        -13,
+        -10
+      ],
+      "log_fp": [
+        -3,
+        -0.5
+      ]
+    }
+  },
+  "observations": {
+    "primary_interior_pair": {
+      "point": "box_midpoint",
+      "realization_id": 1000
+    },
+    "secondary_interior_pair": {
+      "point": "box_midpoint",
+      "realization_id": 1127
+    },
+    "regression_points": [
+      "figure_8_injection",
+      "max_target_box_corner"
+    ]
+  },
+  "experiments": [
+    {
+      "id": "E1",
+      "law": "G",
+      "likelihood": "A-original"
+    },
+    {
+      "id": "E2",
+      "law": "P",
+      "likelihood": "A-original"
+    },
+    {
+      "id": "E3",
+      "law": "G",
+      "likelihood": "A-matched"
+    },
+    {
+      "id": "E4",
+      "law": "P",
+      "likelihood": "A-matched"
+    },
+    {
+      "id": "E5",
+      "law": "G",
+      "likelihood": "A-correlated"
+    },
+    {
+      "id": "E6",
+      "law": "P",
+      "likelihood": "A-correlated"
+    }
+  ],
+  "likelihoods": {
+    "A-original": {
+      "implementation": "src/sgwb_diffusion/likelihoods/gaussian.py",
+      "state": "p2_handoff_smoke_verified"
+    },
+    "A-matched": {
+      "state": "pending_parameter_dependent_tdcii_validation"
+    },
+    "A-correlated": {
+      "state": "pending_tdcii_validation"
+    }
+  },
+  "finite_window_ablation": {
+    "compare": [
+      "local_psd_diagonal",
+      "finite_window_diagonal_blocks",
+      "finite_window_correlated"
+    ],
+    "subset_policy": "freeze one explicit shared coordinate list before any subset comparison",
+    "allow_different_coordinates_in_comparison": false
+  },
+  "sampling": {
+    "engine": "Bilby/Dynesty",
+    "smoke_seed": 260311,
+    "primary_seed": 260312,
+    "repeat_seed": 260313,
+    "budget": "freeze_after_P3-TDCII.2"
+  },
+  "official_release_role": "descriptive_benchmark_with_original_hdf5_injection_metadata",
+  "output_root": "runs/route-a/tdcii-p3"
+}

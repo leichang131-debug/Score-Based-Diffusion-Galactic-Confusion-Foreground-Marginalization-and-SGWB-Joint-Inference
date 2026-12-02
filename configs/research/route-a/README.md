@@ -2,6 +2,8 @@
 
 ## Active TDC II
 
+[tdcii-p3-diagnostic-fits.json](tdcii-p3-diagnostic-fits.json) registers the E1–E6 sampler budget and independent realization choices. [tdcii-p3-diagnostic-refinement.json](tdcii-p3-diagnostic-refinement.json) defines the targeted refits.
+
 [tdcii-p3-higher-order.json](tdcii-p3-higher-order.json) registers the fourth-moment convergence layers, bootstrap and released-data windows.
 
 [tdcii-p3-correlated.json](tdcii-p3-correlated.json) freezes the common P2 probe coordinates and the E5/E6 finite-window comparison settings.

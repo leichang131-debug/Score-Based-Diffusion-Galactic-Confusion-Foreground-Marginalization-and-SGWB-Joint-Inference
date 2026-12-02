@@ -1,0 +1,27 @@
+{
+  "reference_revision": "ada6a8177999ae66239431f6521b4d109fe5ab2f",
+  "matrix": "configs/research/route-a/tdcii-p3-experiment-matrix.json",
+  "sampler": {
+    "nlive": 160,
+    "walks": 18,
+    "dlogz": 0.5,
+    "sample": "rwalk_dynesty",
+    "bound": "multi",
+    "proposals": ["volumetric"],
+    "update_interval": 100,
+    "npool": 1,
+    "check_point_delta_t": 45,
+    "n_check_point": 2048
+  },
+  "runs": {
+    "primary": {"point": "box_midpoint", "realization_id": 1000, "seed": 260312, "role": "primary_interior"},
+    "repeat": {"point": "box_midpoint", "realization_id": 1000, "seed": 260313, "role": "same_input_sampler_repeat"},
+    "independent-midpoint": {"point": "box_midpoint", "realization_id": 1127, "seed": 260320, "role": "independent_realization_same_truth"},
+    "independent-figure8": {"point": "figure_8_injection", "realization_id": 1127, "seed": 260321, "role": "independent_boundary_truth_regression"}
+  },
+  "repeat_gate": {
+    "minimum_weighted_ess": 100,
+    "maximum_median_shift_over_mean_68_width": 0.35,
+    "maximum_68_endpoint_shift_over_mean_68_width": 0.5
+  }
+}

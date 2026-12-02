@@ -8,6 +8,7 @@
 - [P3-TDCII.3 rebuilt band cache and parameter-dependent A-matched for E3/E4](p3-tdcii-matched/README.md)
 - [P3-TDCII.4 finite-window Gaussian reference and A-correlated for E5/E6](p3-tdcii-correlated/README.md)
 - [P3-TDCII.5 fourth-moment convergence and official release diagnostics](p3-tdcii-higher-order/README.md)
+- [P3-TDCII.6 six diagnostic posteriors and independent injection comparisons](p3-tdcii-diagnostic-fits/README.md)
 
 ## Historical Sangria engineering evidence
 
