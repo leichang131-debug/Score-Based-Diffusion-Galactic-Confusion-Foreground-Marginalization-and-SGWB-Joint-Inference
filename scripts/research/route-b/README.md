@@ -61,3 +61,5 @@
 [verify-tdcii-p5-strict-ode.py](verify-tdcii-p5-strict-ode.py) performs the learned-field strict ODE qualification and writes per-candidate evidence.
 
 The [P5.6 error separation evidence](../../../results/research/route-b/p5-tdcii-error-separation/README.md) links the fast ODE, known-answer learning and strict solver refinement commands.
+
+The [P5.6 error follow-up](../../../results/research/route-b/p5-tdcii-error-followup/README.md) links the remaining-matrix ODE command and the structured known-answer repair driver.

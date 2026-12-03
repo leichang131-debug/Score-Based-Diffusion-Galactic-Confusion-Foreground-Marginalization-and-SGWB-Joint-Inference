@@ -27,3 +27,5 @@ Run from the repository root with the existing Python environment and two-day co
     "$py" scripts/research/route-b/verify-tdcii-p5-learning-error.py --run-dir "$scratch/oracles"
     "$py" scripts/research/route-b/recheck-tdcii-p5-oracle-solver.py \
       --oracle-dir "$scratch/oracles" --output "$scratch/oracle-solver.json"
+
+The [structured follow-up](../p5-tdcii-error-followup/README.md) records the remaining physical ODE scans and the controlled repairs.
