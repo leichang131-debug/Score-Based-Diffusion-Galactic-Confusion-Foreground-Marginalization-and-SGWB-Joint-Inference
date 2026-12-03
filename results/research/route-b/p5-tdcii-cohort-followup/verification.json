@@ -1,0 +1,41 @@
+{
+  "phase": "P5-TDCII.4",
+  "result": "pass_split_isolation_and_train_only_refit",
+  "fit_manifest_sha256": "f4b823614b394c8d5aae353dcd5888bd6e22a01d87e4a5fb94953d40035c3be9",
+  "frozen_verification_sha256": "6e8f521d42f6736c95c981e5f071ace67ff5fd24eabc9c7add07000893d84839",
+  "fit_pairs_with_validated_response_context_and_reconstructed_truth": {
+    "train": 64,
+    "validation": 16
+  },
+  "opposite_law_also_validated": true,
+  "locked_test_commitment": {
+    "count": 16,
+    "manifest_sha256": "44c7bf1ba9ab2dcb6c3e91321b25d6c81383fd06319049fcf303044af387089b",
+    "generation_program_sha256": "9ddfb2061631810aee645a0702d425d099a490645653b97678a56ac80cd14518"
+  },
+  "locked_archive_data_decoded": false,
+  "isolation": {
+    "realization_ids": 96,
+    "random_stream_keys": 672,
+    "distinct_observation_and_component_fft_hashes": 768,
+    "maximum_off_anchor_cache_relative_peak": 2.5150918610313896e-15,
+    "maximum_pair_closure_relative_peak": 5.6941537125940316e-15
+  },
+  "fit_manifest_rejections": [
+    "wrong SHA-256",
+    "locked-test row in an independently hashed manifest"
+  ],
+  "whitening_refit": {
+    "fit_pairs": 64,
+    "law": "P",
+    "validation_and_locked_archives_in_refit_workspace": 0,
+    "coordinate_fingerprint": "407101f67a791ebcc631fbd722075e37660bb53b50b3b57ea8617f72326709dd",
+    "file_sha256": "bce10b6d4a130d2145c2cc81f403d1898fe9efdc92e8879ac2dbc267fb85e529",
+    "byte_identical_to_frozen": true
+  },
+  "code_sha256": {
+    "scripts/research/route-b/audit-tdcii-p5-cohort.py": "a3f6f59502fced3197e67d833e60413088b9288a7c0e7cfefd7369d3d97acb36",
+    "src/sgwb_diffusion/data/route_b_dataset.py": "0c8e5b94838cae9c88c2fd2f08fbe67b3bfee7e36c352211b7ecd97331eb9966",
+    "src/sgwb_diffusion/data/tdcii_p5_cohort.py": "8a3557d2c3427363410b33be0cf4effb001733fa41631dcbef0ec23f31c97674"
+  }
+}

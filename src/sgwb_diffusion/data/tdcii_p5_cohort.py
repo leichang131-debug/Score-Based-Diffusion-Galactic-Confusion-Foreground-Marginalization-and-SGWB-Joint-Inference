@@ -1,8 +1,10 @@
 """Split-limited member access for the two-day TDC II physical pilot."""
 
+from hashlib import sha256
+import json
 from pathlib import Path
 
-from .route_b_dataset import read_manifest, sha256
+from .route_b_dataset import validate_manifest
 from .tdcii_paired_observation import load_tdcii_paired_observation
 
 FIT_SPLITS = ("train", "validation")
@@ -10,9 +12,10 @@ FIT_SPLITS = ("train", "validation")
 
 def read_tdcii_fit_manifest(path, *, expected_sha256):
     """Open only the frozen fit manifest, which contains no locked members."""
-    if sha256(path) != expected_sha256:
+    payload = Path(path).read_bytes()
+    if sha256(payload).hexdigest() != expected_sha256:
         raise ValueError("TDC II fit manifest SHA-256 mismatch")
-    manifest = read_manifest(path)
+    manifest = validate_manifest(json.loads(payload))
     if (manifest.get("scope") != "tdcii_p5_fit_only"
             or any(row["split"] not in FIT_SPLITS
                    or row["archive"] != f'{row["split"]}/{row["id"]}.npz'

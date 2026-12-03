@@ -10,6 +10,8 @@ The model uses the guarded official catalogue subset and response context from [
 | Validation | 16 | 2603813 | Validation and model selection |
 | Locked test | 16 | 2603814 | Local owner-only directory and manifest. The fit manifest carries its count and SHA-256 commitment. |
 
+[Follow-up audit](../p5-tdcii-cohort-followup/README.md) checks all fit archive bindings and refits whitening in a separate training-only workspace.
+
 ## Acceptance
 
 - **Isolation.** All 96 IDs, 672 RNG stream keys, and 768 FFT fingerprints for observations and components are distinct. Observed and foreground FFTs have zero hash overlap with the exposed engineering archives. The fit reader rejected all four cross-split requests, including attempts to read a locked ID as training. The acceptance check read locked file bytes for hashes and used only manifest metadata. The fitter reads a manifest with 80 train/validation rows and no locked observation paths or labels.

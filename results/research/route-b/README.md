@@ -27,6 +27,8 @@
 
 - [P5-TDCII.4 independent physical cohort, split commitments and train-only whitening](p5-tdcii-cohort/README.md)
 
+- [P5-TDCII.4 follow-up on all fit archives and isolated train-only refit](p5-tdcii-cohort-followup/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

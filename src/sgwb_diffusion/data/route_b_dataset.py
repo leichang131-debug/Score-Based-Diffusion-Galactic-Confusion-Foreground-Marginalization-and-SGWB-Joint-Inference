@@ -17,8 +17,11 @@ def sha256(path):
 
 
 def read_manifest(path):
-    path = Path(path)
-    manifest = json.loads(path.read_text())
+    return validate_manifest(json.loads(Path(path).read_text()))
+
+
+def validate_manifest(manifest):
+    """Check the shared schema, observation identities and random streams."""
     rows = manifest["observations"]
     namespaces = manifest["seed_namespaces"]
     if (manifest["schema_version"] != 1 or set(namespaces) != set(SPLITS)
