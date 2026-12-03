@@ -25,6 +25,8 @@
 
 - [P5-TDCII.3 follow-up on complete-pair validation and role isolation](p5-tdcii-fresh-pair-followup/README.md)
 
+- [P5-TDCII.4 independent physical cohort, split commitments and train-only whitening](p5-tdcii-cohort/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

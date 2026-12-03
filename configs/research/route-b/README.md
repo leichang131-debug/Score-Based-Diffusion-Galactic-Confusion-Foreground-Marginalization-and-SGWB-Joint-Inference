@@ -22,6 +22,8 @@
 
 [tdcii-p5-fresh-pair.json](tdcii-p5-fresh-pair.json) registers the off-anchor physical engineering draw, isolated seed namespace and verification limits. [P5.3 evidence](../../../results/research/route-b/p5-tdcii-fresh-pair/README.md)
 
+[tdcii-p5-cohort.json](tdcii-p5-cohort.json) freezes the physical cohort sizes, seed namespaces and training-only whitening prescription. [P5.4 verification](../../../results/research/route-b/p5-tdcii-cohort/README.md)
+
 ## Historical Sangria engineering configurations
 
 [p3.8-handoff.json](p3.8-handoff.json) pins the A-matched reference, A-original comparator, observation defaults and evaluation contract. It reserves separate seed namespaces for fresh training, validation and test realizations. The diffusion schedule, training cohorts and probability-flow solver settings follow in P4 and later stages. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)

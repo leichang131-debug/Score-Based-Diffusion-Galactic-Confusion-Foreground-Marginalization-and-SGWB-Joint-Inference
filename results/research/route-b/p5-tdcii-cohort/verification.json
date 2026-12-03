@@ -1,0 +1,174 @@
+{
+  "phase": "P5-TDCII.4",
+  "status": "pass_frozen_tdcii_cohort_and_train_only_whitening",
+  "counts": {
+    "train": 64,
+    "validation": 16,
+    "locked_test": 16
+  },
+  "seed_namespaces": {
+    "train": 2603812,
+    "validation": 2603813,
+    "locked_test": 2603814
+  },
+  "fit_manifest_sha256": "f4b823614b394c8d5aae353dcd5888bd6e22a01d87e4a5fb94953d40035c3be9",
+  "config_sha256": "6e913bc8b816741e6ee50b3c30be35c58ee27a59c55d49ac7f43ec61ce4ea4e3",
+  "reference_context_sha256": {
+    "expected_matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+    "expected_fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+    "expected_cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+  },
+  "split_commitments": {
+    "train": {
+      "count": 64,
+      "manifest_sha256": "b03e24740c7733295e3b059b7922a4172dba915223a83639b387665d25623458",
+      "generation_program_sha256": "db858e6fb892f02fcd00fbe8e21e625ce5eb71cd4649e13272b50d42efb3e47d"
+    },
+    "validation": {
+      "count": 16,
+      "manifest_sha256": "8d787f81dc2d05dc5d6fefee8fac05307d8465d6343fa799b082a1365d41dc32",
+      "generation_program_sha256": "9ddfb2061631810aee645a0702d425d099a490645653b97678a56ac80cd14518"
+    },
+    "locked_test": {
+      "count": 16,
+      "manifest_sha256": "44c7bf1ba9ab2dcb6c3e91321b25d6c81383fd06319049fcf303044af387089b",
+      "generation_program_sha256": "9ddfb2061631810aee645a0702d425d099a490645653b97678a56ac80cd14518"
+    }
+  },
+  "isolation": {
+    "realization_ids": 96,
+    "random_stream_keys": 672,
+    "distinct_observation_and_component_fft_hashes": 768,
+    "maximum_off_anchor_cache_relative_peak": 2.5150918610313896e-15,
+    "maximum_pair_closure_relative_peak": 5.6941537125940316e-15,
+    "exposed_engineering_fft_hash_overlap": 0
+  },
+  "fit_reader_negative_controls": [
+    "train ID through validation",
+    "validation ID through train",
+    "locked split through fit reader",
+    "locked ID through train"
+  ],
+  "locked_test_usage": "byte hashes and manifest-level provenance checked; no locked NPZ decoded during freeze",
+  "whitening": {
+    "training_member": "P",
+    "mode": "frequency",
+    "shrinkage": 0.05,
+    "fixed_preconditioner": "stable A-matched Cholesky at the registered prior midpoint",
+    "fitting_rule": "one P member per train ID; both days pooled within each frequency",
+    "train_pairs": 64,
+    "training_truths_used_for_whitening": false,
+    "training_member_hashes": {
+      "tdcii-train-000000": "076477f130409f2187e7173b5e1563855ce0624384e0db25b0fd5be17710bf6d",
+      "tdcii-train-000001": "d6301204fb976388d4e746d45dfa9efc6378d907747c7a8e322f33cbb15b4ce0",
+      "tdcii-train-000002": "36b27df9386942832701b2877a2aecec788a6f8b7f993f7b4d5473b450ff9155",
+      "tdcii-train-000003": "7c30e954192e79816dbc2e3e61a3d21446521109028bea17fbe40b395de33296",
+      "tdcii-train-000004": "30de29f407f5bce231665526c7f541e7f8c3d1e870f4ed910746b5a79f134d7c",
+      "tdcii-train-000005": "90cfc88877fcd9211dca0af79bf1720201d969ed93169d5fe3a3f20327cbc417",
+      "tdcii-train-000006": "cd0c314b70c4a3266dc3a2a28e6467d598f93b50edb878d5fe17d35dc63b4b79",
+      "tdcii-train-000007": "13affc1d0a25d3c72c3a42822738c974976d44dc82940aed5dba910d30b12cc5",
+      "tdcii-train-000008": "26d39d1b84024be03df0674146f27b125665c1aba4bc64db3d5d098ab8da64b2",
+      "tdcii-train-000009": "3e4ab847b97ed632063da304bab41e75dd0b83c2959147b8d78d95d2d408c58d",
+      "tdcii-train-000010": "4692a3f6fe33d1841a321494a39b0e2183434a36fc0dbe9b427fceb812f93838",
+      "tdcii-train-000011": "6c0d5e0e40d2b6c092e31cdc67d1981869e09188c99c2750de43d4f4b75069e3",
+      "tdcii-train-000012": "45814986360773d17825a8321c2045465bd4b7a4e90572b6d21933d19c806505",
+      "tdcii-train-000013": "cc7888b36a080defc4f6fb17c5b368e36dadb24a0fb31c17e0cdca0d28e434b3",
+      "tdcii-train-000014": "ebb2aa55092514475c3b432027aa4925725e7886c29594744ed4f7841279e4f2",
+      "tdcii-train-000015": "b0e82b954fd38572873887d8df4b61e8f0dd438c52dd89e9c4e36417c5dd13c4",
+      "tdcii-train-000016": "3e1f22ad35d5f0cb84e70f20a98d99b0b162b486f91806eaa5acce4ccfb935e4",
+      "tdcii-train-000017": "30ce482d748473dc75bd1f068ed579f2e1268a059a0048691b6344eded4dc6a6",
+      "tdcii-train-000018": "b99cf4f9c1d2aabbc95d2caaeea8ec30a589afc526a0fa3a6e243c5b9e176ac3",
+      "tdcii-train-000019": "56e02fd1f5fa14f22824e44088eb12ede30933536f220de8f1b9ce97e63f75a9",
+      "tdcii-train-000020": "6fb152431f16efa9105c2cddd9b5eeeef2e017773729fbbfe9442d3b7a598100",
+      "tdcii-train-000021": "ca12c6b0c08c1943488d882f2ca44650a38db3a0322e8c792723968e336651f8",
+      "tdcii-train-000022": "7f5d1ce77c02b92d916215afe8625bf6b1d7937682afb91b406ba57b45e8752c",
+      "tdcii-train-000023": "446cbe36f22133e7f43ad2c6ddc1525c6e73a3c48cd6d20843a60280c79bc039",
+      "tdcii-train-000024": "8888d6b2736d9aae2cf107149b110c9a659c22fec88ba3144598382ffe24deff",
+      "tdcii-train-000025": "209d96ef1f985e2813b250f5f2f7d345ec10aa785b8a830997de0fd22e45d3ec",
+      "tdcii-train-000026": "3528ed0b2923890478e5f34b9ce33950bc83450e8c8dfb73123ad5fb19b5c639",
+      "tdcii-train-000027": "904cfab3aec7278473592b0a6e931d7132b678a122813d4c0fd5352c535233e2",
+      "tdcii-train-000028": "953785741143123346f80d76f0ab47ddbce334876c13a5d9cf8beee6b765a158",
+      "tdcii-train-000029": "b8211b25efbd4bfa3150ab44be718d2f7d3dd6813f62e5bc685989711bb6f8c1",
+      "tdcii-train-000030": "38abdaaba7215c6be69f18ebbe926b15aa50d68c9f09cf9d52f3d8f5bd8e26b4",
+      "tdcii-train-000031": "34f2149bb6d40800d9a71ba0d0f452e0739069635a60008717fc5180db63641f",
+      "tdcii-train-000032": "415a7bd1ca6586bd58c24b8c8b0e8f17531054d14bb1a7458eab9b7968d3e432",
+      "tdcii-train-000033": "4d6425a2bd7f5598fd93da5dad6ede2ab78d48c554bbc1426abcb7ee40a39567",
+      "tdcii-train-000034": "8030796eb1dcdb57055f8bf64b3c4013b37745e05e58e75bb5f1d7fb65a4b634",
+      "tdcii-train-000035": "9cf0db12d456fd337edf639a23a8a1233fc19f17746c9219d8e7c3e6716e755f",
+      "tdcii-train-000036": "3188f6a75bc4e106bc7fb086b9bda20fa4ac25d732e5b26d05c7ac1dac1977ac",
+      "tdcii-train-000037": "dae2373cfbc6c67bb516fdb028aa275a399ad771d2785f4e21c82870a3d3ffc6",
+      "tdcii-train-000038": "a499ce006ef9647c94f70e07437e2e5eff99cafd88e9a8bf9766c11e6c3e5e1c",
+      "tdcii-train-000039": "02d066c694712fc7b93b3a3533d863bfebf490e191cfe24d5f98f9f83eebb56a",
+      "tdcii-train-000040": "0b28920df30a0aea7871ad8c3e5fc0e352e81c557b88d5b1ab8b99f1e3a479d0",
+      "tdcii-train-000041": "502bb535cc53be2a4bf2e0fa7303bad3b31581552ed0b7d40befb1dbe40456cf",
+      "tdcii-train-000042": "af4dd9ce0e0bb8fc80d37f9f4cb13581a95a16e7cf62400bfc8550fba18232d9",
+      "tdcii-train-000043": "185256f199f086f961d0439a91effeec9cbb71beaefa2224e5588fccfe69e41e",
+      "tdcii-train-000044": "eb4bebc177f6524591857f333692eece7d6da88bfa3d364f8c12cd6936e122c5",
+      "tdcii-train-000045": "f052d163c11c5fbea5170e9069965257a5aaae99401049fdda1e879badfb44fd",
+      "tdcii-train-000046": "e258336109aa326febbd2f343cd7797b169843de06ceacee9e670816c81c27d9",
+      "tdcii-train-000047": "12dc9fd2feb2fe8366744a270b193105892ade398026096598ec21856f3fd34e",
+      "tdcii-train-000048": "e6adb8b00a0dee3f38d1db204344201552502262fb23317e7798425a72d933d8",
+      "tdcii-train-000049": "1abe17014b6cf3eb0f7a9055435e864f0822c61cfc428b99a18ba55575450c7a",
+      "tdcii-train-000050": "95853ae9a542e765cf2dcc6523d92c7b3189def6ddd80f28193c2a22d8f4469d",
+      "tdcii-train-000051": "ad1abc277d2646ab0b1746d9aaf4da541fa75fead969ef5252f9fdc8a7607362",
+      "tdcii-train-000052": "2640c8c7481d2d48edae4defded8bd2d156c6ad15e259710b7a02ade9db7adc7",
+      "tdcii-train-000053": "270d2c3cba0ef549c808cbbe6337a439179a96f9bfe7fc04e6fd235f8bea6a49",
+      "tdcii-train-000054": "441b739051475b7eafbbd82685ffb0fc117bfc4a7582e6e3834dbc45976b3d8d",
+      "tdcii-train-000055": "ff4332acaebc40b399331b8245f4517074ec9136709db5c8cfaf9d1bd9327dce",
+      "tdcii-train-000056": "4f6e728a3f47eebbc0c327f09fcdf1d0fad26c69bb7785ccaeb088b4f15551f3",
+      "tdcii-train-000057": "4752222bca5dba3cc7e8ddf7c39de4ee7183d904cdc0ea25b640ee779c42bfa8",
+      "tdcii-train-000058": "45a87160b9a5de1eb3d42d64e6b50406d79c59a73fa555e5ef5a49a39867489c",
+      "tdcii-train-000059": "e9a3f74975b58793c9fa21bed60910c9392b7f8f1fbd0d11821be1bec7ea26a3",
+      "tdcii-train-000060": "3ab941957da80d206850477c48672017ff08000b9445a5d735f9ec68987a7b4a",
+      "tdcii-train-000061": "34a95fb9a3dae0e0704ec681a29cd18d7a6b4422cbf3c181bcf7330fd3d5154a",
+      "tdcii-train-000062": "d4a9b8dbf8b573cba8d93de932ecaee9035cc043800a806386493317f54d3c65",
+      "tdcii-train-000063": "b4f9b6b04b6bdafa3a7490b295be5a47fb34531fc975e7b3588c408faea88543"
+    },
+    "file_sha256": "bce10b6d4a130d2145c2cc81f403d1898fe9efdc92e8879ac2dbc267fb85e529",
+    "coordinate_fingerprint": "407101f67a791ebcc631fbd722075e37660bb53b50b3b57ea8617f72326709dd",
+    "log_abs_det": 212879.68557913392,
+    "reference_midpoint_code": [
+      10.0,
+      10.0,
+      -15.2,
+      -5.45,
+      -6.16,
+      -5.95,
+      -11.5,
+      1.0,
+      -11.5,
+      -1.75
+    ],
+    "independent_shrunk_covariance_max_absolute_error": 6.661338147750939e-15,
+    "affine_composition_max_absolute_error": 8.720801858430605e-14
+  },
+  "pipeline_checks": {
+    "train": {
+      "input_shape": [
+        2,
+        395,
+        6
+      ],
+      "zero_residual_log_r": 1.3875251170247793e-08,
+      "gaussian_logpdf": 208471.46850602917,
+      "nfe": 134
+    },
+    "validation": {
+      "input_shape": [
+        2,
+        395,
+        6
+      ],
+      "zero_residual_log_r": 1.9363142200745642e-09,
+      "gaussian_logpdf": 207996.98584715597,
+      "nfe": 134
+    }
+  },
+  "code_sha256": {
+    "scripts/research/route-b/run-tdcii-p5-cohort.py": "5d80cae5158921d7d8e5e0fe8756fef3b0f0bca88c1eb6a0a096294d84b97f99",
+    "src/sgwb_diffusion/physics/tdcii_ensemble.py": "0df0ceb76799748e4a863d1250a8011d22d132389440ef566292ca729fcdb74e",
+    "src/sgwb_diffusion/data/tdcii_p5_cohort.py": "f0f9cf3e45aac4deda0fa9923080d94151b394c94529be07d0bd59d72740284f",
+    "src/sgwb_diffusion/data/route_b_whitening.py": "3338072f4f10e75d898e1bb8c073ff384c9c450b81aaebe35fc90b09064f64f5",
+    "src/sgwb_diffusion/data/tdcii_paired_observation.py": "3c4317d8487d40642a3ff81b7fff75674e6074bd763b539b84f13df4d0564723"
+  }
+}

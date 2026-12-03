@@ -26,6 +26,8 @@
 
 [run-tdcii-p5-fresh-pair.py](run-tdcii-p5-fresh-pair.py) generates a new controlled G/P pair and verifies it through the Route B entry point. [Evidence and replay](../../../results/research/route-b/p5-tdcii-fresh-pair/README.md)
 
+[run-tdcii-p5-cohort.py](run-tdcii-p5-cohort.py) generates each independent physical split and freezes fit inputs. [verify-tdcii-p5-cohort-replay.py](verify-tdcii-p5-cohort-replay.py) audits validation regeneration and a second freeze. [P5.4 evidence](../../../results/research/route-b/p5-tdcii-cohort/README.md)
+
 ## Historical Sangria engineering commands
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)

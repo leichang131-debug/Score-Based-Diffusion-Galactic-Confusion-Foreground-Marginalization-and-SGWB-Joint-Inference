@@ -1,0 +1,21 @@
+{
+  "phase": "P5-TDCII.4",
+  "schema_version": 1,
+  "fresh_pair_config_sha256": "e7f19d516b45ec6a17a0d6ca5d89309302498c36f08555e2e8f16867a5ab74ae",
+  "fresh_pair_acceptance_sha256": "35dc38bb50cb24e419c073ff385bf2ad387252bb37253f2d2e73e1abc869f646",
+  "counts": {"train": 64, "validation": 16, "locked_test": 16},
+  "seed_namespaces": {"train": 2603812, "validation": 2603813, "locked_test": 2603814},
+  "first_index": 0,
+  "theta_stream": 10,
+  "theta_distribution": "independent uniform in the registered ten-dimensional code-coordinate box",
+  "split_unit": "independent whole two-day realization; G and P are paired members within one unit",
+  "whitening": {
+    "training_member": "P",
+    "mode": "frequency",
+    "shrinkage": 0.05,
+    "fixed_preconditioner": "stable A-matched Cholesky at the registered prior midpoint",
+    "fitting_rule": "one P member per train ID; both days pooled within each frequency"
+  },
+  "replay": {"split": "validation", "relative_fft_max": 1e-12},
+  "inverse_whitening_relative_max": 1e-10
+}
