@@ -1,5 +1,7 @@
 # Route B evidence
 
+The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.4-evidence.md) links the P5.5 records to P5.6 calibration and the PN follow-up.
+
 ## Active TDC II
 
 - [P3-TDCII.8 normalized A-matched reference and replay evidence](p3-tdcii-handoff/README.md)
