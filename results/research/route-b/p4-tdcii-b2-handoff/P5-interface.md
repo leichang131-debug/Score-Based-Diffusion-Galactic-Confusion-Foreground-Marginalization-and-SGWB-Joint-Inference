@@ -4,6 +4,8 @@ P4-TDCII acceptance supports known-answer smoke checks and implementation of the
 
 The [v1.3 execution plan](../../../../docs/research-plan/route-ab/README.md) specifies the next known-answer training and model selection steps. The [B-small architecture audit](../residual-architecture-review/README.md) records the proposed affine and nonlinear comparisons and the scope of the reproducible rank probe.
 
+[P5-TDCII.1](../p5-tdcii-experiment-matrix/README.md) records the frozen known-answer training matrix, model comparison and acceptance evidence.
+
 ## Stable two-day engineering interface
 
 | Step | Interface and expected result |

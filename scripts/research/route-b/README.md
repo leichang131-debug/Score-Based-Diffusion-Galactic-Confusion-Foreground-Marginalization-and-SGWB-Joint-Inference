@@ -20,6 +20,8 @@
 
 [build-tdcii-p4-b2-handoff.py](build-tdcii-p4-b2-handoff.py) verifies the P4 evidence and live interface replay, renders B2 and exports the TDC II P5 contract. [Evidence and replay](../../../results/research/route-b/p4-tdcii-b2-handoff/README.md)
 
+[freeze-tdcii-p5-matrix.py](freeze-tdcii-p5-matrix.py) verifies the frozen learning controls against the Gaussian oracle and publishes the P5.1 matrix evidence. [Replay and output contract](../../../results/research/route-b/p5-tdcii-experiment-matrix/README.md)
+
 ## Historical Sangria engineering commands
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)

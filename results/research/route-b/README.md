@@ -15,6 +15,8 @@
 
 - [v1.3 residual architecture review and reproducible precision-rank diagnostic](residual-architecture-review/README.md)
 
+- [P5-TDCII.1 frozen learning experiment matrix, oracle arrays and replay](p5-tdcii-experiment-matrix/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

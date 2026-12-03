@@ -1,0 +1,193 @@
+{
+  "phase": "P5-TDCII.1",
+  "decision": "pass_frozen_engineering_matrix",
+  "scope": {
+    "geometry": "equal_arm_td",
+    "preset": "p2_two_day",
+    "block_shape": [
+      2,
+      395,
+      6
+    ],
+    "baseline": "A-matched"
+  },
+  "parameter_contract": {
+    "names": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ],
+    "bounds_code": [
+      [
+        0.0,
+        20.0
+      ],
+      [
+        0.0,
+        20.0
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14.0,
+        -9.0
+      ],
+      [
+        -1.0,
+        3.0
+      ],
+      [
+        -13.0,
+        -10.0
+      ],
+      [
+        -3.0,
+        -0.5
+      ]
+    ],
+    "paper_value_per_code_unit": [
+      1e-15,
+      1e-12,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "network_mapping": "2 * (theta - lower) / (upper - lower) - 1",
+    "prior": "normalized independent uniform in code coordinates within local TDC II bounds"
+  },
+  "vp_schedule": {
+    "beta_start": 0.1,
+    "beta_end": 100.0
+  },
+  "config_sha256": "4eb8b39fbcc4a243f9ad1e1236be32d6fa4957580cb84c1c145f879af746778e",
+  "builder_sha256": "e5b739b0b3d006f5ce194e5c75c4d156c2200724c5255393404864aa7c5cfdd3",
+  "inputs_sha256": {
+    "results/research/route-b/p4-tdcii-b2-handoff/p5-interface.json": "687553ae0e172c27cb3458e29e801e85c107b4976eaeeb858b5f0e70a64aa547",
+    "results/research/route-b/p4-tdcii-analytic-controls/known-answers.json": "6c4081897ba26187155c8f7b7255591a923b11ad433639d142e95a10ccc4b6a8",
+    "results/research/route-b/p4-tdcii-analytic-controls/probe-and-grid-fixtures.npz": "3c5209e87f0eabb352ecda917acc415cbd4437d0694768853e6c79a00b24c125",
+    "results/research/route-b/p4-tdcii-analytic-controls/candidate-registry.json": "64ca366e0a09cc259464751923078181b689dd30993fcc23a61510bd30cdb884",
+    "results/research/route-b/p3-tdcii-handoff/reference-fixtures.npz": "bb3cd17f41de9da0711a7c76aae5f130df68940b3cae480178bc330dffabe82e",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.3.tex": "5d33aa5683b236ff358d91f77bea95f718d032ed7d07f621f877a367c289190f",
+    "src/sgwb_diffusion/models/conditional_residual.py": "b87b161b257646d229d3bb77f033cafa2db0f83193fc048c68f1a56e9d398bb9",
+    "configs/research/route-a/tdcii-p3-experiment-matrix.json": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+    "results/research/route-a/p3-tdcii-matched/band-csd.npz": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45",
+    "runs/route-a/tdcii-p2-handoff/p3-engineering-inputs.npz": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248"
+  },
+  "known_answers_sha256": "dce0e6867c84a3c76e377a7f075bfd69e97a9e0ef9f9ad881c0e558acbc075ef",
+  "total_state_time_cases": 3668,
+  "cases": {
+    "block_null": {
+      "shape": [
+        1,
+        2,
+        6
+      ],
+      "training_conditions": 5,
+      "heldout_conditions": 3,
+      "state_time_cases": 840,
+      "max_absolute_oracle_error": 0.0
+    },
+    "mean_shift": {
+      "shape": [
+        1,
+        2,
+        6
+      ],
+      "training_conditions": 5,
+      "heldout_conditions": 3,
+      "state_time_cases": 840,
+      "max_absolute_oracle_error": 2.220446049250313e-16
+    },
+    "position_diagonal": {
+      "shape": [
+        1,
+        2,
+        6
+      ],
+      "training_conditions": 5,
+      "heldout_conditions": 3,
+      "state_time_cases": 840,
+      "max_absolute_oracle_error": 7.105427357601002e-15
+    },
+    "local_off_diagonal": {
+      "shape": [
+        1,
+        2,
+        6
+      ],
+      "training_conditions": 5,
+      "heldout_conditions": 3,
+      "state_time_cases": 840,
+      "max_absolute_oracle_error": 7.105427357601002e-15
+    },
+    "tdcii_probe": {
+      "shape": [
+        2,
+        5,
+        6
+      ],
+      "training_conditions": 1,
+      "heldout_conditions": 1,
+      "state_time_cases": 308,
+      "max_absolute_oracle_error": 7.105427357601002e-14
+    }
+  },
+  "physical_probe_labels": [
+    "primary_interior_pair/E3",
+    "primary_interior_pair/E4",
+    "secondary_interior_pair/E3",
+    "secondary_interior_pair/E4"
+  ],
+  "archived_probe_ratio_max_absolute_error": 3.376499080331996e-11,
+  "full_grid_block_null": {
+    "coordinates": 4740,
+    "blocks": 790,
+    "theta": [
+      3.0,
+      8.0,
+      -15.2,
+      -5.45,
+      -6.16,
+      -5.95,
+      -11.5,
+      0.6666666666666666,
+      -11.5,
+      -2.25
+    ],
+    "log_r": 0.0,
+    "log_g": 211853.37397384344,
+    "maximum_logpdf_error": 5.820766091346741e-11
+  },
+  "pending": [
+    "affine implementation",
+    "independent physical cohort",
+    "trained likelihood",
+    "A800 and sampling"
+  ]
+}

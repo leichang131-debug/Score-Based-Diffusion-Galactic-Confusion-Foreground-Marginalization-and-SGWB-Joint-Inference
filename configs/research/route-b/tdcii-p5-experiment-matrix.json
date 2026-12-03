@@ -1,0 +1,88 @@
+{
+  "phase": "P5-TDCII.1",
+  "schema_version": 1,
+  "parent_revision": "555496fbe826ff00053cfed8992df9e7afa3b686",
+  "inputs_sha256": {
+    "results/research/route-b/p4-tdcii-b2-handoff/p5-interface.json": "687553ae0e172c27cb3458e29e801e85c107b4976eaeeb858b5f0e70a64aa547",
+    "results/research/route-b/p4-tdcii-analytic-controls/known-answers.json": "6c4081897ba26187155c8f7b7255591a923b11ad433639d142e95a10ccc4b6a8",
+    "results/research/route-b/p4-tdcii-analytic-controls/probe-and-grid-fixtures.npz": "3c5209e87f0eabb352ecda917acc415cbd4437d0694768853e6c79a00b24c125",
+    "results/research/route-b/p4-tdcii-analytic-controls/candidate-registry.json": "64ca366e0a09cc259464751923078181b689dd30993fcc23a61510bd30cdb884",
+    "results/research/route-b/p3-tdcii-handoff/reference-fixtures.npz": "bb3cd17f41de9da0711a7c76aae5f130df68940b3cae480178bc330dffabe82e",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.3.tex": "5d33aa5683b236ff358d91f77bea95f718d032ed7d07f621f877a367c289190f",
+    "src/sgwb_diffusion/models/conditional_residual.py": "b87b161b257646d229d3bb77f033cafa2db0f83193fc048c68f1a56e9d398bb9"
+  },
+  "scope": {"geometry": "equal_arm_td", "preset": "p2_two_day", "block_shape": [2, 395, 6], "baseline": "A-matched"},
+  "models": {
+    "B-small": {"status": "existing", "hidden": 32, "global_rank": 8, "trainable_parameters": 1076},
+    "B-affine": {
+      "status": "registered_for_implementation_in_P5.2",
+      "hidden": 32,
+      "operator": "symmetric diagonal and registered local edges; no global branch in the first comparison",
+      "local_edge_coordinates": "axis-adjacent day and frequency pairs plus real/imaginary pairs within one bin of the same XYZ channel",
+      "residual": "-M(q,t)x + b(q,t)",
+      "state_divergence": "-trace(M)",
+      "initialization": "near-zero residual",
+      "export": "version model identity, layout, edge map, conditioning and whitening; read legacy B-small exports"
+    }
+  },
+  "controls": {
+    "toy_layout": [1, 2, 6],
+    "condition_axis": "log_A1",
+    "training_q": [-0.8, -0.4, 0.0, 0.4, 0.8],
+    "heldout_q": [-0.6, 0.0, 0.6],
+    "other_q": 0.0,
+    "condition_strength": {"intercept": 1.0, "slope": 0.5},
+    "cases": [
+      {"id": "block_null", "mean_shift": [], "variance_delta": [], "edges": []},
+      {"id": "mean_shift", "mean_shift": [[1, 0.6], [8, -0.5]], "variance_delta": [], "edges": []},
+      {"id": "position_diagonal", "mean_shift": [], "variance_delta": [[0, 0.55], [6, -0.28], [10, 0.32]], "edges": []},
+      {"id": "local_off_diagonal", "mean_shift": [], "variance_delta": [], "edges": [[0, 6, 0.37], [2, 5, -0.31]]},
+      {"id": "tdcii_probe", "shape": [2, 5, 6], "condition": "local_box_midpoint", "source": "four registered P4 observations and one distinct covariance pair"}
+    ],
+    "vp_times": [0.0, 1e-12, 0.001, 0.01, 0.1, 0.5, 1.0],
+    "heldout_target_draws_per_condition_time": 32,
+    "fixed_likelihood_states_per_case": 8,
+    "heldout_pcg64_namespace": 2605100
+  },
+  "training_budget": {
+    "scope": "synthetic known-answer pilot per case and model only",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "ema_decay": 0.99,
+    "evaluation_weights": "EMA",
+    "batch_size": 32,
+    "updates_per_seed": 20000,
+    "initialization_seeds": [2605111, 2605112, 2605113],
+    "data_seed_namespace": 2605120,
+    "data_stream_rule": "SeedSequence([namespace, case_index, seed_index]); same samples and artificial noise for both models",
+    "dsm_times": {"distribution": "uniform", "low": 0.0001, "high": 1.0},
+    "checkpoints": [1000, 5000, 10000, 20000],
+    "selection": "use terminal EMA at the fixed budget for each comparison; report all seeds and costs; re-register extensions"
+  },
+  "physical_data": {
+    "status": "pending P5.3-P5.4",
+    "counts_train_validation": [64, 16],
+    "locked_test_count": "positive count must be registered before physical training",
+    "namespaces": {"train": 2603812, "validation": 2603813, "locked_test": 2603814},
+    "split_unit": "whole independent realization, including paired observations, windows and tiles",
+    "whitening": "fit on training split only; freeze and hash before model evaluation"
+  },
+  "gates": {
+    "analytic_oracle_max_absolute": 1e-10,
+    "archived_probe_ratio_max_absolute": 1e-9,
+    "full_block_logpdf_max_absolute": 1e-5,
+    "autodiff_divergence_max_absolute_small_float64": 1e-11,
+    "learned_solver_pair_error_max_absolute_exclusive": 0.1,
+    "known_answer_learning_pilot": {
+      "time_range": [0.0, 0.1],
+      "affine_null_score_rmse_per_coordinate_max": 0.05,
+      "affine_nonzero_toy_relative_score_rmse_max": 0.25,
+      "affine_nonzero_toy_clean_parameter_pair_log_r_rmse_max": 0.5,
+      "aggregation": "within each case and seed pool held-out conditions, fixed registered times in range, target draws and coordinates for score; evaluate all three unordered candidate pairs per fixed likelihood observation at t=0 for log R",
+      "seed_rule": "all three seeds must pass the affine engineering targets for each realizable toy",
+      "dense_probe_and_B_small": "report held-out errors per seed and time as capacity diagnostics",
+      "if_unmet": "retain failure evidence and diagnose before using the learned control for physical acceptance"
+    }
+  }
+}
