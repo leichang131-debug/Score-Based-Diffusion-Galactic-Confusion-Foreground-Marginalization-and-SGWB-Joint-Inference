@@ -18,7 +18,7 @@ The three full fits supply the joint posteriors. Each matched null fit supplies 
 
 ## Active research program
 
-The active [Route A/B implementation plan v1.2](docs/research-plan/route-ab/README.md) uses official TDC II data and source catalogues. It defines the official-data benchmark and the controlled ten-parameter injection study. Each paired A/B comparison shares the same observation, priors and preprocessing.
+The active [Route A/B implementation plan v1.3](docs/research-plan/route-ab/README.md) uses official TDC II data and source catalogues. It defines the official-data benchmark and the controlled ten-parameter injection study. Each paired A/B comparison shares the same observation, priors and preprocessing. The [residual architecture audit](results/research/route-b/residual-architecture-review/README.md) supports the P5 model comparisons and acceptance gates.
 
 | Workstream | Scope | Configuration and evidence |
 | --- | --- | --- |

@@ -13,6 +13,8 @@
 - [P4-TDCII.6 follow-up with all registered pairs and published XYZ](p4-tdcii-scale-followup/README.md)
 - [P4-TDCII.7 B2, analytic acceptance and P5 engineering handoff](p4-tdcii-b2-handoff/README.md)
 
+- [v1.3 residual architecture review and reproducible precision-rank diagnostic](residual-architecture-review/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

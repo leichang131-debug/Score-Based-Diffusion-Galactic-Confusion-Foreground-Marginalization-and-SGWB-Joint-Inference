@@ -1,6 +1,6 @@
 # TDC II P1.1 and P1.2 input acceptance
 
-This record applies to [Route A/B v1.2](../../../../docs/research-plan/route-ab/README.md). The [machine-readable registration](../../../../configs/research/shared/tdcii-p1-input-contract.json) is the input contract for the TDC II migration. The original Figure 8 and Sangria engineering records retain their own configurations.
+This record applies to [Route A/B v1.2](../../../../docs/research-plan/route-ab/route-ab-implementation-plan-v1.2.pdf). The [machine-readable registration](../../../../configs/research/shared/tdcii-p1-input-contract.json) is the input contract for the TDC II migration. The original Figure 8 and Sangria engineering records retain their own configurations.
 
 ## P1-TDCII.1 — three configurations and ten parameters
 

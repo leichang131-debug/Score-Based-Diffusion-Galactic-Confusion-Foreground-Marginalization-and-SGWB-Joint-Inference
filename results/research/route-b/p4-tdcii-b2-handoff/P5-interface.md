@@ -2,6 +2,8 @@
 
 P4-TDCII acceptance supports known-answer smoke checks and implementation of the P5 input path. The [machine-readable contract](p5-interface.json) records the scope, entry points, fingerprints, local parameter box, VP schedule and numerical gates.
 
+The [v1.3 execution plan](../../../../docs/research-plan/route-ab/README.md) specifies the next known-answer training and model selection steps. The [B-small architecture audit](../residual-architecture-review/README.md) records the proposed affine and nonlinear comparisons and the scope of the reproducible rank probe.
+
 ## Stable two-day engineering interface
 
 | Step | Interface and expected result |

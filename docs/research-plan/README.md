@@ -2,7 +2,7 @@
 
 ## Active research plan
 
-The active [Route A and Route B plan v1.2](route-ab/README.md) defines the TDC II data migration, the ten-parameter study, algorithm steps, acceptance gates and planned figures. The v1.1 plan remains available in the version index.
+The active [Route A and Route B plan v1.3](route-ab/README.md) defines the TDC II data migration, the ten-parameter study, algorithm steps, acceptance gates and planned figures. The v1.1 and v1.2 plans remain available in the version index.
 
 ## Current baseline
 
