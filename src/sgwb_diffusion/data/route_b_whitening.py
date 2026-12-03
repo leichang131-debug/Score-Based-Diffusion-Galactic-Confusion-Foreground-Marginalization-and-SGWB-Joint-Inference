@@ -1,6 +1,7 @@
 """Fixed shared or position-dependent transforms in Route B coordinates."""
 
 from dataclasses import dataclass
+import hashlib
 from itertools import chain
 
 import numpy as np
@@ -27,6 +28,16 @@ class FixedWhitening:
         matrix.flags.writeable = center.flags.writeable = False
         object.__setattr__(self, "matrix", matrix)
         object.__setattr__(self, "center", center)
+
+    @property
+    def fingerprint(self):
+        """Canonical SHA-256 of the applied map, independent of archive encoding."""
+        digest = hashlib.sha256(b"route-b-fixed-whitening-v1")
+        digest.update(np.asarray(self.shape, dtype="<i8").tobytes())
+        digest.update(np.asarray([self.matrix.ndim, *self.matrix.shape], dtype="<i8").tobytes())
+        digest.update(self.matrix.astype("<f8", copy=False).tobytes(order="C"))
+        digest.update(self.center.astype("<f8", copy=False).tobytes(order="C"))
+        return digest.hexdigest()
 
     @property
     def log_abs_det(self):

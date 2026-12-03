@@ -1,6 +1,6 @@
 """Small CPU-compatible DSM update and checkpoint contract for Route B."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 import json
 
@@ -21,25 +21,29 @@ class TrainingState:
     first_moment: np.ndarray
     second_moment: np.ndarray
     key: np.ndarray
+    requires_affine_checkpoint: bool = field(default=False, kw_only=True)
 
     @classmethod
     def initialize(cls, model, seed):
         key, model_key = jax.random.split(jax.random.PRNGKey(seed))
         weights = model.initialize(model_key)
         zero = jnp.zeros_like(weights)
-        return cls(0, weights, weights, zero, zero, key)
+        return cls(0, weights, weights, zero, zero, key,
+                   requires_affine_checkpoint=isinstance(model, ConditionalAffineResidual))
 
     def save(self, path, identity, *, model=None, data_rng=None):
         identity_json = json.dumps(identity, sort_keys=True)
-        if model is None and data_rng is None:
-            atomic_npz(path, identity=identity_json, **vars(self))
+        entries = {name: getattr(self, name) for name in
+                   ("step", "weights", "ema", "first_moment", "second_moment", "key")}
+        if not self.requires_affine_checkpoint and model is None and data_rng is None:
+            atomic_npz(path, identity=identity_json, **entries)
             return
         _require_affine_rng(model, data_rng)
         metadata = _affine_metadata(model, identity)
         _validate_affine_state(self, model)
         atomic_npz(path, schema_version=2, model_metadata=json.dumps(metadata, sort_keys=True),
                    data_rng=json.dumps(data_rng.bit_generator.state, sort_keys=True),
-                   identity=identity_json, **vars(self))
+                   identity=identity_json, **entries)
 
     @classmethod
     def load(cls, path, identity, *, model=None, data_rng=None):
@@ -48,7 +52,8 @@ class TrainingState:
                 raise ValueError("Training checkpoint identity mismatch")
             step = data["step"]
             state = cls(int(step), *(data[name] for name in
-                        ("weights", "ema", "first_moment", "second_moment", "key")))
+                        ("weights", "ema", "first_moment", "second_moment", "key")),
+                        requires_affine_checkpoint="schema_version" in data)
             if "schema_version" not in data and model is None and data_rng is None:
                 return state
             _require_affine_rng(model, data_rng)
@@ -155,7 +160,8 @@ def export_inference(path, model, state, identity):
                    weights=state.ema, weight_version="ema", step=state.step, identity=identity_json)
 
 
-def load_inference(path, identity):
+def load_inference(path, identity, *, whitening=None):
+    """Read a frozen model, optionally verifying the actual whitening used for inference."""
     with np.load(path, allow_pickle=False) as data:
         schema = int(data["schema_version"])
         if schema not in (1, 2) or json.loads(str(data["identity"])) != identity:
@@ -170,4 +176,7 @@ def load_inference(path, identity):
                 raise ValueError("Inference affine model metadata mismatch")
             _validate_step(data["step"])
             _validate_affine_weights(weights, model)
+            if whitening is not None and (whitening.shape != model.shape
+                                          or whitening.fingerprint != metadata["whitening_sha256"]):
+                raise ValueError("Inference whitening does not match the affine export")
     return model, weights

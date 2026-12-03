@@ -150,7 +150,8 @@ def advance(model, state, rng, cfg, fixture, count):
                                                    state.first_moment, state.second_moment, batch)
         if not np.isfinite(float(loss)):
             raise AssertionError("Nonfinite DSM loss")
-        state = TrainingState(state.step + 1, weights, ema, first, second, key)
+        state = replace(state, step=state.step + 1, weights=weights, ema=ema,
+                        first_moment=first, second_moment=second, key=key)
         receipt = hashlib.sha256()
         for item in batch:
             receipt.update(item.tobytes())
@@ -160,9 +161,10 @@ def advance(model, state, rng, cfg, fixture, count):
 
 def experiment():
     cfg = read(CONFIG)
-    identity = {"case": "local_off_diagonal", "seed_index": 0, "config_sha256": digest(CONFIG),
-                "whitening_sha256": hashlib.sha256(np.eye(12, dtype="<f8").tobytes()).hexdigest()}
     model = ConditionalAffineResidual(tuple(cfg["controls"]["toy_layout"]), cfg["models"]["B-affine"]["hidden"])
+    white = FixedWhitening(np.eye(6), np.zeros(6), model.shape)
+    identity = {"case": "local_off_diagonal", "seed_index": 0, "config_sha256": digest(CONFIG),
+                "whitening_sha256": white.fingerprint}
     rng = np.random.Generator(np.random.PCG64(
         np.random.SeedSequence([cfg["training_budget"]["data_seed_namespace"], 3, 0])))
     return cfg, identity, model, rng
@@ -180,6 +182,13 @@ def checkpoint_controls(path, fixture, child):
 
     state = TrainingState.initialize(model, cfg["training_budget"]["initialization_seeds"][0])
     initial = state.weights
+    unsafe_path = path / "missing-rng-checkpoint.npz"
+    reject(lambda: state.save(unsafe_path, identity), "PCG64 stream")
+    if unsafe_path.exists():
+        raise AssertionError("An affine save wrote an incomplete legacy checkpoint")
+    with jax.experimental.disable_x64():
+        reject(lambda: model.initialize(state.key), "JAX_ENABLE_X64=1")
+        reject(lambda: model.bind(initial, np.zeros(10)), "JAX_ENABLE_X64=1")
     state, head = advance(model, state, rng, cfg, fixture, 5)
     state.save(checkpoint, identity, model=model, data_rng=rng)
     uninterrupted, tail = advance(model, state, rng, cfg, fixture, 7)
@@ -189,6 +198,7 @@ def checkpoint_controls(path, fixture, child):
     subprocess.run([sys.executable, str(Path(__file__).resolve()), "--run-dir", str(path),
                     "--resume-child"], check=True)
     resumed = TrainingState.load(path / "resumed.npz", identity, model=model, data_rng=rng)
+    reject(lambda: resumed.save(unsafe_path, identity), "PCG64 stream")
     np.testing.assert_equal(tail, read(path / "resumed-batches.json"))
     for k in vars(uninterrupted):
         np.testing.assert_array_equal(getattr(uninterrupted, k), getattr(resumed, k))
@@ -198,7 +208,10 @@ def checkpoint_controls(path, fixture, child):
 
     out = path / "inference.npz"
     export_inference(out, model, resumed, identity)
-    loaded, weights = load_inference(out, identity)
+    white = FixedWhitening(np.eye(6), np.zeros(6), model.shape)
+    loaded, weights = load_inference(out, identity, whitening=white)
+    changed_white = FixedWhitening(np.eye(6), np.full(6, 0.01), model.shape)
+    reject(lambda: load_inference(out, identity, whitening=changed_white), "whitening does not match")
     np.testing.assert_array_equal(weights, resumed.ema)
     np.testing.assert_array_equal(loaded.edges, model.edges)
     t, q = 0.27, np.linspace(-0.6, 0.6, 10)
@@ -245,7 +258,8 @@ def checkpoint_controls(path, fixture, child):
             "batch_and_loss_receipts": head + tail, "inference_export_error": exported_error,
             "conditioning_effect": conditioning_effect, "legacy_v1_export_and_training_compatible": True,
             "rejected": ["wrong identity", "wrong model width", "missing RNG", "wrong edge fingerprint",
-                         "nonfinite weights", "invalid data RNG"], "checkpoint_sha256": digest(path / "resumed.npz"),
+                         "nonfinite weights", "invalid data RNG", "legacy save of initialized or restored affine state",
+                         "disabled JAX float64", "wrong whitening map"], "checkpoint_sha256": digest(path / "resumed.npz"),
             "inference_sha256": digest(out)}
 
 
@@ -272,7 +286,7 @@ def likelihood_controls(cfg, schedule, parameters, run_dir):
         raise AssertionError("Nonzero affine flow control is too weak")
 
     _, identity, _, _ = experiment()
-    learned, exported_weights = load_inference(run_dir / "inference.npz", identity)
+    learned, exported_weights = load_inference(run_dir / "inference.npz", identity, whitening=tiny.whitening)
     learned_evaluate = jax.jit(learned.evaluate)
     loaded_target = replace(
         tiny, settings=FlowSettings(rtol=1e-10),
@@ -313,17 +327,40 @@ def likelihood_controls(cfg, schedule, parameters, run_dir):
     close(null.log_r, 0., 1e-5)
     training = TrainingState.initialize(model, 7)
     update = make_dsm_update(model)
-    loss, stepped, *_ = update(1, training.weights, training.ema, training.first_moment,
+    loss, stepped, ema, first, second = update(1, training.weights, training.ema, training.first_moment,
                                 training.second_moment, tuple(np.expand_dims(v, 0) for v in dsm))
     if not np.isfinite(loss) or not np.isfinite(stepped).all() or not np.any(stepped != training.weights):
         raise AssertionError("Full-grid DSM smoke update failed")
+    stepped_state = replace(training, step=1, weights=stepped, ema=ema,
+                            first_moment=first, second_moment=second)
+    full_export = run_dir / "tdcii-E3-step-1-ema.npz"
+    full_identity = {"case": "primary_interior_pair/E3", "scope": "engineering_smoke",
+                     "config_sha256": digest(CONFIG), "whitening_sha256": white.fingerprint}
+    export_inference(full_export, model, stepped_state, full_identity)
+    full_model, full_weights = load_inference(full_export, full_identity, whitening=white)
+    np.testing.assert_array_equal(full_weights, stepped_state.ema)
+    full_eval = jax.jit(full_model.evaluate)
+    q = target.parameters.code_to_network(theta)
+    expected_score, expected_trace = evaluate(stepped_state.ema, state, 0.01, q)
+    exported_field = full_model.bind(full_weights, q, evaluator=full_eval)(state, 0.01)
+    max_roundtrip_error = max(close(exported_field.score, expected_score, 1e-12),
+                              close(exported_field.divergence, expected_trace, 1e-12))
+    loaded_full = replace(target, bind_residual=lambda q: full_model.bind(full_weights, q, evaluator=full_eval))
+    full_likelihood = loaded_full.evaluate(theta)
+    if abs(full_likelihood.log_r) <= 1e-8:
+        raise AssertionError("Exported full-grid update produced no measurable flow correction")
+    close(full_likelihood.log_b, full_likelihood.log_g + full_likelihood.log_r, 1e-9)
     return {"small_nonzero": {"log_r": result.log_r, "closed_form_log_b_error": flow_error,
                                "nfe": result.flow.nfe},
             "exported_smoke_model": {"log_r": loaded_result.log_r, "nfe": loaded_result.flow.nfe},
             "tdcii_E3_zero_initialization": {"shape": list(shape), "trainable_parameters": model.size,
                                               "edges": len(model.edges), "log_r": null.log_r,
                                               "nfe": null.flow.nfe, "dsm_example_passed": True,
-                                              "one_step_dsm_update_loss": float(loss)}}
+                                              "one_step_dsm_update_loss": float(loss)},
+            "tdcii_E3_trained_ema_export": {"step": 1, "sha256": digest(full_export),
+                                           "whitening_sha256": white.fingerprint,
+                                           "roundtrip_score_and_trace_max_error": max_roundtrip_error,
+                                           "log_r": full_likelihood.log_r, "nfe": full_likelihood.flow.nfe}}
 
 
 def main():
@@ -349,7 +386,7 @@ def main():
               "program_sha256": digest(Path(__file__)), "jax": jax.__version__,
               "implementation_sha256": {name: digest(ROOT / "src/sgwb_diffusion" / name) for name in
                                         ("models/conditional_affine.py", "models/residual_training.py",
-                                         "likelihoods/probability_flow.py")},
+                                         "likelihoods/probability_flow.py", "data/route_b_whitening.py")},
               "backend": jax.default_backend(),
               "oracle_controls": oracle_controls(cfg, fixture),
               "checkpoint_and_export": checkpoint_controls(args.run_dir, fixture, child=False),

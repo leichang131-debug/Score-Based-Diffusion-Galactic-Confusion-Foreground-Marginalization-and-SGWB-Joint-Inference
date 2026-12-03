@@ -11,6 +11,11 @@ import numpy as np
 from .residual_score import ScoreEvaluation
 
 
+def _require_float64():
+    if not jax.config.x64_enabled:
+        raise ValueError("B-affine requires JAX_ENABLE_X64=1")
+
+
 @dataclass(frozen=True)
 class ConditionalAffineResidual:
     """Return -M(q,t)x + b(q,t) and -trace(M) without forming M."""
@@ -51,12 +56,14 @@ class ConditionalAffineResidual:
         return 13 * self.hidden + (self.hidden + 1) * self.coefficient_count
 
     def initialize(self, key):
+        _require_float64()
         # An exact zero correction at step zero, with a nonconstant hidden embedding.
         hidden = 0.025 * jax.random.normal(key, (13 * self.hidden,), dtype=jnp.float64)
         return jnp.concatenate((hidden, jnp.zeros((self.hidden + 1) * self.coefficient_count,
                                                   dtype=hidden.dtype)))
 
     def coefficients(self, weights, time, theta_net):
+        _require_float64()
         cut = 13 * self.hidden
         inputs = jnp.concatenate((theta_net, jnp.array([time, jnp.sin(jnp.pi * time), 1.])))
         hidden = jnp.tanh(inputs @ weights[:cut].reshape(13, self.hidden))
@@ -76,6 +83,7 @@ class ConditionalAffineResidual:
         return score.reshape(self.shape), -diagonal.sum()
 
     def bind(self, weights, theta_net, *, evaluator=None):
+        _require_float64()
         weights = np.asarray(weights, dtype=np.float64)
         theta = np.asarray(theta_net, dtype=np.float64)
         if (weights.shape != (self.size,) or theta.shape != (10,)

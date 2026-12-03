@@ -19,6 +19,8 @@
 
 - [P5-TDCII.2 affine model, checkpoints and acceptance evidence](p5-tdcii-affine/README.md)
 
+- [P5-TDCII.2 follow-up on training, whitening and full-grid EMA export](p5-tdcii-affine-followup/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

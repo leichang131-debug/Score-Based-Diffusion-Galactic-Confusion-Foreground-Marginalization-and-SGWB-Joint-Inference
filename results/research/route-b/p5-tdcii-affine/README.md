@@ -2,6 +2,8 @@
 
 **Passed for the registered engineering scope.** The implementation follows the [P5.1 revision 2 matrix](../p5-tdcii-experiment-matrix/README.md). It shares the existing JAX DSM update and candidate-bound probability-flow interfaces.
 
+[Training and full-grid export follow-up](../p5-tdcii-affine-followup/README.md) records the later runtime and checkpoint checks. This directory records the original P5.2 acceptance.
+
 ## Implementation
 
 [ConditionalAffineResidual](../../../../src/sgwb_diffusion/models/conditional_affine.py) uses ten normalized physical parameters, VP time, its sine feature and an intercept. A width-32 hidden layer feeds independent diagonal, bias and unordered-edge coefficients. The sparse operator contains diagonal entries, adjacent day and frequency edges, and real/imaginary edges within each XYZ channel. The residual is `-M x + b` and the state divergence is `-trace(M)`. A coupling contributes to both endpoints of its unordered edge. Zero output coefficients yield an exact zero initial residual. The full grid has 4,740 coordinates, 9,468 edges and 625,700 trainable scalars. Its evaluation uses sparse scatter updates without a dense square precision matrix.

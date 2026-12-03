@@ -8,6 +8,8 @@ The [v1.3 execution plan](../../../../docs/research-plan/route-ab/README.md) spe
 
 [P5-TDCII.2](../p5-tdcii-affine/README.md) implements B-affine and versioned training and inference checkpoints. Its evidence covers the P5.1 controls, process restart, and the existing likelihood and DSM entry points.
 
+[P5-TDCII.2 follow-up](../p5-tdcii-affine-followup/README.md) verifies full-grid EMA export and reload and checks the affine checkpoint identity against the whitening actually applied at inference.
+
 ## Stable two-day engineering interface
 
 | Step | Interface and expected result |
