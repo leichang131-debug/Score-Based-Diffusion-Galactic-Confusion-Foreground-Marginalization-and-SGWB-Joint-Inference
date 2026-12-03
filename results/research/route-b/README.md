@@ -47,3 +47,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P4.6 four- and eight-day CPU timing and memory evidence](p4.6-pilot-timing/README.md)
 - [P4.7 B2 figure, P4 acceptance and P5 interface](p4.7-b2-handoff/README.md)
 - [P5 interface preflight and replay evidence](p5-interface-preflight/README.md)
+
+- [P5-TDCII.6 frozen learned likelihood and ODE acceptance matrix](p5-tdcii-likelihood-matrix/README.md)

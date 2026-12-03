@@ -1,0 +1,40 @@
+{
+  "phase": "P5-TDCII.6",
+  "task": "freeze_learned_likelihood_acceptance_matrix",
+  "scope": "two-day equal-arm local ten-parameter engineering validation",
+  "laws": ["G", "P"],
+  "initial_candidates": ["A-matched", "B-affine-VP", "B-affine-VP+nonlinear"],
+  "validation_pair_count": 16,
+  "smoke_pair_index": 0,
+  "scan_pair_indices": [0, 7, 15],
+  "local_step_fraction_of_prior_width": 0.05,
+  "tail_prior_fractions": [0.05, 0.95],
+  "support_proxy": {
+    "archive": "results/research/route-a/p3-tdcii-diagnostic-fits/independent-figure8/E4/samples.npz",
+    "selection": "Actual weighted E4 draws at sorted log-likelihood cumulative mass quantiles",
+    "quantiles": [0.2, 0.5, 0.8],
+    "scope": "independent archived A-matched posterior proxy; not posterior support certified for each new observation"
+  },
+  "solver": {
+    "method": "DOP853",
+    "physical_terminal": "standard_normal",
+    "start_time": 0.0,
+    "terminal_time": 1.0,
+    "terminal_sensitivity_time": 0.95,
+    "candidate_fast": {"rtol": 1e-9, "state_atol": 1e-11, "integral_atol": 1e-11},
+    "strict": {"rtol": 1e-10, "state_atol": 1e-12, "integral_atol": 1e-12},
+    "strict_comparison": {"rtol": 1e-11, "state_atol": 1e-13, "integral_atol": 1e-13}
+  },
+  "gates": {
+    "strict_pair_max_abs_nat_lt": 0.01,
+    "physical_terminal_pair_sensitivity_max_abs_nat_lt": 0.01,
+    "fast_pair_max_abs_nat_lt": 0.1,
+    "zero_residual_oracle_max_abs_log_r_nat_lt": 0.01,
+    "zero_residual_oracle_pair_max_abs_nat_lt": 0.01,
+    "solver_gate_scope": "per model and per fixed observation across all registered unordered pairs within that observation",
+    "oracle_exact_terminal": "Use the exact terminal density when available for oracle score integration; compare standard-normal terminal separately. Learned-model reference uses a strict integration of the same frozen field.",
+    "learning_gate": "Report absolute error and all parameter-pair log-likelihood errors independently of solver error. Additional learning thresholds for the multi-condition Gaussian and matched-moment non-Gaussian oracles must be registered before evaluating those controls.",
+    "record": ["log_g", "log_r", "log_b", "pair_delta_error", "absolute_error", "nfe", "elapsed_seconds", "failures"]
+  },
+  "future_controls": ["multi-condition 60-dimensional correlated Gaussian", "moment-matched conditional non-Gaussian mixture", "same-basis linear ablation", "additional independent training seeds", "synchronized A800 timing"]
+}

@@ -42,3 +42,5 @@ The exposed analytic two-day smoke setting uses DOP853 from `t=0` to `T=1`, a st
 5. **Publication scope.** Freeze the model, target, solver and reporting rules before unlocking test data. Compare A-matched and B with the same observation and prior. Use separate physical response, cache and convergence gates for controlled four-day, eight-day or 90-day claims. Existing longer-window timing comes from synthetic size controls. The official 4/8-day comparison qualifies A-original arithmetic on published XYZ.
 
 [Historical restart and model-export tests](../p5-interface-preflight/README.md) · [TDC II input and scope follow-up](../p4-tdcii-scale-followup/README.md)
+
+[P5-TDCII.6 matrix freeze](../p5-tdcii-likelihood-matrix/README.md) records the registered initial learned fields, validation scans and solver thresholds.

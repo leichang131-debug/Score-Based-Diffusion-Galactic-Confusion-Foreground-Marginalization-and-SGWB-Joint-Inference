@@ -49,3 +49,5 @@
 [p5-preflight.json](p5-preflight.json) records the four-day interface smoke and the planned first physical cohort. [P5 interface evidence](../../../results/research/route-b/p5-interface-preflight/README.md)
 
 The [active v1.3 plan](../../../docs/research-plan/route-ab/README.md) schedules formal physical training after TDC II data, injection and new-domain baseline acceptance. The P5 preflight configuration remains the Sangria engineering replay.
+
+[P5.6 learned likelihood matrix protocol](tdcii-p5-likelihood-matrix.json) freezes the validation cases, parameter points, ODE settings and acceptance gates.
