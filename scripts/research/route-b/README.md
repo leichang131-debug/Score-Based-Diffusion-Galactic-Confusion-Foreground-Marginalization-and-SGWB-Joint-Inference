@@ -59,3 +59,5 @@
 [freeze-tdcii-p5-likelihood-matrix.py](freeze-tdcii-p5-likelihood-matrix.py) authenticates the validation cohort and replays the [P5.6 acceptance matrix](../../../results/research/route-b/p5-tdcii-likelihood-matrix/README.md).
 
 [verify-tdcii-p5-strict-ode.py](verify-tdcii-p5-strict-ode.py) performs the learned-field strict ODE qualification and writes per-candidate evidence.
+
+The [P5.6 error separation evidence](../../../results/research/route-b/p5-tdcii-error-separation/README.md) links the fast ODE, known-answer learning and strict solver refinement commands.

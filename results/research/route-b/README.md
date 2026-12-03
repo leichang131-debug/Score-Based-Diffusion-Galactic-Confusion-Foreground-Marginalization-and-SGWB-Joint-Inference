@@ -51,3 +51,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P5-TDCII.6 frozen learned likelihood and ODE acceptance matrix](p5-tdcii-likelihood-matrix/README.md)
 
 - [P5-TDCII.6 strict ODE on the first frozen G/P validation pair](p5-tdcii-strict-ode/README.md)
+
+- [P5-TDCII.6 separate numerical and learning error evidence](p5-tdcii-error-separation/README.md)

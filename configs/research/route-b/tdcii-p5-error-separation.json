@@ -1,0 +1,35 @@
+{
+  "phase": "P5-TDCII.6",
+  "task": "separate_solver_and_learning_error",
+  "solver_scope": "all 26 points for each of the first frozen G/P pair and three candidates",
+  "strict_reference_sha256": "d5589bfe28252c1b5388011c0fe5efedfa9c5a47712d2b4462b8b978bbbe0ced",
+  "training": {
+    "updates": 20000,
+    "batch_size": 32,
+    "chunk": 250,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "ema_decay": 0.999,
+    "initialization_seeds": [2605631, 2605632, 2605633],
+    "stream_namespace": 2605630,
+    "evaluation_seed": 2605634,
+    "training_q": [-0.8, -0.4, 0, 0.4, 0.8],
+    "evaluation_q": [-0.6, 0, 0.6],
+    "fixed_states": 24
+  },
+  "gaussian": {
+    "experiment": "E5",
+    "path_axes": {"N_acc_amp": 0.08, "log_A1": 0.22},
+    "candidate_pair_rmse_nat_max": 0.5,
+    "candidate_pair_rmse_fraction_of_zero_max": 0.5
+  },
+  "mixture": {
+    "mean_magnitude_intercept": 0.78,
+    "mean_magnitude_slope": 0.16,
+    "candidate_pair_rmse_nat_max": 0.1,
+    "candidate_pair_rmse_fraction_of_zero_max": 0.7
+  },
+  "oracle_flow_abs_nat_max": 1e-7,
+  "learning_rule": "Every seed must meet both the absolute and zero-correction-relative thresholds; report the max absolute error separately.",
+  "scope": "Oracle-specific training qualifies controlled learning only; fixed physical EMA solver consistency is reported separately."
+}

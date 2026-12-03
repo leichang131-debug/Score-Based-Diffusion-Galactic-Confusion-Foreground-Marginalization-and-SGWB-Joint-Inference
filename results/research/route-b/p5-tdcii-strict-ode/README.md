@@ -19,3 +19,5 @@ From the repository root, replay against the existing two-day validation cohort.
     PYTHONPATH=src JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
       environments/taiji-sgwb-time-domain/.venv/bin/python scripts/research/route-b/verify-tdcii-p5-strict-ode.py \
       --cohort runs/route-b/tdcii-p5-cohort-64-16 --run-dir /tmp/tdcii-p56-strict-replay
+
+The [separate error audit](../p5-tdcii-error-separation/README.md) compares the fast setting with this strict reference and quantifies learning error with two independent exact densities.
