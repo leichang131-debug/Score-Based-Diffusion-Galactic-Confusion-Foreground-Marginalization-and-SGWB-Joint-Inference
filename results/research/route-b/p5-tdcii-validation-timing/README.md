@@ -6,11 +6,11 @@ The [physical selection report](validation.json) contains training and observati
 
 The [CPU timing](cpu-timing.json) uses float64 and the complete likelihood evaluation, including construction of the parameter-dependent reference. It records the first call, warmup, and 12 timed calls per model on the same six observations and parameters. It also records the inner flow duration separately. Before A800 measurement, verify the input hashes, available resources and GPU backend. The GPU wrapper samples process-level allocated memory. The same script runs a CPU comparison on the server.
 
-## Results and remaining server measurement
+## Results and server measurement
 
 Both architectures selected the 20,000-update budget on the mean P log score. The across-stream mean gains relative to A-matched were 1532.77 nat (affine) and 1566.43 nat (hybrid). At that budget the hybrid-minus-affine paired 95% intervals include zero for both streams on P and for the P-minus-G interaction. The highest solver discrepancy across the selected first-pair scans was 3.24e-06 nat. Each selected model also has three complete G/P parameter scans. The two representative EMA files accompany this report. Intermediate weights and final optimizer checkpoints are kept in the ignored local run directory and can be regenerated.
 
-Median CPU wall time was 26.9 ms for A-matched, 104.4 ms for affine and 128.1 ms for hybrid. The [A800 access record](server-access.json) shows an SSH closure during key exchange. GPU and same-server CPU measurements remain pending. The validation results support candidate selection for further physical calibration.
+Median CPU wall time was 26.9 ms for A-matched, 104.4 ms for affine and 128.1 ms for hybrid. The [initial A800 access record](server-access.json) documents the interrupted session. The [A800 benchmark](a800/README.md) records the completed GPU and same-server CPU comparisons after reconnection. The validation results support candidate selection for further physical calibration.
 
 ## Replay
 

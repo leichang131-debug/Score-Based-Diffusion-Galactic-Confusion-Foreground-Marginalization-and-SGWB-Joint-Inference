@@ -65,3 +65,5 @@ The [P5.6 error separation evidence](../../../results/research/route-b/p5-tdcii-
 The [P5.6 error follow-up](../../../results/research/route-b/p5-tdcii-error-followup/README.md) links the remaining-matrix ODE command and the structured known-answer repair driver.
 
 The [P5.6 validation and timing report](../../../results/research/route-b/p5-tdcii-validation-timing/README.md) links the training, scoring and CPU/GPU benchmark commands.
+
+The [P5.6 A800 timing evidence](../../../results/research/route-b/p5-tdcii-validation-timing/a800/README.md) links the staging, server and comparison drivers.

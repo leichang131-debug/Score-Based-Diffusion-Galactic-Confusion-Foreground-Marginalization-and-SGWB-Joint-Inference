@@ -48,13 +48,17 @@ def main():
             except (ValueError, OSError, subprocess.SubprocessError) as error:
                 errors.append(type(error).__name__)
             sleep(.15)
+    timing_path = args.output_dir / "gpu-timing.json"
+    allocator = json.loads(timing_path.read_text()).get("gpu_allocator", []) if timing_path.is_file() else []
+    peaks = [item["bytes"].get("peak_bytes_in_use") for item in allocator]
     report = {
+        "jax_allocator_peak_bytes": max((n for n in peaks if n is not None), default=None),
         "returncode": job.returncode, "elapsed_seconds": perf_counter()-start,
         "sampled_peak_gpu_memory_mib": max((sample["used_mib"] for sample in samples), default=None),
         "poll_interval_seconds": .15, "samples": samples, "sampling_errors": errors,
     }
     (args.output_dir / "gpu-memory.json").write_text(json.dumps(report, indent=2)+"\n")
-    if job.returncode or not samples:
+    if job.returncode or (not samples and report["jax_allocator_peak_bytes"] is None):
         raise SystemExit("GPU run or per-process memory monitor requires review")
 
 

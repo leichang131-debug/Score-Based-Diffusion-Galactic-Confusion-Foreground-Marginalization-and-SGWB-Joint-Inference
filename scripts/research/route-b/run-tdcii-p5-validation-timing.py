@@ -204,6 +204,14 @@ def benchmark(v, manifest, output, backend):
                                   "median_seconds": float(np.median([r["seconds"] for r in measured])),
                                   "p95_seconds": float(np.quantile([r["seconds"] for r in measured], .95))}
     report["gpu_after"] = resources()
+    if backend == "gpu":
+        report["gpu_allocator"] = [
+            {"device": str(device), "bytes": {
+                key: int(value) for key, value in (device.memory_stats() or {}).items()
+                if key in ("peak_bytes_in_use", "peak_pool_bytes", "bytes_in_use", "pool_bytes")
+            }}
+            for device in jax.devices()
+        ]
     save(output, report)
 
 
