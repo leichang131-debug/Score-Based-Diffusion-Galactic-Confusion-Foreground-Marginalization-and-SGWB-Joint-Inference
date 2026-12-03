@@ -16,6 +16,8 @@ The [v1.3 execution plan](../../../../docs/research-plan/route-ab/README.md) spe
 
 [P5-TDCII.4](../p5-tdcii-cohort/README.md) freezes the 64/16 fit cohort, 16 locked-test pairs and training-only whitening. Use its fit-manifest and coordinate fingerprints for subsequent physical training.
 
+[P5-TDCII.5](../p5-tdcii-learning/README.md) selects B-affine-VP after the known-answer confirmation. The physical pilot supplies a frozen EMA for learned-likelihood qualification.
+
 ## Stable two-day engineering interface
 
 | Step | Interface and expected result |

@@ -1,0 +1,11 @@
+{
+  "scope": "P5-TDCII.5 VP-envelope ablation after unrestricted learned likelihood drift",
+  "objective": "residual_score_matching",
+  "vp_time_sampling": {"early_boundary": 0.25, "early_probability": 0.8},
+  "data_seed_namespace": 2605520,
+  "initialization_seeds": [2605511, 2605512, 2605513],
+  "models": ["B-affine"],
+  "affine_parameterization": "vp_envelope",
+  "paired_comparator": "unrestricted B-affine follow-up, same seed and batch stream, 20000 updates",
+  "validation_policy": "frozen P5.1 gates; examine null parameter-pair drift and high-noise residual as separate diagnostics"
+}

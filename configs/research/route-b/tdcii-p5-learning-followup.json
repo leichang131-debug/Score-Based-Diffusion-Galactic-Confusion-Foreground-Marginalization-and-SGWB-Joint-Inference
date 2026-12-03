@@ -1,0 +1,10 @@
+{
+  "scope": "P5-TDCII.5 known-answer follow-up after the registered VP DSM pilot",
+  "objective": "residual_score_matching",
+  "objective_definition": "E[(0.5 ||delta||^2 + s_G dot delta + div(delta))/D]; positive time weighting, no exact target scores used in training",
+  "vp_time_sampling": {"early_boundary": 0.25, "early_probability": 0.8},
+  "data_seed_namespace": 2605520,
+  "initialization_seeds": [2605511, 2605512, 2605513],
+  "budget_policy": "same batch size, optimizer, learning rate, EMA and 20000 updates as the frozen matrix",
+  "validation_policy": "retain frozen P5.1 gates and paired streams; physical locked observations are untouched"
+}

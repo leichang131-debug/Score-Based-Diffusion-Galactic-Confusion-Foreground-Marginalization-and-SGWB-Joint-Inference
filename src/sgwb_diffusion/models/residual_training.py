@@ -9,7 +9,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from ..data.checkpoint import atomic_npz
-from .conditional_affine import ConditionalAffineResidual
+from .conditional_affine import ConditionalAffineResidual, VPConditionalAffineResidual
 from .conditional_residual import ConditionalResidual
 
 
@@ -87,12 +87,21 @@ def prepare_target_dsm_example(target, theta, noise, time):
                                target.parameters.code_to_network(theta), reference, target.schedule)
 
 
-def make_dsm_update(model, *, learning_rate=1e-3, ema_decay=0.99, weight_decay=1e-4):
+def make_dsm_update(model, *, learning_rate=1e-3, ema_decay=0.99, weight_decay=1e-4,
+                    objective="dsm"):
     """Return one AdamW/EMA update on externally prepared VP training inputs."""
+    if objective not in ("dsm", "residual_score_matching"):
+        raise ValueError("Unknown residual score objective")
+
     def loss(weights, states, times, conditions, gaussian_scores, sigma, noise):
-        residual, _ = jax.vmap(model.evaluate, in_axes=(None, 0, 0, 0))(
+        residual, trace = jax.vmap(model.evaluate, in_axes=(None, 0, 0, 0))(
             weights, states, times, conditions
         )
+        if objective == "residual_score_matching":
+            # Hyvarinen objective after removing terms independent of the
+            # residual. Its optimum is the same data score as positive-time DSM.
+            return (jnp.mean(0.5 * residual**2 + gaussian_scores * residual)
+                    + jnp.mean(trace) / np.prod(states.shape[1:]))
         error = sigma.reshape((-1, 1, 1, 1)) * (gaussian_scores + residual) + noise
         return jnp.mean(error**2)
 
@@ -120,11 +129,14 @@ def _affine_metadata(model, identity):
         digest = identity.get(key)
         if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
             raise ValueError(f"Affine checkpoints require a lowercase {key}")
-    return {"variant": "B-affine", "shape": list(model.shape), "hidden": model.hidden,
+    metadata = {"variant": "B-affine", "shape": list(model.shape), "hidden": model.hidden,
             "layout": "C-order day, frequency, feature",
             "edge_sha256": hashlib.sha256(model.edges.astype("<i4").tobytes()).hexdigest(),
             "conditioning": "ten normalized coordinates in config order, t, sin(pi*t), 1",
             "config_sha256": identity["config_sha256"], "whitening_sha256": identity["whitening_sha256"]}
+    if isinstance(model, VPConditionalAffineResidual):
+        metadata.update(variant="B-affine-VP", beta_start=model.beta_start, beta_end=model.beta_end)
+    return metadata
 
 
 def _validate_step(step):
@@ -171,7 +183,11 @@ def load_inference(path, identity, *, whitening=None):
             model = ConditionalResidual(tuple(map(int, data["shape"])), int(data["hidden"]), int(data["rank"]))
         else:
             metadata = json.loads(str(data["model_metadata"]))
-            model = ConditionalAffineResidual(tuple(metadata["shape"]), metadata["hidden"])
+            size = (tuple(metadata["shape"]), metadata["hidden"])
+            if metadata["variant"] == "B-affine-VP":
+                model = VPConditionalAffineResidual(*size, metadata["beta_start"], metadata["beta_end"])
+            else:
+                model = ConditionalAffineResidual(*size)
             if metadata != _affine_metadata(model, identity) or str(data["weight_version"]) != "ema":
                 raise ValueError("Inference affine model metadata mismatch")
             _validate_step(data["step"])

@@ -29,6 +29,8 @@
 
 - [P5-TDCII.4 follow-up on all fit archives and isolated train-only refit](p5-tdcii-cohort-followup/README.md)
 
+- [P5-TDCII.5 known-answer training, VP-affine selection and physical training smoke](p5-tdcii-learning/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

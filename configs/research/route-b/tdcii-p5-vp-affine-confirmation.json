@@ -1,0 +1,13 @@
+{
+  "scope": "P5-TDCII.5 confirmation following the VP-envelope ablation",
+  "objective": "residual_score_matching",
+  "vp_time_sampling": {"early_boundary": 0.25, "early_probability": 0.8},
+  "data_seed_namespace": 2605560,
+  "initialization_seeds": [2605561, 2605562, 2605563],
+  "models": ["B-affine"],
+  "affine_parameterization": "vp_envelope",
+  "budget_override": {"updates_per_seed": 100000, "learning_rate": 0.0003, "ema_decay": 0.999,
+                      "checkpoints": [1000, 5000, 10000, 20000, 50000, 100000]},
+  "diagnostic_purpose": "test sampling variability with longer training, smaller update size and longer EMA",
+  "acceptance": "all original P5.1 known-answer gates; three fresh initialization and sample streams; no physical locked samples"
+}

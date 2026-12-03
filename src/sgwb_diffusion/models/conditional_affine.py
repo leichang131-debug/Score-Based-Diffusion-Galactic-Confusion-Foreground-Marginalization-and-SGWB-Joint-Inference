@@ -9,6 +9,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from .residual_score import ScoreEvaluation
+from .vp import VPSchedule
 
 
 def _require_float64():
@@ -97,3 +98,20 @@ class ConditionalAffineResidual:
             return ScoreEvaluation(np.asarray(score), float(trace))
 
         return field
+
+@dataclass(frozen=True)
+class VPConditionalAffineResidual(ConditionalAffineResidual):
+    """Affine residual with the VP decay rates of mean and covariance changes."""
+
+    beta_start: float = 0.1
+    beta_end: float = 100.0
+
+    def __post_init__(self):
+        super().__post_init__()
+        VPSchedule(self.beta_start, self.beta_end)
+
+    def coefficients(self, weights, time, theta_net):
+        diagonal, bias, edge = super().coefficients(weights, time, theta_net)
+        integrated = time * (self.beta_start + 0.5 * (self.beta_end - self.beta_start) * time)
+        alpha = jnp.exp(-0.5 * integrated)
+        return diagonal * alpha**2, bias * alpha, edge * alpha**2

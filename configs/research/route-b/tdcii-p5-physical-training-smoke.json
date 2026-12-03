@@ -1,0 +1,20 @@
+{
+  "scope": "P5-TDCII.5 physical pilot after synthetic learning controls",
+  "fit_manifest_sha256": "f4b823614b394c8d5aae353dcd5888bd6e22a01d87e4a5fb94953d40035c3be9",
+  "whitening_file_sha256": "bce10b6d4a130d2145c2cc81f403d1898fe9efdc92e8879ac2dbc267fb85e529",
+  "training_member": "P",
+  "model": "B-affine-VP",
+  "objective": "residual_score_matching",
+  "initialization_seed": 2605571,
+  "train_pcg64_seed": 2605572,
+  "validation_pcg64_seed": 2605573,
+  "updates": 1000,
+  "batch_size": 1,
+  "learning_rate": 0.00003,
+  "ema_decay": 0.99,
+  "vp_time_sampling": {"early_boundary": 0.25, "early_probability": 0.8},
+  "validation_times": [0.01, 0.05, 0.1, 0.2, 0.35, 0.6, 1.0],
+  "validation_noise_draws_per_time": 4,
+  "comparison": "zero residual (A-matched) and terminal affine EMA on paired G/P validation members; score objective per coordinate",
+  "decision": "physical engineering smoke; held-out results descriptive and no selection against locked test"
+}
