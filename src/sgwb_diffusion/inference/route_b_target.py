@@ -52,7 +52,7 @@ class RouteBTarget:
     def from_tdcii_paired(cls, matrix, fixture, cache, observation, realization_id, law, *,
                           whitening, parameters, schedule, settings, bind_residual, terminal_logpdf,
                           expected_matrix_sha256, expected_fixture_sha256, expected_cache_sha256,
-                          expected_observation_sha256):
+                          expected_observation_sha256, expected_role, expected_seed_namespace):
         """Bind a fresh pair member by realization ID without copying any P3 data."""
         from ..likelihoods.tdcii_route_b_reference import load_fresh_tdcii_route_b_reference
 
@@ -60,6 +60,7 @@ class RouteBTarget:
             matrix, fixture, cache, observation, realization_id, law,
             expected_matrix_sha256=expected_matrix_sha256, expected_fixture_sha256=expected_fixture_sha256,
             expected_cache_sha256=expected_cache_sha256, expected_observation_sha256=expected_observation_sha256,
+            expected_role=expected_role, expected_seed_namespace=expected_seed_namespace,
         )
         return cls._from_tdcii_case(case, reference, whitening, parameters, schedule,
                                     settings, bind_residual, terminal_logpdf)

@@ -1,0 +1,152 @@
+{
+  "phase": "P5-TDCII.3",
+  "result": "pass_new_observation_and_adapters",
+  "configuration_sha256": "e7f19d516b45ec6a17a0d6ca5d89309302498c36f08555e2e8f16867a5ab74ae",
+  "observation_sha256": "401b98207c8fb7fe79e46f9ca1791e9d8cb3bd8737a3b0edc9f2541fc7ade104",
+  "code_sha256": {
+    "scripts/research/route-b/run-tdcii-p5-fresh-pair.py": "f0d77aa52513989b037abd41336b47986767ded19dc55b08d6aab4c51a8df549",
+    "scripts/research/route-a/run-tdcii-p2-paired.py": "89cbe688ae6f28c892499c518518b85574b89654c5daa18662dfe1b4a831be18",
+    "src/sgwb_diffusion/data/tdcii_paired_observation.py": "3c4317d8487d40642a3ff81b7fff75674e6074bd763b539b84f13df4d0564723",
+    "src/sgwb_diffusion/physics/tdcii_pair.py": "6dc577f382d9a225d5417439214d4b1e66f33fd13bfe535cbaca0fd2f98715e0",
+    "src/sgwb_diffusion/physics/tdcii_population.py": "454165d93cfd9cfaad0162cdc15c2b0217ae96f0badadab09f758185ab34937a",
+    "src/sgwb_diffusion/data/tdcii_preprocessing.py": "fa9b7a9f76e8796daccebe80226d78efc35ef53fa5b9c64b9cbf1c9e5de71477",
+    "src/sgwb_diffusion/likelihoods/tdcii_route_b_reference.py": "0dc6f82cc95bc292e141a5eb5f18d0fa65c5bd2db0de866324a6f53a19cf151a",
+    "src/sgwb_diffusion/inference/route_b_target.py": "a6faec77263d50eee421fd0f6b86e5b507281e39d8730edda804a2840bfc55cd"
+  },
+  "realization_id": "p5-tdcii-smoke-000001",
+  "response_context_hashes": {
+    "expected_matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+    "expected_fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+    "expected_cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+  },
+  "raw_fft_and_packed_identity": true,
+  "verified_fresh_vs_frozen": [
+    "G",
+    "P",
+    "ACC",
+    "OMS",
+    "AST",
+    "SW"
+  ],
+  "fft_checks": {
+    "independent_common_fft_relative_peak": 1.0128663122182467e-14,
+    "independent_fft_factor_absolute_error": 1.1368683772161603e-13
+  },
+  "model_shape": [
+    2,
+    395,
+    6
+  ],
+  "whitening_sha256": "013f59c4f9409121397362925f396caf6c0a39d8f8322dfa4114b654fcec619d",
+  "whitening_role": "engineering fixed map from modeled A-matched covariance at the injection",
+  "dsm_example_count": 12,
+  "checked_archive_provenance": {
+    "expected_role": "engineering_only_excluded_from_p5_cohorts",
+    "expected_seed_namespace": 2605301
+  },
+  "passed_negative_controls": [
+    "wrong realization ID",
+    "wrong G/P law",
+    "wrong archive hash",
+    "incompatible FFT factor with valid archive hash",
+    "shifted observation timestamps",
+    "wrong source pool fingerprint",
+    "missing opposite-law observation",
+    "nonfinite opposite-law observation",
+    "failed G/P component closure",
+    "swapped component names",
+    "wrong archive role",
+    "wrong archive seed namespace",
+    "engineering archive excluded from each of train, validation and locked test"
+  ],
+  "likelihood": {
+    "G": {
+      "fresh_injection": {
+        "theta_code": [
+          3.4,
+          7.7,
+          -15.19,
+          -5.47,
+          -6.11,
+          -5.99,
+          -11.65,
+          0.72,
+          -11.63,
+          -2.31
+        ],
+        "log_g": 212025.08735597605,
+        "log_b": 212025.08735597605,
+        "log_r": 0.0,
+        "raw_A_matched_logpdf": 212025.0873559762,
+        "nfe": 14,
+        "zero_residual_abs_log_r": 0.0,
+        "raw_density_vs_complex_A_matched": 1.4551915228366852e-10
+      },
+      "interior_sentinel": {
+        "theta_code": [
+          10.0,
+          10.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          1.0,
+          -11.5,
+          -1.75
+        ],
+        "log_g": 211096.1621120548,
+        "log_b": 211096.16211205395,
+        "log_r": -8.585629984736443e-10,
+        "raw_A_matched_logpdf": 211096.1621120549,
+        "nfe": 50,
+        "zero_residual_abs_log_r": 8.585629984736443e-10,
+        "raw_density_vs_complex_A_matched": 1.1641532182693481e-10
+      }
+    },
+    "P": {
+      "fresh_injection": {
+        "theta_code": [
+          3.4,
+          7.7,
+          -15.19,
+          -5.47,
+          -6.11,
+          -5.99,
+          -11.65,
+          0.72,
+          -11.63,
+          -2.31
+        ],
+        "log_g": 211974.83051713338,
+        "log_b": 211974.83051713338,
+        "log_r": 0.0,
+        "raw_A_matched_logpdf": 211974.83051713347,
+        "nfe": 14,
+        "zero_residual_abs_log_r": 0.0,
+        "raw_density_vs_complex_A_matched": 8.731149137020111e-11
+      },
+      "interior_sentinel": {
+        "theta_code": [
+          10.0,
+          10.0,
+          -15.2,
+          -5.45,
+          -6.16,
+          -5.95,
+          -11.5,
+          1.0,
+          -11.5,
+          -1.75
+        ],
+        "log_g": 211076.0782777279,
+        "log_b": 211076.07827772704,
+        "log_r": -8.885763236321509e-10,
+        "raw_A_matched_logpdf": 211076.07827772803,
+        "nfe": 50,
+        "zero_residual_abs_log_r": 8.885763236321509e-10,
+        "raw_density_vs_complex_A_matched": 1.1641532182693481e-10
+      }
+    }
+  }
+}

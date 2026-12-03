@@ -23,6 +23,8 @@
 
 - [P5-TDCII.3 freshly generated G/P observation and DSM/likelihood checks](p5-tdcii-fresh-pair/README.md)
 
+- [P5-TDCII.3 follow-up on complete-pair validation and role isolation](p5-tdcii-fresh-pair-followup/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

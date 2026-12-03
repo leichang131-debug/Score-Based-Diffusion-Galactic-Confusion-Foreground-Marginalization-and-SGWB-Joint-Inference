@@ -6,6 +6,8 @@ The simulation uses the controlled TDC II framework and catalogue. Its FFT value
 
 [Configuration](../../../../configs/research/route-b/tdcii-p5-fresh-pair.json) · [Generation and hashes](generation.json) · [Adapter checks](verification.json) · [Independent replay](replay.json)
 
+[Intake follow-up](../p5-tdcii-fresh-pair-followup/README.md) adds complete-pair closure checks and binding to the expected role and seed namespace.
+
 ## Acceptance
 
 | Check | Result |

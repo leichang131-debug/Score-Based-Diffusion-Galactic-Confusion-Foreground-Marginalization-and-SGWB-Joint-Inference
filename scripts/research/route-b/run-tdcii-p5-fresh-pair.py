@@ -257,7 +257,8 @@ def verify(cfg, handoff, out):
             or generation["realization_id"] != cfg["realization_id"]
             or generation["parent_context_sha256"] != hashes):
         raise ValueError("Observation generation receipt does not match the registration")
-    identifiers = dict(**hashes, expected_observation_sha256=observation_sha)
+    provenance = dict(expected_role=cfg["role"], expected_seed_namespace=cfg["root_seed"])
+    identifiers = dict(**hashes, expected_observation_sha256=observation_sha, **provenance)
     identity = cfg["realization_id"]
 
     gc, reference = load_fresh_tdcii_route_b_reference(*paths, artifact, identity, "G", **identifiers)
@@ -299,27 +300,48 @@ def verify(cfg, handoff, out):
         for label, fft in zip(COMPONENTS, shared):
             if np.any(np.all(previous["controlled_shared_component_fft_xyz"] == fft, axis=(-3, -2, -1))):
                 raise ValueError(f"New {label} reuses a frozen common draw")
-        # Tamper with the observed grid but pass its new hash, so the response
-        # context validation is exercised independently of the archive hash.
+        # These controls have valid new fingerprints. They exercise the
+        # archive and context checks independently of its byte hash.
         with tempfile.TemporaryDirectory() as directory:
-            spoof = Path(directory) / "wrong-grid.npz"
+            spoof = Path(directory) / "altered.npz"
             member = {key: data[key] for key in (
                 "schema_version", "realization_id", "theta", "parameter_names", "frequency", "time_tcb_s",
-                "G_fft_xyz", "fft_psd_factor", "geometry", "preset", "source_rows_sha256", "cache_sha256",
-                "reference_fixture_sha256", "matrix_sha256", "seed_namespace", "role")}
-            member["fft_psd_factor"] *= 2
-            atomic_npz(spoof, **member)
-            require_failure(
-                lambda: load_fresh_tdcii_route_b_reference(
-                    *paths, spoof, identity, "G", **{**hashes, "expected_observation_sha256": fingerprint(spoof)}),
-                "frozen response/cache",
-            )
-    require_failure(lambda: load_tdcii_paired_observation(artifact, "unregistered", "G",
-                    expected_sha256=observation_sha), "Unregistered")
-    require_failure(lambda: load_tdcii_paired_observation(artifact, identity, "Q",
-                    expected_sha256=observation_sha), "foreground law")
-    require_failure(lambda: load_tdcii_paired_observation(artifact, identity, "G",
-                    expected_sha256="0" * 64), "SHA-256 mismatch")
+                "G_fft_xyz", "P_fft_xyz", "foreground_G_fft_xyz", "foreground_P_fft_xyz",
+                "shared_component_names", "shared_component_fft_xyz", "fft_psd_factor", "geometry", "preset",
+                "source_rows_sha256", "cache_sha256", "reference_fixture_sha256", "matrix_sha256",
+                "seed_namespace", "role")}
+
+            def reject_archive(payload, expected_error):
+                atomic_npz(spoof, **payload)
+                require_failure(lambda: load_fresh_tdcii_route_b_reference(
+                    *paths, spoof, identity, "G", **hashes, **provenance,
+                    expected_observation_sha256=fingerprint(spoof)), expected_error)
+
+            reject_archive({**member, "fft_psd_factor": member["fft_psd_factor"] * 2}, "frozen response/cache")
+            reject_archive({**member, "time_tcb_s": member["time_tcb_s"] + 5}, "frozen response/cache")
+            reject_archive({**member, "source_rows_sha256": "0" * 64}, "frozen response/cache")
+            reject_archive({key: value for key, value in member.items() if key != "P_fft_xyz"},
+                           "Incomplete TDC II paired observation")
+            wrong_p = member["P_fft_xyz"].copy()
+            wrong_p[0, 0, 0] = np.nan
+            reject_archive({**member, "P_fft_xyz": wrong_p}, "Invalid G/P or shared component FFT")
+            reject_archive({**member, "P_fft_xyz": 2 * member["P_fft_xyz"]}, "component closure failed")
+            reject_archive({**member, "shared_component_names": member["shared_component_names"][::-1]},
+                           "Invalid G/P or shared component FFT")
+            reject_archive({**member, "role": "train"}, "role or random namespace")
+            reject_archive({**member, "seed_namespace": handoff["cohorts"]["namespaces"]["train"]},
+                           "role or random namespace")
+    for case_id, law, hash_value, error in (
+        ("unregistered", "G", observation_sha, "Unregistered"),
+        (identity, "Q", observation_sha, "foreground law"),
+        (identity, "G", "0" * 64, "SHA-256 mismatch"),
+    ):
+        require_failure(lambda: load_tdcii_paired_observation(
+            artifact, case_id, law, expected_sha256=hash_value, **provenance), error)
+    for role in handoff["cohorts"]["namespaces"]:
+        require_failure(lambda: load_tdcii_paired_observation(
+            artifact, identity, "P", expected_sha256=observation_sha, expected_role=role,
+            expected_seed_namespace=handoff["cohorts"]["namespaces"][role]), "role or random namespace")
 
     schedule = VPSchedule(**handoff["vp_schedule"])
     parameters = ParameterContract.load(ROOT / "configs/research/shared/parameters.json")
@@ -393,8 +415,15 @@ def verify(cfg, handoff, out):
         "model_shape": list(reference.data_shape), "whitening_sha256": white.fingerprint,
         "whitening_role": "engineering fixed map from modeled A-matched covariance at the injection",
         "dsm_example_count": len(rows) * len(cfg["vp_times"]) * 2,
-        "passed_negative_controls": ["wrong realization ID", "wrong G/P law", "wrong archive hash",
-                                     "incompatible FFT factor even with valid archive hash"],
+        "checked_archive_provenance": provenance,
+        "passed_negative_controls": [
+            "wrong realization ID", "wrong G/P law", "wrong archive hash",
+            "incompatible FFT factor with valid archive hash", "shifted observation timestamps",
+            "wrong source pool fingerprint", "missing opposite-law observation",
+            "nonfinite opposite-law observation", "failed G/P component closure",
+            "swapped component names", "wrong archive role", "wrong archive seed namespace",
+            "engineering archive excluded from each of train, validation and locked test",
+        ],
         "likelihood": rows,
     })
     print("P5-TDCII.3 PASS: fresh pair loaded by ID, DSM and normalized likelihood verified", flush=True)

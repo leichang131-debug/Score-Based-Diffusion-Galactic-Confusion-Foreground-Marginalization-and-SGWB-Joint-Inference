@@ -163,12 +163,14 @@ def _build_reference(case, bounds, data, *, model=None):
 
 def load_fresh_tdcii_route_b_reference(matrix, fixture, cache, observation, realization_id, law, *,
                                        expected_matrix_sha256, expected_fixture_sha256,
-                                       expected_cache_sha256, expected_observation_sha256):
+                                       expected_cache_sha256, expected_observation_sha256,
+                                       expected_role, expected_seed_namespace):
     """Attach a fresh observation to the frozen response context and A-matched band cache."""
     _verify_files(((matrix, expected_matrix_sha256), (fixture, expected_fixture_sha256),
                    (cache, expected_cache_sha256)))
     case = load_tdcii_paired_observation(observation, realization_id, law,
-                                        expected_sha256=expected_observation_sha256)
+                                        expected_sha256=expected_observation_sha256, expected_role=expected_role,
+                                        expected_seed_namespace=expected_seed_namespace)
     with open(matrix) as stream:
         contract = json.load(stream)
     scope = contract["scope"]

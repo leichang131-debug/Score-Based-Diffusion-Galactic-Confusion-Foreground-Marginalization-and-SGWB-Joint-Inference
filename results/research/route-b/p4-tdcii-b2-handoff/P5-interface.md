@@ -12,6 +12,8 @@ The [v1.3 execution plan](../../../../docs/research-plan/route-ab/README.md) spe
 
 [P5-TDCII.3](../p5-tdcii-fresh-pair/README.md) adds the realization-ID loader and verifies one freshly generated pair through DSM and probability flow. The pair is reserved for engineering checks.
 
+[P5-TDCII.3 follow-up](../p5-tdcii-fresh-pair-followup/README.md) verifies the complete observation pair, its expected role and its seed namespace before attaching a fresh member to the likelihood.
+
 ## Stable two-day engineering interface
 
 | Step | Interface and expected result |
