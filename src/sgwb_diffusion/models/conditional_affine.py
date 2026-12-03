@@ -1,0 +1,91 @@
+"""Sparse condition-dependent affine residual for the registered TDC II layout."""
+
+from dataclasses import dataclass
+from functools import cached_property
+from numbers import Integral
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+
+from .residual_score import ScoreEvaluation
+
+
+@dataclass(frozen=True)
+class ConditionalAffineResidual:
+    """Return -M(q,t)x + b(q,t) and -trace(M) without forming M."""
+
+    shape: tuple[int, int, int]
+    hidden: int = 32
+
+    def __post_init__(self):
+        if (len(self.shape) != 3 or self.shape[-1] != 6
+                or any(not isinstance(n, Integral) or n < 1 for n in self.shape)
+                or not isinstance(self.hidden, Integral) or self.hidden < 1):
+            raise ValueError("Expected a positive [day, frequency, 6] layout and hidden width")
+
+    @property
+    def dimension(self):
+        return int(np.prod(self.shape))
+
+    @cached_property
+    def edges(self):
+        """Unique C-order pairs along day, frequency and conjugated XYZ features."""
+        index = np.arange(self.dimension, dtype=np.int32).reshape(self.shape)
+        edges = np.concatenate((
+            np.column_stack((index[:-1].ravel(), index[1:].ravel())),
+            np.column_stack((index[:, :-1].ravel(), index[:, 1:].ravel())),
+            np.column_stack((index[..., :3].ravel(), index[..., 3:].ravel())),
+        ))
+        order = np.lexsort((edges[:, 1], edges[:, 0]))
+        edges = edges[order]
+        edges.flags.writeable = False
+        return edges
+
+    @property
+    def coefficient_count(self):
+        return 2 * self.dimension + len(self.edges)
+
+    @property
+    def size(self):
+        return 13 * self.hidden + (self.hidden + 1) * self.coefficient_count
+
+    def initialize(self, key):
+        # An exact zero correction at step zero, with a nonconstant hidden embedding.
+        hidden = 0.025 * jax.random.normal(key, (13 * self.hidden,), dtype=jnp.float64)
+        return jnp.concatenate((hidden, jnp.zeros((self.hidden + 1) * self.coefficient_count,
+                                                  dtype=hidden.dtype)))
+
+    def coefficients(self, weights, time, theta_net):
+        cut = 13 * self.hidden
+        inputs = jnp.concatenate((theta_net, jnp.array([time, jnp.sin(jnp.pi * time), 1.])))
+        hidden = jnp.tanh(inputs @ weights[:cut].reshape(13, self.hidden))
+        head = weights[cut:].reshape(self.hidden + 1, self.coefficient_count)
+        values = hidden @ head[:-1] + head[-1]
+        return jnp.split(values, (self.dimension, 2 * self.dimension))
+
+    def evaluate(self, weights, x, time, theta_net):
+        """JAX state-shaped score and scalar divergence for DSM and probability flow."""
+        if x.shape != self.shape:
+            raise ValueError("Affine state shape does not match the registered grid")
+        diagonal, bias, coupling = self.coefficients(weights, time, theta_net)
+        i, j = self.edges.T
+        flat = x.ravel()
+        score = (bias - diagonal * flat).at[i].add(-coupling * flat[j])
+        score = score.at[j].add(-coupling * flat[i])
+        return score.reshape(self.shape), -diagonal.sum()
+
+    def bind(self, weights, theta_net, *, evaluator=None):
+        weights = np.asarray(weights, dtype=np.float64)
+        theta = np.asarray(theta_net, dtype=np.float64)
+        if (weights.shape != (self.size,) or theta.shape != (10,)
+                or not np.isfinite(weights).all() or not np.isfinite(theta).all()):
+            raise ValueError("Invalid affine weights or ten-parameter conditioning")
+        weights, theta = jnp.asarray(weights), jnp.asarray(theta)
+        evaluate = self.evaluate if evaluator is None else evaluator
+
+        def field(x, time):
+            score, trace = evaluate(weights, x, time, theta)
+            return ScoreEvaluation(np.asarray(score), float(trace))
+
+        return field

@@ -319,8 +319,11 @@ def main(args):
             or not digest(args.fixture) == vp["fixture_sha256"] == previous["fixture_sha256"]
                                        == report_41["fixture_sha256"]):
         raise ValueError("Mismatch in accepted upstream scope or fixture")
+    flow_path = "src/sgwb_diffusion/likelihoods/probability_flow.py"
+    flow_revision = getattr(args, "revalidate_flow_sha256", None)
     for path, expected in previous["code_sha256"].items():
-        if digest(ROOT / path) != expected:
+        required = flow_revision if path == flow_path and flow_revision is not None else expected
+        if digest(ROOT / path) != required:
             raise ValueError(f"Changed validated residual or flow implementation: {path}")
     for filename, expected in report_41["outputs"].items():
         if digest(ROOT / P4_1 / filename) != expected:
@@ -377,6 +380,8 @@ def main(args):
         },
         "outputs_sha256": {name: digest(args.output / name) for name in outputs},
     }
+    if flow_revision is not None:
+        report["revalidated_flow_sha256"] = flow_revision
     with (args.output / "verification.json").open("w") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
         stream.write("\n")
@@ -387,4 +392,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixture", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--revalidate-flow-sha256", help="Explicit fingerprint for a new flow implementation")
     main(parser.parse_args())

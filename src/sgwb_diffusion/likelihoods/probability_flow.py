@@ -92,6 +92,9 @@ def integrate_probability_flow(
     def rhs(time, augmented):
         nonlocal count
         count += 1
+        # Older SciPy versions can probe beyond the VP domain when estimating
+        # their first step on a weak field. Accepted integration times are bounded.
+        time = min(time, 1.0)
         x = augmented[:dimension]
         result = field(x.reshape(shape), time)
         score = np.asarray(result.score, dtype=np.float64)

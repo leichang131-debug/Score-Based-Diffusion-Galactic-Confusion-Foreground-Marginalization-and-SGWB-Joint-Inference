@@ -1,6 +1,7 @@
 """Small CPU-compatible DSM update and checkpoint contract for Route B."""
 
 from dataclasses import dataclass
+import hashlib
 import json
 
 import jax
@@ -8,6 +9,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from ..data.checkpoint import atomic_npz
+from .conditional_affine import ConditionalAffineResidual
 from .conditional_residual import ConditionalResidual
 
 
@@ -27,16 +29,39 @@ class TrainingState:
         zero = jnp.zeros_like(weights)
         return cls(0, weights, weights, zero, zero, key)
 
-    def save(self, path, identity):
-        atomic_npz(path, identity=json.dumps(identity, sort_keys=True), **vars(self))
+    def save(self, path, identity, *, model=None, data_rng=None):
+        identity_json = json.dumps(identity, sort_keys=True)
+        if model is None and data_rng is None:
+            atomic_npz(path, identity=identity_json, **vars(self))
+            return
+        _require_affine_rng(model, data_rng)
+        metadata = _affine_metadata(model, identity)
+        _validate_affine_state(self, model)
+        atomic_npz(path, schema_version=2, model_metadata=json.dumps(metadata, sort_keys=True),
+                   data_rng=json.dumps(data_rng.bit_generator.state, sort_keys=True),
+                   identity=identity_json, **vars(self))
 
     @classmethod
-    def load(cls, path, identity):
+    def load(cls, path, identity, *, model=None, data_rng=None):
         with np.load(path, allow_pickle=False) as data:
             if json.loads(str(data["identity"])) != identity:
                 raise ValueError("Training checkpoint identity mismatch")
-            return cls(int(data["step"]), *(data[name] for name in
-                       ("weights", "ema", "first_moment", "second_moment", "key")))
+            step = data["step"]
+            state = cls(int(step), *(data[name] for name in
+                        ("weights", "ema", "first_moment", "second_moment", "key")))
+            if "schema_version" not in data and model is None and data_rng is None:
+                return state
+            _require_affine_rng(model, data_rng)
+            if ("schema_version" not in data or int(data["schema_version"]) != 2
+                    or json.loads(str(data["model_metadata"])) != _affine_metadata(model, identity)):
+                raise ValueError("Training checkpoint model metadata mismatch")
+            _validate_step(step)
+            _validate_affine_state(state, model)
+            # Validate in a separate bit generator before changing the caller's stream.
+            recovered = np.random.PCG64()
+            recovered.state = json.loads(str(data["data_rng"]))
+            data_rng.bit_generator.state = recovered.state
+            return state
 
 
 def prepare_dsm_example(initial, noise, time, theta_net, reference, schedule):
@@ -78,16 +103,71 @@ def make_dsm_update(model, *, learning_rate=1e-3, ema_decay=0.99, weight_decay=1
     return update
 
 
+def _require_affine_rng(model, data_rng):
+    if (not isinstance(model, ConditionalAffineResidual)
+            or not isinstance(data_rng, np.random.Generator)
+            or type(data_rng.bit_generator) is not np.random.PCG64):
+        raise ValueError("Affine training checkpoints require the matching model and PCG64 stream")
+
+
+def _affine_metadata(model, identity):
+    for key in ("config_sha256", "whitening_sha256"):
+        digest = identity.get(key)
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError(f"Affine checkpoints require a lowercase {key}")
+    return {"variant": "B-affine", "shape": list(model.shape), "hidden": model.hidden,
+            "layout": "C-order day, frequency, feature",
+            "edge_sha256": hashlib.sha256(model.edges.astype("<i4").tobytes()).hexdigest(),
+            "conditioning": "ten normalized coordinates in config order, t, sin(pi*t), 1",
+            "config_sha256": identity["config_sha256"], "whitening_sha256": identity["whitening_sha256"]}
+
+
+def _validate_step(step):
+    value = np.asarray(step)
+    if value.ndim or value.dtype.kind not in "iu" or value < 0:
+        raise ValueError("Invalid affine checkpoint step")
+
+
+def _validate_affine_weights(weights, model):
+    value = np.asarray(weights)
+    if value.shape != (model.size,) or value.dtype != np.float64 or not np.isfinite(value).all():
+        raise ValueError("Invalid float64 affine checkpoint weights")
+
+
+def _validate_affine_state(state, model):
+    _validate_step(state.step)
+    for value in (state.weights, state.ema, state.first_moment, state.second_moment):
+        _validate_affine_weights(value, model)
+    key = np.asarray(state.key)
+    if key.shape != (2,) or key.dtype != np.uint32 or np.any(np.asarray(state.second_moment) < 0):
+        raise ValueError("Invalid affine optimizer moments or JAX key")
+
+
 def export_inference(path, model, state, identity):
-    atomic_npz(path, schema_version=1, shape=model.shape, hidden=model.hidden, rank=model.rank,
-               weights=state.ema, weight_version="ema", step=state.step,
-               identity=json.dumps(identity, sort_keys=True))
+    identity_json = json.dumps(identity, sort_keys=True)
+    if isinstance(model, ConditionalAffineResidual):
+        _validate_step(state.step)
+        _validate_affine_weights(state.ema, model)
+        atomic_npz(path, schema_version=2, model_metadata=json.dumps(_affine_metadata(model, identity), sort_keys=True),
+                   weights=state.ema, weight_version="ema", step=state.step, identity=identity_json)
+    else:
+        atomic_npz(path, schema_version=1, shape=model.shape, hidden=model.hidden, rank=model.rank,
+                   weights=state.ema, weight_version="ema", step=state.step, identity=identity_json)
 
 
 def load_inference(path, identity):
     with np.load(path, allow_pickle=False) as data:
-        if int(data["schema_version"]) != 1 or json.loads(str(data["identity"])) != identity:
+        schema = int(data["schema_version"])
+        if schema not in (1, 2) or json.loads(str(data["identity"])) != identity:
             raise ValueError("Inference model identity mismatch")
-        model = ConditionalResidual(tuple(map(int, data["shape"])), int(data["hidden"]), int(data["rank"]))
         weights = data["weights"]
+        if schema == 1:
+            model = ConditionalResidual(tuple(map(int, data["shape"])), int(data["hidden"]), int(data["rank"]))
+        else:
+            metadata = json.loads(str(data["model_metadata"]))
+            model = ConditionalAffineResidual(tuple(metadata["shape"]), metadata["hidden"])
+            if metadata != _affine_metadata(model, identity) or str(data["weight_version"]) != "ema":
+                raise ValueError("Inference affine model metadata mismatch")
+            _validate_step(data["step"])
+            _validate_affine_weights(weights, model)
     return model, weights
