@@ -49,3 +49,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P5 interface preflight and replay evidence](p5-interface-preflight/README.md)
 
 - [P5-TDCII.6 frozen learned likelihood and ODE acceptance matrix](p5-tdcii-likelihood-matrix/README.md)
+
+- [P5-TDCII.6 strict ODE on the first frozen G/P validation pair](p5-tdcii-strict-ode/README.md)

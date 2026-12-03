@@ -16,3 +16,5 @@ From the repository root, use the independent environment and the existing two-d
       scripts/research/route-b/freeze-tdcii-p5-likelihood-matrix.py \
       --cohort runs/route-b/tdcii-p5-cohort-64-16 \
       --verify results/research/route-b/p5-tdcii-likelihood-matrix/matrix.json
+
+The [strict ODE qualification](../p5-tdcii-strict-ode/README.md) records the subsequent run on this matrix's first pair.

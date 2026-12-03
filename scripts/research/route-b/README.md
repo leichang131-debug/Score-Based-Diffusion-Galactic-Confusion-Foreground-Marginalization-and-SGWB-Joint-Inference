@@ -57,3 +57,5 @@
 [prepare-p5-observations.py](prepare-p5-observations.py) generates split-isolated paired pilot observations and fits the training-only affine transforms. [verify-p5-preflight.py](verify-p5-preflight.py) checks data replay, DSM inputs, analytic density, model export and recovery.
 
 [freeze-tdcii-p5-likelihood-matrix.py](freeze-tdcii-p5-likelihood-matrix.py) authenticates the validation cohort and replays the [P5.6 acceptance matrix](../../../results/research/route-b/p5-tdcii-likelihood-matrix/README.md).
+
+[verify-tdcii-p5-strict-ode.py](verify-tdcii-p5-strict-ode.py) performs the learned-field strict ODE qualification and writes per-candidate evidence.
