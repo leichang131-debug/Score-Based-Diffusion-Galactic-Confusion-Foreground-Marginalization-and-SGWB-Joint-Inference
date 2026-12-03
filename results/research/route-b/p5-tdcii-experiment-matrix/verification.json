@@ -85,8 +85,8 @@
     "beta_start": 0.1,
     "beta_end": 100.0
   },
-  "config_sha256": "4eb8b39fbcc4a243f9ad1e1236be32d6fa4957580cb84c1c145f879af746778e",
-  "builder_sha256": "e5b739b0b3d006f5ce194e5c75c4d156c2200724c5255393404864aa7c5cfdd3",
+  "config_sha256": "ff1076b95c5f335d10b6b1597b323c20c643533fde0f89c54bbfb06c5d91f961",
+  "builder_sha256": "d2e969c4cbbaeb0f9eebc96ea78520936dacc770f5d443cafe77e9cec82bd587",
   "inputs_sha256": {
     "results/research/route-b/p4-tdcii-b2-handoff/p5-interface.json": "687553ae0e172c27cb3458e29e801e85c107b4976eaeeb858b5f0e70a64aa547",
     "results/research/route-b/p4-tdcii-analytic-controls/known-answers.json": "6c4081897ba26187155c8f7b7255591a923b11ad433639d142e95a10ccc4b6a8",
@@ -99,7 +99,7 @@
     "results/research/route-a/p3-tdcii-matched/band-csd.npz": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45",
     "runs/route-a/tdcii-p2-handoff/p3-engineering-inputs.npz": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248"
   },
-  "known_answers_sha256": "dce0e6867c84a3c76e377a7f075bfd69e97a9e0ef9f9ad881c0e558acbc075ef",
+  "known_answers_sha256": "8034c9e12a151708669228dbf54a077f248dcc41232df9a796e113d2b9b64bdb",
   "total_state_time_cases": 3668,
   "cases": {
     "block_null": {
@@ -111,7 +111,10 @@
       "training_conditions": 5,
       "heldout_conditions": 3,
       "state_time_cases": 840,
-      "max_absolute_oracle_error": 0.0
+      "max_absolute_oracle_error": 0.0,
+      "local_edges": 12,
+      "max_precision_outside_local_support": 0.0,
+      "min_target_covariance_eigenvalue": 1.0
     },
     "mean_shift": {
       "shape": [
@@ -122,7 +125,13 @@
       "training_conditions": 5,
       "heldout_conditions": 3,
       "state_time_cases": 840,
-      "max_absolute_oracle_error": 2.220446049250313e-16
+      "max_absolute_oracle_error": 2.220446049250313e-16,
+      "local_edges": 12,
+      "max_precision_outside_local_support": 0.0,
+      "min_target_covariance_eigenvalue": 1.0,
+      "reversed_condition_relative_score_rmse": 0.4758309514308865,
+      "zero_correction_clean_pair_rmse": 0.4049859546578181,
+      "learned_clean_pair_rmse_limit": 0.20249297732890906
     },
     "position_diagonal": {
       "shape": [
@@ -133,7 +142,13 @@
       "training_conditions": 5,
       "heldout_conditions": 3,
       "state_time_cases": 840,
-      "max_absolute_oracle_error": 7.105427357601002e-15
+      "max_absolute_oracle_error": 7.105427357601002e-15,
+      "local_edges": 12,
+      "max_precision_outside_local_support": 0.0,
+      "min_target_covariance_eigenvalue": 0.608,
+      "reversed_condition_relative_score_rmse": 0.4532763975086931,
+      "zero_correction_clean_pair_rmse": 0.12633047822469748,
+      "learned_clean_pair_rmse_limit": 0.06316523911234874
     },
     "local_off_diagonal": {
       "shape": [
@@ -144,7 +159,13 @@
       "training_conditions": 5,
       "heldout_conditions": 3,
       "state_time_cases": 840,
-      "max_absolute_oracle_error": 7.105427357601002e-15
+      "max_absolute_oracle_error": 7.105427357601002e-15,
+      "local_edges": 12,
+      "max_precision_outside_local_support": 0.0,
+      "min_target_covariance_eigenvalue": 0.482,
+      "reversed_condition_relative_score_rmse": 0.6138063262342833,
+      "zero_correction_clean_pair_rmse": 0.3819926637410181,
+      "learned_clean_pair_rmse_limit": 0.19099633187050905
     },
     "tdcii_probe": {
       "shape": [
@@ -155,7 +176,8 @@
       "training_conditions": 1,
       "heldout_conditions": 1,
       "state_time_cases": 308,
-      "max_absolute_oracle_error": 7.105427357601002e-14
+      "max_absolute_oracle_error": 7.105427357601002e-14,
+      "local_edges": 108
     }
   },
   "physical_probe_labels": [
@@ -164,6 +186,12 @@
     "secondary_interior_pair/E3",
     "secondary_interior_pair/E4"
   ],
+  "full_grid_affine_edge_count": 9468,
+  "negative_controls": {
+    "missing_required_local_edge_rejected": true,
+    "condition_reversal_measured_for_nonzero_toys": true,
+    "zero_correction_fails_learned_pair_gate_for_all_nonzero_toys": true
+  },
   "archived_probe_ratio_max_absolute_error": 3.376499080331996e-11,
   "full_grid_block_null": {
     "coordinates": 4740,

@@ -74,6 +74,53 @@ def normalize_probe(archive, labels, shape, coordinate_order):
     return target, np.stack(observations)
 
 
+def local_edges(shape, rules):
+    """Enumerate the registered unordered sparse edges in the C-order layout."""
+    grid = np.arange(np.prod(shape)).reshape(shape)
+    day = rules["day_offset"]
+    freq = rules["frequency_offset"]
+    pairs = [np.column_stack((grid[:-day].ravel(), grid[day:].ravel())),
+             np.column_stack((grid[:, :-freq].ravel(), grid[:, freq:].ravel()))]
+    pairs.extend(np.column_stack((grid[..., a].ravel(), grid[..., b].ravel()))
+                 for a, b in rules["within_bin_feature_pairs"])
+    return np.unique(np.sort(np.concatenate(pairs), axis=1), axis=0)
+
+
+def check_affine_support(moments, times, schedule, edges, tolerance):
+    """Check the exact oracle precision on all train and evaluation conditions."""
+    size = len(moments[0][0])
+    outside = ~np.eye(size, dtype=bool)
+    i, j = edges.T
+    outside[i, j] = outside[j, i] = False
+    max_outside, min_eigenvalue = 0.0, np.inf
+    for mean, cov in moments:
+        for time in times:
+            mt, ct = moments_at(mean, cov, time, schedule)
+            _, _, _, precision = oracle(mt, mt, ct)
+            max_outside = max(max_outside, float(np.max(np.abs(precision[outside]))))
+            min_eigenvalue = min(min_eigenvalue, float(np.linalg.eigvalsh(ct)[0]))
+    if max_outside > tolerance:
+        raise ValueError(f"Exact precision uses unregistered affine edges: {max_outside}")
+    return {"max_precision_outside_local_support": max_outside,
+            "min_target_covariance_eigenvalue": min_eigenvalue}
+
+
+def validate_training_protocol(cfg, handoff):
+    controls, budget = cfg["controls"], cfg["training_budget"]
+    namespaces = cfg["physical_data"]["namespaces"]
+    streams = [controls["heldout_pcg64_namespace"], budget["data_seed_namespace"],
+               *budget["initialization_seeds"], *namespaces.values()]
+    if len(set(streams)) != len(streams):
+        raise ValueError("P5 train, evaluation and physical random streams must be distinct")
+    if namespaces != handoff["cohorts"]["namespaces"]:
+        raise ValueError("P5 physical random namespaces disagree with the handoff")
+    if cfg["physical_data"]["counts_train_validation"] != handoff["cohorts"]["pilot_train_validation_target_counts"]:
+        raise ValueError("P5 pilot counts disagree with the handoff")
+    train, evaluation = set(controls["training_q"]), set(controls["heldout_q"])
+    if (train & evaluation) != {0.0} or len(evaluation - train) != 2:
+        raise ValueError("P5 toy evaluation requires two unseen conditions and the shared midpoint")
+
+
 def moments_at(mean, cov, time, schedule):
     integral = schedule.beta_start * time + (schedule.beta_end - schedule.beta_start) * time**2 / 2
     return np.exp(-integral / 2) * mean, np.exp(-integral) * cov - np.expm1(-integral) * np.eye(len(cov))
@@ -158,8 +205,7 @@ def main():
     if not all(handoff["observation"]["scope"][k] == cfg["scope"][k]
                for k in ("geometry", "preset", "block_shape")):
         raise ValueError("P5 observation scope disagrees with the handoff")
-    if cfg["physical_data"]["namespaces"] != handoff["cohorts"]["namespaces"]:
-        raise ValueError("P5 physical random namespaces disagree with the handoff")
+    validate_training_protocol(cfg, handoff)
 
     schedule = VPSchedule(**handoff["vp_schedule"])
     controls, gates = cfg["controls"], cfg["gates"]
@@ -171,6 +217,9 @@ def main():
     arrays = {"vp_times": np.asarray(controls["vp_times"])}
     reports = {}
     n_checks = 0
+    edge_rules = cfg["models"]["B-affine"]["local_edge_rules"]
+    physical_edges = local_edges(tuple(cfg["scope"]["block_shape"]), edge_rules)
+    arrays["full_grid_affine_edges"] = physical_edges
 
     with np.load(ROOT / P4 / "probe-and-grid-fixtures.npz", allow_pickle=False) as archive:
         for index, case in enumerate(controls["cases"]):
@@ -200,12 +249,14 @@ def main():
             train = np.isin(axis_grid, axis_train)
             heldout = np.isin(axis_grid, axis_holdout)
             prefix = name + "__"
+            edges = local_edges(shape, edge_rules)
             arrays.update({prefix + key: value for key, value in {
                 "shape": np.asarray(shape), "q": q,
                 "theta": limits[:, 0] + (q + 1) / 2 * (limits[:, 1] - limits[:, 0]),
                 "clean_mean": np.stack([item[0] for item in moments]),
                 "clean_covariance": np.stack([item[1] for item in moments]),
                 "train_conditions": train, "heldout_conditions": heldout, "fixed_states": states,
+                "affine_edges": edges,
             }.items()})
             rows, max_error = [], 0.0
             for mean, cov in (m for m, selected in zip(moments, heldout, strict=True) if selected):
@@ -233,7 +284,45 @@ def main():
             n_checks += checks
             reports[name] = {"shape": list(shape), "training_conditions": int(train.sum()),
                              "heldout_conditions": int(heldout.sum()), "state_time_cases": checks,
-                             "max_absolute_oracle_error": max_error}
+                             "max_absolute_oracle_error": max_error, "local_edges": len(edges)}
+            if not probe:
+                tolerance = gates["oracle_affine_unregistered_support_max_absolute"]
+                report = reports[name]
+                report.update(check_affine_support(moments, controls["vp_times"], schedule, edges, tolerance))
+                if name != "block_null":
+                    low, high = gates["known_answer_learning_pilot"]["time_range"]
+                    times = (arrays["vp_times"] >= low) & (arrays["vp_times"] <= high)
+                    states_low = arrays[prefix + "states"][:, times]
+                    score = arrays[prefix + "score"][:, times]
+                    reversed_M = arrays[prefix + "M"][::-1, times]
+                    reversed_b = arrays[prefix + "b"][::-1, times]
+                    shuffled = -np.einsum("ctij,ctnj->ctni", reversed_M, states_low) + reversed_b[:, :, None]
+                    shuffled_rmse = float(np.sqrt(np.sum((score - shuffled)**2) / np.sum(score**2)))
+                    pair_rms = float(np.sqrt(np.mean(arrays[prefix + "clean_pair_log_r"]**2)))
+                    if (shuffled_rmse < gates["minimum_shuffled_condition_relative_score_rmse"]
+                            or pair_rms < gates["minimum_nonzero_pair_log_r_rms"]):
+                        raise ValueError(f"Toy condition negative control is too weak: {name}")
+                    report["reversed_condition_relative_score_rmse"] = shuffled_rmse
+                    pilot = gates["known_answer_learning_pilot"]
+                    pair_limit = min(pilot["affine_nonzero_toy_clean_parameter_pair_log_r_rmse_max"],
+                                     pair_rms * pilot["affine_nonzero_toy_pair_rmse_fraction_of_zero_correction_max"])
+                    if not 0 < pair_limit < pair_rms:
+                        raise ValueError("The likelihood gate must reject a zero correction on a nonzero toy")
+                    report["zero_correction_clean_pair_rmse"] = pair_rms
+                    report["learned_clean_pair_rmse_limit"] = pair_limit
+                if name == "local_off_diagonal":
+                    a, b, _ = case["edges"][0]
+                    missing_edge = ~np.all(edges == (a, b), axis=1)
+                    if missing_edge.all():
+                        raise ValueError("The registered edge list omits a required toy pair")
+                    try:
+                        check_affine_support(moments, controls["vp_times"], schedule,
+                                             edges[missing_edge], tolerance)
+                    except ValueError as error:
+                        if "unregistered affine edges" not in str(error):
+                            raise
+                    else:
+                        raise ValueError("The dropped-edge negative control failed")
 
     block_null = full_block_null(known["block_null"], schedule, tuple(cfg["scope"]["block_shape"]))
     if block_null["maximum_logpdf_error"] > gates["full_block_logpdf_max_absolute"]:
@@ -252,6 +341,10 @@ def main():
         "inputs_sha256": cfg["inputs_sha256"] | runtime_hashes,
         "known_answers_sha256": hashlib.sha256(answers.read_bytes()).hexdigest(),
         "total_state_time_cases": n_checks, "cases": reports, "physical_probe_labels": labels,
+        "full_grid_affine_edge_count": len(physical_edges),
+        "negative_controls": {"missing_required_local_edge_rejected": True,
+                              "condition_reversal_measured_for_nonzero_toys": True,
+                              "zero_correction_fails_learned_pair_gate_for_all_nonzero_toys": True},
         "archived_probe_ratio_max_absolute_error": probe_error, "full_grid_block_null": block_null,
         "pending": ["affine implementation", "independent physical cohort", "trained likelihood", "A800 and sampling"],
     }

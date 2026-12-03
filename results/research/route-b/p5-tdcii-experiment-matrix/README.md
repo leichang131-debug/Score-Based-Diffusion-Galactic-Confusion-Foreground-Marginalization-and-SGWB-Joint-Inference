@@ -21,10 +21,22 @@ For each condition and VP time the independent Cholesky oracle computes the targ
 ## Models and training decisions
 
 - **B-small** is the existing 1,076-parameter model, with width 32 and eight fixed global modes.
-- **B-affine** is registered for P5.2 with a symmetric diagonal-plus-local operator, bias and analytic divergence. The first comparison uses local edges and leaves global affine modes for a later ablation. Record the model variant, edge map, input layout, conditioning and whitening with each export.
-- Both models use the same synthetic training schedule, three registered initialization seeds and shared per-seed sample streams. Each model/case/seed has a fixed budget of 20,000 AdamW updates, batch size 32, and terminal EMA evaluation. These are engineering pilot settings. P5.1 records the budget and acceptance limits.
-- The small float64 analytic divergence target is 1e−11. For each seed, the B-affine engineering learning targets are null score RMSE per coordinate ≤ 0.05, relative score RMSE ≤ 0.25 for the nonzero toys, and clean parameter-pair log-ratio RMSE ≤ 0.5 for those same toys. Score metrics use the frozen times through 0.1; likelihood metrics use all three unordered held-out parameter pairs on each common fixed state. B-small and the dense probe report per-seed capacity results. These are learned-oracle pilot gates. The separate maximum solver-only pair error limit for a frozen trained model remains < 0.1.
+- **B-affine** is registered for P5.2 with a symmetric diagonal-plus-local operator, bias and analytic divergence. The first comparison uses local edges and leaves global affine modes for a later ablation. Matrix revision 2 freezes an edge map in C-order [day, frequency, feature], with one coefficient per unordered edge and independent diagonal and bias coefficients. The full grid has 9,468 registered edges. Record model variant, edge map, input layout, conditioning and whitening with each export.
+- Both models use the same synthetic training schedule, three registered initialization seeds and shared per-seed sample streams. Each model/case/seed has a fixed budget of 20,000 AdamW updates, batch size 32, and terminal EMA evaluation. The revision 2 configuration fixes the order of PCG64 draws and the state needed for exact continuation. These are synthetic engineering pilot settings.
+- The small float64 analytic divergence target is 1e−11. For each seed, the B-affine engineering learning targets are null score RMSE per coordinate ≤ 0.05, relative score RMSE ≤ 0.25 for the nonzero toys, and clean parameter-pair log-ratio RMSE ≤ min(0.5, 50% of the corresponding zero-correction RMSE) for those same toys. Score metrics use the frozen times through 0.1; likelihood metrics use all three unordered held-out parameter pairs on each common fixed state. B-small and the dense probe report per-seed capacity results. These are learned-oracle pilot gates. The separate maximum solver-only pair error limit for a frozen trained model remains < 0.1.
 - Independent physical data enter in P5.3–P5.4. The 64/16 pilot and positive locked-test count will be registered before physical training. Random streams retain the three handoff namespaces. White transforms are fitted only to training realizations.
+
+### Re-audit of the learning gate
+
+The original absolute 0.5 RMSE gate passes the zero-correction predictor for all three nonzero toys. Revision 2 retains the absolute ceiling and requires a 50% improvement over zero correction in each case. This is an engineering selection criterion used before training.
+
+| Nonzero toy | Zero-correction pair RMSE | Registered learned RMSE limit | Relative score RMSE when low and high conditions are reversed |
+| --- | ---: | ---: | ---: |
+| Mean shift | 0.40499 | 0.20249 | 0.47583 |
+| Position-dependent diagonal | 0.12633 | 0.06317 | 0.45328 |
+| Local off-diagonal | 0.38199 | 0.19100 | 0.61381 |
+
+A reversal holds each held-out state fixed and applies the oracle for the reversed condition. The midpoint stays fixed. All four toys have zero precision weight outside the registered affine support at every training and evaluation condition and time. The minimum target covariance eigenvalue across these toy checks is 0.482.
 
 ## Verified in P5.1
 
@@ -34,7 +46,8 @@ For each condition and VP time the independent Cholesky oracle computes the targ
 | Cholesky versus SVD score, divergence and density, with affine identity check | 3,668 state-time cases, maximum absolute error 7.11e−14 |
 | Four P4 probe log ratios at the clean endpoint | Maximum absolute difference 3.38e−11 |
 | Full-grid exact A-matched null | 790 blocks, log R = 0, maximum log-density difference 5.82e−11 |
-| Fresh-process replay and bad input fingerprint | Both published artifacts replayed byte for byte on the validation host; wrong fingerprint rejected |
+| Negative controls | Dropping a required affine edge, a wrong input fingerprint and reuse of the training namespace for evaluation are rejected. Zero correction fails each revised nonzero-toy likelihood gate. |
+| Fresh-process replay | Both published artifacts replayed byte for byte on the validation host. |
 
 ## Replay and array layout
 
@@ -49,4 +62,4 @@ cmp "$out/known-answers.npz" results/research/route-b/p5-tdcii-experiment-matrix
 cmp "$out/verification.json" results/research/route-b/p5-tdcii-experiment-matrix/verification.json
 ```
 
-The NPZ keys use a case prefix followed by two underscores. Shape, condition vectors, clean moments and training/evaluation masks describe the registered condition grid. Oracle arrays use only the masked evaluation conditions, with the VP time as the next axis. The score and log ratio use 32 evaluation draws per condition and time. The fixed log ratio uses eight common states per toy and adds the four archived observations for the probe. Clean pair indices refer to positions in the masked condition grid. Model training, learned likelihood checks and A800 sampling are subsequent P5 tasks.
+The NPZ keys use a case prefix followed by two underscores. The full-grid edge list is stored under `full_grid_affine_edges` and each case has its own `affine_edges` array of ordered index pairs `[i, j]` with `i < j`. Shape, condition vectors, clean moments and training/evaluation masks describe the registered condition grid. Oracle arrays use only the masked evaluation conditions, with the VP time as the next axis. The score and log ratio use 32 evaluation draws per condition and time. The fixed log ratio uses eight common states per toy and adds the four archived observations for the probe. Clean pair indices refer to positions in the masked condition grid. Model training, learned likelihood checks and A800 sampling are subsequent P5 tasks.
