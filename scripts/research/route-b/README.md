@@ -63,3 +63,5 @@
 The [P5.6 error separation evidence](../../../results/research/route-b/p5-tdcii-error-separation/README.md) links the fast ODE, known-answer learning and strict solver refinement commands.
 
 The [P5.6 error follow-up](../../../results/research/route-b/p5-tdcii-error-followup/README.md) links the remaining-matrix ODE command and the structured known-answer repair driver.
+
+The [P5.6 validation and timing report](../../../results/research/route-b/p5-tdcii-validation-timing/README.md) links the training, scoring and CPU/GPU benchmark commands.

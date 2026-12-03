@@ -20,3 +20,5 @@ Run from the repository root. The original strict record and controlled learning
     "$py" scripts/research/route-b/verify-tdcii-p5-fast-ode.py --remaining-matrix \
       --cohort runs/route-b/tdcii-p5-cohort-64-16 --output "$scratch/remaining.json"
     "$py" scripts/research/route-b/verify-tdcii-p5-structured-learning-repair.py --run-dir "$scratch/structured"
+
+The [expanded physical validation](../p5-tdcii-validation-timing/README.md) records the subsequent training budget comparison and timing.

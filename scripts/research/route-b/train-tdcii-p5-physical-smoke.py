@@ -78,7 +78,7 @@ def time_from_uniform(u, config):
             else edge + (u-fraction)/(1-fraction)*(1-edge))
 
 
-def train(train_rows, model, cfg, schedule, output, identity, *, batch_digest=None):
+def train(train_rows, model, cfg, schedule, output, identity, *, batch_digest=None, checkpoint_callback=None):
     rng = np.random.Generator(np.random.PCG64(cfg["train_pcg64_seed"]))
     state = TrainingState.initialize(model, cfg["initialization_seed"])
     update = make_dsm_update(model, learning_rate=cfg["learning_rate"], ema_decay=cfg["ema_decay"],
@@ -99,6 +99,8 @@ def train(train_rows, model, cfg, schedule, output, identity, *, batch_digest=No
         if not np.isfinite(loss):
             raise ValueError(f"Physical smoke produced nonfinite loss at step {step}")
         state = replace(state, step=step, weights=w, ema=ema, first_moment=first, second_moment=second)
+        if checkpoint_callback is not None:
+            checkpoint_callback(state)
         losses.append(loss)
         if step % 100 == 0:
             windows.append({"step": step, "mean_loss": float(np.mean(losses[-100:]))})

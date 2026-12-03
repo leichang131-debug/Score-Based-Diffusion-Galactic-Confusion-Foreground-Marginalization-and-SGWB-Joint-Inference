@@ -1,0 +1,9 @@
+{
+  "phase": "P5-TDCII.6",
+  "checkpoints": [1000, 5000, 20000],
+  "train_seed_pairs": [[2605681, 2605682], [2605683, 2605684]],
+  "selection": "For each architecture, maximize the mean of the two new streams' validation P log scores over budgets; choose the lower-scoring of the two streams as the representative at the selected budget to avoid reporting the most favorable seed. Retain both architectures as candidates pending physical calibration.",
+  "timing": {"cold_calls": 1, "warmup_calls": 3, "measured_calls": 12, "cases": ["injection", "N_acc_amp_minus", "log_Omega_0_minus"], "laws": ["G", "P"]},
+  "solver_scope": "Fast versus tighter, full frozen parameter scan of the first G/P pair for each selected architecture",
+  "lock_policy": "Use only the fit manifest and validation observations; leave locked test data sealed."
+}
