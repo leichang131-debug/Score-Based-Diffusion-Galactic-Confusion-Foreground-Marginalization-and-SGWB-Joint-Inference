@@ -20,6 +20,8 @@
 
 [tdcii-p5-experiment-matrix.json](tdcii-p5-experiment-matrix.json) freezes the known-answer controls, model variants, training budgets, streams and pilot gates. [P5.1 acceptance](../../../results/research/route-b/p5-tdcii-experiment-matrix/README.md)
 
+[tdcii-p5-fresh-pair.json](tdcii-p5-fresh-pair.json) registers the off-anchor physical engineering draw, isolated seed namespace and verification limits. [P5.3 evidence](../../../results/research/route-b/p5-tdcii-fresh-pair/README.md)
+
 ## Historical Sangria engineering configurations
 
 [p3.8-handoff.json](p3.8-handoff.json) pins the A-matched reference, A-original comparator, observation defaults and evaluation contract. It reserves separate seed namespaces for fresh training, validation and test realizations. The diffusion schedule, training cohorts and probability-flow solver settings follow in P4 and later stages. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)

@@ -2,12 +2,15 @@
 
 from dataclasses import dataclass
 from hashlib import file_digest
+import json
 from typing import Callable
 
 import numpy as np
 
 from ..data.route_b_features import fft_real_covariance, unpack_xyz
 from ..data.route_b_whitening import FixedWhitening
+from ..data.tdcii_p3_matrix import prior_bounds
+from ..data.tdcii_paired_observation import load_tdcii_paired_observation
 from .gaussian_reference import GaussianEvaluation, GaussianVPReference, ReferenceError
 from .matched_gaussian import make_matched_gaussian
 from .tdcii_null_basis import XYZ_BASIS, XYZ_BASIS_DETERMINANT, channel_congruence
@@ -122,27 +125,72 @@ class TDCIIRouteBReference:
 def load_tdcii_route_b_reference(matrix, fixture, cache, experiment_id, selection="primary_interior_pair",
                                  *, expected_matrix_sha256, expected_fixture_sha256, expected_cache_sha256):
     """Bind the accepted E3 or E4 geometry, prior, data and band-cache fingerprints."""
-    for path, expected in ((matrix, expected_matrix_sha256), (fixture, expected_fixture_sha256),
-                           (cache, expected_cache_sha256)):
+    _verify_files(((matrix, expected_matrix_sha256), (fixture, expected_fixture_sha256),
+                   (cache, expected_cache_sha256)))
+    entry, model = load_tdcii_matched(matrix, fixture, cache, experiment_id, selection)
+    with np.load(cache, allow_pickle=False) as data:
+        reference = _build_reference(entry["case"], entry["prior_bounds_code"], data, model=model)
+    return entry, reference
+
+
+def _verify_files(inputs):
+    for path, expected in inputs:
         with open(path, "rb") as stream:
             if file_digest(stream, "sha256").hexdigest() != expected:
                 raise ValueError(f"Route B input SHA-256 mismatch: {path}")
-    entry, model = load_tdcii_matched(matrix, fixture, cache, experiment_id, selection)
-    case = entry["case"]
-    bounds = entry["prior_bounds_code"].copy()
+
+
+def _build_reference(case, bounds, data, *, model=None):
+    bounds = bounds.copy()
     bounds.flags.writeable = False
-    transformed = {**case,"data/obs_csd_star":channel_congruence(case["data/obs_csd_star"])}
-    for name in ("response","acc_transfer","oms_transfer"):
+    transformed = {**case, "data/obs_csd_star": channel_congruence(case["data/obs_csd_star"])}
+    for name in ("response", "acc_transfer", "oms_transfer"):
         key = f"tables/{name}"
         transformed[key] = channel_congruence(case[key])
-    with np.load(cache,allow_pickle=False) as data:
-        edges,bands = data["band_edges_hz"],data["populated_band_indices"]
-        conditioned = make_matched_gaussian(transformed,case["fft_psd_factor"],data["hubble_si"].item(),
-                           band_csd_fft=channel_congruence(data["band_csd_fft"]),
-                           band_intervals_hz=np.column_stack((edges[bands],edges[bands+1])),
-                           catalogue_power=data["uncut_catalogue_power"],
-                           reference_frequency=data["reference_frequency_hz"].item(),
-                           quadrature_order=data["quadrature_order"].item())
-    reference = TDCIIRouteBReference(model.covariance, conditioned.covariance, model.loglike, bounds,
-                                    case["fft_psd_factor"], case["data/fft_xyz"].shape[:2] + (6,))
-    return entry, reference
+    edges, bands = data["band_edges_hz"], data["populated_band_indices"]
+    band_csd = data["band_csd_fft"]
+    common = dict(band_intervals_hz=np.column_stack((edges[bands], edges[bands + 1])),
+                  catalogue_power=data["uncut_catalogue_power"],
+                  reference_frequency=data["reference_frequency_hz"].item(),
+                  quadrature_order=data["quadrature_order"].item())
+    q, h0 = case["fft_psd_factor"], data["hubble_si"].item()
+    conditioned = make_matched_gaussian(transformed, q, h0, band_csd_fft=channel_congruence(band_csd), **common)
+    if model is None:
+        model = make_matched_gaussian(case, q, h0, band_csd_fft=band_csd, **common)
+    return TDCIIRouteBReference(model.covariance, conditioned.covariance, model.loglike, bounds, q,
+                               case["data/fft_xyz"].shape[:2] + (6,))
+
+
+def load_fresh_tdcii_route_b_reference(matrix, fixture, cache, observation, realization_id, law, *,
+                                       expected_matrix_sha256, expected_fixture_sha256,
+                                       expected_cache_sha256, expected_observation_sha256):
+    """Attach a fresh observation to the frozen response context and A-matched band cache."""
+    _verify_files(((matrix, expected_matrix_sha256), (fixture, expected_fixture_sha256),
+                   (cache, expected_cache_sha256)))
+    case = load_tdcii_paired_observation(observation, realization_id, law,
+                                        expected_sha256=expected_observation_sha256)
+    with open(matrix) as stream:
+        contract = json.load(stream)
+    scope = contract["scope"]
+    bounds = prior_bounds(contract, case["parameter_names"])
+    truth = case["parameters_true"]
+    if np.any(truth < bounds[:, 0]) or np.any(truth > bounds[:, 1]):
+        raise ValueError("Fresh TDC II truth is outside the registered prior")
+    with np.load(cache, allow_pickle=False) as data, np.load(fixture, allow_pickle=False) as source:
+        if (case["matrix_sha256"] != expected_matrix_sha256
+                or case["cache_sha256"] != expected_cache_sha256
+                or case["reference_fixture_sha256"] != expected_fixture_sha256
+                or data["fixture_sha256"].item() != expected_fixture_sha256
+                or case["source_rows_sha256"] != data["source_rows_sha256"].item()
+                or any(case[key] != scope[key] for key in ("geometry", "preset"))
+                or any(not np.array_equal(case[key], source[key])
+                       for key in ("parameter_names", "frequency", "time_tcb_s", "fft_psd_factor"))
+                or not np.array_equal(case["frequency"], data["frequency_hz"])
+                or not np.array_equal(case["time_tcb_s"][:, 0], data["day_start_tcb_s"])
+                or case["fft_psd_factor"] != data["fft_psd_factor"].item()
+                or source["hubble_si"].item() != data["hubble_si"].item()
+                or not np.array_equal(bounds[2:6], source["galactic_parameter_box_code"])):
+            raise ValueError("Fresh TDC II observation does not match the frozen response/cache")
+        case.update({f"tables/{name}": source[f"table_{name}"]
+                     for name in ("response", "acc_transfer", "oms_transfer")})
+        return case, _build_reference(case, bounds, data)
