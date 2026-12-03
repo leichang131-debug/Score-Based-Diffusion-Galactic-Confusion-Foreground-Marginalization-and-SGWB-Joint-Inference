@@ -20,7 +20,9 @@ from sgwb_diffusion.data.route_b_whitening import FixedWhitening
 from sgwb_diffusion.likelihoods.gaussian_reference import GaussianVPReference
 from sgwb_diffusion.likelihoods.probability_flow import FlowSettings, evaluate_corrected_likelihood
 from sgwb_diffusion.likelihoods.residual_reference import CorrectedScore
-from sgwb_diffusion.models.conditional_affine import ConditionalAffineResidual, VPConditionalAffineResidual
+from sgwb_diffusion.models.conditional_affine import (
+    ConditionalAffineResidual, VPConditionalAffineResidual, VPNonlinearAffineResidual,
+)
 from sgwb_diffusion.models.conditional_residual import ConditionalResidual
 from sgwb_diffusion.models.residual_training import TrainingState, export_inference, load_inference, make_dsm_update
 from sgwb_diffusion.models.vp import VPSchedule
@@ -185,7 +187,7 @@ def evaluate(model, weights, arrays, schedule, gate):
 
 
 def report_gate(case, model, report, gate):
-    if model != "B-affine" or case == "tdcii_probe":
+    if model not in ("B-affine", "B-affine-VP+nonlinear") or case == "tdcii_probe":
         return "diagnostic"
     if case == "block_null":
         return report["score_rmse_low_t"] <= gate["affine_null_score_rmse_per_coordinate_max"]
@@ -238,9 +240,12 @@ def main():
                 pair_stream = None
                 for variant in followup.get("models", ("B-small", "B-affine")):
                     if (variant, shape) not in models:
-                        params = cfg["models"][variant]
+                        params = cfg["models"].get(variant, cfg["models"]["B-affine"])
                         if variant == "B-small":
                             model = ConditionalResidual(shape, params["hidden"], params["global_rank"])
+                        elif variant == "B-affine-VP+nonlinear":
+                            model = VPNonlinearAffineResidual(shape, params["hidden"],
+                                    schedule.beta_start, schedule.beta_end, followup["rank"])
                         elif followup.get("affine_parameterization") == "vp_envelope":
                             model = VPConditionalAffineResidual(shape, params["hidden"],
                                                                schedule.beta_start, schedule.beta_end)

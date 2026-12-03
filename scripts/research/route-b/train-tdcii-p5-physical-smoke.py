@@ -5,7 +5,6 @@ import argparse
 from dataclasses import replace
 import json
 from pathlib import Path
-import runpy
 import sys
 from time import perf_counter
 
@@ -79,7 +78,7 @@ def time_from_uniform(u, config):
             else edge + (u-fraction)/(1-fraction)*(1-edge))
 
 
-def train(train_rows, model, cfg, schedule, output, identity):
+def train(train_rows, model, cfg, schedule, output, identity, *, batch_digest=None):
     rng = np.random.Generator(np.random.PCG64(cfg["train_pcg64_seed"]))
     state = TrainingState.initialize(model, cfg["initialization_seed"])
     update = make_dsm_update(model, learning_rate=cfg["learning_rate"], ema_decay=cfg["ema_decay"],
@@ -90,6 +89,10 @@ def train(train_rows, model, cfg, schedule, output, identity):
         t = time_from_uniform(rng.uniform(), cfg["vp_time_sampling"])
         sample = example(row, "P", t, rng.standard_normal(model.shape), schedule)
         batch = tuple(np.expand_dims(x, 0) for x in sample)
+        if batch_digest is not None:
+            batch_digest.update(row[0].encode("ascii"))
+            for value in batch:
+                batch_digest.update(value.tobytes())
         loss, w, ema, first, second = update(step, state.weights, state.ema, state.first_moment,
                                              state.second_moment, batch)
         loss = float(loss)

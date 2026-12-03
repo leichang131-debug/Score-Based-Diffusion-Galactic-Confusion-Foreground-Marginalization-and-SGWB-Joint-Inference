@@ -1,0 +1,11 @@
+{
+  "phase": "P5-TDCII.5 physical architecture follow-up",
+  "base_pilot_config_sha256": "83a16ba62a636547d2baca0425a94f6219aadcde5da848a4ade8e22a2fd68601",
+  "base_pilot_report_sha256": "ac5dae6b5aa5195a875e5ab9210527fc6301153313042518a17d1a699fff5337",
+  "candidates": ["A-matched", "B-affine-VP", "B-affine-VP+nonlinear"],
+  "nonlinear_branch": {"width": 32, "rank": 8, "vp_scale": "alpha_squared", "initial_output": "zero"},
+  "controlled_variables": "same training IDs, whitening, affine initialization, 1000 updates, optimizer, PCG64 batches and validation VP draws",
+  "statistics": "hybrid minus affine B on paired validation G/P; two-sided 95% Student-t interval over the 16 whole realizations",
+  "selection": "retain the known-answer-qualified affine model unless the hybrid P contrast interval lies entirely below zero; any hybrid advance would first require separate known-answer qualification",
+  "locked_test_usage": "none"
+}

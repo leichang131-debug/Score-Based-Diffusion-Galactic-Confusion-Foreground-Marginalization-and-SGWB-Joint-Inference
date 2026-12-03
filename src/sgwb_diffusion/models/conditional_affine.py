@@ -8,6 +8,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from .conditional_residual import ConditionalResidual
 from .residual_score import ScoreEvaluation
 from .vp import VPSchedule
 
@@ -115,3 +116,43 @@ class VPConditionalAffineResidual(ConditionalAffineResidual):
         integrated = time * (self.beta_start + 0.5 * (self.beta_end - self.beta_start) * time)
         alpha = jnp.exp(-0.5 * integrated)
         return diagonal * alpha**2, bias * alpha, edge * alpha**2
+
+@dataclass(frozen=True)
+class VPNonlinearAffineResidual(VPConditionalAffineResidual):
+    """VP affine field plus a VP-damped B-small nonlinear potential gradient."""
+
+    rank: int = 8
+
+    def __post_init__(self):
+        super().__post_init__()
+        if not isinstance(self.rank, Integral) or not 1 <= self.rank <= self.dimension:
+            raise ValueError("Invalid nonlinear global rank")
+
+    @cached_property
+    def nonlinear(self):
+        return ConditionalResidual(self.shape, self.hidden, self.rank)
+
+    @property
+    def affine_size(self):
+        return super().size
+
+    @property
+    def size(self):
+        return self.affine_size + self.nonlinear.size
+
+    def initialize(self, key):
+        affine = super().initialize(key)
+        nonlinear = self.nonlinear.initialize(jax.random.fold_in(key, 1))
+        # Preserve the shared affine initialization and the zero initial field.
+        nonlinear = nonlinear.at[13 * self.hidden:].set(0.0)
+        return jnp.concatenate((affine, nonlinear))
+
+    def coefficients(self, weights, time, theta_net):
+        return super().coefficients(weights[:self.affine_size], time, theta_net)
+
+    def evaluate(self, weights, x, time, theta_net):
+        affine_score, affine_trace = super().evaluate(weights, x, time, theta_net)
+        nonlinear_score, nonlinear_trace = self.nonlinear.evaluate(weights[self.affine_size:], x, time, theta_net)
+        integrated = time * (self.beta_start + 0.5 * (self.beta_end - self.beta_start) * time)
+        scale = jnp.exp(-integrated)
+        return affine_score + scale * nonlinear_score, affine_trace + scale * nonlinear_trace

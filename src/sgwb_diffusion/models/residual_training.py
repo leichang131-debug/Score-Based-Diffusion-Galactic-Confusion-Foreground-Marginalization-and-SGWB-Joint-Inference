@@ -9,7 +9,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from ..data.checkpoint import atomic_npz
-from .conditional_affine import ConditionalAffineResidual, VPConditionalAffineResidual
+from .conditional_affine import ConditionalAffineResidual, VPConditionalAffineResidual, VPNonlinearAffineResidual
 from .conditional_residual import ConditionalResidual
 
 
@@ -136,6 +136,8 @@ def _affine_metadata(model, identity):
             "config_sha256": identity["config_sha256"], "whitening_sha256": identity["whitening_sha256"]}
     if isinstance(model, VPConditionalAffineResidual):
         metadata.update(variant="B-affine-VP", beta_start=model.beta_start, beta_end=model.beta_end)
+    if isinstance(model, VPNonlinearAffineResidual):
+        metadata.update(variant="B-affine-VP+nonlinear", rank=model.rank)
     return metadata
 
 
@@ -184,7 +186,9 @@ def load_inference(path, identity, *, whitening=None):
         else:
             metadata = json.loads(str(data["model_metadata"]))
             size = (tuple(metadata["shape"]), metadata["hidden"])
-            if metadata["variant"] == "B-affine-VP":
+            if metadata["variant"] == "B-affine-VP+nonlinear":
+                model = VPNonlinearAffineResidual(*size, metadata["beta_start"], metadata["beta_end"], metadata["rank"])
+            elif metadata["variant"] == "B-affine-VP":
                 model = VPConditionalAffineResidual(*size, metadata["beta_start"], metadata["beta_end"])
             else:
                 model = ConditionalAffineResidual(*size)

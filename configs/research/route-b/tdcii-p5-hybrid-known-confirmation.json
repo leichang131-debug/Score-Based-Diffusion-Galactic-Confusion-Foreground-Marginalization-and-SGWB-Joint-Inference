@@ -1,0 +1,14 @@
+{
+  "scope": "P5-TDCII.5 hybrid qualification following physical nonlinear ablation",
+  "objective": "residual_score_matching",
+  "vp_time_sampling": {"early_boundary": 0.25, "early_probability": 0.8},
+  "data_seed_namespace": 2605560,
+  "initialization_seeds": [2605561, 2605562, 2605563],
+  "models": ["B-affine-VP+nonlinear"],
+  "affine_parameterization": "vp_envelope",
+  "rank": 8,
+  "budget_override": {"updates_per_seed": 100000, "learning_rate": 0.0003, "ema_decay": 0.999,
+                      "checkpoints": [1000, 5000, 10000, 20000, 50000, 100000]},
+  "acceptance": "same P5.1 gates and identical training batches as prior VP-affine confirmation",
+  "decision": "hybrid must pass all 12 gates before joining P5.6 as a candidate; VP affine stays the primary reference pending learned likelihood validation"
+}

@@ -18,6 +18,8 @@ The [v1.3 execution plan](../../../../docs/research-plan/route-ab/README.md) spe
 
 [P5-TDCII.5](../p5-tdcii-learning/README.md) selects B-affine-VP after the known-answer confirmation. The physical pilot supplies a frozen EMA for learned-likelihood qualification.
 
+[P5-TDCII.5 follow-up](../p5-tdcii-learning-followup/README.md) adds the paired nonlinear comparison and reports which models are ready for learned-likelihood qualification.
+
 ## Stable two-day engineering interface
 
 | Step | Interface and expected result |

@@ -32,6 +32,8 @@
 
 [train-tdcii-p5-known-answers.py](train-tdcii-p5-known-answers.py) runs the registered residual comparisons. [train-tdcii-p5-physical-smoke.py](train-tdcii-p5-physical-smoke.py) uses the frozen fit cohort. [summarize-tdcii-p5-learning.py](summarize-tdcii-p5-learning.py) checks replay and writes the selection evidence.
 
+[audit-tdcii-p5-physical-ablation.py](audit-tdcii-p5-physical-ablation.py) replays the physical affine pilot and trains its matched nonlinear comparison. [Evidence](../../../results/research/route-b/p5-tdcii-learning-followup/README.md)
+
 ## Historical Sangria engineering commands
 
 [verify-p3-8-handoff.py](verify-p3-8-handoff.py) validates the packed data, reference likelihood and locked pilot evidence. It writes test fixtures for P4 analytic density checks. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)

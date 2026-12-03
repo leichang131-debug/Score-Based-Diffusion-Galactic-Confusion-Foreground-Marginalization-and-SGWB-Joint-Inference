@@ -31,6 +31,8 @@
 
 - [P5-TDCII.5 known-answer training, VP-affine selection and physical training smoke](p5-tdcii-learning/README.md)
 
+- [P5-TDCII.5 follow-up on the physical nonlinear ablation and known-answer gates](p5-tdcii-learning-followup/README.md)
+
 ## Historical Sangria engineering evidence
 
 - [P3.8 baseline handoff, data-coordinate checks and analytic Gaussian fixture](p3.8-handoff/README.md)

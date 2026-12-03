@@ -1,0 +1,171 @@
+{
+  "phase": "P5-TDCII.2",
+  "status": "passed",
+  "p5_1_matrix_sha256": "ff1076b95c5f335d10b6b1597b323c20c643533fde0f89c54bbfb06c5d91f961",
+  "p5_1_oracle_sha256": "8034c9e12a151708669228dbf54a077f248dcc41232df9a796e113d2b9b64bdb",
+  "p5_1_verification_sha256": "e4a3cb5bdeacb820cce6380cc4fff3e886b412ef0e3dfcc0ca4209c8fe7fd447",
+  "program_sha256": "2297d45ded94a0fa91f5611b34721db2e675cca4026e3a17b0cae8cf795147b5",
+  "jax": "0.4.30",
+  "implementation_sha256": {
+    "models/conditional_affine.py": "705ab6f50250a3a7bc1557f1be9de2e1cabf0da9d0c4502a847694a10e8d478b",
+    "models/residual_training.py": "80aa409dfb0fbe5c66aad355eedac9c0f9087a88b2fd8b13fcea5eb9b62af1b6",
+    "likelihoods/probability_flow.py": "4381ff7d0be58a8b070b49dde1465c1ef86116dd507497895b7aa7b4fa84f9bb",
+    "data/route_b_whitening.py": "3338072f4f10e75d898e1bb8c073ff384c9c450b81aaebe35fc90b09064f64f5"
+  },
+  "backend": "cpu",
+  "oracle_controls": {
+    "block_null": {
+      "score_checks": 672,
+      "autodiff_trace_checks": 21,
+      "maximum_score_error": 0.0,
+      "maximum_trace_error": 0.0,
+      "maximum_autodiff_trace_error": 0.0,
+      "minimum_projected_total_precision_eigenvalue": 1.0,
+      "maximum_precision_coefficient_outside_local_support": 0.0,
+      "score_target": "exact P5.1 oracle"
+    },
+    "mean_shift": {
+      "score_checks": 672,
+      "autodiff_trace_checks": 21,
+      "maximum_score_error": 2.220446049250313e-16,
+      "maximum_trace_error": 0.0,
+      "maximum_autodiff_trace_error": 0.0,
+      "minimum_projected_total_precision_eigenvalue": 1.0,
+      "maximum_precision_coefficient_outside_local_support": 0.0,
+      "score_target": "exact P5.1 oracle"
+    },
+    "position_diagonal": {
+      "score_checks": 672,
+      "autodiff_trace_checks": 21,
+      "maximum_score_error": 3.3306690738754696e-16,
+      "maximum_trace_error": 1.5543122344752192e-15,
+      "maximum_autodiff_trace_error": 0.0,
+      "minimum_projected_total_precision_eigenvalue": 0.5830903790087464,
+      "maximum_precision_coefficient_outside_local_support": 0.0,
+      "score_target": "exact P5.1 oracle"
+    },
+    "local_off_diagonal": {
+      "score_checks": 672,
+      "autodiff_trace_checks": 21,
+      "maximum_score_error": 5.551115123125783e-16,
+      "maximum_trace_error": 1.5543122344752192e-15,
+      "maximum_autodiff_trace_error": 0.0,
+      "minimum_projected_total_precision_eigenvalue": 0.6752194463200538,
+      "maximum_precision_coefficient_outside_local_support": 0.0,
+      "score_target": "exact P5.1 oracle"
+    },
+    "tdcii_probe": {
+      "score_checks": 224,
+      "autodiff_trace_checks": 7,
+      "maximum_score_error": 8.881784197001252e-16,
+      "maximum_trace_error": 1.0658141036401503e-14,
+      "maximum_autodiff_trace_error": 2.1316282072803006e-14,
+      "minimum_projected_total_precision_eigenvalue": 0.510556447618516,
+      "maximum_precision_coefficient_outside_local_support": 0.09236890703466101,
+      "score_target": "sparse projection"
+    }
+  },
+  "checkpoint_and_export": {
+    "pre_restart_steps": 5,
+    "final_step": 12,
+    "identical_checkpoints": true,
+    "batch_and_loss_receipts": [
+      {
+        "batch_sha256": "19c86fab5aac14150a1a00f6a8cffe902aa8dc1333cf407aeba23398e4f47a90",
+        "loss": 0.08491958566915525
+      },
+      {
+        "batch_sha256": "8dc6afa3628c92118ee9d4a08e6ad2139a5409ef7664cccc9e5d214c0844c076",
+        "loss": 0.06947193721096101
+      },
+      {
+        "batch_sha256": "1f7780eb8f50f299a409d0d25bf89ec40a5072f9279c21ddfa1d16b17fb9dcd8",
+        "loss": 0.2330162934378291
+      },
+      {
+        "batch_sha256": "9a1943fcb82c0ad0ab772d25b3d74ef00721bcebb7bb17b94dae6179e58a7deb",
+        "loss": 0.08557889832294685
+      },
+      {
+        "batch_sha256": "99f5ca709ec5bdc672a007b0a05e43596a617088f5787431f2a2acf8cf6f871e",
+        "loss": 0.13707566614790567
+      },
+      {
+        "batch_sha256": "1d62108a8034a38c1c576034cd06ccc9334b96c5e321f8a7074ae86496893119",
+        "loss": 0.030791444207237482
+      },
+      {
+        "batch_sha256": "9702de41c09d31be0f2de838fdd085f9af32fd8b130e154bd8e633ea91fe680d",
+        "loss": 0.09874108492475678
+      },
+      {
+        "batch_sha256": "49152659b9eac8833cdbe523eb2eac86a72098651926f57f731c47eca300977b",
+        "loss": 0.17388394069640703
+      },
+      {
+        "batch_sha256": "0339080724fa4058ceb9932e7255c7581a2c2e6bde9501e3ea471534aa01ad8b",
+        "loss": 0.19880480096562061
+      },
+      {
+        "batch_sha256": "ea74f6110bbae8385e476b14c0cd9096ba1ea4b4985a09fc6b71cdf915b7194e",
+        "loss": 0.07368730171390145
+      },
+      {
+        "batch_sha256": "84c47f16621ce964490a6df958d274991990ee1bf8cf9506da99b0c318a3997d",
+        "loss": 0.25358924872653144
+      },
+      {
+        "batch_sha256": "5ca1b74bebd4c897017104adf0c37126011bd10a17a996f3a0c0b0a4f7796705",
+        "loss": 0.05150547186529767
+      }
+    ],
+    "inference_export_error": 1.0842021724855044e-19,
+    "conditioning_effect": 0.00028259487423194747,
+    "legacy_v1_export_and_training_compatible": true,
+    "rejected": [
+      "wrong identity",
+      "wrong model width",
+      "missing RNG",
+      "wrong edge fingerprint",
+      "nonfinite weights",
+      "invalid data RNG",
+      "legacy save of initialized or restored affine state",
+      "disabled JAX float64",
+      "wrong whitening map"
+    ],
+    "checkpoint_sha256": "f0cbd1046feb537e2f4b8e4e8e4580631da8158f63aff0fb2c0d35e2a501e1eb",
+    "inference_sha256": "9e9bdb2252c57c26c19164bcb9c7aa981c22d35849970f7ff705f19f547d8ca5"
+  },
+  "likelihood_controls": {
+    "small_nonzero": {
+      "log_r": -0.0666079783597695,
+      "closed_form_log_b_error": 6.608047442568932e-13,
+      "nfe": 38
+    },
+    "exported_smoke_model": {
+      "log_r": -0.02866695659754015,
+      "nfe": 86
+    },
+    "tdcii_E3_zero_initialization": {
+      "shape": [
+        2,
+        395,
+        6
+      ],
+      "trainable_parameters": 625700,
+      "edges": 9468,
+      "log_r": -9.094947017729282e-13,
+      "nfe": 14,
+      "dsm_example_passed": true,
+      "one_step_dsm_update_loss": 0.9941319206779718
+    },
+    "tdcii_E3_trained_ema_export": {
+      "step": 1,
+      "sha256": "d3bf663173a5f9b8bf7580a94773b9f3416ca26841b5bb42c98b13619a611f74",
+      "whitening_sha256": "4923985e533bddc1b3517cb6abc629906f84e7c034588d1ec96a65f9e6d088ed",
+      "roundtrip_score_and_trace_max_error": 0.0,
+      "log_r": 0.021662924909833237,
+      "nfe": 26
+    }
+  }
+}

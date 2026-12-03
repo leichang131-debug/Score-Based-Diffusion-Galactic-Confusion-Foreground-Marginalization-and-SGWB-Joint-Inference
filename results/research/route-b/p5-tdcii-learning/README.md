@@ -11,6 +11,8 @@
 
 The P5.1 holdout and gates remain fixed across the four comparisons. The failed trials remain in the public evidence. The confirmation uses fresh training draws within the same synthetic family. Its analytical validation cases are the same registered holdout. It qualifies the candidate for P5.6.
 
+[Physical nonlinear follow-up](../p5-tdcii-learning-followup/README.md) adds the third model to the paired physical comparison and records the updated candidate roster.
+
 ## Model and objective
 
 For affine raw head coefficients M and b, the VP-envelope model returns
