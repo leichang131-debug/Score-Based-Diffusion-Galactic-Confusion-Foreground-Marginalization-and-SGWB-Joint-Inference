@@ -26,3 +26,5 @@ Run from the repository root. Use a fresh work directory and the existing frozen
       --benchmark-selection "$out/validation.json" --benchmark-output "$scratch/cpu.json" --backend cpu
     "$py" scripts/research/route-b/monitor-tdcii-p5-gpu-timing.py --cohort "$cohort" \
       --selection "$out/validation.json" --output-dir "$scratch/gpu"
+
+The [timing and ranking follow-up](followup/README.md) checks the two additional pairs at strict tolerance, compares peak-frequency rankings, and records direct Gaussian and JIT split timing.
