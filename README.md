@@ -18,7 +18,7 @@ The three full fits supply the joint posteriors. Each matched null fit supplies 
 
 ## Active research program
 
-The active [Route A/B implementation plan v1.4](docs/research-plan/route-ab/README.md) uses official TDC II data and source catalogues. It defines the official-data benchmark, the controlled ten-parameter injection study, and acceptance for non-stationary and non-Gaussian noise, learned likelihood and paired posteriors. Each paired A/B comparison shares the same observation, priors and preprocessing. The [residual architecture audit](results/research/route-b/residual-architecture-review/README.md) supports the P5 model comparisons and acceptance gates.
+The active [Route A/B implementation plan v1.5](docs/research-plan/route-ab/README.md) uses official TDC II data and source catalogues. It defines the official-data benchmark, the controlled ten-parameter injection study, and acceptance for non-stationary and non-Gaussian noise, learned likelihood and paired posteriors. The formal P cohort includes paired A/B posteriors for static equal-arm FD, equal-arm TD and unequal-arm TD, with a staged validation plan. Each paired A/B comparison shares the same observation, priors and preprocessing. The [residual architecture audit](results/research/route-b/residual-architecture-review/README.md) supports the P5 model comparisons and acceptance gates.
 
 | Workstream | Scope | Configuration and evidence |
 | --- | --- | --- |
