@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "phase": "P6.5 preflight",
+  "p6_1": {
+    "path": "configs/research/route-b/tdcii-p6-matrix.json",
+    "sha256": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba"
+  },
+  "environment": [
+    {
+      "path": "environments/taiji-sgwb-time-domain/requirements-macos-arm64-cpu.lock.txt",
+      "sha256": "f25fdd3325af8253012cc4c34321042e14e8d301bc8f97c0f29da3e0f6a65e9b"
+    },
+    {
+      "path": "environments/taiji-sgwb-time-domain/requirements-p6-sampler-diagnostics.lock.txt",
+      "sha256": "4a167013851afe2ad94f264aabbc83fd74c659d4d0df29e33ca3240eaf32bb45"
+    }
+  ],
+  "sampler": {
+    "methods": [
+      "direct_mh",
+      "delayed_acceptance_mh"
+    ],
+    "coordinate_order": [
+      "x",
+      "y"
+    ],
+    "proposal": "fixed symmetric independent Gaussian increments",
+    "warmup_draws_per_chain": 2048,
+    "retained_draws_per_chain": 16384,
+    "maximum_transitions_per_chain": 18432,
+    "checkpoint_after_transition": 7331,
+    "seed_namespaces": {
+      "direct_mh": 2606511,
+      "delayed_acceptance_mh": 2606512
+    },
+    "seed_derivation": "PCG64 SeedSequence([method_namespace, target_index, chain_index])",
+    "proxy_support": "Every finite target-density point must have finite proxy density.",
+    "failure_policy": "Keep failed chains and original seeds. Record insufficient ESS or MCSE separately. Any retest uses an explicitly versioned protocol.",
+    "counting": [
+      "attempted_transitions",
+      "prior_rejections",
+      "proxy_calls",
+      "stage_one_passes",
+      "full_target_calls",
+      "stage_two_passes",
+      "numerical_failures",
+      "ode_nfe",
+      "wall_seconds"
+    ]
+  },
+  "targets": [
+    {
+      "id": "correlated_gaussian",
+      "weights": [
+        1.0
+      ],
+      "means": [
+        [
+          0.35,
+          -0.2
+        ]
+      ],
+      "covariances": [
+        [
+          [
+            1.0,
+            0.65
+          ],
+          [
+            0.65,
+            1.6
+          ]
+        ]
+      ],
+      "proxy": {
+        "weights": [
+          1.0
+        ],
+        "means": [
+          [
+            0.15,
+            -0.1
+          ]
+        ],
+        "covariances": [
+          [
+            [
+              1.4,
+              0.1
+            ],
+            [
+              0.1,
+              1.8
+            ]
+          ]
+        ]
+      },
+      "initial_states": [
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          -2.0
+        ],
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "proposal_scale": [
+        1.2,
+        1.45
+      ]
+    },
+    {
+      "id": "two_mode_gaussian_mixture",
+      "weights": [
+        0.35,
+        0.65
+      ],
+      "means": [
+        [
+          -2.0,
+          -0.4
+        ],
+        [
+          2.0,
+          0.7
+        ]
+      ],
+      "covariances": [
+        [
+          [
+            0.85,
+            0.3
+          ],
+          [
+            0.3,
+            1.1
+          ]
+        ],
+        [
+          [
+            1.15,
+            -0.25
+          ],
+          [
+            -0.25,
+            0.9
+          ]
+        ]
+      ],
+      "proxy": {
+        "weights": [
+          1.0
+        ],
+        "means": [
+          [
+            0.1,
+            0.1
+          ]
+        ],
+        "covariances": [
+          [
+            [
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.7
+            ]
+          ]
+        ]
+      },
+      "mode_region": {
+        "axis": 0,
+        "upper_exclusive": 0.0
+      },
+      "initial_states": [
+        [
+          -2.5,
+          -0.6
+        ],
+        [
+          -1.7,
+          0.2
+        ],
+        [
+          1.7,
+          -0.1
+        ],
+        [
+          2.5,
+          0.9
+        ]
+      ],
+      "proposal_scale": [
+        2.2,
+        1.1
+      ]
+    }
+  ],
+  "diagnostic_fixture": {
+    "seed_namespace": 2606513,
+    "retained_iid_draws_per_chain": 4096,
+    "warmup_rows": 37,
+    "duplicate_row_stride": 5,
+    "stuck_draws_per_chain": 1024
+  },
+  "acceptance": {
+    "inherit_p6_1": [
+      "known_answer_sampler",
+      "mcmc"
+    ],
+    "anchors": "P6.1 criteria apply to actual sampling runs. The preflight uses independent analytic draws and a deliberately stuck fixture to verify the diagnostics.",
+    "covariance": "Report full empirical covariance and analytic reference on both targets.",
+    "mode": "Measure empirical region mass and transition count per chain. Compare to the analytic region probability and report indicator-specific mean MCSE.",
+    "replay": "Compare all draws including rejections and every counter except wall time across split and uninterrupted runs."
+  },
+  "physical_short_chain_status": "pending; requires fresh P6 G/P inputs, tail-likelihood regression and a validated sampler"
+}
