@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "phase": "P6.1",
+  "baseline_revision": "e9dd4e39d8251bd1bcf083cefbbe01cbbc75e5e2",
+  "sources": {
+    "parameters": {
+      "path": "configs/research/shared/parameters.json",
+      "sha256": "9f4d153ed1c2c4766ee47ed2b7ad8474706370483e75b61b491c463714b69a77"
+    },
+    "prior": {
+      "path": "configs/research/route-a/tdcii-p3-experiment-matrix.json",
+      "sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771"
+    },
+    "windows": {
+      "path": "configs/research/shared/tdcii-observation-windows.json",
+      "sha256": "1fe9fca92380152cef18dfa39a22630ea3615d70cba44e8866cb0c068f6c8bf3"
+    },
+    "detector": {
+      "path": "configs/research/shared/tdcii-detector-contract.json",
+      "sha256": "f07c64520ea01ec8bbee1a6fd76730ae3a9d77453236b4258ca55699dc23af18"
+    },
+    "p5_cohort": {
+      "path": "configs/research/route-b/tdcii-p5-cohort.json",
+      "sha256": "6e913bc8b816741e6ee50b3c30be35c58ee27a59c55d49ac7f43ec61ce4ea4e3"
+    },
+    "solver": {
+      "path": "configs/research/route-b/tdcii-p5-likelihood-matrix.json",
+      "sha256": "085d337f591b494ee6627a9512722ab8b63f3cae11c838da53af9ee37c70006c"
+    },
+    "p5_fit_manifest": {
+      "path": "results/research/route-b/p5-tdcii-cohort/fit-manifest.json",
+      "sha256": "f4b823614b394c8d5aae353dcd5888bd6e22a01d87e4a5fb94953d40035c3be9"
+    },
+    "p5_whitening": {
+      "path": "results/research/route-b/p5-tdcii-cohort/whitening-frequency.npz",
+      "sha256": "bce10b6d4a130d2145c2cc81f403d1898fe9efdc92e8879ac2dbc267fb85e529"
+    },
+    "p5_closeout": {
+      "path": "results/research/route-b/p5-tdcii-closeout/acceptance.json",
+      "sha256": "1092d1afe08fadd2f1630d66a6a3bebe5a793d67f402b48d47d0e5a0b63c40d6"
+    },
+    "peak_scan": {
+      "path": "results/research/route-b/p5-tdcii-validation-timing/followup/ranking.json",
+      "sha256": "b42be0922e379126f83e951037ed4bec2d2fce0112d92a14976ee5546fb73e15"
+    },
+    "p3_mode_reference": {
+      "path": "results/research/route-a/p3-tdcii-diagnostic-fits/README.md",
+      "sha256": "60f521bb86cd3414cfe261384c02ae3fd6a77dd4a4ca44d67c41181be103f9a2"
+    },
+    "foreground": {
+      "path": "configs/research/route-b/tdcii-p5-fresh-pair.json",
+      "sha256": "e7f19d516b45ec6a17a0d6ca5d89309302498c36f08555e2e8f16867a5ab74ae"
+    },
+    "input_contract": {
+      "path": "configs/research/shared/tdcii-p1-input-contract.json",
+      "sha256": "6551c7f62e75af2f1ac2cc26eb68b2414230ea09fac16948be3a49cad429813c"
+    },
+    "preprocessing": {
+      "path": "src/sgwb_diffusion/data/tdcii_preprocessing.py",
+      "sha256": "fa9b7a9f76e8796daccebe80226d78efc35ef53fa5b9c64b9cbf1c9e5de71477"
+    },
+    "tdi_interface": {
+      "path": "src/sgwb_diffusion/physics/tdi.py",
+      "sha256": "0af4169b29a048b02aa83a339f0c58e76a8c3331764c4dc39a1cea8eb1652b8a"
+    }
+  },
+  "observation": {
+    "geometry": "equal_arm_td",
+    "preset": "p2_two_day",
+    "days": 2,
+    "cadence_s": 5,
+    "bins_per_day": 395,
+    "shape": [
+      2,
+      395,
+      3
+    ],
+    "fft_psd_factor": 645.4875,
+    "representation": "unscaled symmetric Hann rFFT, complex XYZ, left-conjugated CSD; scores use [Re XYZ,-Im XYZ]"
+  },
+  "prior": {
+    "kind": "engineering_local_uniform_code",
+    "parameter_order": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ],
+    "bounds_code": [
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14,
+        -9
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -13,
+        -10
+      ],
+      [
+        -3,
+        -0.5
+      ]
+    ]
+  },
+  "reference_context_sha256": {
+    "expected_matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+    "expected_fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+    "expected_cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+  },
+  "models": {
+    "B-affine-VP": [
+      {
+        "path": "results/research/route-b/p5-tdcii-validation-timing/B-affine-VP/2605683/ema-20000.npz",
+        "sha256": "c61a1c953e74ccdae9a23ca533ca563671caacc4e37647b8a620b2282a34604a"
+      }
+    ],
+    "B-linear": [
+      {
+        "path": "results/research/route-b/p5-tdcii-closeout/B-affine-VP+same-basis-linear/2605683/ema-20000.npz",
+        "sha256": "e186a57535f39c409e841ed3ce86eea5c2398dc01244bab611e0de72629b427a"
+      },
+      {
+        "path": "results/research/route-b/p5-tdcii-closeout/B-affine-VP+same-basis-linear/2605681/ema-20000.npz",
+        "sha256": "a3573120a39cd90d6ac9157de955a9320ae023da4361d323ff5df42a5708230a"
+      }
+    ],
+    "Hybrid": [
+      {
+        "path": "results/research/route-b/p5-tdcii-validation-timing/B-affine-VP+nonlinear/2605683/ema-20000.npz",
+        "sha256": "7840be9ffb30b70e036d5483375261599a374db9b50b6048da73dbb4f66484c4"
+      }
+    ]
+  },
+  "solver": {
+    "method": "DOP853",
+    "physical_terminal": "standard_normal",
+    "start_time": 0.0,
+    "terminal_time": 1.0,
+    "terminal_sensitivity_time": 0.95,
+    "candidate_fast": {
+      "rtol": 1e-09,
+      "state_atol": 1e-11,
+      "integral_atol": 1e-11
+    },
+    "strict": {
+      "rtol": 1e-10,
+      "state_atol": 1e-12,
+      "integral_atol": 1e-12
+    },
+    "strict_comparison": {
+      "rtol": 1e-11,
+      "state_atol": 1e-13,
+      "integral_atol": 1e-13
+    }
+  },
+  "random_streams": {
+    "generator": "NumPy PCG64 initialized with SeedSequence([namespace, observation_index, component_tag, directed_link_tag])",
+    "component_tags": {
+      "theta": 10,
+      "ACC": 11,
+      "OMS": 12,
+      "AST": 13,
+      "SW": 14,
+      "foreground_phase": 21,
+      "foreground_gaussian": 22,
+      "modulation_fixed": null,
+      "modulation_random": 31,
+      "modulation_heldout": 31
+    },
+    "link_tags": {
+      "12": 12,
+      "13": 13,
+      "21": 21,
+      "23": 23,
+      "31": 31,
+      "32": 32
+    },
+    "non_link_tag": 0,
+    "heldout_common_latent_with_random": true,
+    "sampler": {
+      "namespace": 2606106,
+      "chain_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "initialization_tag": 41,
+      "proposal_tag": 42,
+      "derivation": "For each posterior registry row use SeedSequence([namespace, registry_row_index, stage_tag, chain_index]). Store realized initial states and freeze tuning before retained sampling. A repeat gets a new registered seed namespace."
+    }
+  },
+  "modulation": {
+    "class": "OMS",
+    "link_domain": "six directed links before TDI",
+    "base_noise_independent_of_modulator": true,
+    "scenarios": {
+      "zero": {
+        "kind": "identity"
+      },
+      "fixed": {
+        "kind": "fixed",
+        "log_amplitude": 0.2,
+        "period_s": 172800,
+        "phase_rad": 0.0,
+        "anchor_tcb_s": 180,
+        "formula": "exp(log_amplitude * sin(2*pi*(t-anchor)/period + phase))"
+      },
+      "random": {
+        "kind": "stationary_log_gaussian",
+        "sigma": 0.2,
+        "correlation_s": 21600,
+        "link_correlation": "independent",
+        "covariance": "sigma^2 exp(-abs(t-t_prime)/correlation_s)",
+        "initial_state": "stationary Gaussian",
+        "amplitude": "exp(u-sigma^2)"
+      },
+      "heldout": {
+        "kind": "stationary_log_gaussian",
+        "sigma": 0.35,
+        "correlation_s": 21600,
+        "link_correlation": "independent",
+        "covariance": "sigma^2 exp(-abs(t-t_prime)/correlation_s)",
+        "initial_state": "stationary Gaussian",
+        "amplitude": "exp(u-sigma^2)"
+      }
+    }
+  },
+  "cohorts": {
+    "gp_development": {
+      "namespace": 2606101,
+      "count": 4,
+      "generate_for": [
+        "G",
+        "P"
+      ],
+      "theta_design": "fixed_registered_points"
+    },
+    "noise_diagnostics": {
+      "namespace": 2606102,
+      "count": 128,
+      "generate_for": [
+        "G-link",
+        "P-link",
+        "PN-zero",
+        "PN-fixed",
+        "PN-random",
+        "GN-random",
+        "PN-heldout"
+      ],
+      "theta_design": "use fixed_registered_points[0] for all draws"
+    },
+    "pn_train": {
+      "namespace": 2606103,
+      "count": 64,
+      "generate_for": [
+        "PN-fixed",
+        "PN-random"
+      ],
+      "theta_design": "uniform prior using theta stream"
+    },
+    "pn_validation": {
+      "namespace": 2606104,
+      "count": 16,
+      "generate_for": [
+        "PN-fixed",
+        "PN-random"
+      ],
+      "theta_design": "uniform prior using theta stream"
+    },
+    "pn_development": {
+      "namespace": 2606105,
+      "count": 4,
+      "generate_for": [
+        "G-link",
+        "P-link",
+        "PN-fixed",
+        "PN-random",
+        "GN-random",
+        "PN-heldout"
+      ],
+      "theta_design": "fixed_registered_points"
+    }
+  },
+  "fixed_registered_points": [
+    [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.65
+    ],
+    [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.5
+    ],
+    [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.31
+    ],
+    [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.95
+    ]
+  ],
+  "cells": {
+    "G": {
+      "foreground": "matched_gaussian",
+      "noise": "stationary_xyz",
+      "role": "posterior",
+      "methods": [
+        "A-original",
+        "A-matched",
+        "B-affine-VP",
+        "B-linear",
+        "Hybrid"
+      ]
+    },
+    "P": {
+      "foreground": "discrete",
+      "noise": "stationary_xyz",
+      "role": "posterior",
+      "methods": [
+        "A-original",
+        "A-matched",
+        "B-affine-VP",
+        "B-linear",
+        "Hybrid"
+      ]
+    },
+    "G-link": {
+      "foreground": "matched_gaussian",
+      "noise": "zero",
+      "role": "diagnostic",
+      "methods": []
+    },
+    "P-link": {
+      "foreground": "discrete",
+      "noise": "zero",
+      "role": "diagnostic",
+      "methods": []
+    },
+    "PN-zero": {
+      "foreground": "discrete",
+      "noise": "zero",
+      "role": "identity_control",
+      "methods": []
+    },
+    "PN-fixed": {
+      "foreground": "discrete",
+      "noise": "fixed",
+      "role": "posterior",
+      "methods": [
+        "A-original",
+        "A-matched",
+        "B-affine-VP",
+        "B-linear",
+        "Hybrid"
+      ]
+    },
+    "PN-random": {
+      "foreground": "discrete",
+      "noise": "random",
+      "role": "posterior",
+      "methods": [
+        "A-original",
+        "A-matched",
+        "B-affine-VP",
+        "B-linear",
+        "Hybrid"
+      ]
+    },
+    "GN-random": {
+      "foreground": "matched_gaussian",
+      "noise": "random",
+      "role": "diagnostic",
+      "methods": []
+    },
+    "PN-heldout": {
+      "foreground": "discrete",
+      "noise": "heldout",
+      "role": "diagnostic",
+      "methods": []
+    }
+  },
+  "matched_correlated": {
+    "method": "A-correlated",
+    "scope": "same frozen 60-real-coordinate probe; restrict every comparator in this analysis to that representation",
+    "full_layout_claim": false
+  },
+  "peak_frequency": {
+    "parameter": "log_fp",
+    "boundary_log10_hz": -2.5,
+    "reference_scan": {
+      "pair_ids": [
+        "tdcii-validation-000007",
+        "tdcii-validation-000015"
+      ],
+      "labels": [
+        "log_fp_minus",
+        "injection",
+        "log_fp_plus"
+      ]
+    },
+    "development_scan_deltas": [
+      -0.125,
+      0,
+      0.125
+    ],
+    "registration": "For each fixed point hold the other nine coordinates fixed. Include log_Omega_0 jointly on a 3 by 3 local grid using \u00b15% of its prior width. Use both prior regions in known-answer and physical-chain diagnostics. Archive weights, uncertainty and reference solver checks; a particular ranking is not a gate."
+  },
+  "acceptance": {
+    "component_closure_relative_max": 1e-12,
+    "fast_parameter_pair_error_nat_max": 0.1,
+    "pn_ensemble": {
+      "draws": 128,
+      "bootstrap_resamples": 4000,
+      "bootstrap_seed": 2606191,
+      "familywise_confidence": 0.95,
+      "diagnostic_family": "On OMS-only TDI and total FFT separately: 3 channels, day powers and adjacent-bin or same-frequency cross-day real/imaginary covariances at positions 0, 197 and 394. Normalize covariance by analytic RMS products. Use centered complex covariance and compare also packed-real projections when testing impropriety.",
+      "rule": "Across the preregistered moment family, simultaneous studentized intervals of simulation minus analytic target include zero. Resample whole realization IDs. Report maximum half-width and unresolved effects. Quantile and kurtosis diagnostics are descriptive.",
+      "precision_max_simultaneous_halfwidth_normalized": 0.5,
+      "if_inconclusive": "Record inconclusive and freeze a separate larger follow-up before inspecting its draws.",
+      "checkpoint": "Run a small replay and closure smoke before generating the 128 independent noise diagnostic groups.",
+      "statistics": "Compute intervals within each prescribed comparison, over the joint power and covariance family for both OMS-only and total data. Use paired differences for scenario contrasts and count whole realization IDs."
+    },
+    "known_answer_sampler": {
+      "targets": [
+        "correlated_gaussian",
+        "two_mode_gaussian_mixture"
+      ],
+      "chains": 4,
+      "moment_and_mode_mass_mcse_max_multiple": 3,
+      "mode_mass_absolute_error_max": 0.03,
+      "require_checkpoint_exact_replay": true,
+      "scope": "Direct and delayed-acceptance estimates each agree with analytic means and mixture-region probabilities within three estimated Monte Carlo standard errors; mode probability also meets the absolute tolerance. Archive empirical covariance and sensitivity to starts."
+    },
+    "mcmc": {
+      "chains": 4,
+      "rhat_max": 1.01,
+      "bulk_ess_min": 400,
+      "tail_ess_min": 200,
+      "nested_separate": [
+        "stopping",
+        "weighted_ess",
+        "evidence_uncertainty",
+        "independent_repeat"
+      ]
+    },
+    "metrics": {
+      "primary_parameters": [
+        "log_Omega_ast",
+        "alpha_ast",
+        "log_Omega_0",
+        "log_fp"
+      ],
+      "all_parameters": [
+        "signed_median_error",
+        "68_and_95_percent_intervals",
+        "interval_width",
+        "inclusion",
+        "mode_mass_where_applicable"
+      ],
+      "spectra": [
+        "GB",
+        "AST",
+        "SW"
+      ],
+      "cost": [
+        "full_ode_calls",
+        "ode_nfe",
+        "prior_rejections",
+        "numerical_failures",
+        "stage_acceptance",
+        "wall_seconds",
+        "minimum_parameter_ess_per_hour"
+      ],
+      "denominator": "All registered observations and fits; list success, failed, pending and skipped separately. Performance and coverage over valid fits show valid and registered denominators. Paired metrics use the common valid IDs with exclusions reported."
+    },
+    "primary_analysis": "Compare paired signed errors, absolute errors and interval widths on the four registered SGWB parameters. Report 68% and 95% inclusion counts with denominators, full ten-parameter results and mode masses. Use identical data and prior within each law. No improvement threshold is required for engineering closeout."
+  },
+  "separation": {
+    "p5_locked_commitment": {
+      "count": 16,
+      "manifest_sha256": "44c7bf1ba9ab2dcb6c3e91321b25d6c81383fd06319049fcf303044af387089b",
+      "generation_program_sha256": "9ddfb2061631810aee645a0702d425d099a490645653b97678a56ac80cd14518"
+    },
+    "lock_state": "sealed",
+    "inference_fields": [
+      "fft_xyz",
+      "frequency_hz",
+      "run_token"
+    ],
+    "evaluation_only": [
+      "injection_parameters",
+      "component_streams",
+      "modulator_paths",
+      "truth_spectra"
+    ],
+    "pn_weights": "new training-only whitening and separately qualified weights required",
+    "retained_kernel": "freeze sampler, solver and target identity before retained draws",
+    "pn_conditioning": "Train fixed and random law models separately with their own train-only whitening; lock the random-law protocol before the heldout-strength diagnostic.",
+    "run_receipt": "The registry is the trusted run identity; the input SHA-256 is bound by the generation manifest. Record output path, config ID, actual input digest, weights, preprocessing and solver in the run manifest prior to sampling."
+  },
+  "outputs": {
+    "run_root": "runs/research/route-b/p6-tdcii",
+    "evidence_root": "results/research/route-b/p6-tdcii",
+    "paths": "<cohort>/<observation_id>/<cell>/<method>; store inference bundle and evaluation archive under separate roots"
+  }
+}
