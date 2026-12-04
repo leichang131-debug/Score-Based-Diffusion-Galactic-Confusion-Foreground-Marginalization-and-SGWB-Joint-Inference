@@ -64,6 +64,24 @@ class GaussianVPReference:
             raise ValueError("Reference mean must be finite")
         self._schedule = schedule
 
+    @classmethod
+    def from_square_root(cls, mean, root, schedule):
+        """Build directly from a covariance factor without squaring its conditioning."""
+        root = np.asarray(root, dtype=np.float64)
+        if root.ndim < 2 or root.shape[-1] != root.shape[-2] or not np.isfinite(root).all():
+            raise ReferenceError("invalid_covariance", "Expected a finite block factor")
+        self = cls.__new__(cls)
+        self._vectors, singular, _ = np.linalg.svd(root, full_matrices=False)
+        self._variances = singular**2
+        if not np.isfinite(self._variances).all() or np.any(self._variances <= 0):
+            raise ReferenceError("invalid_covariance", "Covariance factor has zero or invalid modes")
+        self.max_block_condition = float(np.max((singular[..., 0]/singular[..., -1])**2))
+        self._mean = np.broadcast_to(np.asarray(mean, dtype=np.float64), root.shape[:-1]).copy()
+        if not np.isfinite(self._mean).all() or not np.isfinite(self.max_block_condition):
+            raise ReferenceError("invalid_covariance", "Invalid factor conditioning or mean")
+        self._schedule = schedule
+        return self
+
     def _marginal(self, time):
         coefficients = self._schedule.coefficients(time)
         variances = coefficients.signal_variance * self._variances + coefficients.noise_variance
@@ -79,6 +97,14 @@ class GaussianVPReference:
         mean, variances = self._marginal(time)
         covariance = (self._vectors * variances[..., None, :]) @ self._vectors.swapaxes(-1, -2)
         return mean, covariance
+
+    def eigen_coordinates(self, time: float):
+        """Mean and diagonal covariance in the fixed orthonormal eigenbasis."""
+        c = self._schedule.coefficients(time)
+        delta = c.signal_variance * (self._variances - 1.0)
+        mean = np.einsum("...ji,...j->...i", self._vectors, c.alpha * self._mean)
+        variance = c.signal_variance * self._variances + c.noise_variance
+        return self._vectors, mean, variance, delta
 
     def evaluate(self, observation, time: float) -> GaussianEvaluation:
         """Evaluate data score, divergence and normalized density in model coordinates."""

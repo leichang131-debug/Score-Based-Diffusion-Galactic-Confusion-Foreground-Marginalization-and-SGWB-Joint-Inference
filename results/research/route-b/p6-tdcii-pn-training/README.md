@@ -25,6 +25,10 @@ The maximum fast-vs-tight parameter-pair error was **1.27e-07 nat** against 0.1 
 
 [Acceptance and export identities](acceptance.json) · [Generation provenance](generation.json) · [Per-run training, validation, condition perturbations and solver results](training.json)
 
+## Follow-up handoff
+
+The [P6.4 follow-up](followup/README.md) adds the joint peak-frequency/amplitude scan, prior-edge stress tests and validated observation-only posterior interface. Use the stabilized sampler-facing method documented there for later PN chains.
+
 ## Scope and replay
 
 These are small-cohort trained likelihood candidates for P6.7. The empirical score contrasts from the 16 validation observations are descriptive and reflect model selection. They do not calibrate the posterior. The per-bin Gaussian references do not incorporate all joint cross-bin covariance, and a learned score gain alone does not establish higher-order non-Gaussian recovery.
