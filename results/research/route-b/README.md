@@ -57,3 +57,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P5.6 validation-matrix coverage and structured known-answer repairs](p5-tdcii-error-followup/README.md)
 
 - [P5.6 expanded physical validation and timing](p5-tdcii-validation-timing/README.md)
+
+- [P5.6 final EMA, physical same-basis ablation and P6 handoff](p5-tdcii-closeout/README.md)

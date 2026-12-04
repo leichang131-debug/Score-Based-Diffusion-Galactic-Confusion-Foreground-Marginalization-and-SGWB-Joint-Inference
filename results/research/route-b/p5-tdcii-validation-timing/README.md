@@ -28,3 +28,5 @@ Run from the repository root. Use a fresh work directory and the existing frozen
       --selection "$out/validation.json" --output-dir "$scratch/gpu"
 
 The [timing and ranking follow-up](followup/README.md) checks the two additional pairs at strict tolerance, compares peak-frequency rankings, and records direct Gaussian and JIT split timing.
+
+The [P5.6 closeout](../p5-tdcii-closeout/README.md) records the final EMA numerical checks and the physical same-basis linear control.

@@ -67,3 +67,5 @@ The [P5.6 error follow-up](../../../results/research/route-b/p5-tdcii-error-foll
 The [P5.6 validation and timing report](../../../results/research/route-b/p5-tdcii-validation-timing/README.md) links the training, scoring and CPU/GPU benchmark commands.
 
 The [P5.6 A800 timing evidence](../../../results/research/route-b/p5-tdcii-validation-timing/a800/README.md) links the staging, server and comparison drivers.
+
+[close-tdcii-p5-validation.py](close-tdcii-p5-validation.py) requalifies the final EMA weights and verifies the physical same-basis linear control against the frozen validation runs.

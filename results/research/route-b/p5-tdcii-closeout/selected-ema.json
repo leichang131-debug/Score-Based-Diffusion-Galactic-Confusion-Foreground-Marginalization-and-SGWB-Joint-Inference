@@ -1,0 +1,512 @@
+{
+  "status": "passed",
+  "source_selection_sha256": "bb2d73aaf0c0983d45b51b05577624f5a282bbecc4411306863f25de28af6905",
+  "runner_sha256": "4e026e92fa818b8cb5c8d11f251ed5f645ed0b063d103fda5527cc8b2c31c1ba",
+  "pair_id": "tdcii-validation-000000",
+  "locked_test_accessed": false,
+  "limits": {
+    "terminal_pair_nat": 0.01,
+    "trace": 1e-08,
+    "start_nat": 0.01
+  },
+  "models": {
+    "B-affine-VP": {
+      "identity": {
+        "case": "P5.6 physical validation",
+        "whitening_sha256": "407101f67a791ebcc631fbd722075e37660bb53b50b3b57ea8617f72326709dd",
+        "protocol_sha256": "4bb09321a329e91758e3a169a3b121890dc02664915bed25b13fb5f4c76e9d3d",
+        "config_sha256": "4bb09321a329e91758e3a169a3b121890dc02664915bed25b13fb5f4c76e9d3d",
+        "fit_manifest_sha256": "f4b823614b394c8d5aae353dcd5888bd6e22a01d87e4a5fb94953d40035c3be9",
+        "matrix_sha256": "e788ab9431feb7ad3d8cf56a6175f2c02174587af3635785ac276d11f3b03c52",
+        "model": "B-affine-VP",
+        "seed": 2605683,
+        "data_seed": 2605684,
+        "updates": 20000
+      },
+      "weights_sha256": "c61a1c953e74ccdae9a23ca533ca563671caacc4e37647b8a620b2282a34604a",
+      "laws": {
+        "G": {
+          "terminal_pair_error_nat": 6.411937647499144e-10,
+          "trace_max_absolute": 4.547473508864641e-13,
+          "split_start_max_absolute_nat": 8.731149137020111e-11,
+          "rows": [
+            {
+              "label": "injection",
+              "controls": {
+                "tight": {
+                  "log_g": 207994.4375684249,
+                  "log_r": 1660.705326106112,
+                  "log_b": 209655.14289453102,
+                  "nfe": 554,
+                  "accepted_steps": 43,
+                  "elapsed_seconds": 0.2956565419999606,
+                  "terminal_logpdf": -6635.084123459798,
+                  "divergence_integral": 3410.5414388568997,
+                  "path_identity_error_nat": 4.656612873077393e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207994.4375684249,
+                  "log_r": 1660.7053261265164,
+                  "log_b": 209655.14289455142,
+                  "nfe": 554,
+                  "accepted_steps": 43,
+                  "elapsed_seconds": 0.22390654199989513,
+                  "terminal_logpdf": -6635.084123439394,
+                  "divergence_integral": 3410.5414388568997,
+                  "path_identity_error_nat": 4.656612873077393e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 566,
+                "split_vs_direct_abs_nat": 8.731149137020111e-11
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -2568.1082165302337,
+                  "jvp": -2568.108216530234,
+                  "absolute_error": 4.547473508864641e-13
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -1830.4261395081733,
+                  "jvp": -1830.426139508173,
+                  "absolute_error": 2.2737367544323206e-13
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -6.755940966244642e-19,
+                  "jvp": -6.755940966244643e-19,
+                  "absolute_error": 9.62964972193618e-35
+                }
+              ]
+            },
+            {
+              "label": "log_fp_minus",
+              "controls": {
+                "tight": {
+                  "log_g": 207990.75759101618,
+                  "log_r": 1677.8532681174506,
+                  "log_b": 209668.61085913362,
+                  "nfe": 566,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.23059004100014135,
+                  "terminal_logpdf": -6708.525622340449,
+                  "divergence_integral": 3497.4509023401647,
+                  "path_identity_error_nat": 4.656612873077393e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207990.75759101618,
+                  "log_r": 1677.8532681384963,
+                  "log_b": 209668.61085915467,
+                  "nfe": 554,
+                  "accepted_steps": 43,
+                  "elapsed_seconds": 0.22432966599990323,
+                  "terminal_logpdf": -6708.525622319404,
+                  "divergence_integral": 3497.4509023401647,
+                  "path_identity_error_nat": 4.656612873077393e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 566,
+                "split_vs_direct_abs_nat": 8.731149137020111e-11
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -2624.7552613830844,
+                  "jvp": -2624.755261383085,
+                  "absolute_error": 4.547473508864641e-13
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -1862.1042602141229,
+                  "jvp": -1862.1042602141229,
+                  "absolute_error": 0.0
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -6.8409494123359195e-19,
+                  "jvp": -6.8409494123359195e-19,
+                  "absolute_error": 0.0
+                }
+              ]
+            }
+          ],
+          "passed": true
+        },
+        "P": {
+          "terminal_pair_error_nat": 6.33917807135731e-10,
+          "trace_max_absolute": 4.547473508864641e-13,
+          "split_start_max_absolute_nat": 8.731149137020111e-11,
+          "rows": [
+            {
+              "label": "injection",
+              "controls": {
+                "tight": {
+                  "log_g": 207996.98584715597,
+                  "log_r": 1638.8357404058952,
+                  "log_b": 209635.82158756186,
+                  "nfe": 566,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.2286408750001101,
+                  "terminal_logpdf": -6654.405430428914,
+                  "divergence_integral": 3410.5414388568606,
+                  "path_identity_error_nat": 4.3655745685100555e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207996.98584715597,
+                  "log_r": 1638.8357404258977,
+                  "log_b": 209635.82158758186,
+                  "nfe": 554,
+                  "accepted_steps": 43,
+                  "elapsed_seconds": 0.22526704199981396,
+                  "terminal_logpdf": -6654.405430408911,
+                  "divergence_integral": 3410.5414388568606,
+                  "path_identity_error_nat": 4.3655745685100555e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 554,
+                "split_vs_direct_abs_nat": 8.731149137020111e-11
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -2568.1082165302337,
+                  "jvp": -2568.108216530234,
+                  "absolute_error": 4.547473508864641e-13
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -1830.4261395081733,
+                  "jvp": -1830.426139508173,
+                  "absolute_error": 2.2737367544323206e-13
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -6.755940966244642e-19,
+                  "jvp": -6.755940966244643e-19,
+                  "absolute_error": 9.62964972193618e-35
+                }
+              ]
+            },
+            {
+              "label": "log_fp_minus",
+              "controls": {
+                "tight": {
+                  "log_g": 207995.3189656928,
+                  "log_r": 1654.7856149706022,
+                  "log_b": 209650.10458066338,
+                  "nfe": 566,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.23056241699987368,
+                  "terminal_logpdf": -6727.031900810623,
+                  "divergence_integral": 3497.450902340095,
+                  "path_identity_error_nat": 4.656612873077393e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207995.3189656928,
+                  "log_r": 1654.7856149912386,
+                  "log_b": 209650.10458068404,
+                  "nfe": 554,
+                  "accepted_steps": 43,
+                  "elapsed_seconds": 0.22310141599973576,
+                  "terminal_logpdf": -6727.031900789986,
+                  "divergence_integral": 3497.450902340095,
+                  "path_identity_error_nat": 4.3655745685100555e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 566,
+                "split_vs_direct_abs_nat": 8.731149137020111e-11
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -2624.7552613830844,
+                  "jvp": -2624.755261383085,
+                  "absolute_error": 4.547473508864641e-13
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -1862.1042602141229,
+                  "jvp": -1862.1042602141229,
+                  "absolute_error": 0.0
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -6.8409494123359195e-19,
+                  "jvp": -6.8409494123359195e-19,
+                  "absolute_error": 0.0
+                }
+              ]
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    "B-affine-VP+nonlinear": {
+      "identity": {
+        "case": "P5.6 physical validation",
+        "whitening_sha256": "407101f67a791ebcc631fbd722075e37660bb53b50b3b57ea8617f72326709dd",
+        "protocol_sha256": "4bb09321a329e91758e3a169a3b121890dc02664915bed25b13fb5f4c76e9d3d",
+        "config_sha256": "4bb09321a329e91758e3a169a3b121890dc02664915bed25b13fb5f4c76e9d3d",
+        "fit_manifest_sha256": "f4b823614b394c8d5aae353dcd5888bd6e22a01d87e4a5fb94953d40035c3be9",
+        "matrix_sha256": "e788ab9431feb7ad3d8cf56a6175f2c02174587af3635785ac276d11f3b03c52",
+        "model": "B-affine-VP+nonlinear",
+        "seed": 2605683,
+        "data_seed": 2605684,
+        "updates": 20000
+      },
+      "weights_sha256": "7840be9ffb30b70e036d5483375261599a374db9b50b6048da73dbb4f66484c4",
+      "laws": {
+        "G": {
+          "terminal_pair_error_nat": 5.766196409240365e-10,
+          "trace_max_absolute": 1.3642420526593924e-12,
+          "split_start_max_absolute_nat": 2.3283064365386963e-10,
+          "rows": [
+            {
+              "label": "injection",
+              "controls": {
+                "tight": {
+                  "log_g": 207994.4375684249,
+                  "log_r": 1598.0732326935959,
+                  "log_b": 209592.5108011185,
+                  "nfe": 566,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.49514183300016157,
+                  "terminal_logpdf": -7154.934327330886,
+                  "divergence_integral": 3867.7595493154713,
+                  "path_identity_error_nat": 5.238689482212067e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207994.4375684249,
+                  "log_r": 1598.0732327100213,
+                  "log_b": 209592.51080113492,
+                  "nfe": 554,
+                  "accepted_steps": 43,
+                  "elapsed_seconds": 0.28252120900015143,
+                  "terminal_logpdf": -7154.9343273144605,
+                  "divergence_integral": 3867.7595493154713,
+                  "path_identity_error_nat": 5.238689482212067e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 566,
+                "split_vs_direct_abs_nat": 5.820766091346741e-11
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -4231.625198168899,
+                  "jvp": -4231.6251981689,
+                  "absolute_error": 9.094947017729282e-13
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -2722.12566784209,
+                  "jvp": -2722.1256678420914,
+                  "absolute_error": 1.3642420526593924e-12
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -9.059543114950849e-19,
+                  "jvp": -9.059543114950853e-19,
+                  "absolute_error": 3.851859888774472e-34
+                }
+              ]
+            },
+            {
+              "label": "log_fp_minus",
+              "controls": {
+                "tight": {
+                  "log_g": 207990.75759101618,
+                  "log_r": 1577.9600969615008,
+                  "log_b": 209568.71768797768,
+                  "nfe": 590,
+                  "accepted_steps": 45,
+                  "elapsed_seconds": 0.3005554999999731,
+                  "terminal_logpdf": -7263.345068565837,
+                  "divergence_integral": 3952.3771774096026,
+                  "path_identity_error_nat": 4.3655745685100555e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207990.75759101618,
+                  "log_r": 1577.9600969785029,
+                  "log_b": 209568.71768799468,
+                  "nfe": 578,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.29281416699996043,
+                  "terminal_logpdf": -7263.345068548835,
+                  "divergence_integral": 3952.3771774096026,
+                  "path_identity_error_nat": 4.3655745685100555e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 566,
+                "split_vs_direct_abs_nat": 2.3283064365386963e-10
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -4315.446793784408,
+                  "jvp": -4315.446793784409,
+                  "absolute_error": 9.094947017729282e-13
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -2771.5585384117385,
+                  "jvp": -2771.5585384117394,
+                  "absolute_error": 9.094947017729282e-13
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -9.206049040710446e-19,
+                  "jvp": -9.20604904071045e-19,
+                  "absolute_error": 3.851859888774472e-34
+                }
+              ]
+            }
+          ],
+          "passed": true
+        },
+        "P": {
+          "terminal_pair_error_nat": 5.911715561524034e-10,
+          "trace_max_absolute": 1.8189894035458565e-12,
+          "split_start_max_absolute_nat": 8.731149137020111e-11,
+          "rows": [
+            {
+              "label": "injection",
+              "controls": {
+                "tight": {
+                  "log_g": 207996.98584715597,
+                  "log_r": 1588.0066328535204,
+                  "log_b": 209584.9924800095,
+                  "nfe": 566,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.2878177089996825,
+                  "terminal_logpdf": -7168.794672828135,
+                  "divergence_integral": 3874.101573703707,
+                  "path_identity_error_nat": 4.656612873077393e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207996.98584715597,
+                  "log_r": 1588.0066328695839,
+                  "log_b": 209584.99248002557,
+                  "nfe": 566,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.28401387499980046,
+                  "terminal_logpdf": -7168.794672812071,
+                  "divergence_integral": 3874.101573703707,
+                  "path_identity_error_nat": 4.656612873077393e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 566,
+                "split_vs_direct_abs_nat": 2.9103830456733704e-11
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -4235.767510058785,
+                  "jvp": -4235.767510058784,
+                  "absolute_error": 9.094947017729282e-13
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -2724.784744300739,
+                  "jvp": -2724.7847443007386,
+                  "absolute_error": 4.547473508864641e-13
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -9.068326065436923e-19,
+                  "jvp": -9.068326065436921e-19,
+                  "absolute_error": 1.925929944387236e-34
+                }
+              ]
+            },
+            {
+              "label": "log_fp_minus",
+              "controls": {
+                "tight": {
+                  "log_g": 207995.3189656928,
+                  "log_r": 1568.2676404314398,
+                  "log_b": 209563.58660612424,
+                  "nfe": 590,
+                  "accepted_steps": 45,
+                  "elapsed_seconds": 0.22995704200002365,
+                  "terminal_logpdf": -7275.323790056453,
+                  "divergence_integral": 3959.224817046763,
+                  "path_identity_error_nat": 4.0745362639427185e-10
+                },
+                "earlier_terminal": {
+                  "log_g": 207995.3189656928,
+                  "log_r": 1568.2676404480944,
+                  "log_b": 209563.5866061409,
+                  "nfe": 578,
+                  "accepted_steps": 44,
+                  "elapsed_seconds": 0.2195053749996987,
+                  "terminal_logpdf": -7275.323790039798,
+                  "divergence_integral": 3959.224817046763,
+                  "path_identity_error_nat": 4.0745362639427185e-10
+                }
+              },
+              "start": {
+                "split_time": 0.001,
+                "untransported_start_rejected": true,
+                "prefix_nfe": 26,
+                "suffix_nfe": 578,
+                "split_vs_direct_abs_nat": 8.731149137020111e-11
+              },
+              "trace": [
+                {
+                  "time": 0.0,
+                  "analytic": -4319.678977111946,
+                  "jvp": -4319.678977111944,
+                  "absolute_error": 1.8189894035458565e-12
+                },
+                {
+                  "time": 0.1,
+                  "analytic": -2774.270836688831,
+                  "jvp": -2774.27083668883,
+                  "absolute_error": 9.094947017729282e-13
+                },
+                {
+                  "time": 1.0,
+                  "analytic": -9.214991120288292e-19,
+                  "jvp": -9.214991120288286e-19,
+                  "absolute_error": 5.7777898331617076e-34
+                }
+              ]
+            }
+          ],
+          "passed": true
+        }
+      }
+    }
+  }
+}

@@ -83,7 +83,7 @@ class Validation:
         return lambda theta: model.bind(weights, theta, evaluator=evaluator)
 
 
-def train_and_validate(v, output):
+def train_and_validate(v, output, *, models=MODELS):
     groups = PILOT["prepare_records"](v.cohort, v.cohort / "fit-manifest.json", v.cfg,
                                        v.schedule, v.white, v.handoff)
     targets = {(r["id"], law): v.target(r, law) for r in v.obs for law in ("G", "P")}
@@ -91,7 +91,7 @@ def train_and_validate(v, output):
               "runner_sha256": digest(HERE), "trainer_sha256": digest(HERE.with_name(
                   "train-tdcii-p5-physical-smoke.py")), "backend": jax.default_backend(),
               "locked_test_accessed": False, "runs": [], "selected": {}, "status": "running"}
-    for name, constructor in MODELS.items():
+    for name, constructor in models.items():
         model = constructor(v.white.shape, 32, v.schedule.beta_start, v.schedule.beta_end)
         for init_seed, data_seed in v.proto["train_seed_pairs"]:
             run = output / name / str(init_seed)
@@ -134,7 +134,7 @@ def train_and_validate(v, output):
         streams = {r["stream_sha256"] for r in report["runs"] if r["seed"] == init_seed}
         if len(streams) != 1:
             raise ValueError("Physical models used different training batches")
-    for name in MODELS:
+    for name in models:
         runs = [r for r in report["runs"] if r["model"] == name]
         means = {step: float(np.mean([r["summary"]["P"]["mean"] for r in runs if r["step"] == step]))
                  for step in v.proto["checkpoints"]}

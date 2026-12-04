@@ -156,3 +156,21 @@ class VPNonlinearAffineResidual(VPConditionalAffineResidual):
         integrated = time * (self.beta_start + 0.5 * (self.beta_end - self.beta_start) * time)
         scale = jnp.exp(-integrated)
         return affine_score + scale * nonlinear_score, affine_trace + scale * nonlinear_trace
+
+
+@dataclass(frozen=True)
+class LinearizedResidual(ConditionalResidual):
+    """Tangent at the origin with the same parameters and bases as the hybrid."""
+
+    def evaluate(self, weights, x, time, theta_net):
+        def field(state):
+            return super(LinearizedResidual, self).evaluate(weights, state, time, theta_net)
+        (offset, trace), (linear, _) = jax.jvp(field, (jnp.zeros_like(x),), (x,))
+        return offset + linear, trace
+
+
+@dataclass(frozen=True)
+class VPLinearControl(VPNonlinearAffineResidual):
+    @cached_property
+    def nonlinear(self):
+        return LinearizedResidual(self.shape, self.hidden, self.rank)
