@@ -1,0 +1,67 @@
+{
+  "phase": "P6.4",
+  "p6_1_sha256": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+  "p6_3_anchor": {
+    "path": "results/research/route-b/p6-tdcii-pn/primary/reference.npz",
+    "sha256": "dd5db974f13180df8183ca5e358141c36e60f9fc1122fda1edaa6f63acaf02f6"
+  },
+  "p6_3_receipt_sha256": "f729396e51156e0a26cfac2b5a89f80c136ad24c4964fad35459600af7b80c8a",
+  "fit_laws": [
+    "fixed",
+    "random"
+  ],
+  "train_count": 64,
+  "validation_count": 16,
+  "white": {
+    "mode": "day_frequency",
+    "shrinkage": 0.05
+  },
+  "train_seed_pairs": [
+    [
+      2606411,
+      2606412
+    ],
+    [
+      2606413,
+      2606414
+    ]
+  ],
+  "budgets": [
+    1000,
+    5000
+  ],
+  "rank": 32,
+  "learning_rate": 3e-05,
+  "ema_decay": 0.99,
+  "objective": "residual_score_matching",
+  "vp_time_sampling": {
+    "early_probability": 0.8,
+    "early_boundary": 0.25
+  },
+  "scan": {
+    "validation_indices": [
+      0,
+      15
+    ],
+    "delta_fraction": 0.05,
+    "anchor_indices": [
+      0,
+      15
+    ],
+    "second_case_points": [
+      "injection",
+      "log_fp_minus",
+      "log_fp_plus",
+      "log_Omega_0_minus",
+      "log_Omega_0_plus"
+    ],
+    "max_fast_vs_strict_pair_nat": 0.1,
+    "max_strict_repeat_pair_nat": 0.01,
+    "max_zero_residual_absolute_nat": 0.01,
+    "max_terminal_pair_nat": 0.01,
+    "max_anchor_cov_relative": 1e-10
+  },
+  "selection": "Use native validation log score, report each seed and budget. For each architecture and law choose the budget by mean native validation score across seeds, then carry the lower-scoring seed at that budget as the representative. Selected weights are pilot candidates; comparisons with analytic A-matched and the linear control remain mandatory.",
+  "heldout": "Use the registered heldout stronger OU modulation on PN validation IDs with the same underlying phase, noise and standardized path. Assess the nominal random-law model as transfer only. Do not use heldout scores for selection.",
+  "scope": "P6.4 engineering density and conditioning checks; independent posterior calibration and PN posterior fitting are later tasks"
+}

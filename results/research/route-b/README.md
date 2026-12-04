@@ -65,3 +65,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P6.2 six-link OMS injection and fixed-curve validation](p6-tdcii-oms/README.md)
 
 - [P6.3 random PN/GN and finite-window Gaussian reference](p6-tdcii-pn/README.md)
+
+- [P6.4 fixed and random PN training, whitening and normalized likelihood](p6-tdcii-pn-training/README.md)
