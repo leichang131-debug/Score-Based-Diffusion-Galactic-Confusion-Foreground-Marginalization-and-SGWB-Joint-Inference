@@ -10,7 +10,7 @@ def rng_for(root, stream, point, realization):
     return np.random.Generator(np.random.PCG64(np.random.SeedSequence([root, stream, point, realization])))
 
 
-def population_ensemble(make, rows, weights, layout, times, engine, seeds, probes):
+def population_ensemble(make, rows, weights, layout, times, engine, seeds, probes, *, full_pseudo=False):
     """Compute source responses once and propagate independent phase/Gaussian draws."""
     nb = len(layout["rfft_bin_indices"])
     bins = layout["rfft_bin_indices"]
@@ -25,6 +25,7 @@ def population_ensemble(make, rows, weights, layout, times, engine, seeds, probe
     ns, nr = len(seeds), len(seeds[0])
     totals = np.zeros((2, ns, nr, 2, nb, 3), dtype=complex)
     csd = np.zeros((ns, 2, nb, 3, 3), dtype=complex)
+    pseudo_blocks = np.zeros_like(csd) if full_pseudo else None
     a_probe = np.zeros((len(rows), 2, len(probes), 3), dtype=complex)
     b_probe = np.zeros_like(a_probe)
     for day in range(2):
@@ -58,6 +59,9 @@ def population_ensemble(make, rows, weights, layout, times, engine, seeds, probe
                 m = (a.conj()[..., :, None]*a[..., None, :]
                      + b.conj()[..., :, None]*b[..., None, :])
                 csd[:, day][:, pos] += np.einsum("pn,nkij->pkij", w2, m)
+                if full_pseudo:
+                    p = a[..., :, None] * b[..., None, :] + b[..., :, None] * a[..., None, :]
+                    pseudo_blocks[:, day][:, pos] += np.einsum("pn,nkij->pkij", w2, p)
                 for j, probe in enumerate(probes):
                     match = np.flatnonzero(pos == probe)
                     if len(match):
@@ -66,7 +70,7 @@ def population_ensemble(make, rows, weights, layout, times, engine, seeds, probe
     probe_moments = []
     a = a_probe.reshape(len(rows), -1)
     b = b_probe.reshape(len(rows), -1)
-    for w in weights:
+    for point, w in enumerate(weights):
         ap, bp = a*w[:, None], b*w[:, None]
         covariance = ap.conj().T @ ap + bp.conj().T @ bp
         pseudo = ap.T @ bp + bp.T @ ap
@@ -80,4 +84,6 @@ def population_ensemble(make, rows, weights, layout, times, engine, seeds, probe
             "effective_source_counts": power**2 / squared_power,
             "analytic_population_over_gaussian_power_variance": 1 - fourth_cumulant_deficit/gaussian_power_variance,
         })
+        if full_pseudo:
+            probe_moments[-1]["pseudo_blocks"] = pseudo_blocks[point]
     return totals, csd, probe_moments

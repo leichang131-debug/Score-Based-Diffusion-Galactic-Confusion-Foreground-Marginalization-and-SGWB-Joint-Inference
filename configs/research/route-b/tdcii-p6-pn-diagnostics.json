@@ -1,0 +1,50 @@
+{
+  "phase": "P6.3",
+  "p6_1_sha256": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+  "p6_2_sha256": "ea377b1a63972c26f8283b17a668745dcb97fab4c671dd90eaf6e56e6d834fe5",
+  "probe_positions": [
+    0,
+    1,
+    197,
+    198,
+    393,
+    394
+  ],
+  "pair_positions": [
+    [
+      0,
+      1
+    ],
+    [
+      197,
+      198
+    ],
+    [
+      393,
+      394
+    ]
+  ],
+  "probe_seed_check": "first two registered draws, independently replayed before release of the diagnostics",
+  "roles": [
+    "noise_diagnostics"
+  ],
+  "modal_model": "The OU law is stationary marginally; compare fixed deterministic path and random marginal separately.",
+  "reference": "Exact selected-coordinate covariance plus full-band per-bin 6x6 Gaussian blocks. Instrument and isotropic background use the frozen P5 midpoint PSD generator; use real FFT covariance including pseudo-covariance.",
+  "comparisons": [
+    "G-link",
+    "P-link",
+    "PN-zero",
+    "PN-fixed",
+    "PN-random",
+    "GN-random",
+    "PN-heldout"
+  ],
+  "attribution": [
+    "P-link minus G-link",
+    "GN-random minus G-link",
+    "PN-random minus P-link",
+    "(PN-random minus P-link) minus (GN-random minus G-link)",
+    "PN-heldout minus PN-random"
+  ],
+  "weak_signal_rule": "Exclusion of zero fails the recorded null comparison; widths above P6.1 threshold are inconclusive. Report both verbatim and keep all trials."
+}
