@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""Freeze joint independence proposals and run same-target P6.5 chains."""
+
+import argparse
+import json
+from dataclasses import replace
+from pathlib import Path
+import runpy
+from time import perf_counter
+
+import jax
+import numpy as np
+from scipy.optimize import minimize
+from scipy.special import expit, logit, logsumexp
+from scipy.stats import multivariate_t
+
+from sgwb_diffusion.data.checkpoint import atomic_npz
+from sgwb_diffusion.inference.p6_diagnostics import diagnose
+from sgwb_diffusion.likelihoods.p6_batched_flow import FlowBatch
+
+S = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-gp-sampler.py")))
+ROOT = S["ROOT"]
+CONFIG = ROOT/"configs/research/route-b/tdcii-p6-mixing.json"
+PREVIOUS = ROOT/"results/research/route-b/p6-tdcii-sampler"
+REGION = {"axis": 9, "upper_exclusive": -2.5}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def load_target(law):
+    jax.config.update("jax_enable_x64", True)
+    plan, freq, _ = S["read_contract"](ROOT, S["PLAN"])
+    gp = PREVIOUS/"gp"
+    generation = read(gp/"generation.json")
+    registry = S["build_registry"](plan)["posterior_runs"]
+    run, = [r for r in registry if r["id"] == generation["realization_id"]
+            and r["cell"] == law and r["method"] == "B-linear"]
+    artifact, = [r for r in generation["bundles"] if r["run"] == run]
+    obs = S["read_fft_bundle"](gp/artifact["archive"], artifact["sha256"], run,
+                               freq, plan["observation"]["shape"])
+    white = S["FixedWhitening"].load(S["verify_file"](ROOT, plan["sources"]["p5_whitening"]))
+    weight_path = S["verify_file"](ROOT, plan["models"]["B-linear"][0])
+    with np.load(weight_path, allow_pickle=False) as archive:
+        identity = json.loads(archive["identity"].item())
+    model, weights = S["load_inference"](weight_path, identity, whitening=white)
+    params = replace(S["ParameterContract"].load(S["verify_file"](ROOT, plan["sources"]["parameters"])),
+                     prior_bounds=tuple(map(tuple, plan["prior"]["bounds_code"])))
+    ref, schedule = S["frozen_reference"](obs, freq, plan)
+    return S["Target"](obs, ref, schedule, white, params, model, weights, plan["solver"]), run | {
+        "bundle_sha256": artifact["sha256"], "whitening_sha256": white.fingerprint,
+        "config_sha256": S["digest"](CONFIG), "matrix_sha256": S["digest"](S["PLAN"]),
+    }
+
+
+class Posterior:
+    def __init__(self, target, cfg):
+        self.target, self.cfg = target, cfg
+        self.lower, self.upper = target.ref.prior_bounds.T
+        self.width = self.upper-self.lower
+        self.correction = FlowBatch(target, cfg["rk4_screen_steps"]).compile()
+        self.reference = FlowBatch(target, cfg["rk4_full_steps"]).compile()
+        self.base_floor = -np.inf
+        self.calls = {"full": 0, "screen": 0, "strict": 0, "rhs": 0}
+
+    def transform(self, z):
+        return self.lower+self.width*expit(z)
+
+    def log_jac(self, z):
+        return np.log(self.width).sum() - (np.logaddexp(0,z)+np.logaddexp(0,-z)).sum(axis=-1)
+
+    def smooth(self, z, flow):
+        return np.asarray(flow(self.transform(z)))+self.log_jac(z)
+
+    def evaluate(self, z, *, screen=False):
+        if not len(z):
+            return np.empty(0)
+        theta = self.transform(z)
+        valid = np.all((theta > self.lower) & (theta < self.upper), axis=1)
+        values = np.full(len(z), -np.inf)
+        if not valid.any():
+            return values
+        active = theta[valid]
+        base = np.array([self.target.proxy(t) for t in active])
+        flow = self.correction if screen else self.reference
+        if screen:
+            out = np.asarray(flow(active)).copy()
+            out = np.where(np.isfinite(out) & (base >= self.base_floor), out, base)
+            self.calls["screen"] += len(active)
+            self.calls["rhs"] += 4*self.cfg["rk4_screen_steps"]*len(active)
+        else:
+            out = np.asarray(flow(active)).copy()
+            self.calls["full"] += len(active)
+            self.calls["rhs"] += 4*self.cfg["rk4_full_steps"]*len(active)
+            for i in np.flatnonzero((base < self.base_floor) | ~np.isfinite(out)):
+                value = self.target.evaluate(active[i], self.target.tight)
+                out[i] = value.log_b-self.target.normalization
+                self.calls["strict"] += 1
+                self.calls["rhs"] += value.nfe
+        if not np.isfinite(out).all():
+            raise ValueError("Nonfinite in-support density")
+        values[valid] = out+self.log_jac(z[valid])
+        return values
+
+
+class Proposal:
+    """Full-support mixture of Student t independence proposals."""
+    def __init__(self, fit, cfg):
+        center = np.array(fit["center"])
+        cov = np.array(fit["covariance"])
+        self.df = cfg["student_df"]
+        if "mixture" in fit:
+            mixture = fit["mixture"]
+            self.weights = np.r_[.96*np.array(mixture["weights"]), .04]
+            self.models = [multivariate_t(m,1.08*c,df=18) for m,c in
+                           zip(mixture["centers"],np.array(mixture["covariances"]),strict=True)]
+            self.models.append(multivariate_t(center,2.5*cov,df=self.df))
+        else:
+            self.weights = np.array(cfg["proposal_weights"])
+            self.models = [multivariate_t(center,s*cov,df=self.df) for s in cfg["proposal_scales"]]
+
+    def draw(self, rng, n):
+        index = rng.choice(len(self.models), n, p=self.weights)
+        return np.stack([self.models[i].rvs(random_state=rng) for i in index])
+
+    def logpdf(self, z):
+        return logsumexp([np.log(w)+m.logpdf(z) for w,m in zip(self.weights,self.models)],axis=0)
+
+
+def fit_proposal(law, p, cfg, output):
+    source = read(PREVIOUS/"physical.json")["laws"][law]
+    estimates = [r["diagnostics"]["mean"] for r in source["runs"].values()]
+    flow = FlowBatch(p.target, 24).compile()
+    logp = lambda z: p.smooth(z, flow)
+    rows = []
+    for point in estimates:
+        q = np.clip((point-p.lower)/p.width,.025,.975)
+        z = logit(q)
+        center = logp(z[None])[0]
+
+        def fg(x):
+            step = 1e-4*np.eye(10)
+            y = logp(np.r_[x[None],x+step,x-step])
+            return center-y[0], (y[11:]-y[1:11])/2e-4
+
+        result = minimize(fg,z,jac=True,method="L-BFGS-B",bounds=[(-11,11)]*10,
+                          options={"maxiter":160,"gtol":.0003,"ftol":1e-12})
+        rows.append((float(logp(result.x[None])[0]),result.x,bool(result.success),str(result.message)))
+    best = max(rows,key=lambda r: r[0])
+    z = best[1]
+    axis = np.eye(10)
+    i,j = np.triu_indices(10,1)
+    e = .012
+    a,b = e*axis[i], e*axis[j]
+    block = (z[None],z+e*axis,z-e*axis,z+a+b,z+a-b,z-a+b,z-a-b)
+    y = logp(np.concatenate(block))
+    n = len(i)
+    h = np.diag(-(y[1:11]+y[11:21]-2*y[0])/e**2)
+    h[i,j] = h[j,i] = -(y[21:21+n]-y[21+n:21+2*n]-y[21+2*n:21+3*n]+y[21+3*n:])/(4*e**2)
+    eig, u = np.linalg.eigh(h)
+    cov = (u/np.maximum(eig,.06)) @ u.T
+    reference_cov = cov.copy()
+    rng = np.random.default_rng([cfg["namespace"],("G","P").index(law),1])
+    records = []
+    for _ in range(3):
+        proposal = Proposal({"center":z,"covariance":cov},cfg)
+        points = proposal.draw(rng,4096)
+        logs = np.concatenate([logp(array) for array in np.array_split(points,128)])
+        ratio = logs-proposal.logpdf(points)
+        w = np.exp(ratio-logsumexp(ratio))
+        records.append({"importance_ess":float(1/(w@w)),"log_p_range":float(np.ptp(logs)),
+                        "region_mass":float(w@(p.transform(points)[:,-1]<cfg["peak_boundary"]))})
+        z = w@points
+        centered = points-z
+        cov = (centered.T*w)@centered + .06*reference_cov
+        print(law,"proposal fit",records[-1],flush=True)
+    fit = {"center":z.tolist(),"covariance":cov.tolist(),"mode_code":p.transform(best[1]).tolist(),
+           "hessian_eigenvalues":eig.tolist(),"fit_diagnostics":records,
+           "optimizers":[{"log_density":r[0],"success":r[2],"message":r[3]} for r in rows]}
+    S["write"](output/"proposal.json",fit)
+    return fit
+
+
+def refit_proposal(law, p, cfg, source, output):
+    """Freeze a defensive mixture fitted on the earlier development traces."""
+    fit = read(source/"proposal.json")
+    arrays, training = [], {}
+    for archive in sorted(source.glob("*.npz")):
+        with np.load(archive,allow_pickle=False) as a:
+            points = a["draws"][:,cfg["warmup"]:]
+        arrays.append(points.reshape(-1,10))
+        training[archive.name] = {"sha256":S["digest"](archive), "shape":list(points.shape)}
+    points = np.concatenate(arrays)
+    z = logit((points-p.lower)/p.width)
+    rng = np.random.default_rng([cfg["namespace"],83,("G","P").index(law)])
+    # Fit in whitened coordinates so the regularizer is meaningful across axes.
+    mean = z.mean(0)
+    root = np.linalg.cholesky(np.cov(z.T))
+    x = np.linalg.solve(root,(z-mean).T).T
+    count = 8
+    centers = x[rng.choice(len(x),count,replace=False)]
+    cov = np.broadcast_to(np.eye(10), (count,10,10)).copy()
+    weights = np.full(count,1/count)
+    objectives = []
+    for _ in range(120):
+        chol = np.linalg.cholesky(cov)
+        standardized = np.linalg.solve(chol,(x[None]-centers[:,None]).swapaxes(1,2))
+        joint = (np.log(weights)-np.log(np.diagonal(chol,axis1=1,axis2=2)).sum(1))[:,None]
+        joint = joint-.5*np.sum(standardized**2,axis=1)
+        ll = logsumexp(joint,axis=0)
+        membership = np.exp(joint-ll)
+        total = membership.sum(axis=1)
+        centers = membership@x/total[:,None]
+        delta = x[None]-centers[:,None]
+        cov = np.einsum("kn,kni,knj->kij",membership,delta,delta,optimize=True)/total[:,None,None]
+        cov += .025*np.eye(10)
+        weights = total/len(x)
+        objectives.append(float(ll.mean()))
+    fit["mixture"] = {"weights":weights.tolist(),"centers":(mean+centers@root.T).tolist(),
+                      "covariances":(root@cov@root.T).tolist(),"fit_mean_log_kernel":objectives}
+    fit["training_archives"] = training
+    fit["random_namespace_offset"] = 1
+    S["write"](output/"proposal.json",fit)
+
+
+def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, extend_to, proposal_path):
+    plan = read(S["PLAN"])["acceptance"]["mcmc"]
+    delayed = method == "delayed_acceptance_mh"
+    hybrid = fit.get("local_probability",0.)
+    local_factor = np.linalg.cholesky(np.array(fit["covariance"]))*0.48
+    keys = [[cfg["namespace"]+fit.get("random_namespace_offset",0),("G","P").index(law),int(delayed),2,i] for i in range(cfg["chains"])]
+    rngs = [np.random.default_rng(k) for k in keys]
+    proposal = Proposal(fit,cfg)
+    stem = f"{law}-{method}"
+    path = output/f"{stem}.npz"
+    q = np.stack([proposal.draw(rng,1)[0] for rng in rngs])
+    # Start two chains in each region without selecting using injection truth.
+    for i in range(cfg["chains"]):
+        while (p.transform(q[i])[-1] < cfg["peak_boundary"]) != (i < 2):
+            q[i] = proposal.draw(rngs[i],1)[0]
+    identity = identity | {"proposal_sha256":S["digest"](proposal_path), "method":method}
+    p.base_floor = p.target.proxy(np.array(fit["mode_code"]))-cfg["strict_fallback_base_drop_nat"]
+    starts = p.transform(q)
+    run_path = output/f"{stem}-run.json"
+    report_path = output/f"{stem}.json"
+    manifest = identity | {"starts":starts.tolist(), "seed_keys":keys,
+        "solver":{"full_rk4":cfg["rk4_full_steps"],"screen_rk4":cfg["rk4_screen_steps"],
+                  "base_floor":p.base_floor}}
+    previous_checks = []
+    previous_time = 0.
+    if resume:
+        if read(run_path) != manifest:
+            raise ValueError("Run manifest changed since checkpoint")
+        with np.load(path,allow_pickle=False) as archive:
+            if json.loads(archive["identity"].item()) != identity:
+                raise ValueError("Checkpoint identity changed")
+            q,value,logq = (archive[k] for k in ("z","value","q_logpdf"))
+            proxy = archive["proxy"] if delayed else None
+            for rng,state in zip(rngs,json.loads(archive["rng"].item()),strict=True):
+                rng.bit_generator.state = state
+            draws = list(archive["draws"].swapaxes(0,1))
+            actions = list(archive["actions"].swapaxes(0,1))
+            p.calls = json.loads(archive["calls"].item())
+            previous_time = float(archive["wall_seconds"])
+            np.testing.assert_array_equal(draws[-1],p.transform(q))
+        if report_path.exists():
+            previous_checks = [r for r in read(report_path)["checks"] if r["n"] <= len(draws)]
+    else:
+        if run_path.exists():
+            raise FileExistsError(run_path)
+        S["write"](run_path,manifest)
+        value = p.evaluate(q)
+        proxy = p.evaluate(q,screen=True) if delayed else None
+        logq = proposal.logpdf(q)
+        draws, actions = [], []
+
+    toc = perf_counter()
+    maximum = cfg["maximum"] if extend_to is None else extend_to
+    if extend_to is not None:
+        if not resume or extend_to <= cfg["maximum"]:
+            raise ValueError("Use --extend-to above the original budget with --resume")
+        extension_path = output/f"{stem}-extension.json"
+        extension = {"prior_budget":cfg["maximum"],"new_budget":extend_to,
+                     "checkpoint_transitions":len(draws)}
+        if not extension_path.exists():
+            S["write"](extension_path,extension)
+        elif read(extension_path)["new_budget"] != extend_to:
+            raise ValueError("Extension budget changed")
+    limit = maximum if stop_after is None else min(stop_after,maximum)
+    for i in range(len(draws),limit):
+        local = np.array([rng.random() < hybrid for rng in rngs]) if hybrid else np.zeros(len(rngs),dtype=bool)
+        candidate = np.stack([q[j]+local_factor@rng.standard_normal(q.shape[1]) if local[j]
+                              else proposal.draw(rng,1)[0] for j,rng in enumerate(rngs)])
+        qnext = proposal.logpdf(candidate)
+        delta_q = np.where(local,0.,logq-qnext)
+        if delayed:
+            screen = p.evaluate(candidate, screen=True)
+            d1 = screen-proxy+delta_q
+            mask = np.log([rng.random() for rng in rngs]) < np.minimum(0.,d1)
+        else:
+            mask = np.ones(cfg["chains"],dtype=bool)
+        proposed = p.evaluate(candidate[mask])
+        correction = (screen[mask]-proxy[mask]) if delayed else -delta_q[mask]
+        pass2 = np.log([rngs[j].random() for j in np.flatnonzero(mask)]) < np.minimum(0.,proposed-value[mask]-correction)
+        ok = mask.copy()
+        ok[mask] = pass2
+        value[ok] = proposed[pass2]
+        logq[ok] = qnext[ok]
+        q[ok] = candidate[ok]
+        if delayed:
+            proxy[ok] = screen[ok]
+        draws.append(p.transform(q))
+        actions.append(np.where(ok,2,mask.astype(np.uint8)))
+        n = i+1
+        if n % 256 == 0 or n == limit:
+            atomic_npz(path, draws=np.swapaxes(draws,0,1), actions=np.swapaxes(actions,0,1),
+                       z=q,value=value,proxy=[] if proxy is None else proxy,q_logpdf=logq,
+                       rng=json.dumps([rng.bit_generator.state for rng in rngs]),identity=json.dumps(identity),
+                       calls=json.dumps(p.calls),wall_seconds=previous_time+perf_counter()-toc)
+        if n != maximum and (n < cfg["first_stop"] or (n-cfg["first_stop"]) % cfg["extension"]):
+            continue
+        stats = diagnose(np.swapaxes(draws,0,1),cfg["warmup"],REGION)
+        rhat,bulk,tail = (np.array(stats[k],dtype=float) for k in ("rhat_rank","ess_bulk","ess_tail"))
+        region = stats["region"]
+        good = dict(rhat=bool(np.all(rhat<=plan["rhat_max"])),bulk=bool(np.all(bulk>=plan["bulk_ess_min"])),
+                    tail=bool(np.all(tail>=plan["tail_ess_min"])),
+                    crossings=min(region["transitions_per_chain"])>=cfg["min_crossings_per_chain"],
+                    region_mcse=region["mean_mcse"] is not None and region["mean_mcse"]<=cfg["max_region_mcse"])
+        timing = previous_time+perf_counter()-toc
+        previous_checks.append({"n":n,"gates":good,"rhat_max":float(np.nanmax(rhat)),
+            "bulk_min":float(np.nanmin(bulk)), "tail_min":float(np.nanmin(tail)),
+            "crossings":region["transitions_per_chain"],"mass":region["mass"]})
+        print(stem,previous_checks[-1],flush=True)
+        report = {"status":"passed" if all(good.values()) else "unqualified","gates":good,
+                  "warmup":cfg["warmup"],"diagnostics":stats,"checks":previous_checks,
+                  "cost":p.calls,"wall_seconds":timing,"sha256":S["digest"](path),
+                  "accepted":np.count_nonzero(np.array(actions)==2,axis=0).tolist()}
+        S["write"](report_path,report)
+        if all(good.values()):
+            break
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode",choices=("fit","refit","direct_mh","delayed_acceptance_mh"))
+    parser.add_argument("law",choices=("G","P"))
+    parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--resume",action="store_true")
+    parser.add_argument("--stop-after",type=int)
+    parser.add_argument("--extend-to",type=int)
+    parser.add_argument("--training",type=Path)
+    a = parser.parse_args()
+    a.output.mkdir(parents=True,exist_ok=True)
+    cfg = read(CONFIG)
+    target,identity = load_target(a.law)
+    p = Posterior(target,cfg)
+    if a.mode == "fit":
+        fit_proposal(a.law,p,cfg,a.output)
+    elif a.mode == "refit":
+        refit_proposal(a.law,p,cfg,a.training,a.output)
+    else:
+        method_path = a.output/f"{a.mode}-proposal.json"
+        proposal_path = method_path if method_path.exists() else a.output/"proposal.json"
+        sample(a.law,a.mode,p,read(proposal_path),cfg,identity,a.output,a.resume,a.stop_after,a.extend_to,
+               proposal_path)
+
+
+if __name__ == "__main__":
+    main()

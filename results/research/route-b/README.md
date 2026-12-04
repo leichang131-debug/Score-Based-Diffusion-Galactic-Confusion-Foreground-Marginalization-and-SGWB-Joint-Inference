@@ -71,3 +71,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P6.5 frozen known-answer sampling protocol and diagnostics preflight](p6-tdcii-sampler-preflight/README.md)
 
 - [P6.5 delayed-acceptance validation, recovery and fresh G/P short chains](p6-tdcii-sampler/README.md)
+
+- [P6.5 follow-up on G/P convergence and peak-frequency mixing](p6-tdcii-sampler-mixing/README.md)

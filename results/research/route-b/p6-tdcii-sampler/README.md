@@ -50,6 +50,8 @@ The screen reduced full calls by **66.5% in G** and **62.8% in P**. Transition w
 
 [Physical checkpoints](physical-chains/) · [P6.1 registered acceptance matrix](../../../../configs/research/route-b/tdcii-p6-matrix.json)
 
+The [P6.5 follow-up](../p6-tdcii-sampler-mixing/README.md) records longer runs with fitted joint proposals and a dedicated convergence assessment.
+
 ## Replay
 
 From the repository root, use the base research environment and the [P6.5 diagnostics overlay](../p6-tdcii-sampler-preflight/README.md). The runs used Python 3.12.14, NumPy 1.26.4, SciPy 1.13.1, JAX/jaxlib 0.4.30 and ArviZ 0.21.0. The first G/P pair can be replayed directly from the two archived FFT bundles. Regenerating it uses the P1/P2 TDC II source inputs and Triangle environment already used by P6.3. Use a fresh output root for each replay.
