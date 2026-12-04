@@ -1,0 +1,19 @@
+{
+  "phase": "P6.5 same-target physical short-chain",
+  "observation": "tdcii-p6-gp-development-000000",
+  "method": "B-linear",
+  "laws": ["G", "P"],
+  "methods": ["direct_mh", "delayed_acceptance_mh"],
+  "transitions": 72,
+  "warmup": 24,
+  "restart_at": 31,
+  "proposal_prior_fractions": [0.012, 0.009, 0.024, 0.024, 0.024, 0.024, 0.018, 0.015, 0.025, 0.025],
+  "starts": "Use the blind A-matched optimum, seed displacements and peak-frequency starts at -2.65 or -2.35 for the four chains.",
+  "peak_starts": [-2.65, -2.65, -2.35, -2.35],
+  "new_seed_namespace": 2606521,
+  "proxy": "Normalized A-matched plus the same uniform code prior, with no refits during the chain.",
+  "tail_probes": ["bounded_nominal", "joint_peak_low", "joint_peak_high", "zero_acc_oms", "lower_corner", "upper_corner", "mixed_corner"],
+  "max_fast_strict_pair_error_nat": 0.1,
+  "max_zero_residual_pair_error_nat": 0.01,
+  "scope": "Short-chain engineering comparison. Report mixing limitations and retain every chain. Do not infer physical posterior calibration from the smoke."
+}

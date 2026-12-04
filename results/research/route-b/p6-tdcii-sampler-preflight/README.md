@@ -27,4 +27,4 @@ From the repository root:
       scripts/research/route-b/verify-tdcii-p6-sampler-preflight.py \
       --report /tmp/tdcii-p65-preflight.json
 
-This acceptance covers the executable protocol and diagnostics environment. P6.5 still implements and exercises the two-stage transition and checkpoint replay. The G/P physical short-chain portion additionally requires new observations with a verified blind target and a G/P tail-density regression.
+The [P6.5 execution receipt](../p6-tdcii-sampler/README.md) records the subsequent two-stage transition, exact process restart, independent G/P tail checks and same-target physical short-chain timing.
