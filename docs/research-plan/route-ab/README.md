@@ -1,8 +1,9 @@
 # Route A and Route B implementation plan
 
-**v1.5 is the active execution plan.** It records the P5.6 engineering closeout, specifies P6 acceptance, and registers new A/B ten-parameter posteriors for all three detector configurations in P7. It defines the figure and independent calibration evidence for the paper.
+**v1.6 is the active execution plan.** It incorporates R5 and the short-window PN evidence, adds parameter-direction and population-shift tests, and updates the PRD figure and evidence plan for all three detector configurations.
 
-- [v1.5 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.5.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.5.tex) · [Evidence and acceptance register](v1.5-evidence.md)
+- [v1.6 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.6.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.6.tex) · [Evidence and acceptance register](v1.6-evidence.md)
+- [v1.5 historical plan (PDF)](route-ab-implementation-plan-v1.5.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.5.tex) · [Evidence and acceptance register](v1.5-evidence.md)
 - [v1.4 historical plan (PDF)](route-ab-implementation-plan-v1.4.pdf) · [Historical LaTeX source](route-ab-implementation-plan-v1.4.tex) · [Historical register](v1.4-evidence.md)
 - [v1.3 historical plan (PDF)](route-ab-implementation-plan-v1.3.pdf) · [Historical LaTeX source](route-ab-implementation-plan-v1.3.tex)
 - [v1.2 historical plan (PDF)](route-ab-implementation-plan-v1.2.pdf) · [Historical LaTeX source](route-ab-implementation-plan-v1.2.tex)
@@ -16,7 +17,7 @@ The [P2.8 handoff](../../../results/research/route-a/p2-tdcii-handoff/README.md)
 
 The [TDC II P1 acceptance and P2 handoff](../../../results/research/shared/p1-tdcii-acceptance/README.md) registers the equal-arm short pilot, unequal-arm response control and catalogue-selection checks.
 
-| Area | Action under v1.5 |
+| Area | Action under v1.6 |
 | --- | --- |
 | Data and catalogue | Verify the official `2.8_EQ` candidate product, corresponding catalogue entry, observation grid, orbit support, units, and component closure. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |
 | Route A | Reuse the [P3.8 frozen A-matched reference](../../../results/research/route-b/p3-tdcii-handoff/README.md) and the [A1–A5 pilot evidence](../../../results/research/route-a/p3-tdcii-figures/README.md). Maintain paired observations, priors and preprocessing for the new physical cohort. |
@@ -32,6 +33,6 @@ Sangria-based P1–P5 engineering evidence and the original Figure 8 reproductio
 Run from the repository root with XeLaTeX, latexmk and the CJK fonts specified in the source.
 
 ```sh
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=/tmp/route-ab-v1.5 \
-  docs/research-plan/route-ab/route-ab-implementation-plan-v1.5.tex
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=/tmp/route-ab-v1.6 \
+  docs/research-plan/route-ab/route-ab-implementation-plan-v1.6.tex
 ```
