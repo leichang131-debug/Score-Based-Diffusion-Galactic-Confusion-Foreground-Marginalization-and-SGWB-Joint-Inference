@@ -40,7 +40,7 @@ class Known:
         if screen:
             return (left+right).sum(axis=-1)
         return (M["logsumexp"](left@(self.a-1).T+right@(self.b-1).T+self.constant,axis=-1)
-                + M["Posterior"].log_jac(self,z))
+                + M["NumericalPosterior"].log_jac(self,z))
 
     def moments(self):
         from scipy.special import betainc

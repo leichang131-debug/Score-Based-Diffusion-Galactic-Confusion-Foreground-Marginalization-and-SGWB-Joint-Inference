@@ -259,6 +259,36 @@ def refit_proposal(law, p, cfg, source, output):
     S["write"](output/"proposal.json",fit)
 
 
+def draw_transition_candidates(q, proposal, rngs, probability, axes, factor):
+    """Choose a state-independent reversible kernel separately for each chain."""
+    local = (np.array([rng.random() < probability for rng in rngs])
+             if probability else np.zeros(len(rngs), dtype=bool))
+    candidates = q.copy()
+    for j, rng in enumerate(rngs):
+        if local[j]:
+            candidates[j, axes] += factor @ rng.standard_normal(len(axes))
+        else:
+            candidates[j] = proposal.draw(rng, 1)[0]
+    return candidates, local
+
+
+def local_update(fit, dimension):
+    """Read the frozen random-walk block, preserving legacy full-vector proposals."""
+    if "local_kernel" not in fit:
+        return (fit.get("local_probability", 0.), np.arange(dimension),
+                .48*np.linalg.cholesky(np.asarray(fit["covariance"])))
+    block = fit["local_kernel"]
+    probability, axes = block["probability"], np.asarray(block["axes"])
+    covariance = np.asarray(block["covariance"], dtype=float)
+    if (block["version"] != 1 or not 0 < probability < 1 or axes.ndim != 1
+            or not axes.size or axes.dtype.kind not in "iu" or len(set(axes)) != len(axes)
+            or np.any((axes < 0) | (axes >= dimension))
+            or covariance.shape != (len(axes), len(axes)) or not np.isfinite(covariance).all()
+            or not np.allclose(covariance, covariance.T, rtol=0, atol=1e-12)):
+        raise ValueError("Invalid frozen local kernel")
+    return probability, axes, np.linalg.cholesky(covariance)
+
+
 def batch_transition(p, proposal, rngs, q, value, proxy, logq, candidate, local):
     """Advance the final direct or delayed Hastings transition in-place."""
     delayed = proxy is not None
@@ -296,8 +326,9 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
     if ("tail_mixture" in fit and fit["tail_mixture"]["target_sha256"] != identity["target_sha256"]):
         raise ValueError("Tail proposal is registered for a different numerical target")
     delayed = method == "delayed_acceptance_mh"
-    hybrid = fit.get("local_probability",0.)
-    local_factor = np.linalg.cholesky(np.array(fit["covariance"]))*0.48
+    hybrid, local_axes, local_factor = local_update(fit, len(p.lower))
+    track_kernel = "local_kernel" in fit
+    kernel_choices = []
     keys = [[cfg["namespace"]+fit.get("random_namespace_offset",0),("G","P").index(law),int(delayed),2,i] for i in range(cfg["chains"])]
     rngs = [np.random.default_rng(k) for k in keys]
     proposal = Proposal(fit,cfg)
@@ -331,6 +362,11 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
                 rng.bit_generator.state = state
             draws = list(archive["draws"].swapaxes(0,1))
             actions = list(archive["actions"].swapaxes(0,1))
+            if track_kernel:
+                choices = archive["local"]
+                if choices.shape != archive["actions"].shape or choices.dtype != np.bool_:
+                    raise ValueError("Invalid local-kernel checkpoint history")
+                kernel_choices = list(choices.T)
             p.calls.update(json.loads(archive["calls"].item()))
             previous_time = float(archive["wall_seconds"])
             np.testing.assert_array_equal(draws[-1],p.transform(q))
@@ -361,9 +397,7 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
         maximum = fixed_budget
     limit = maximum if stop_after is None else min(stop_after,maximum)
     for i in range(len(draws),limit):
-        local = np.array([rng.random() < hybrid for rng in rngs]) if hybrid else np.zeros(len(rngs),dtype=bool)
-        candidate = np.stack([q[j]+local_factor@rng.standard_normal(q.shape[1]) if local[j]
-                              else proposal.draw(rng,1)[0] for j,rng in enumerate(rngs)])
+        candidate, local = draw_transition_candidates(q, proposal, rngs, hybrid, local_axes, local_factor)
         try:
             actions_row = batch_transition(p, proposal, rngs, q, value, proxy, logq, candidate, local)
         except (ReferenceError, np.linalg.LinAlgError, FloatingPointError) as error:
@@ -373,12 +407,15 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
             raise
         draws.append(p.transform(q))
         actions.append(actions_row)
+        if track_kernel:
+            kernel_choices.append(local)
         n = i+1
         if n % 256 == 0 or n == limit:
             atomic_npz(path, draws=np.swapaxes(draws,0,1), actions=np.swapaxes(actions,0,1),
                        z=q,value=value,proxy=[] if proxy is None else proxy,q_logpdf=logq,
                        rng=json.dumps([rng.bit_generator.state for rng in rngs]),identity=json.dumps(identity),
-                       calls=json.dumps(p.calls),wall_seconds=previous_time+perf_counter()-toc)
+                       calls=json.dumps(p.calls),wall_seconds=previous_time+perf_counter()-toc,
+                       **({"local": np.asarray(kernel_choices).T} if track_kernel else {}))
         if n != maximum and (n < cfg["first_stop"] or (n-cfg["first_stop"]) % cfg["extension"]):
             continue
         stats = diagnose(np.swapaxes(draws,0,1),cfg["warmup"],REGION)
