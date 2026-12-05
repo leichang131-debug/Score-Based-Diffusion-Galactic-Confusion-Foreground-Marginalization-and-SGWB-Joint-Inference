@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "law": "P",
+  "namespace": 2606604,
+  "inputs": {
+    "original": {
+      "path": "results/research/route-b/p6-tdcii-sampler-mixing/P/proposal.json",
+      "sha256": "a531f8927846873ec25f0167fa9ad7a8fbc0bc63bfafe15d998eb626cea75807"
+    },
+    "r2": {
+      "path": "results/research/route-b/p6-tdcii-sampler-r2/proposal.json",
+      "sha256": "f279a1adba2b7313ef8e5e8a75300d6d677bfb96f3da3a1bb0d1d1e45674e2bb"
+    },
+    "holds": {
+      "path": "results/research/route-b/p6-tdcii-sampler-closure/repeat/P/rejection-audit.json",
+      "sha256": "f19dfd247227384d6a4aa8777dd3c0e03d302a3e38cb48f1d39f08f6dd526029"
+    },
+    "r3": {
+      "path": "results/research/route-b/p6-tdcii-sampler-r3/screening.json",
+      "sha256": "e8c0c5b0b4adaf9349b3bd980abf9b4ce1cb52783e45240cd37dc971a01ce712"
+    },
+    "original_starts": {
+      "path": "results/research/route-b/p6-tdcii-sampler-mixing/P/P-direct_mh-run.json",
+      "sha256": "7d0c1fbd9339ee108bbd161b393337e712906bdac769817eb0c002e3f904a6b1"
+    }
+  },
+  "target_sha256": "f8aa1fe6bf0e060c08df587b849f42ef43d35e80cea3852f6b7c61e70e2ece94",
+  "screen_sha256": "f8ec443802ef3a60ac4e94744442613f64f64e9070faf7636773679be3582583",
+  "kernel": {
+    "original_global_weight": 0.7,
+    "local_probability": 0.65,
+    "local_axes": [
+      8,
+      9
+    ],
+    "local_scale": 0.85,
+    "conditional_shape_source": "median log_fp slice pair of R2 tail components"
+  },
+  "oracle": {
+    "steps": 12288,
+    "warmup": 1024,
+    "split": 4133,
+    "max_rhat": 1.01,
+    "bulk_min": 400,
+    "tail_min": 200,
+    "max_mean_error_mcse": 3,
+    "max_region_error_mcse": 3,
+    "max_region_absolute_error": 0.03
+  },
+  "pilot": {
+    "steps": 1024,
+    "warmup": 128,
+    "split": 137,
+    "pair_budget": 64,
+    "max_hold_exit_step": 128,
+    "min_local_acceptance": 0.08,
+    "min_global_acceptance": 0.05,
+    "min_tail_crossings_total": 12,
+    "min_tail_crossings_per_chain": 2,
+    "tail_boundary": -2.95,
+    "peak_boundary": -2.5
+  }
+}
