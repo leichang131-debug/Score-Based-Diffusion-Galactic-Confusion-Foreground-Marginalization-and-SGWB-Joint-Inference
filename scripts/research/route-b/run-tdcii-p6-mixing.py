@@ -17,6 +17,7 @@ from scipy.stats import multivariate_t
 from sgwb_diffusion.data.checkpoint import atomic_npz
 from sgwb_diffusion.inference.p6_diagnostics import diagnose
 from sgwb_diffusion.likelihoods.p6_batched_flow import FlowBatch
+from sgwb_diffusion.likelihoods.gaussian_reference import ReferenceError
 
 S = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-gp-sampler.py")))
 ROOT = S["ROOT"]
@@ -62,7 +63,8 @@ class Posterior:
         self.correction = FlowBatch(target, cfg["rk4_screen_steps"]).compile()
         self.reference = FlowBatch(target, cfg["rk4_full_steps"]).compile()
         self.base_floor = -np.inf
-        self.calls = {"full": 0, "screen": 0, "strict": 0, "rhs": 0}
+        self.calls = dict.fromkeys(("full","screen","strict","rhs","prior_boundary",
+                                   "nonfinite_mesh","fallback_failure","screen_fallback"),0)
 
     def transform(self, z):
         return self.lower+self.width*expit(z)
@@ -79,6 +81,7 @@ class Posterior:
         theta = self.transform(z)
         valid = np.all((theta > self.lower) & (theta < self.upper), axis=1)
         values = np.full(len(z), -np.inf)
+        self.calls["prior_boundary"] += int((~valid).sum())
         if not valid.any():
             return values
         active = theta[valid]
@@ -86,20 +89,30 @@ class Posterior:
         flow = self.correction if screen else self.reference
         if screen:
             out = np.asarray(flow(active)).copy()
-            out = np.where(np.isfinite(out) & (base >= self.base_floor), out, base)
+            use_mesh = np.isfinite(out) & (base >= self.base_floor)
+            self.calls["nonfinite_mesh"] += int((~np.isfinite(out)).sum())
+            self.calls["screen_fallback"] += int((~use_mesh).sum())
+            out = np.where(use_mesh, out, base)
             self.calls["screen"] += len(active)
             self.calls["rhs"] += 4*self.cfg["rk4_screen_steps"]*len(active)
         else:
             out = np.asarray(flow(active)).copy()
             self.calls["full"] += len(active)
             self.calls["rhs"] += 4*self.cfg["rk4_full_steps"]*len(active)
+            self.calls["nonfinite_mesh"] += int((~np.isfinite(out)).sum())
             for i in np.flatnonzero((base < self.base_floor) | ~np.isfinite(out)):
-                value = self.target.evaluate(active[i], self.target.tight)
-                out[i] = value.log_b-self.target.normalization
                 self.calls["strict"] += 1
-                self.calls["rhs"] += value.nfe
+                try:
+                    value = self.target.evaluate(active[i], self.target.tight)
+                    out[i] = value.log_b-self.target.normalization
+                    self.calls["rhs"] += value.nfe
+                    if not np.isfinite(out[i]):
+                        raise ReferenceError("numerical_failure", "Nonfinite adaptive result")
+                except (ReferenceError, np.linalg.LinAlgError, FloatingPointError):
+                    self.calls["fallback_failure"] += 1
+                    raise
         if not np.isfinite(out).all():
-            raise ValueError("Nonfinite in-support density")
+            raise ReferenceError("numerical_failure", "Nonfinite in-support density")
         values[valid] = out+self.log_jac(z[valid])
         return values
 
@@ -224,7 +237,35 @@ def refit_proposal(law, p, cfg, source, output):
     S["write"](output/"proposal.json",fit)
 
 
-def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, extend_to, proposal_path):
+def batch_transition(p, proposal, rngs, q, value, proxy, logq, candidate, local):
+    """Advance the final direct or delayed Hastings transition in-place."""
+    delayed = proxy is not None
+    qnext = np.atleast_1d(proposal.logpdf(candidate))
+    delta_q = np.where(local,0.,logq-qnext)
+    theta = p.transform(candidate)
+    valid = np.all((theta > p.lower) & (theta < p.upper), axis=1)
+    p.calls["prior_boundary"] = p.calls.get("prior_boundary",0)+int((~valid).sum())
+    if delayed:
+        screen = np.full(len(q),-np.inf)
+        screen[valid] = p.evaluate(candidate[valid], screen=True)
+        d1 = screen-proxy+delta_q
+        mask = np.log([rng.random() for rng in rngs]) < np.minimum(0.,d1)
+    else:
+        mask = valid.copy()
+    proposed = p.evaluate(candidate[mask])
+    correction = (screen[mask]-proxy[mask]) if delayed else -delta_q[mask]
+    pass2 = np.log([rngs[j].random() for j in np.flatnonzero(mask)]) < np.minimum(0.,proposed-value[mask]-correction)
+    ok = mask.copy()
+    ok[mask] = pass2
+    value[ok] = proposed[pass2]
+    logq[ok] = qnext[ok]
+    q[ok] = candidate[ok]
+    if delayed:
+        proxy[ok] = screen[ok]
+    return np.where(valid,np.where(ok,2,mask.astype(np.uint8)),3)
+
+
+def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, extend_to, proposal_path, *, fixed_budget=None, initial=None):
     plan = read(S["PLAN"])["acceptance"]["mcmc"]
     delayed = method == "delayed_acceptance_mh"
     hybrid = fit.get("local_probability",0.)
@@ -239,6 +280,8 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
     for i in range(cfg["chains"]):
         while (p.transform(q[i])[-1] < cfg["peak_boundary"]) != (i < 2):
             q[i] = proposal.draw(rngs[i],1)[0]
+    if initial is not None:
+        q = logit((np.asarray(initial)-p.lower)/p.width)
     identity = identity | {"proposal_sha256":S["digest"](proposal_path), "method":method}
     p.base_floor = p.target.proxy(np.array(fit["mode_code"]))-cfg["strict_fallback_base_drop_nat"]
     starts = p.transform(q)
@@ -261,7 +304,7 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
                 rng.bit_generator.state = state
             draws = list(archive["draws"].swapaxes(0,1))
             actions = list(archive["actions"].swapaxes(0,1))
-            p.calls = json.loads(archive["calls"].item())
+            p.calls.update(json.loads(archive["calls"].item()))
             previous_time = float(archive["wall_seconds"])
             np.testing.assert_array_equal(draws[-1],p.transform(q))
         if report_path.exists():
@@ -287,31 +330,22 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
             S["write"](extension_path,extension)
         elif read(extension_path)["new_budget"] != extend_to:
             raise ValueError("Extension budget changed")
+    if fixed_budget is not None:
+        maximum = fixed_budget
     limit = maximum if stop_after is None else min(stop_after,maximum)
     for i in range(len(draws),limit):
         local = np.array([rng.random() < hybrid for rng in rngs]) if hybrid else np.zeros(len(rngs),dtype=bool)
         candidate = np.stack([q[j]+local_factor@rng.standard_normal(q.shape[1]) if local[j]
                               else proposal.draw(rng,1)[0] for j,rng in enumerate(rngs)])
-        qnext = proposal.logpdf(candidate)
-        delta_q = np.where(local,0.,logq-qnext)
-        if delayed:
-            screen = p.evaluate(candidate, screen=True)
-            d1 = screen-proxy+delta_q
-            mask = np.log([rng.random() for rng in rngs]) < np.minimum(0.,d1)
-        else:
-            mask = np.ones(cfg["chains"],dtype=bool)
-        proposed = p.evaluate(candidate[mask])
-        correction = (screen[mask]-proxy[mask]) if delayed else -delta_q[mask]
-        pass2 = np.log([rngs[j].random() for j in np.flatnonzero(mask)]) < np.minimum(0.,proposed-value[mask]-correction)
-        ok = mask.copy()
-        ok[mask] = pass2
-        value[ok] = proposed[pass2]
-        logq[ok] = qnext[ok]
-        q[ok] = candidate[ok]
-        if delayed:
-            proxy[ok] = screen[ok]
+        try:
+            actions_row = batch_transition(p, proposal, rngs, q, value, proxy, logq, candidate, local)
+        except (ReferenceError, np.linalg.LinAlgError, FloatingPointError) as error:
+            S["write"](output/f"{stem}-failure-{i+1}.json",{
+                "iteration":i+1,"status":getattr(error,"status",type(error).__name__),
+                "calls":p.calls,"last_checkpoint_sha256":S["digest"](path) if path.exists() else None})
+            raise
         draws.append(p.transform(q))
-        actions.append(np.where(ok,2,mask.astype(np.uint8)))
+        actions.append(actions_row)
         n = i+1
         if n % 256 == 0 or n == limit:
             atomic_npz(path, draws=np.swapaxes(draws,0,1), actions=np.swapaxes(actions,0,1),
@@ -337,7 +371,7 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
                   "cost":p.calls,"wall_seconds":timing,"sha256":S["digest"](path),
                   "accepted":np.count_nonzero(np.array(actions)==2,axis=0).tolist()}
         S["write"](report_path,report)
-        if all(good.values()):
+        if all(good.values()) and fixed_budget is None:
             break
 
 

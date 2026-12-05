@@ -1,0 +1,20 @@
+{
+  "source_commit": "2771c58eb8f2a07f544c2c4e2aff3c7011263401",
+  "namespace": 2606588,
+  "seeds": {"oracle": 71, "fair_P": 72, "repeat_G": 73, "repeat_P": 74},
+  "warmup": 256,
+  "oracle_warmup": 1024,
+  "oracle_steps": 12288,
+  "fair_steps": 2048,
+  "repeat_steps": {"G": 8192, "P": 12288},
+  "rhat_max": 1.01,
+  "bulk_min": 400,
+  "tail_min": 200,
+  "crossings_min_per_chain": 8,
+  "region_mcse_max": 0.05,
+  "agreement_mcse_max": 3,
+  "oracle_region_absolute_error_max": 0.03,
+  "numerical_pair_error_max_nat": 0.1,
+  "fair_acceptance": "Identical P observation, solver, proposal, starts and fixed budget. Run sequentially on one host. Report both ESS/hour with convergence eligibility; no required speedup.",
+  "repeat_acceptance": "One new RNG namespace for each observation and method. Use original qualified proposal for each cell. Fixed budget and all formal diagnostics; archive failures."
+}

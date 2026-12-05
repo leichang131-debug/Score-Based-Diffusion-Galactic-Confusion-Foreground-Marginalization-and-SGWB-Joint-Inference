@@ -52,13 +52,16 @@ def audit(law, root):
         if any(checkpoint[k] != run[k] for k in checkpoint):
             raise ValueError(f"Checkpoint identity mismatch for {key}")
         actions = draws["actions"]
-        if not np.isin(actions,[0,1,2]).all():
+        if not np.isin(actions,[0,1,2,3]).all():
             raise ValueError(f"Unknown transition in {key}")
-        expected = np.count_nonzero(actions)+cfg["chains"]
+        expected = np.count_nonzero((actions==1) | (actions==2))+cfg["chains"]
+        boundary = int(np.count_nonzero(actions==3))
+        if p_counters.get("prior_boundary",0) != boundary or p_counters.get("fallback_failure",0):
+            raise ValueError(f"Failure or prior-boundary accounting mismatch for {key}")
         if p_counters["full"] != expected:
             raise ValueError(f"Target call mismatch for {key}")
         if method == "delayed_acceptance_mh":
-            if p_counters["screen"] != actions.size+cfg["chains"]:
+            if p_counters["screen"] != actions.size-boundary+cfg["chains"]:
                 raise ValueError(f"Screen call mismatch for {key}")
         elif p_counters["screen"] or np.any(actions==0):
             raise ValueError(f"Unexpected screen in {key}")
