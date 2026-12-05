@@ -42,7 +42,11 @@ def run(output, extend):
     env = os.environ | {key: str(plan["threads"]) for key in (
         "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
         "MKL_NUM_THREADS", "BLIS_NUM_THREADS", "NUMEXPR_NUM_THREADS")}
-    env |= {"JAX_PLATFORMS": plan["backend"], "PYTHONPATH": str(ROOT / "src")}
+    paths = [str(ROOT / "src")]
+    if env.get("PYTHONPATH"):
+        paths.append(env["PYTHONPATH"])
+    env |= {"JAX_PLATFORMS": plan["backend"], "PYTHONPATH": os.pathsep.join(paths)}
+    subprocess.run([sys.executable, "-c", "import arviz, jax, numpy, scipy"], env=env, check=True)
     output.mkdir(parents=True, exist_ok=True)
     with (output / ".serial-lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
