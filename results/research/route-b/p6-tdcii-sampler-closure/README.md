@@ -16,7 +16,18 @@ A separate density check probes both sides of the switch from fixed RK4 to stric
 - The [known-answer receipt](oracle/oracle.json) records four passing cases and exact cross-process continuation at step 4,133. The largest mean error was 1.51 MCSE and the largest absolute region-mass error was 0.00985. All four repeated-trace checks include the actual rejection labels.
 - The [physical fault receipt](failure/failure.json) records a nonfinite RK4 result, successful strict and screen fallbacks, a separate prior-edge rejection, and a deliberately failed strict fallback at step 20. The saved step-19 hash was preserved and the recovered 40-step trace matched the continuous trace exactly.
 - The [numerical boundary receipt](boundary.json) contains 20 points spanning the RK4/adaptive switch and nine peak-grid points per law. The switch error was 0.00527 nat for G and 0.00567 nat for P. The grid error was at most 0.00036 nat. All are below 0.1 nat.
-- The [P fixed-budget cost comparison](fair/P/audit.json) matched the proposal, four starts and all target identities. Delayed acceptance used 2,589 full evaluations versus 8,196 for direct MH, and 890,496 total ODE RHS calls versus 1,604,894. The stage-one pass fraction was 31.56% and the conditional stage-two acceptance was 93.23%. Timed loops took 138.3 s and 195.8 s respectively. Neither fit passed the posterior gates at this budget, and the delayed chain mixed worse. This experiment establishes fixed-budget cost only.
+- The [P fixed-budget cost comparison](fair/P/audit.json) matched the proposal, four starts and all target identities. Delayed acceptance used 2,589 full evaluations versus 8,196 for direct MH, and 890,496 total ODE RHS calls versus 1,604,894. The stage-one pass fraction was 31.56% and the conditional stage-two acceptance was 93.23%. Timed loops took 138.3 s and 195.8 s respectively. A [second serial timing](fair-isolated/P/audit.json), started after the four repeat jobs ended, took 140.2 s and 208.8 s. The two timing trials reproduced the same draws, actions, terminal states and RNGs exactly. Neither fit passed the posterior gates at this budget, and the delayed chain mixed worse. This experiment establishes fixed-budget cost only.
+
+## Independent-seed results
+
+| Law and kernel | Steps per chain | Max rank Rhat | Min bulk ESS | Min tail ESS | Longest rejection streak | Passed |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| G direct MH | 8,192 | 1.00460 | 2,492.3 | 908.6 | 149 | Yes |
+| G delayed acceptance | 8,192 | 1.00643 | 1,061.7 | 553.0 | 272 | Yes |
+| P direct MH | 12,288 | 1.02009 | 164.4 | 52.7 | 1,504 | No |
+| P delayed acceptance | 12,288 | 1.01677 | 241.2 | 52.1 | 1,523 | No |
+
+The [G](repeat/G/audit.json) and [P](repeat/P/audit.json) archives retain every chain and every predeclared diagnostic checkpoint. Both P fits crossed the peak-frequency boundary hundreds of times per chain. For both methods the limiting tail ESS was the sound-wave peak frequency. Both agreed with their corresponding original estimates within three combined MCSE. The repeat still failed rank Rhat and both ESS gates. It establishes seed sensitivity on the first P development observation and does not qualify either frozen P kernel for unattended posterior production. The two longest rejection streaks occurred near the lower prior boundary for the peak frequency. Their log target-to-proposal ratios exceeded the median of 64 fresh proposal draws by 7.76 and 7.20 nat. This is consistent with insufficient proposal mass in that part of the joint posterior. The [rejection audit](repeat/P/rejection-audit.json) is descriptive. A better proposal or a different target-preserving sampler requires a separate frozen validation under a new seed. No failed chain was replaced or omitted from this follow-up.
 
 ## Replay
 

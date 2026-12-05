@@ -58,11 +58,17 @@ def check(config, mode, law, folder):
             np.testing.assert_allclose(np.asarray(stats[field],dtype=float),
                                        np.asarray(receipt["diagnostics"][field],dtype=float),
                                        rtol=1e-10,atol=1e-12)
+        retained = actions[:,config["warmup"]:]
+        longest_hold = [
+            int(np.diff(np.r_[-1,np.flatnonzero(chain==2),len(chain)]).max()-1)
+            for chain in retained
+        ]
         elapsed=receipt["wall_seconds"]
         observed[method]={"converged":all(gates.values()),"gates":gates,
             "rhat_max":max(stats["rhat_rank"]),"bulk_min":min(stats["ess_bulk"]),
             "tail_min":min(stats["ess_tail"]),"region":region,"steps_per_chain":expected,
             "calls":calls,"wall_seconds":elapsed,"acceptance":float(count[2]/actions.size),
+            "longest_consecutive_rejections_per_chain":longest_hold,
             "per_parameter":{"rhat_rank":stats["rhat_rank"], "ess_bulk":stats["ess_bulk"],
                              "ess_tail":stats["ess_tail"]},
             "stage_one_pass_fraction":float((count[1]+count[2])/(actions.size-count[3])) if delayed else None,
@@ -96,6 +102,43 @@ def check(config, mode, law, folder):
             "matched":matched,"methods":observed}
 
 
+def rejection_audit(config, folder):
+    """Measure target-to-proposal ratios at the longest P holds."""
+    from scipy.special import logit
+
+    target,_ = M["load_target"]("P")
+    cfg = M["read"](M["CONFIG"])
+    p = M["Posterior"](target,cfg)
+    result = {}
+    for idx,method in enumerate(S["METHODS"]):
+        path = S["SOURCE"]/"P"/f"{method}-proposal.json"
+        if not path.exists():
+            path = S["SOURCE"]/"P/proposal.json"
+        fit = M["read"](path)
+        p.base_floor = target.proxy(np.array(fit["mode_code"]))-cfg["strict_fallback_base_drop_nat"]
+        proposal = M["Proposal"](fit,cfg)
+        warmup = config["warmup"]
+        with np.load(folder/f"P-{method}.npz",allow_pickle=False) as a:
+            draws, actions = a["draws"][:,warmup:], a["actions"][:,warmup:]
+        streaks = []
+        for i,chain in enumerate(actions):
+            edges = np.r_[-1,np.flatnonzero(chain==2),len(chain)]
+            j = int(np.diff(edges).argmax())
+            streaks.append((int(edges[j+1]-edges[j]-1),i,max(0,int(edges[j]+1))))
+        length,i,j = max(streaks)
+        held = draws[i,j]
+        rng = np.random.default_rng([config["namespace"],92,idx])
+        z = proposal.draw(rng,64)
+        ratio = p.evaluate(z)-proposal.logpdf(z)
+        frozen = logit((held-p.lower)/p.width)[None]
+        fixed = float((p.evaluate(frozen)-proposal.logpdf(frozen))[0])
+        result[method] = {"chain_index_zero_based":i,"first_retained_index_zero_based":j,
+            "rejections":length,"theta":held.tolist(),"held_log_target_minus_log_proposal":fixed,
+            "proposal_64_draw_log_ratio_quantiles":np.quantile(ratio,[.05,.5,.95]).tolist(),
+            "held_minus_median_nat":fixed-float(np.median(ratio))}
+    return result
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=("fair","repeat"))
@@ -104,6 +147,8 @@ def main():
     a=p.parse_args()
     cfg=M["read"](S["PROTOCOL"])
     M["S"]["write"](a.input/"audit.json",check(cfg,a.mode,a.law,a.input))
+    if a.mode=="repeat" and a.law=="P":
+        M["S"]["write"](a.input/"rejection-audit.json",rejection_audit(cfg,a.input))
 
 
 if __name__=="__main__":
