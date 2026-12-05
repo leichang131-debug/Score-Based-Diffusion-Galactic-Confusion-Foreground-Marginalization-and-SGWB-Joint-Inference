@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "law": "P",
+  "target_sha256": "f8aa1fe6bf0e060c08df587b849f42ef43d35e80cea3852f6b7c61e70e2ece94",
+  "inputs": {
+    "proposal": {
+      "path": "results/research/route-b/p6-tdcii-sampler-r4/physical/proposal.json",
+      "sha256": "12456d00e26b7c02a463dff913d4124097ceaf02cc16f43d5d626fb7822689b5"
+    },
+    "qualification": {
+      "path": "results/research/route-b/p6-tdcii-sampler-r4/replay.json",
+      "sha256": "78e08e68c42a3aa901047ef5578dc15f98f184cdd69d7b26cb1870e65723351d"
+    },
+    "starts": {
+      "path": "results/research/route-b/p6-tdcii-sampler-r4/physical/direct_mh/pilot/P-direct_mh-run.json",
+      "sha256": "7855ca26df46dcb4a8d5521a3fe0af98b4bb5ddf612dc432eb6f96ca9d5d846b"
+    }
+  },
+  "namespaces": {
+    "seed_a": 2606611,
+    "seed_b": 2606612
+  },
+  "methods": [
+    "direct_mh",
+    "delayed_acceptance_mh"
+  ],
+  "chains": 4,
+  "warmup": 256,
+  "first_budget": 12288,
+  "maximum_budget": 24576,
+  "extension_rule": {
+    "min_bulk_ess": 150,
+    "min_tail_ess": 100,
+    "min_region_ess": 100,
+    "max_rhat": 1.05,
+    "require_numerical_and_crossing_gates": true
+  },
+  "initial": {
+    "tail_count": 2,
+    "jitter_std_logit": 0.04,
+    "key_tag": 51,
+    "tail_boundary": -2.95,
+    "upper_start_boundary": -2.5
+  },
+  "gates": {
+    "rhat_max": 1.01,
+    "bulk_ess_min": 400,
+    "tail_ess_min": 200,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "crossings_per_chain_min": 8,
+    "agreement_combined_mcse_max": 3
+  },
+  "regions": [
+    -2.95,
+    -2.8,
+    -2.5
+  ],
+  "log_fp_quantiles": [
+    0.01,
+    0.05,
+    0.16,
+    0.5,
+    0.84,
+    0.95,
+    0.99
+  ]
+}
