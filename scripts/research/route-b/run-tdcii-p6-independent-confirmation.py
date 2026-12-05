@@ -55,7 +55,7 @@ def folder_path(root, budget, seed, method):
     return root/f"stage-{budget}"/seed/method
 
 
-def run(root, seed, method, extend):
+def run(root, seed, method, extend, *, timing_hook=None):
     import shutil
 
     plan, files, target, identity = settings()
@@ -89,7 +89,7 @@ def run(root, seed, method, extend):
             return
     print(seed,method,"budget",budget,"resume",checkpoint.exists(),flush=True)
     M["sample"]("P",method,p,fit,cfg,identity,folder,checkpoint.exists(),None,
-                budget if extend else None,files["proposal"],fixed_budget=budget,initial=starts)
+                budget if extend else None,files["proposal"],fixed_budget=budget,initial=starts,timing_hook=timing_hook)
 
 
 def measure_regions(draws, plan):

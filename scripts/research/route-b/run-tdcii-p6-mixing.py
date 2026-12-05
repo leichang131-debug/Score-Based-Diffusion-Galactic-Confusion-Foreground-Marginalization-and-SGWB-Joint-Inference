@@ -317,7 +317,7 @@ def batch_transition(p, proposal, rngs, q, value, proxy, logq, candidate, local)
     return np.where(valid,np.where(ok,2,mask.astype(np.uint8)),3)
 
 
-def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, extend_to, proposal_path, *, fixed_budget=None, initial=None):
+def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, extend_to, proposal_path, *, fixed_budget=None, initial=None, timing_hook=None):
     plan = read(S["PLAN"])["acceptance"]["mcmc"]
     if (law != p.target.r1_target["law"] or identity["cell"] != law
             or identity["target_sha256"] != content_id(p.target.r1_target)
@@ -325,6 +325,7 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
         raise ValueError("Sampler identity differs from the bound numerical target")
     if ("tail_mixture" in fit and fit["tail_mixture"]["target_sha256"] != identity["target_sha256"]):
         raise ValueError("Tail proposal is registered for a different numerical target")
+    setup_started = perf_counter()
     delayed = method == "delayed_acceptance_mh"
     hybrid, local_axes, local_factor = local_update(fit, len(p.lower))
     track_kernel = "local_kernel" in fit
@@ -382,6 +383,8 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
         draws, actions = [], []
 
     toc = perf_counter()
+    if timing_hook is not None:
+        timing_hook("sampler_setup", len(draws), toc - setup_started)
     maximum = cfg["maximum"] if extend_to is None else extend_to
     if extend_to is not None:
         if not resume or extend_to <= cfg["maximum"]:
@@ -411,13 +414,18 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
             kernel_choices.append(local)
         n = i+1
         if n % 256 == 0 or n == limit:
+            write_started = perf_counter()
             atomic_npz(path, draws=np.swapaxes(draws,0,1), actions=np.swapaxes(actions,0,1),
                        z=q,value=value,proxy=[] if proxy is None else proxy,q_logpdf=logq,
                        rng=json.dumps([rng.bit_generator.state for rng in rngs]),identity=json.dumps(identity),
                        calls=json.dumps(p.calls),wall_seconds=previous_time+perf_counter()-toc,
                        **({"local": np.asarray(kernel_choices).T} if track_kernel else {}))
+            if timing_hook is not None:
+                now = perf_counter()
+                timing_hook("checkpoint", n, now - write_started, now - toc)
         if n != maximum and (n < cfg["first_stop"] or (n-cfg["first_stop"]) % cfg["extension"]):
             continue
+        diagnostic_started = perf_counter()
         stats = diagnose(np.swapaxes(draws,0,1),cfg["warmup"],REGION)
         rhat,bulk,tail = (np.array(stats[k],dtype=float) for k in ("rhat_rank","ess_bulk","ess_tail"))
         region = stats["region"]
@@ -435,6 +443,8 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
                   "cost":p.calls,"wall_seconds":timing,"sha256":S["digest"](path),
                   "accepted":np.count_nonzero(np.array(actions)==2,axis=0).tolist()}
         S["write"](report_path,report)
+        if timing_hook is not None:
+            timing_hook("diagnostics", n, perf_counter() - diagnostic_started)
         if all(good.values()) and fixed_budget is None:
             break
 
