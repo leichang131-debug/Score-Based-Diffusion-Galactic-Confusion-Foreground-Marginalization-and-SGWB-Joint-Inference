@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "acceptance_oracle": {
+    "direct_mh": [
+      0.5,
+      1.0,
+      0.0
+    ],
+    "delayed_acceptance_mh": [
+      0.25,
+      1.0,
+      0.0
+    ]
+  },
+  "reproduced_proposal_draws_per_model": 16384,
+  "recomputed_likelihood_points_per_model": 128,
+  "decision": {
+    "long_chain_eligible": false,
+    "gates": {
+      "importance_ess_fraction": false,
+      "direct_mh_stationary_acceptance": false,
+      "delayed_acceptance_mh_stationary_acceptance": false,
+      "direct_mh_direct_mh_exit_improvement": true,
+      "direct_mh_direct_mh_exit_floor": true,
+      "direct_mh_delayed_acceptance_mh_exit_improvement": true,
+      "direct_mh_delayed_acceptance_mh_exit_floor": true,
+      "delayed_acceptance_mh_direct_mh_exit_improvement": true,
+      "delayed_acceptance_mh_direct_mh_exit_floor": true,
+      "delayed_acceptance_mh_delayed_acceptance_mh_exit_improvement": true,
+      "delayed_acceptance_mh_delayed_acceptance_mh_exit_floor": true
+    },
+    "exit_differences_r2_minus_original": {
+      "direct_mh": {
+        "direct_mh": {
+          "mean": 0.512969323411242,
+          "mcse": 0.003563205249856673,
+          "lower": 0.5040684366971,
+          "upper": 0.521870210125384
+        },
+        "delayed_acceptance_mh": {
+          "mean": 0.49438013415127874,
+          "mcse": 0.0035029530177287066,
+          "lower": 0.4856297575129924,
+          "upper": 0.503130510789565
+        }
+      },
+      "delayed_acceptance_mh": {
+        "direct_mh": {
+          "mean": 0.2674451266987872,
+          "mcse": 0.002508863272023044,
+          "lower": 0.2611779862452736,
+          "upper": 0.27371226715230074
+        },
+        "delayed_acceptance_mh": {
+          "mean": 0.24010928339467946,
+          "mcse": 0.0023151220083484155,
+          "lower": 0.23432610861782513,
+          "upper": 0.2458924581715338
+        }
+      }
+    }
+  },
+  "batch_ess_diagnostic": {
+    "original": {
+      "num_batches": 32,
+      "draws_per_batch": 512,
+      "importance_ess_fraction_quantiles": [
+        0.014095860434758009,
+        0.1831743316897788,
+        0.3035003949184113,
+        0.3398640536957086,
+        0.4228636196097947
+      ]
+    },
+    "r2": {
+      "num_batches": 32,
+      "draws_per_batch": 512,
+      "importance_ess_fraction_quantiles": [
+        0.0037827819125197545,
+        0.16788402873886218,
+        0.2795528935030016,
+        0.329951439822608,
+        0.40255538699821763
+      ]
+    }
+  },
+  "screening_sha256": "e8c0c5b0b4adaf9349b3bd980abf9b4ce1cb52783e45240cd37dc971a01ce712"
+}
