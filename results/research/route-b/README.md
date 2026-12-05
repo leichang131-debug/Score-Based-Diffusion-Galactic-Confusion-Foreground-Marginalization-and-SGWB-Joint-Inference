@@ -77,3 +77,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P6.5 final kernel, failure recovery, fair timing and independent-seed evidence](p6-tdcii-sampler-closure/README.md)
 
 - [P6.5 R1 frozen numerical targets, proposal isolation and restart verification](p6-tdcii-sampler-r1/README.md)
+
+- [P6.5 R2 ten-dimensional low-frequency tail proposal and coverage verification](p6-tdcii-sampler-r2/README.md)

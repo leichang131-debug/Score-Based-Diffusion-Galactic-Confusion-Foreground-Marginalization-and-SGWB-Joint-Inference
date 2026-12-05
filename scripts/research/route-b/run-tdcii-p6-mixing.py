@@ -126,7 +126,26 @@ class Proposal:
         center = np.array(fit["center"])
         cov = np.array(fit["covariance"])
         self.df = cfg["student_df"]
-        if "mixture" in fit:
+        if "tail_mixture" in fit:
+            mixture = fit["tail_mixture"]
+            if mixture["version"] != 1 or not np.isfinite(mixture["weights"]).all():
+                raise ValueError("Invalid tail proposal format")
+            self.weights = np.asarray(mixture["weights"], dtype=float)
+            if np.any(self.weights <= 0) or not np.isclose(self.weights.sum(), 1., rtol=0., atol=1e-12):
+                raise ValueError("Expected positive normalized mixture weights")
+            self.models = []
+            for _, component in zip(self.weights, mixture["components"], strict=True):
+                loc = np.asarray(component["center"], dtype=float)
+                shape = np.asarray(component["shape"], dtype=float)
+                df = component["df"]
+                if (loc.shape != (10,) or shape.shape != (10,10)
+                        or not np.isfinite(loc).all() or not np.isfinite(shape).all()
+                        or not np.allclose(shape, shape.T, rtol=0., atol=1e-12)
+                        or not np.isfinite(df) or df <= 2):
+                    raise ValueError("Invalid ten-dimensional Student-t component")
+                np.linalg.cholesky(shape)
+                self.models.append(multivariate_t(loc, shape, df=df))
+        elif "mixture" in fit:
             mixture = fit["mixture"]
             self.weights = np.r_[.96*np.array(mixture["weights"]), .04]
             self.models = [multivariate_t(m,1.08*c,df=18) for m,c in
@@ -274,6 +293,8 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
             or identity["target_sha256"] != content_id(p.target.r1_target)
             or identity["screen_sha256"] != content_id(p.target.r1_screen)):
         raise ValueError("Sampler identity differs from the bound numerical target")
+    if ("tail_mixture" in fit and fit["tail_mixture"]["target_sha256"] != identity["target_sha256"]):
+        raise ValueError("Tail proposal is registered for a different numerical target")
     delayed = method == "delayed_acceptance_mh"
     hybrid = fit.get("local_probability",0.)
     local_factor = np.linalg.cholesky(np.array(fit["covariance"]))*0.48

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "law": "P",
+  "target_sha256": "f8aa1fe6bf0e060c08df587b849f42ef43d35e80cea3852f6b7c61e70e2ece94",
+  "source_proposal": {
+    "path": "results/research/route-b/p6-tdcii-sampler-mixing/P/proposal.json",
+    "sha256": "a531f8927846873ec25f0167fa9ad7a8fbc0bc63bfafe15d998eb626cea75807"
+  },
+  "log_fp_slices": [
+    -2.995,
+    -2.98,
+    -2.95,
+    -2.9,
+    -2.8,
+    -2.65,
+    -2.5,
+    -2.3
+  ],
+  "optimizer": {
+    "fit_rk4_steps": 24,
+    "finite_difference_step": 0.0001,
+    "gtol": 0.0003,
+    "ftol": 1e-12,
+    "maxiter": 180,
+    "verification_gradient_max": 0.02
+  },
+  "curvature": {
+    "step": 0.012,
+    "minimum_eigenvalue": 0.06,
+    "conditional_shape_scale": 1.15,
+    "minimum_z9_scale": 0.25
+  },
+  "mixture": {
+    "old_bulk_weight": 0.66,
+    "tail_weight": 0.3,
+    "defensive_weight": 0.04,
+    "lower_slice_fraction": 0.7,
+    "tail_df": 9
+  },
+  "validation": {
+    "screen_draws": 4096,
+    "seed": 2606582,
+    "cuts": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "minimum_tail_draws": 64,
+    "minimum_held_log_proposal_gain_nat": 1.0,
+    "minimum_held_log_proposal_gain_each_nat": 0.0,
+    "min_normalized_q_density_finite_fraction": 1.0
+  }
+}
