@@ -83,3 +83,5 @@ The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab
 - [P6.5 R3 independent proposal screening and long-chain admission decision](p6-tdcii-sampler-r3/README.md)
 
 - [P6.5 R4 local and global kernel qualification and restart verification](p6-tdcii-sampler-r4/README.md)
+
+- [P6.5 R5 two independent P seeds and full-chain convergence audit](p6-tdcii-sampler-r5/README.md)
