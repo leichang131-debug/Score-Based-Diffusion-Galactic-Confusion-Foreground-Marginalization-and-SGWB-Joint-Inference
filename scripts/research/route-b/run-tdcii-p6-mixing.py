@@ -11,19 +11,29 @@ from time import perf_counter
 import jax
 import numpy as np
 from scipy.optimize import minimize
-from scipy.special import expit, logit, logsumexp
+from scipy.special import logit, logsumexp
 from scipy.stats import multivariate_t
 
 from sgwb_diffusion.data.checkpoint import atomic_npz
+from sgwb_diffusion.data.tdcii_p6_contract import content_id
 from sgwb_diffusion.inference.p6_diagnostics import diagnose
 from sgwb_diffusion.likelihoods.p6_batched_flow import FlowBatch
+from sgwb_diffusion.likelihoods.p6_numerical_target import Posterior as NumericalPosterior
 from sgwb_diffusion.likelihoods.gaussian_reference import ReferenceError
 
 S = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-gp-sampler.py")))
 ROOT = S["ROOT"]
 CONFIG = ROOT/"configs/research/route-b/tdcii-p6-mixing.json"
+TARGET_SPEC = CONFIG.with_name("tdcii-p6-numerical-target.json")
 PREVIOUS = ROOT/"results/research/route-b/p6-tdcii-sampler"
 REGION = {"axis": 9, "upper_exclusive": -2.5}
+# Legacy checkpoints recorded only the step counts and switch threshold. Permit
+# their replay only under the R1 contract that reproduces the archived solver.
+LEGACY_TARGETS = {
+    "G": "07204fde35ae9e1599bf345b6ac59a0a5cb863e0a6073f8946703d42c5351030",
+    "P": "f8aa1fe6bf0e060c08df587b849f42ef43d35e80cea3852f6b7c61e70e2ece94",
+}
+LEGACY_SCREEN = "f8ec443802ef3a60ac4e94744442613f64f64e9070faf7636773679be3582583"
 
 
 def read(path):
@@ -49,72 +59,65 @@ def load_target(law):
     params = replace(S["ParameterContract"].load(S["verify_file"](ROOT, plan["sources"]["parameters"])),
                      prior_bounds=tuple(map(tuple, plan["prior"]["bounds_code"])))
     ref, schedule = S["frozen_reference"](obs, freq, plan)
-    return S["Target"](obs, ref, schedule, white, params, model, weights, plan["solver"]), run | {
+    spec = read(TARGET_SPEC)
+    core, cell = spec["target"], spec["cells"][law]
+    actual = {
+        "law": law, "realization": run["id"], "registry_contract": run["contract_id"],
+        "bundle_sha256": artifact["sha256"], "base_floor": cell["base_floor"],
+    }
+    if cell != actual or not np.isfinite(cell["base_floor"]):
+        raise ValueError("Observation differs from the frozen numerical target")
+    if (core["matrix_sha256"] != S["digest"](S["PLAN"]) or core["prior"] != plan["prior"]
+            or core["observation"] != plan["observation"]
+            or core["weights"] != plan["models"]["B-linear"][0]
+            or core["whitening"] != plan["sources"]["p5_whitening"]
+            or core["whitening_fingerprint"] != white.fingerprint
+            or core["reference_context_sha256"] != plan["reference_context_sha256"]
+            or core["vp_schedule"] != vars(schedule)
+            or core["adaptive"]["settings"] != vars(S["FlowSettings"](**plan["solver"]["strict_comparison"]))
+            or core["adaptive"]["method"] != plan["solver"]["method"]
+            or core["terminal"] != plan["solver"]["physical_terminal"]):
+        raise ValueError("Numerical target differs from the verified P6 inputs")
+    for source in [core["reference_handoff"], *core["implementation"]]:
+        S["verify_file"](ROOT, source)
+    contract = core | cell
+    screen = spec["screen"]
+    posterior = S["Target"](obs, ref, schedule, white, params, model, weights, plan["solver"])
+    posterior.r1_target = contract
+    posterior.r1_screen = screen
+    return posterior, run | {
         "bundle_sha256": artifact["sha256"], "whitening_sha256": white.fingerprint,
         "config_sha256": S["digest"](CONFIG), "matrix_sha256": S["digest"](S["PLAN"]),
+        "target_sha256": content_id(contract), "screen_sha256": content_id(screen),
     }
 
 
-class Posterior:
-    def __init__(self, target, cfg):
-        self.target, self.cfg = target, cfg
-        self.lower, self.upper = target.ref.prior_bounds.T
-        self.width = self.upper-self.lower
-        self.correction = FlowBatch(target, cfg["rk4_screen_steps"]).compile()
-        self.reference = FlowBatch(target, cfg["rk4_full_steps"]).compile()
-        self.base_floor = -np.inf
-        self.calls = dict.fromkeys(("full","screen","strict","rhs","prior_boundary",
-                                   "nonfinite_mesh","fallback_failure","screen_fallback"),0)
+def Posterior(target, cfg):
+    """Bind the verified numerical target independently of the proposal."""
+    if (target.r1_target["rk4"]["steps"] != cfg["rk4_full_steps"]
+            or target.r1_screen["steps"] != cfg["rk4_screen_steps"]):
+        raise ValueError("Sampler settings disagree with the frozen solver")
+    return NumericalPosterior(target, target.r1_target, target.r1_screen)
 
-    def transform(self, z):
-        return self.lower+self.width*expit(z)
 
-    def log_jac(self, z):
-        return np.log(self.width).sum() - (np.logaddexp(0,z)+np.logaddexp(0,-z)).sum(axis=-1)
+def solver_record(p):
+    return {"full_rk4": p.target.r1_target["rk4"]["steps"],
+            "screen_rk4": p.target.r1_screen["steps"], "base_floor": p.base_floor}
 
-    def smooth(self, z, flow):
-        return np.asarray(flow(self.transform(z)))+self.log_jac(z)
 
-    def evaluate(self, z, *, screen=False):
-        if not len(z):
-            return np.empty(0)
-        theta = self.transform(z)
-        valid = np.all((theta > self.lower) & (theta < self.upper), axis=1)
-        values = np.full(len(z), -np.inf)
-        self.calls["prior_boundary"] += int((~valid).sum())
-        if not valid.any():
-            return values
-        active = theta[valid]
-        base = np.array([self.target.proxy(t) for t in active])
-        flow = self.correction if screen else self.reference
-        if screen:
-            out = np.asarray(flow(active)).copy()
-            use_mesh = np.isfinite(out) & (base >= self.base_floor)
-            self.calls["nonfinite_mesh"] += int((~np.isfinite(out)).sum())
-            self.calls["screen_fallback"] += int((~use_mesh).sum())
-            out = np.where(use_mesh, out, base)
-            self.calls["screen"] += len(active)
-            self.calls["rhs"] += 4*self.cfg["rk4_screen_steps"]*len(active)
-        else:
-            out = np.asarray(flow(active)).copy()
-            self.calls["full"] += len(active)
-            self.calls["rhs"] += 4*self.cfg["rk4_full_steps"]*len(active)
-            self.calls["nonfinite_mesh"] += int((~np.isfinite(out)).sum())
-            for i in np.flatnonzero((base < self.base_floor) | ~np.isfinite(out)):
-                self.calls["strict"] += 1
-                try:
-                    value = self.target.evaluate(active[i], self.target.tight)
-                    out[i] = value.log_b-self.target.normalization
-                    self.calls["rhs"] += value.nfe
-                    if not np.isfinite(out[i]):
-                        raise ReferenceError("numerical_failure", "Nonfinite adaptive result")
-                except (ReferenceError, np.linalg.LinAlgError, FloatingPointError):
-                    self.calls["fallback_failure"] += 1
-                    raise
-        if not np.isfinite(out).all():
-            raise ReferenceError("numerical_failure", "Nonfinite in-support density")
-        values[valid] = out+self.log_jac(z[valid])
-        return values
+def check_run_target(run, identity, p):
+    """Validate the frozen target, including the exact solver for legacy runs."""
+    if run["solver"] != solver_record(p):
+        raise ValueError("Run solver differs from the frozen numerical target")
+    keys = ("target_sha256", "screen_sha256")
+    if not any(key in run for key in keys):
+        if (identity["target_sha256"] != LEGACY_TARGETS.get(identity["cell"])
+                or identity["screen_sha256"] != LEGACY_SCREEN):
+            raise ValueError("Legacy run requires the original numerical target and screen")
+        return {key: value for key, value in identity.items() if key not in keys}
+    if any(run.get(key) != identity[key] for key in keys):
+        raise ValueError("Run target or screen fingerprint differs from the frozen contract")
+    return identity
 
 
 class Proposal:
@@ -267,6 +270,10 @@ def batch_transition(p, proposal, rngs, q, value, proxy, logq, candidate, local)
 
 def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, extend_to, proposal_path, *, fixed_budget=None, initial=None):
     plan = read(S["PLAN"])["acceptance"]["mcmc"]
+    if (law != p.target.r1_target["law"] or identity["cell"] != law
+            or identity["target_sha256"] != content_id(p.target.r1_target)
+            or identity["screen_sha256"] != content_id(p.target.r1_screen)):
+        raise ValueError("Sampler identity differs from the bound numerical target")
     delayed = method == "delayed_acceptance_mh"
     hybrid = fit.get("local_probability",0.)
     local_factor = np.linalg.cholesky(np.array(fit["covariance"]))*0.48
@@ -283,17 +290,16 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
     if initial is not None:
         q = logit((np.asarray(initial)-p.lower)/p.width)
     identity = identity | {"proposal_sha256":S["digest"](proposal_path), "method":method}
-    p.base_floor = p.target.proxy(np.array(fit["mode_code"]))-cfg["strict_fallback_base_drop_nat"]
     starts = p.transform(q)
     run_path = output/f"{stem}-run.json"
     report_path = output/f"{stem}.json"
-    manifest = identity | {"starts":starts.tolist(), "seed_keys":keys,
-        "solver":{"full_rk4":cfg["rk4_full_steps"],"screen_rk4":cfg["rk4_screen_steps"],
-                  "base_floor":p.base_floor}}
+    run_metadata = {"starts":starts.tolist(), "seed_keys":keys, "solver":solver_record(p)}
     previous_checks = []
     previous_time = 0.
     if resume:
-        if read(run_path) != manifest:
+        previous = read(run_path)
+        identity = check_run_target(previous, identity, p)
+        if previous != (identity | run_metadata):
             raise ValueError("Run manifest changed since checkpoint")
         with np.load(path,allow_pickle=False) as archive:
             if json.loads(archive["identity"].item()) != identity:
@@ -312,7 +318,7 @@ def sample(law, method, p, fit, cfg, identity, output, resume, stop_after, exten
     else:
         if run_path.exists():
             raise FileExistsError(run_path)
-        S["write"](run_path,manifest)
+        S["write"](run_path,identity | run_metadata)
         value = p.evaluate(q)
         proxy = p.evaluate(q,screen=True) if delayed else None
         logq = proposal.logpdf(q)

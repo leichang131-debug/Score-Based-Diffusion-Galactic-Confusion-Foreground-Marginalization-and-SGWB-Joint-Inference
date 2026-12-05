@@ -1,0 +1,239 @@
+{
+  "target": {
+    "version": 1,
+    "matrix_sha256": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "observation": {
+      "geometry": "equal_arm_td",
+      "preset": "p2_two_day",
+      "days": 2,
+      "cadence_s": 5,
+      "bins_per_day": 395,
+      "shape": [
+        2,
+        395,
+        3
+      ],
+      "fft_psd_factor": 645.4875,
+      "representation": "unscaled symmetric Hann rFFT, complex XYZ, left-conjugated CSD; scores use [Re XYZ,-Im XYZ]"
+    },
+    "prior": {
+      "kind": "engineering_local_uniform_code",
+      "parameter_order": [
+        "N_acc_amp",
+        "delta_x_amp",
+        "log_A1",
+        "alpha1",
+        "log_A2",
+        "alpha2",
+        "log_Omega_ast",
+        "alpha_ast",
+        "log_Omega_0",
+        "log_fp"
+      ],
+      "bounds_code": [
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          -15.4,
+          -15.0
+        ],
+        [
+          -5.7,
+          -5.2
+        ],
+        [
+          -6.32,
+          -6.0
+        ],
+        [
+          -6.2,
+          -5.7
+        ],
+        [
+          -14,
+          -9
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -13,
+          -10
+        ],
+        [
+          -3,
+          -0.5
+        ]
+      ]
+    },
+    "coordinates": {
+      "forward": "lower + (upper - lower) * expit(z)",
+      "jacobian": "sum(log(upper - lower) - softplus(z) - softplus(-z))",
+      "support": "open_box_in_code_coordinates"
+    },
+    "weights": {
+      "path": "results/research/route-b/p5-tdcii-closeout/B-affine-VP+same-basis-linear/2605683/ema-20000.npz",
+      "sha256": "e186a57535f39c409e841ed3ce86eea5c2398dc01244bab611e0de72629b427a"
+    },
+    "whitening": {
+      "path": "results/research/route-b/p5-tdcii-cohort/whitening-frequency.npz",
+      "sha256": "bce10b6d4a130d2145c2cc81f403d1898fe9efdc92e8879ac2dbc267fb85e529"
+    },
+    "whitening_fingerprint": "407101f67a791ebcc631fbd722075e37660bb53b50b3b57ea8617f72326709dd",
+    "reference_context_sha256": {
+      "expected_matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+      "expected_fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+      "expected_cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+    },
+    "reference_handoff": {
+      "path": "results/research/route-b/p4-tdcii-b2-handoff/p5-interface.json",
+      "sha256": "687553ae0e172c27cb3458e29e801e85c107b4976eaeeb858b5f0e70a64aa547"
+    },
+    "vp_schedule": {
+      "beta_start": 0.1,
+      "beta_end": 100.0
+    },
+    "terminal": "standard_normal",
+    "arithmetic": "float64",
+    "rk4": {
+      "steps": 48,
+      "mesh_stretch": 1000.0
+    },
+    "adaptive": {
+      "method": "DOP853",
+      "settings": {
+        "start_time": 0.0,
+        "terminal_time": 1.0,
+        "rtol": 1e-11,
+        "state_atol": 1e-13,
+        "integral_atol": 1e-13
+      }
+    },
+    "switch": "DOP853 below base_floor in normalized Gaussian code log posterior, or when RK4 density is nonfinite",
+    "failure": "abort on failed adaptive solve or nonfinite in-support result",
+    "implementation": [
+      {
+        "path": "scripts/research/route-b/run-tdcii-p6-gp-sampler.py",
+        "sha256": "43ce520bf08b5f5eb2c37db19f0ac25f41158ba4f61d26204cde0ecae22ed2ee"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/p6_numerical_target.py",
+        "sha256": "4b4eb7d5126633faa2bb9fbaf123dae5daa746b8ba61339e72df92b723522694"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/p6_batched_flow.py",
+        "sha256": "20f268569d2fb640cf5338daeb4ba79a92fd74760659f0648d1c327d2ceadb93"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/tdcii_route_b_reference.py",
+        "sha256": "0dc6f82cc95bc292e141a5eb5f18d0fa65c5bd2db0de866324a6f53a19cf151a"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/tdcii_matched.py",
+        "sha256": "3e4a0fd58e1ae7c780eed04bec9cf1a8c938e741e3f82de720c13ffd23dff217"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/matched_gaussian.py",
+        "sha256": "33de6312a4b7e2248503b45053a5f7a803abdbef3d4c9f5301effc723f9b99ce"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/tdcii_null_basis.py",
+        "sha256": "77a10f09787a98bac8cc54af4478c9502c49debdd5ca852aa26d10ceb91be044"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/gaussian.py",
+        "sha256": "49d791708ce9f5b1a657c202b37d36390b42235150a88b37098b770c0bed87f2"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/gaussian_reference.py",
+        "sha256": "ef3ef02250dabaaf96428cadbed2dedc5c760b92278df389b377387f22d5b5b2"
+      },
+      {
+        "path": "src/sgwb_diffusion/likelihoods/tdcii_pn_reference.py",
+        "sha256": "62f8b768fe6d81e63f822f837a35e6f17d88481a2d3b4aec22abcca449e7dd57"
+      },
+      {
+        "path": "src/sgwb_diffusion/models/vp.py",
+        "sha256": "0ad3be9fbaa76e10d3fd11105ed0022b94f0e968742e5a255d9e26d3fb6d27ab"
+      },
+      {
+        "path": "src/sgwb_diffusion/models/conditional_affine.py",
+        "sha256": "d1f2da31515be9c2430cf36b90a83d9a3cc60a9ad55683808c5527da966d3a2a"
+      },
+      {
+        "path": "src/sgwb_diffusion/models/conditional_residual.py",
+        "sha256": "b87b161b257646d229d3bb77f033cafa2db0f83193fc048c68f1a56e9d398bb9"
+      },
+      {
+        "path": "src/sgwb_diffusion/models/residual_score.py",
+        "sha256": "616d01cd526c1db081893695eb330aa015f7ffeb04ef7aa074278b785e675a21"
+      },
+      {
+        "path": "src/sgwb_diffusion/models/residual_training.py",
+        "sha256": "3a23722c6d40f247f9eba43d4aa49a8f399b9369856166cdbc85358c229ac34f"
+      },
+      {
+        "path": "src/sgwb_diffusion/data/route_b_whitening.py",
+        "sha256": "3338072f4f10e75d898e1bb8c073ff384c9c450b81aaebe35fc90b09064f64f5"
+      },
+      {
+        "path": "src/sgwb_diffusion/data/route_b_features.py",
+        "sha256": "c0f2dbc2778a28cb8a7257346b7c54a9eb8ef01b577fec92f18a5362bfd99f6a"
+      },
+      {
+        "path": "src/sgwb_diffusion/physics/parameters.py",
+        "sha256": "04f35a01a49e59a556210de976c01c48bdd38a7328b71a3fa58fd8841e2a24bd"
+      },
+      {
+        "path": "src/sgwb_diffusion/physics/tdcii_pn.py",
+        "sha256": "bd21665bd9fb97847f98b11e242cf8aaeab272a011a1fbc95fb0de32e4b50290"
+      }
+    ]
+  },
+  "cells": {
+    "G": {
+      "law": "G",
+      "realization": "tdcii-p6-gp-development-000000",
+      "registry_contract": "cb05820413cc8713d8cdb30514137a90efdff9a43828f238cc80595083edbdb6",
+      "bundle_sha256": "3257e697e64c8115f0448d3545c3cf5ae356e5ff641620ce441c630afcb5c467",
+      "base_floor": 211956.38515078474
+    },
+    "P": {
+      "law": "P",
+      "realization": "tdcii-p6-gp-development-000000",
+      "registry_contract": "cb05820413cc8713d8cdb30514137a90efdff9a43828f238cc80595083edbdb6",
+      "bundle_sha256": "b3296cb11ab1cffabd6f37b349ae7d1ac2d6f37ed4b2f93f788bd293eaec3be9",
+      "base_floor": 211854.5902474727
+    }
+  },
+  "screen": {
+    "method": "RK4",
+    "steps": 12,
+    "mesh_stretch": 1000.0,
+    "fallback": "normalized Gaussian code log posterior below target base_floor or for nonfinite screen"
+  },
+  "validation": {
+    "max_pair_error_nat": 0.1,
+    "max_point_error_nat": 0.1,
+    "tail_offsets_log_fp": [
+      -0.002,
+      -0.0005,
+      0.0,
+      0.0005,
+      0.002
+    ],
+    "tail_coordinate_axes": [
+      2,
+      3,
+      8
+    ],
+    "tail_coordinate_offset": 0.002
+  }
+}

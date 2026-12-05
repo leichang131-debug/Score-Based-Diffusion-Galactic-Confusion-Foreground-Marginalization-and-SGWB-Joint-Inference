@@ -106,7 +106,7 @@ def rejection_audit(config, folder):
     """Measure target-to-proposal ratios at the longest P holds."""
     from scipy.special import logit
 
-    target,_ = M["load_target"]("P")
+    target, identity = M["load_target"]("P")
     cfg = M["read"](M["CONFIG"])
     p = M["Posterior"](target,cfg)
     result = {}
@@ -115,7 +115,7 @@ def rejection_audit(config, folder):
         if not path.exists():
             path = S["SOURCE"]/"P/proposal.json"
         fit = M["read"](path)
-        p.base_floor = target.proxy(np.array(fit["mode_code"]))-cfg["strict_fallback_base_drop_nat"]
+        M["check_run_target"](M["read"](folder/f"P-{method}-run.json"), identity, p)
         proposal = M["Proposal"](fit,cfg)
         warmup = config["warmup"]
         with np.load(folder/f"P-{method}.npz",allow_pickle=False) as a:

@@ -25,7 +25,6 @@ def audit(law, root):
     folder = root/law
     t, identity = M["load_target"](law)
     p = M["Posterior"](t,cfg)
-    floors = []
     thresholds = M["read"](s["PLAN"])["acceptance"]["mcmc"]
     rows = {}
     samples = []
@@ -37,11 +36,9 @@ def audit(law, root):
         proposal_file = folder/f"{method}-proposal.json"
         if not proposal_file.exists():
             proposal_file = folder/"proposal.json"
-        fit = M["read"](proposal_file)
-        p.base_floor = t.proxy(np.array(fit["mode_code"]))-cfg["strict_fallback_base_drop_nat"]
-        floors.append(p.base_floor)
+        expected_identity = M["check_run_target"](run, identity, p)
         draws = replay_arrays(archive)
-        if s["digest"](archive) != report["sha256"] or any(run[k] != v for k,v in (identity | {"method":method}).items()):
+        if s["digest"](archive) != report["sha256"] or any(run[k] != v for k,v in (expected_identity | {"method":method}).items()):
             raise ValueError(f"Hash or run identity mismatch for {key}")
         if run["proposal_sha256"] != s["digest"](proposal_file):
             raise ValueError(f"Proposal hash mismatch for {key}")
@@ -49,7 +46,7 @@ def audit(law, root):
         if p_counters != report["cost"]:
             raise ValueError(f"Cost mismatch for {key}")
         checkpoint = json.loads(draws["identity"].item())
-        if any(checkpoint[k] != run[k] for k in checkpoint):
+        if checkpoint != expected_identity | {"method":method, "proposal_sha256":run["proposal_sha256"]}:
             raise ValueError(f"Checkpoint identity mismatch for {key}")
         actions = draws["actions"]
         if not np.isin(actions,[0,1,2,3]).all():
@@ -105,7 +102,6 @@ def audit(law, root):
                     indices = np.linspace(0,len(candidates)-1,8,dtype=int)
                     samples.extend(ret[i,candidates[indices]])
         rows[method] = report
-    p.base_floor = min(floors)
     prior = read_peak_probes(M["PREVIOUS"],law)
     low, high = t.ref.prior_bounds.T
     random = np.random.default_rng([cfg["namespace"],79,LAW.index(law)])

@@ -19,11 +19,6 @@ def probes(law):
     cfg = M["read"](M["CONFIG"])
     ref, _ = M["load_target"](law)
     posterior = M["Posterior"](ref,cfg)
-    files = sorted((S["SOURCE"]/law).glob("*proposal.json"))
-    modes = [np.array(M["read"](f)["mode_code"]) for f in files]
-    floors = [ref.proxy(t)-cfg["strict_fallback_base_drop_nat"] for t in modes]
-    np.testing.assert_allclose(floors,floors[0],atol=1e-9,rtol=0)
-    posterior.base_floor = floors[0]
     lo,hi = ref.ref.prior_bounds.T
     eps = 1e-8*(hi-lo)
     center = np.clip(np.array(M["read"](S["SOURCE"]/law/"proposal.json")["mode_code"]),lo+eps,hi-eps)
@@ -59,7 +54,7 @@ def probes(law):
         receipt[name]={"passed":bool(gate),"max_pair_error_nat":float(np.ptp(errors)),
             "points":[{"theta":t.tolist(),"above_floor":bool(b),"evaluated":float(v),"strict":float(s)}
                       for t,b,v,s in zip(theta,branch,y,tight,strict=True)]}
-    return {"floor":floors[0],"checks":receipt,"passed":all(r["passed"] for r in receipt.values())}
+    return {"floor":posterior.base_floor,"checks":receipt,"passed":all(r["passed"] for r in receipt.values())}
 
 
 def main():
