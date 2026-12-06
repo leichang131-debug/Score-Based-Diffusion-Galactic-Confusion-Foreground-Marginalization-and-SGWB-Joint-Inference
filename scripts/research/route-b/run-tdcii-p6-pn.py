@@ -36,7 +36,7 @@ P5 = runpy.run_path(str(HERE / "run-tdcii-p5-cohort.py"))
 digest, delay_matrix, window_rows = (P62[key] for key in ("digest", "delay_matrix", "window_rows"))
 
 
-def load_context():
+def load_context(*, point_index=0):
     from Triangle.Constants import C
     from Triangle.Orbit import Orbit
     from verify_tdcii_p2_pilot import SIMULATOR, frozen_inputs
@@ -77,7 +77,7 @@ def load_context():
         hubble, ref = cache["hubble_si"].item(), cache["reference_frequency_hz"].item()
     orbit = Orbit(OrbitDir=str(orbit_path), tstart=0, pn_order=0)
     driver = OMSLinkTDI.from_orbit(orbit, plane.ravel(), layout["cadence_s"])
-    theta = np.array(plan["fixed_registered_points"][0])
+    theta = np.array(plan["fixed_registered_points"][point_index])
     rows = catalogue[row_ids].copy()
     rows[:, 5] = 0
     weights = controlled_band_weights(theta[2:6], edges, power, calibration["parameter_box_code"], hubble, ref)

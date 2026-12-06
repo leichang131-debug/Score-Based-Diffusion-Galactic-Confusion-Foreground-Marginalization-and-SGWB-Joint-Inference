@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the first frozen P6 G/P pair and emit observation-only bundles."""
+"""Generate a registered P6 G/P pair and emit observation-only bundles."""
 
 import argparse
 import json
@@ -20,12 +20,23 @@ PN = runpy.run_path(str(HERE/"run-tdcii-p6-pn.py"))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--observation-id", default="tdcii-p6-gp-development-000000")
+    parser.add_argument("--evaluation", type=Path, help="Separate destination for truth and components")
     args = parser.parse_args()
-    ctx = PN["load_context"]()
+    frozen = json.loads(PN["PLAN"].read_bytes())
+    registry = build_registry(frozen)
+    rows = [r for r in registry["observations"]
+            if r["role"] == "gp_development" and r["id"] == args.observation_id]
+    if not rows:
+        parser.error("unknown registered G/P observation ID")
+    row, = rows
+    if args.output.exists() or (args.evaluation is not None and args.evaluation.exists()):
+        parser.error("generation destinations must be fresh")
+    if args.evaluation is not None and args.evaluation.resolve().is_relative_to(args.output.resolve()):
+        parser.error("evaluation must be outside the inference directory")
+    ctx = PN["load_context"](point_index=row["index"])
     _, plan, layout, frequency, driver, orbit, theta, _, _, _, _, pair, hubble = ctx
-    registry = build_registry(plan)
-    row = next(r for r in registry["observations"] if r["role"]=="gp_development")
-    np.testing.assert_array_equal(theta, plan["fixed_registered_points"][0])
+    np.testing.assert_array_equal(theta, plan["fixed_registered_points"][row["index"]])
     fg, _, _ = PN["foreground"]([row],ctx)
     dt, n = driver.cadence_s, len(driver.time_tcb_s)
     positive = np.fft.rfftfreq(n,dt)[1:-1]
@@ -44,8 +55,10 @@ def main():
     if error > plan["acceptance"]["component_closure_relative_max"]:
         raise ValueError("P6 G/P closure failed")
     args.output.mkdir(parents=True,exist_ok=False)
-    evaluation = args.output/"evaluation.npz"
-    np.savez_compressed(evaluation,theta=theta,foreground=fg,**parts)
+    evaluation = args.evaluation or args.output/"evaluation.npz"
+    evaluation.parent.mkdir(parents=True, exist_ok=True)
+    with evaluation.open("xb") as stream:
+        np.savez_compressed(stream, theta=theta, foreground=fg, **parts)
     archives=[]
     for run in registry["posterior_runs"]:
         if run["id"]!=row["id"]:
