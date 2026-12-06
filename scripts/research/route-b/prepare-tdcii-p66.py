@@ -171,6 +171,7 @@ def qualify(args):
             strict = target.evaluate(t, target.tight)
             zero = target.evaluate(t, target.tight, zero=True)
             row.update(log_likelihood=float(fast.log_b), strict_log_likelihood=float(strict.log_b),
+                       production_log_ratio=float(fast.log_r), reference_log_ratio=float(strict.log_r),
                        fast_minus_strict_nat=float(fast.log_r-strict.log_r),
                        zero_residual_error_nat=float(zero.log_r), fast_nfe=fast.nfe, strict_nfe=strict.nfe)
         rows[name] = row
@@ -205,7 +206,10 @@ def acceptance(rows, method, config, plan):
             error = production - reference
             recorded = row["gaussian_arithmetic_error_nat"]
         else:
-            error = production - row["strict_log_likelihood"]
+            error = row["production_log_ratio"] - row["reference_log_ratio"]
+            if (production != reference + row["production_log_ratio"]
+                    or row["strict_log_likelihood"] != reference + row["reference_log_ratio"]):
+                raise ValueError(f"Inconsistent likelihood total: {name}")
             recorded = row["fast_minus_strict_nat"]
             zero_errors.append(abs(row["zero_residual_error_nat"]))
         if not np.isfinite([production, reference, error, recorded]).all() or abs(error-recorded)>1e-7:

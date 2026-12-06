@@ -5,8 +5,10 @@
 The [protocol](../../../../configs/research/route-b/tdcii-p66.json) and
 [40-slot roster](registry.json) were committed in `c6ecaaa` before generation.
 Execution order is indices 1, 2, 3, then the historical development index 0.
-The roster represents the planned fits. The 10 first-pair targets below are
-qualified for short-chain tests, and all 40 posterior fits remain pending.
+The roster represents the planned fits. The [slot status](slot-status.json)
+separately records target qualification, short-chain acceptance and formal fit
+status for all 40 slots. Ten first-pair targets are qualified for short-chain
+tests. All 40 short-chain and formal-fit slots remain pending.
 
 - [Generation manifest](observation/generation.json) binds all ten observation-only
   NPZ files. Within G and within P, all methods receive identical FFT values.
@@ -20,10 +22,19 @@ qualified for short-chain tests, and all 40 posterior fits remain pending.
   and reloading each of the ten qualified posteriors. The observations store
   unscaled complex XYZ FFT coefficients with factor 645.4875.
   The normalized uniform prior in code coordinates and the logit Jacobian are
-  checked together. No ODE retuning was inferred from injection truth.
-- The same 25 probes per target include the SW amplitude–frequency grid, low
+  checked together. Both B-linear weight seeds are covered by the
+  [admission manifest](admission.json). At launch, pass the receipt digest
+  from this pinned manifest or the frozen slot status. The loader checks
+  the digest, exact probe coordinates, consistency of saved likelihood
+  values, recomputed gates and runtime target identity. Changing the
+  digest alone does not admit a failed receipt.
+  Generation requires an explicit evaluation path outside the inference root.
+- The same 63 probe records (57 distinct points) per target include the SW amplitude–frequency grid, low
   peak-frequency tail, joint prior corners, both ACC/OMS zero, and AST, GB–AST
-  and GB–instrument directional differences. The two B-linear weight seeds
+  and GB–instrument directional differences. The expanded set adds both
+  directions on all ten axes and two inward steps plus anchors on both sides
+  of the ACC, OMS and peak-frequency bounds. [Directional differences](directional-deltas.json)
+  record the center-relative and one-sided boundary comparisons. The two B-linear weight seeds
   evaluated on the new pair are archived separately. The G and P comparisons use
   the same probe coordinates.
 
@@ -75,6 +86,6 @@ PYTHONPATH=src environments/taiji-sgwb-time-domain/.venv/bin/python \
 ~~~
 
 `prepare-tdcii-p66.py` exposes `load_posterior` to bind the qualified observation
-and method once for repeated log-posterior evaluations in P6.6.5. Short-chain
+and method once for repeated log-posterior evaluations in P6.6.5. Pass the pinned digest as `expected_sha256`. Short-chain
 mixing, restart on the new targets and physical parameter recovery are subsequent
 acceptance steps.
