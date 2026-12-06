@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Run and audit direct MH on a qualified P6.6 target."""
+import argparse
+import json
+from pathlib import Path
+import runpy
+from time import perf_counter
+
+import numpy as np
+from scipy.special import expit
+
+M = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-mixing.py")))
+P = runpy.run_path(str(Path(__file__).with_name("prepare-tdcii-p66.py")))
+R5 = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-independent-confirmation.py")))
+ROOT = P["ROOT"]
+SETTINGS = P["PLAN"].with_name("tdcii-p66-sampling.json")
+digest = P["digest"]
+write = P["S"]["write"]
+
+
+class Density:
+    def __init__(self, posterior, bounds):
+        self.posterior = posterior
+        self.lower, self.upper = np.asarray(bounds).T
+        self.calls = {"full": 0, "prior_boundary": 0}
+
+    def transform(self, z):
+        return self.lower + (self.upper - self.lower) * expit(z)
+
+    def evaluate(self, points):
+        self.calls["full"] += len(points)
+        values = np.array([self.posterior(point) for point in points])
+        if not np.isfinite(values).all():
+            raise ValueError("Nonfinite in-support target")
+        return values
+
+
+def run(args):
+    started = perf_counter()
+    cfg = M["read"](SETTINGS)
+    parent, plan, _, _ = P["registry"]()
+    receipt = M["read"](args.receipt)
+    spec = receipt["contract"]
+    identity = spec["run"]
+    key = f"{identity['cell']}-{identity['method']}"
+    admission = M["read"](args.admission)
+    expected = admission["receipt_sha256"][key]
+    if spec["generation_sha256"] != admission["generation_sha256"]:
+        raise ValueError("Receipt and admission observation mismatch")
+    p = Density(P["load_posterior"](args.receipt, args.observation, expected_sha256=expected),
+                plan["prior"]["bounds_code"])
+    fit_path = args.proposal or P["S"]["verify_file"](ROOT, cfg["proposal"])
+    fit = M["read"](fit_path)
+    if args.proposal and fit.get("target_receipt_sha256") != expected:
+        raise ValueError("Adapted proposal belongs to another target")
+    proposal = M["Proposal"](fit, M["read"](M["CONFIG"]))
+    local = M["local_update"](fit, 10)
+    chain_keys = identity["chain_stream_keys"]
+    formal = args.stage == "formal"
+    keys = [r["proposal"] if formal else [*r["proposal"], 66] for r in chain_keys]
+    rngs = [np.random.default_rng(key) for key in keys]
+    budget = parent["first_budget_per_chain"] if formal else cfg["pilot_steps"]
+    gate = None
+    if formal:
+        if not args.pilot:
+            raise ValueError("Formal run requires a passing pilot")
+        gate = M["read"](args.pilot)
+        if (not gate["passed"] or gate["identity"]["receipt_sha256"] != expected
+                or gate["identity"]["proposal_sha256"] != digest(fit_path)):
+            raise ValueError("Pilot and formal target or proposal differ")
+        if args.extend:
+            previous = M["read"](args.output / "audit.json")
+            if not previous["extend_eligible"]:
+                raise ValueError("Formal extension gate failed")
+            budget = parent["maximum_budget_per_chain"]
+    limit = args.stop_after or budget
+    if not 0 < limit <= budget:
+        raise ValueError("Stop point outside the registered budget")
+    q = []
+    for i, r in enumerate(chain_keys):
+        rng = np.random.default_rng([*r["initialization"], int(formal)])
+        for _ in range(4096):
+            z = proposal.draw(rng, 1)[0]
+            f = p.transform(z)[9]
+            if (f < -2.95 if i < 2 else f > -2.5):
+                q.append(z)
+                break
+        else:
+            raise ValueError("Unable to draw a dispersed start")
+    q = np.asarray(q)
+    initial = p.transform(q)
+    run_id = dict(receipt_sha256=expected, generation_sha256=admission["generation_sha256"],
+                  admission_sha256=digest(args.admission), proposal_sha256=digest(fit_path),
+                  protocol_sha256=digest(SETTINGS), implementation_sha256=digest(Path(__file__)),
+                  stage=args.stage, rng_keys=keys, starts=initial.tolist(), **identity)
+    args.output.mkdir(parents=True, exist_ok=True)
+    checkpoint = args.output / "checkpoint.npz"
+    draws, actions, local_rows = [], [], []
+    elapsed = 0.
+    if args.resume:
+        with np.load(checkpoint, allow_pickle=False) as z:
+            if json.loads(z["identity"].item()) != run_id:
+                raise ValueError("Checkpoint identity mismatch")
+            q, values, logq = (z[k] for k in ("q", "values", "logq"))
+            elapsed = z["wall_seconds"].item()
+            p.calls = json.loads(z["calls"].item())
+            draws, actions, local_rows = (list(z[k].swapaxes(0, 1)) for k in ("draws", "actions", "local"))
+            for rng, state in zip(rngs, json.loads(z["rng"].item()), strict=True):
+                rng.bit_generator.state = state
+    else:
+        if checkpoint.exists():
+            raise FileExistsError(checkpoint)
+        values = p.evaluate(q)
+        logq = proposal.logpdf(q)
+    if len(draws) > limit:
+        raise ValueError("Requested stop precedes checkpoint")
+    for i in range(len(draws), limit):
+        cand, branch = M["draw_transition_candidates"](q, proposal, rngs, *local)
+        try:
+            action = M["batch_transition"](p, proposal, rngs, q, values, None, logq, cand, branch)
+        except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError) as error:
+            write(args.output / "failure.json", dict(step=i+1, error=str(error), calls=p.calls,
+                  checkpoint_sha256=digest(checkpoint) if checkpoint.is_file() else None))
+            raise
+        draws.append(p.transform(q))
+        actions.append(action)
+        local_rows.append(branch)
+        if (i + 1) % cfg["checkpoint_every"] == 0 or i + 1 == limit:
+            M["atomic_npz"](checkpoint, q=q, values=values, logq=logq, draws=np.asarray(draws).swapaxes(0, 1),
+                            actions=np.asarray(actions).T, local=np.asarray(local_rows).T,
+                            rng=json.dumps([r.bit_generator.state for r in rngs]),
+                            calls=json.dumps(p.calls), identity=json.dumps(run_id),
+                            wall_seconds=elapsed + perf_counter() - started)
+            print(key, args.stage, i+1, limit, flush=True)
+    if limit < budget or args.reference_run:
+        return
+    warmup = parent["discard"] if formal else cfg["pilot_discard"]
+    array = np.asarray(draws).swapaxes(0, 1)
+    stat = M["diagnose"](array, warmup, M["REGION"])
+    regions = R5["measure_regions"](array[:, warmup:], cfg)
+    labels = np.asarray(actions)[warmup:].T
+    branches = np.asarray(local_rows)[warmup:].T
+    local_rate = float((labels[branches] == 2).mean()) if branches.any() else 0.
+    global_rate = float((labels[~branches] == 2).mean()) if (~branches).any() else 0.
+    g = plan["acceptance"]["mcmc"]
+    rh, bulk, tail = (R5["extrema"](stat[name], func) for name,func in
+                      (("rhat_rank",max), ("ess_bulk",min), ("ess_tail",min)))
+    crossings = all(min(v["crossings"]) >= cfg["crossings_per_chain"] for v in regions.values())
+    reg_ess = R5["extrema"]([v["ess"] for v in regions.values()], min)
+    if formal:
+        passed = (R5["at_most"](rh,g["rhat_max"]) and R5["at_least"](bulk,g["bulk_ess_min"])
+                  and R5["at_least"](tail,g["tail_ess_min"]) and crossings
+                  and R5["at_least"](reg_ess,cfg["region_ess_min"])
+                  and all(R5["at_most"](v["mcse"],cfg["region_mcse_max"]) for v in regions.values()))
+    else:
+        if not args.uninterrupted:
+            raise ValueError("Pilot audit requires an uninterrupted comparison checkpoint")
+        with np.load(checkpoint,allow_pickle=False) as resumed, np.load(args.uninterrupted,allow_pickle=False) as continuous:
+            for field in resumed.files:
+                if field != "wall_seconds":
+                    np.testing.assert_array_equal(resumed[field],continuous[field],err_msg=field)
+        passed = (local_rate >= cfg["pilot_min_local_acceptance"]
+                  and global_rate >= cfg["pilot_min_global_acceptance"]
+                  and min(regions["-2.95"]["crossings"]) >= cfg["pilot_min_crossings_per_chain"])
+    near = (formal and not passed and crossings and budget < parent["maximum_budget_per_chain"]
+            and R5["at_most"](rh,1.05) and R5["at_least"](bulk,150)
+            and R5["at_least"](tail,100) and R5["at_least"](reg_ess,100))
+    wall = elapsed + perf_counter()-started
+    write(args.output / "audit.json", dict(identity=run_id, passed=bool(passed), extend_eligible=bool(near),
+          steps=limit, warmup=warmup, diagnostics=stat, regions=regions, local_acceptance=local_rate,
+          global_acceptance=global_rate, calls=p.calls, wall_seconds=wall, checkpoint_sha256=digest(checkpoint)))
+    print(key, "passed", passed, "Rhat", rh, "bulk", bulk, "tail", tail, "acceptance", local_rate, global_rate, flush=True)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for name in ("observation","receipt","admission","output"):
+        cli.add_argument(f"--{name}", type=Path, required=True)
+    cli.add_argument("--stage", choices=("pilot","formal"), required=True)
+    for name in ("pilot","proposal","uninterrupted"):
+        cli.add_argument(f"--{name}",type=Path)
+    cli.add_argument("--stop-after",type=int)
+    cli.add_argument("--resume",action="store_true")
+    cli.add_argument("--extend",action="store_true")
+    cli.add_argument("--reference-run",action="store_true")
+    args=cli.parse_args()
+    run(args)
