@@ -21,7 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--observation-id", default="tdcii-p6-gp-development-000000")
-    parser.add_argument("--evaluation", type=Path, help="Separate destination for truth and components")
+    parser.add_argument("--evaluation", type=Path, required=True, help="Separate destination for truth and components")
     args = parser.parse_args()
     frozen = json.loads(PN["PLAN"].read_bytes())
     registry = build_registry(frozen)
@@ -30,9 +30,9 @@ def main():
     if not rows:
         parser.error("unknown registered G/P observation ID")
     row, = rows
-    if args.output.exists() or (args.evaluation is not None and args.evaluation.exists()):
+    if args.output.exists() or args.evaluation.exists():
         parser.error("generation destinations must be fresh")
-    if args.evaluation is not None and args.evaluation.resolve().is_relative_to(args.output.resolve()):
+    if args.evaluation.resolve().is_relative_to(args.output.resolve()):
         parser.error("evaluation must be outside the inference directory")
     ctx = PN["load_context"](point_index=row["index"])
     _, plan, layout, frequency, driver, orbit, theta, _, _, _, _, pair, hubble = ctx
@@ -55,7 +55,7 @@ def main():
     if error > plan["acceptance"]["component_closure_relative_max"]:
         raise ValueError("P6 G/P closure failed")
     args.output.mkdir(parents=True,exist_ok=False)
-    evaluation = args.evaluation or args.output/"evaluation.npz"
+    evaluation = args.evaluation
     evaluation.parent.mkdir(parents=True, exist_ok=True)
     with evaluation.open("xb") as stream:
         np.savez_compressed(stream, theta=theta, foreground=fg, **parts)

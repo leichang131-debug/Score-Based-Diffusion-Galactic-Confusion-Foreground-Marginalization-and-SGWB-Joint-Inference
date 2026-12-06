@@ -70,5 +70,5 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 "$py" scripts/research/route-b/verify-tdcii-p6-sampler-evidence.py \
   --evidence "$evidence" --report "$replay/archive-verification.json"
 # Optional regeneration from the fixed local TDC II and Triangle inputs
-"$py" scripts/research/route-b/generate-tdcii-p6-gp.py --output "$replay/gp"
+"$py" scripts/research/route-b/generate-tdcii-p6-gp.py --output "$replay/gp" --evaluation "$replay/evaluation.npz"
 ```

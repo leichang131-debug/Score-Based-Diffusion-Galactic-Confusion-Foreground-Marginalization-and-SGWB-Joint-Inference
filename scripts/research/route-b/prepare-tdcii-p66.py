@@ -2,6 +2,7 @@
 """Bind registered G/P observations and qualify normalized likelihood targets."""
 import argparse
 from dataclasses import replace
+from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
@@ -26,6 +27,7 @@ def registry():
     plan, frequency, _ = S["read_contract"](ROOT, PLAN)
     if digest(PLAN) != config["matrix_sha256"]:
         raise ValueError("Changed P6 matrix")
+    config["parameter_order"] = plan["prior"]["parameter_order"]
     return config, plan, frequency, S["build_registry"](plan)
 
 
@@ -131,6 +133,21 @@ def probes(bounds, config):
     t = center.copy()
     t[:2] = low[:2]
     points["zero-ACC-OMS"] = t
+    for axis, label in enumerate(config["parameter_order"]):
+        for sign, direction in ((-1, "minus"), (1, "plus")):
+            t = center.copy()
+            t[axis] += sign * (high[axis] - low[axis]) * config["axis_step_prior_fraction"]
+            points[f"axis-{label}-{direction}"] = t
+    for axis in (0, 1, 9):
+        label = config["parameter_order"][axis]
+        for side, edge, sign in (("lower", low, 1), ("upper", high, -1)):
+            anchor = center.copy()
+            anchor[axis] = edge[axis]
+            points[f"boundary-{label}-{side}-anchor"] = anchor
+            for fraction in config["boundary_step_prior_fractions"]:
+                t = anchor.copy()
+                t[axis] += sign * fraction * (high[axis] - low[axis])
+                points[f"boundary-{label}-{side}-{fraction}"] = t
     return points
 
 
@@ -139,7 +156,12 @@ def qualify(args):
     metadata, ref, evaluate, reference, target = bind(args.bundles, args.id, args.cell, args.method,
                                                      args.generation_sha, args.weight_index)
     rows = {}
+    unique = {}
     for name, t in probes(ref.prior_bounds, config).items():
+        key = tuple(t)
+        if key in unique:
+            rows[name] = unique[key].copy()
+            continue
         row = {"theta": t.tolist(), "reference_log_likelihood": float(reference(t))}
         if target is None:
             row["log_likelihood"] = float(evaluate(t))
@@ -152,17 +174,10 @@ def qualify(args):
                        fast_minus_strict_nat=float(fast.log_r-strict.log_r),
                        zero_residual_error_nat=float(zero.log_r), fast_nfe=fast.nfe, strict_nfe=strict.nfe)
         rows[name] = row
+        unique[key] = row
     result = {"contract": metadata, "probes": rows}
-    passed = True
-    if target is None:
-        error = max(abs(r["gaussian_arithmetic_error_nat"]) for r in rows.values())
-        passed = error <= config["zero_residual_abs_nat_max"]
-        result["gaussian_arithmetic_max_abs_nat"] = error
-    else:
-        pair = float(np.ptp([r["fast_minus_strict_nat"] for r in rows.values()]))
-        zero = max(abs(r["zero_residual_error_nat"]) for r in rows.values())
-        passed = pair <= plan["acceptance"]["fast_parameter_pair_error_nat_max"] and zero <= config["zero_residual_abs_nat_max"]
-        result.update(pair_error_nat=pair, zero_residual_max_abs_nat=zero)
+    summary, passed = acceptance(rows, args.method, config, plan)
+    result.update(summary)
     center = rows["center"]
     for row in rows.values():
         row["direction_delta_nat"] = row["log_likelihood"] - center["log_likelihood"]
@@ -175,13 +190,48 @@ def qualify(args):
     return passed
 
 
-def load_posterior(contract_path, folder):
+def acceptance(rows, method, config, plan):
+    """Derive gates from the saved probe values, without trusting summary flags."""
+    expected = probes(np.asarray(plan["prior"]["bounds_code"]), config)
+    if set(expected) != set(rows):
+        raise ValueError("Qualification probe registry mismatch")
+    errors, zero_errors = [], []
+    for name, point in expected.items():
+        row = rows[name]
+        if not np.array_equal(point, row["theta"]):
+            raise ValueError(f"Changed qualification point: {name}")
+        production, reference = row["log_likelihood"], row["reference_log_likelihood"]
+        if method in METHODS[:2]:
+            error = production - reference
+            recorded = row["gaussian_arithmetic_error_nat"]
+        else:
+            error = production - row["strict_log_likelihood"]
+            recorded = row["fast_minus_strict_nat"]
+            zero_errors.append(abs(row["zero_residual_error_nat"]))
+        if not np.isfinite([production, reference, error, recorded]).all() or abs(error-recorded)>1e-7:
+            raise ValueError(f"Inconsistent likelihood error: {name}")
+        errors.append(recorded)
+    limit = config["zero_residual_abs_nat_max"]
+    if method in METHODS[:2]:
+        maximum = max(map(abs, errors))
+        return {"gaussian_arithmetic_max_abs_nat": maximum}, maximum <= limit
+    pair, zero = float(np.ptp(errors)), max(zero_errors)
+    passed = np.isfinite(zero_errors).all() and pair <= plan["acceptance"]["fast_parameter_pair_error_nat_max"] and zero <= limit
+    return {"pair_error_nat": pair, "zero_residual_max_abs_nat": zero}, bool(passed)
+
+
+def load_posterior(contract_path, folder, *, expected_sha256):
     """Evaluate the qualified code-uniform posterior in unconstrained coordinates."""
-    report = json.loads(contract_path.read_bytes())
-    if not report["qualified"]:
-        raise ValueError("Target did not pass numerical qualification")
+    raw = contract_path.read_bytes()
+    if sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError("Qualification receipt SHA-256 mismatch")
+    report = json.loads(raw)
     spec = report["contract"]
     row = spec["run"]
+    config, plan, _, _ = registry()
+    summary, passed = acceptance(report["probes"], row["method"], config, plan)
+    if not passed or report["qualified"] is not True or any(report.get(k) != v for k, v in summary.items()):
+        raise ValueError("Target did not pass numerical qualification or the summary changed")
     actual, ref, loglike, _, _ = bind(folder, row["id"], row["cell"], row["method"],
                                      spec["generation_sha256"], spec["weight_index"])
     if actual != spec:
