@@ -33,6 +33,10 @@ def archive(work, output):
         proposal = work / f"{attempt}.json"
         if proposal.is_file():
             shutil.copy2(proposal, dest.parent / "proposal.json")
+    for log in sorted(work.glob("*.log")):
+        if log.stat().st_size:
+            (output / "logs").mkdir(exist_ok=True)
+            shutil.copy2(log, output / "logs" / log.with_suffix(".txt").name)
     (output / "attempt-index.json").write_text(json.dumps(index,indent=2)+"\n")
 
 
