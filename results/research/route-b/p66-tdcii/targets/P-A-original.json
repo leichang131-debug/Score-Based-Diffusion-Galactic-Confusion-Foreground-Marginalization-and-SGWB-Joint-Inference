@@ -1,0 +1,618 @@
+{
+  "contract": {
+    "run": {
+      "contract_id": "cb05820413cc8713d8cdb30514137a90efdff9a43828f238cc80595083edbdb6",
+      "id": "tdcii-p6-gp-development-000001",
+      "role": "gp_development",
+      "cell": "P",
+      "method": "A-original",
+      "weight_state": "frozen_baseline",
+      "weights_sha256": null,
+      "chain_stream_keys": [
+        {
+          "initialization": [
+            2606106,
+            15,
+            41,
+            0
+          ],
+          "proposal": [
+            2606106,
+            15,
+            42,
+            0
+          ]
+        },
+        {
+          "initialization": [
+            2606106,
+            15,
+            41,
+            1
+          ],
+          "proposal": [
+            2606106,
+            15,
+            42,
+            1
+          ]
+        },
+        {
+          "initialization": [
+            2606106,
+            15,
+            41,
+            2
+          ],
+          "proposal": [
+            2606106,
+            15,
+            42,
+            2
+          ]
+        },
+        {
+          "initialization": [
+            2606106,
+            15,
+            41,
+            3
+          ],
+          "proposal": [
+            2606106,
+            15,
+            42,
+            3
+          ]
+        }
+      ]
+    },
+    "archive_sha256": "e63664d9a2737191406697407036eb93f01be576f99fe2cc2df8800d9ec5a19c",
+    "generation_sha256": "9d72c7ce3c9496e5b1f9a340429b1f084f1dd9bca93a87444465ad32af43aff3",
+    "matrix_sha256": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "protocol_sha256": "af983f1bbfc7310964d85fe3d4e8bffb3283edf5d9a02800271d45020358a75a",
+    "reference_context": {
+      "expected_matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+      "expected_fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+      "expected_cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+    },
+    "solver": {
+      "method": "DOP853",
+      "physical_terminal": "standard_normal",
+      "start_time": 0.0,
+      "terminal_time": 1.0,
+      "terminal_sensitivity_time": 0.95,
+      "candidate_fast": {
+        "rtol": 1e-09,
+        "state_atol": 1e-11,
+        "integral_atol": 1e-11
+      },
+      "strict": {
+        "rtol": 1e-10,
+        "state_atol": 1e-12,
+        "integral_atol": 1e-12
+      },
+      "strict_comparison": {
+        "rtol": 1e-11,
+        "state_atol": 1e-13,
+        "integral_atol": 1e-13
+      }
+    },
+    "prior": {
+      "kind": "engineering_local_uniform_code",
+      "parameter_order": [
+        "N_acc_amp",
+        "delta_x_amp",
+        "log_A1",
+        "alpha1",
+        "log_A2",
+        "alpha2",
+        "log_Omega_ast",
+        "alpha_ast",
+        "log_Omega_0",
+        "log_fp"
+      ],
+      "bounds_code": [
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          -15.4,
+          -15.0
+        ],
+        [
+          -5.7,
+          -5.2
+        ],
+        [
+          -6.32,
+          -6.0
+        ],
+        [
+          -6.2,
+          -5.7
+        ],
+        [
+          -14,
+          -9
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -13,
+          -10
+        ],
+        [
+          -3,
+          -0.5
+        ]
+      ]
+    },
+    "weight_index": 0,
+    "backend": "cpu",
+    "x64": true,
+    "implementation_sha256": "f9743bc7d5327e14a966db564afd503f7c5dab60040d33e2f1e652264d855716",
+    "fft_values_sha256": "b503f2ffe95a1d397d43aae72b284e6dd264c233cf40e3a72c491146ae27186f"
+  },
+  "probes": {
+    "center": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211037.45671344508,
+      "log_likelihood": 211037.45671344514,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 0.0
+    },
+    "joint_lower_corner": {
+      "theta": [
+        0.0,
+        0.0,
+        -15.4,
+        -5.7,
+        -6.32,
+        -6.2,
+        -14.0,
+        -1.0,
+        -13.0,
+        -3.0
+      ],
+      "reference_log_likelihood": -594657131.0769591,
+      "log_likelihood": -594657131.0769541,
+      "gaussian_arithmetic_error_nat": 5.0067901611328125e-06,
+      "direction_delta_nat": -594868168.5336676
+    },
+    "joint_upper_corner": {
+      "theta": [
+        20.0,
+        20.0,
+        -15.0,
+        -5.2,
+        -6.0,
+        -5.7,
+        -9.0,
+        3.0,
+        -10.0,
+        -0.5
+      ],
+      "reference_log_likelihood": 202428.78574109828,
+      "log_likelihood": 202428.7857410983,
+      "gaussian_arithmetic_error_nat": 2.9103830456733704e-11,
+      "direction_delta_nat": -8608.670972346823
+    },
+    "SW-grid-0-0": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.65,
+        -2.625
+      ],
+      "reference_log_likelihood": 211047.99722722772,
+      "log_likelihood": 211047.99722722772,
+      "gaussian_arithmetic_error_nat": 0.0,
+      "direction_delta_nat": 10.540513782587368
+    },
+    "SW-grid-0-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.625
+      ],
+      "reference_log_likelihood": 211043.05167340182,
+      "log_likelihood": 211043.0516734018,
+      "gaussian_arithmetic_error_nat": -2.9103830456733704e-11,
+      "direction_delta_nat": 5.594959956652019
+    },
+    "SW-grid-0-2": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.35,
+        -2.625
+      ],
+      "reference_log_likelihood": 211036.09115731734,
+      "log_likelihood": 211036.0911573174,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": -1.3655561277410015
+    },
+    "SW-grid-1-0": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.65,
+        -2.5
+      ],
+      "reference_log_likelihood": 211044.01660708405,
+      "log_likelihood": 211044.0166070841,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 6.559893638972426
+    },
+    "SW-grid-1-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211037.45671344508,
+      "log_likelihood": 211037.45671344514,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 0.0
+    },
+    "SW-grid-1-2": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.35,
+        -2.5
+      ],
+      "reference_log_likelihood": 211028.24305884447,
+      "log_likelihood": 211028.24305884453,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": -9.213654600607697
+    },
+    "SW-grid-2-0": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.65,
+        -2.375
+      ],
+      "reference_log_likelihood": 211042.8909188132,
+      "log_likelihood": 211042.8909188132,
+      "gaussian_arithmetic_error_nat": 0.0,
+      "direction_delta_nat": 5.43420536807389
+    },
+    "SW-grid-2-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.375
+      ],
+      "reference_log_likelihood": 211035.87965864834,
+      "log_likelihood": 211035.8796586484,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": -1.5770547967404127
+    },
+    "SW-grid-2-2": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.35,
+        -2.375
+      ],
+      "reference_log_likelihood": 211026.04111455427,
+      "log_likelihood": 211026.04111455427,
+      "gaussian_arithmetic_error_nat": 0.0,
+      "direction_delta_nat": -11.415598890860565
+    },
+    "tail--2.995": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.995
+      ],
+      "reference_log_likelihood": 211057.34834272356,
+      "log_likelihood": 211057.3483427236,
+      "gaussian_arithmetic_error_nat": 2.9103830456733704e-11,
+      "direction_delta_nat": 19.891629278456094
+    },
+    "tail--2.95": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.95
+      ],
+      "reference_log_likelihood": 211056.48758910986,
+      "log_likelihood": 211056.4875891099,
+      "gaussian_arithmetic_error_nat": 2.9103830456733704e-11,
+      "direction_delta_nat": 19.030875664757332
+    },
+    "tail--2.8": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.8
+      ],
+      "reference_log_likelihood": 211051.79682618755,
+      "log_likelihood": 211051.7968261876,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 14.340112742473138
+    },
+    "tail--2.5": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211037.45671344508,
+      "log_likelihood": 211037.45671344514,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 0.0
+    },
+    "AST--1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.75,
+        1.2,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211064.65792126078,
+      "log_likelihood": 211064.65792126083,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 27.20120781569858
+    },
+    "AST-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.25,
+        0.8,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211001.5358853852,
+      "log_likelihood": 211001.5358853853,
+      "gaussian_arithmetic_error_nat": 8.731149137020111e-11,
+      "direction_delta_nat": -35.92082805983955
+    },
+    "GB-AST--1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.219999999999999,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.25,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 210959.73034462886,
+      "log_likelihood": 210959.73034462892,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": -77.7263688162202
+    },
+    "GB-AST-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.18,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.75,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211082.35577635915,
+      "log_likelihood": 211082.35577635915,
+      "gaussian_arithmetic_error_nat": 0.0,
+      "direction_delta_nat": 44.89906291401712
+    },
+    "GB-ACC--1": {
+      "theta": [
+        11.0,
+        10.0,
+        -15.219999999999999,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 210894.0746002732,
+      "log_likelihood": 210894.07460027325,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": -143.38211317188689
+    },
+    "GB-ACC-1": {
+      "theta": [
+        9.0,
+        10.0,
+        -15.18,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211173.37982691632,
+      "log_likelihood": 211173.37982691638,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 135.92311347124632
+    },
+    "GB-OMS--1": {
+      "theta": [
+        10.0,
+        11.0,
+        -15.219999999999999,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 210964.47108882235,
+      "log_likelihood": 210964.47108882244,
+      "gaussian_arithmetic_error_nat": 8.731149137020111e-11,
+      "direction_delta_nat": -72.9856246226991
+    },
+    "GB-OMS-1": {
+      "theta": [
+        10.0,
+        9.0,
+        -15.18,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211100.26571549915,
+      "log_likelihood": 211100.2657154992,
+      "gaussian_arithmetic_error_nat": 5.820766091346741e-11,
+      "direction_delta_nat": 62.809002054069424
+    },
+    "zero-ACC-OMS": {
+      "theta": [
+        0.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": -38761432.08795187,
+      "log_likelihood": -38761432.08794709,
+      "gaussian_arithmetic_error_nat": 4.775822162628174e-06,
+      "direction_delta_nat": -38972469.54466054
+    }
+  },
+  "gaussian_arithmetic_max_abs_nat": 5.0067901611328125e-06,
+  "qualified": true
+}

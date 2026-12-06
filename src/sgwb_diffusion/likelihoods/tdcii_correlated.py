@@ -28,7 +28,7 @@ def packed_probes(fft, positions):
 
 
 def load_tdcii_correlated(matrix, fixture, cache, experiment_id, selection="primary_interior_pair",
-                          *, expected_cache_sha256=None, include_conditioned=False):
+                          *, expected_cache_sha256=None, include_conditioned=False, observation=None):
     """Return registered inputs and same-coordinate evaluators in raw FFT units."""
     import jax
     import jax.numpy as jnp
@@ -53,7 +53,10 @@ def load_tdcii_correlated(matrix, fixture, cache, experiment_id, selection="prim
                 or not np.array_equal(saved["frequency_hz"], case["frequency"][positions])
                 or saved["hubble_si"].item() != data["hubble_si"].item()):
             raise ValueError("Cache does not match the registered probe coordinates")
-    y = packed_probes(case["data/fft_xyz"], positions)
+    fft = case["data/fft_xyz"] if observation is None else np.asarray(observation)
+    if fft.shape != case["data/fft_xyz"].shape or fft.dtype != np.complex128 or not np.isfinite(fft).all():
+        raise ValueError("Observation does not match the finite-window FFT grid")
+    y = packed_probes(fft, positions)
     size = len(y)
     f = saved["stationary_frequency_hz"]
     transfer = saved["transfer"]

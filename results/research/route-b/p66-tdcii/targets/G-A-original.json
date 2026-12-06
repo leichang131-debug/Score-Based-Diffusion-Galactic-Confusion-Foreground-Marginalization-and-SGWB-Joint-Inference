@@ -1,0 +1,618 @@
+{
+  "contract": {
+    "run": {
+      "contract_id": "cb05820413cc8713d8cdb30514137a90efdff9a43828f238cc80595083edbdb6",
+      "id": "tdcii-p6-gp-development-000001",
+      "role": "gp_development",
+      "cell": "G",
+      "method": "A-original",
+      "weight_state": "frozen_baseline",
+      "weights_sha256": null,
+      "chain_stream_keys": [
+        {
+          "initialization": [
+            2606106,
+            10,
+            41,
+            0
+          ],
+          "proposal": [
+            2606106,
+            10,
+            42,
+            0
+          ]
+        },
+        {
+          "initialization": [
+            2606106,
+            10,
+            41,
+            1
+          ],
+          "proposal": [
+            2606106,
+            10,
+            42,
+            1
+          ]
+        },
+        {
+          "initialization": [
+            2606106,
+            10,
+            41,
+            2
+          ],
+          "proposal": [
+            2606106,
+            10,
+            42,
+            2
+          ]
+        },
+        {
+          "initialization": [
+            2606106,
+            10,
+            41,
+            3
+          ],
+          "proposal": [
+            2606106,
+            10,
+            42,
+            3
+          ]
+        }
+      ]
+    },
+    "archive_sha256": "066a4a19a8e74b27add7aab76534958f0e8d04ca5aa1084339d1a6bda242b7ea",
+    "generation_sha256": "9d72c7ce3c9496e5b1f9a340429b1f084f1dd9bca93a87444465ad32af43aff3",
+    "matrix_sha256": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "protocol_sha256": "af983f1bbfc7310964d85fe3d4e8bffb3283edf5d9a02800271d45020358a75a",
+    "reference_context": {
+      "expected_matrix_sha256": "754c4d363e98e5db184a12d4d26ab28c31ae274d90084eabade54d5ddf395771",
+      "expected_fixture_sha256": "a6f19a0086a2b0f86ef093e975375de53ca210b508045c1a7400d4752cd73248",
+      "expected_cache_sha256": "d36fdcb229c9d2983d34b0099de25791e5ac4de38ec7266c1fc6376cb2420c45"
+    },
+    "solver": {
+      "method": "DOP853",
+      "physical_terminal": "standard_normal",
+      "start_time": 0.0,
+      "terminal_time": 1.0,
+      "terminal_sensitivity_time": 0.95,
+      "candidate_fast": {
+        "rtol": 1e-09,
+        "state_atol": 1e-11,
+        "integral_atol": 1e-11
+      },
+      "strict": {
+        "rtol": 1e-10,
+        "state_atol": 1e-12,
+        "integral_atol": 1e-12
+      },
+      "strict_comparison": {
+        "rtol": 1e-11,
+        "state_atol": 1e-13,
+        "integral_atol": 1e-13
+      }
+    },
+    "prior": {
+      "kind": "engineering_local_uniform_code",
+      "parameter_order": [
+        "N_acc_amp",
+        "delta_x_amp",
+        "log_A1",
+        "alpha1",
+        "log_A2",
+        "alpha2",
+        "log_Omega_ast",
+        "alpha_ast",
+        "log_Omega_0",
+        "log_fp"
+      ],
+      "bounds_code": [
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          -15.4,
+          -15.0
+        ],
+        [
+          -5.7,
+          -5.2
+        ],
+        [
+          -6.32,
+          -6.0
+        ],
+        [
+          -6.2,
+          -5.7
+        ],
+        [
+          -14,
+          -9
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -13,
+          -10
+        ],
+        [
+          -3,
+          -0.5
+        ]
+      ]
+    },
+    "weight_index": 0,
+    "backend": "cpu",
+    "x64": true,
+    "implementation_sha256": "f9743bc7d5327e14a966db564afd503f7c5dab60040d33e2f1e652264d855716",
+    "fft_values_sha256": "2c911f13e080f3578b02b4f464863bf853adfcdf016f72330b76087cf949a453"
+  },
+  "probes": {
+    "center": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211009.27979324124,
+      "log_likelihood": 211009.27979324118,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 0.0
+    },
+    "joint_lower_corner": {
+      "theta": [
+        0.0,
+        0.0,
+        -15.4,
+        -5.7,
+        -6.32,
+        -6.2,
+        -14.0,
+        -1.0,
+        -13.0,
+        -3.0
+      ],
+      "reference_log_likelihood": -594722667.2486972,
+      "log_likelihood": -594722667.248712,
+      "gaussian_arithmetic_error_nat": -1.4781951904296875e-05,
+      "direction_delta_nat": -594933676.5285052
+    },
+    "joint_upper_corner": {
+      "theta": [
+        20.0,
+        20.0,
+        -15.0,
+        -5.2,
+        -6.0,
+        -5.7,
+        -9.0,
+        3.0,
+        -10.0,
+        -0.5
+      ],
+      "reference_log_likelihood": 202424.79981474136,
+      "log_likelihood": 202424.7998147414,
+      "gaussian_arithmetic_error_nat": 2.9103830456733704e-11,
+      "direction_delta_nat": -8584.479978499789
+    },
+    "SW-grid-0-0": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.65,
+        -2.625
+      ],
+      "reference_log_likelihood": 211019.8940539065,
+      "log_likelihood": 211019.89405390638,
+      "gaussian_arithmetic_error_nat": -1.1641532182693481e-10,
+      "direction_delta_nat": 10.614260665199254
+    },
+    "SW-grid-0-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.625
+      ],
+      "reference_log_likelihood": 211014.98743554027,
+      "log_likelihood": 211014.98743554013,
+      "gaussian_arithmetic_error_nat": -1.4551915228366852e-10,
+      "direction_delta_nat": 5.707642298948485
+    },
+    "SW-grid-0-2": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.35,
+        -2.625
+      ],
+      "reference_log_likelihood": 211008.0814712618,
+      "log_likelihood": 211008.08147126177,
+      "gaussian_arithmetic_error_nat": -2.9103830456733704e-11,
+      "direction_delta_nat": -1.1983219794055913
+    },
+    "SW-grid-1-0": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.65,
+        -2.5
+      ],
+      "reference_log_likelihood": 211015.83282482767,
+      "log_likelihood": 211015.8328248276,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 6.553031586430734
+    },
+    "SW-grid-1-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211009.27979324124,
+      "log_likelihood": 211009.27979324118,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 0.0
+    },
+    "SW-grid-1-2": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.35,
+        -2.5
+      ],
+      "reference_log_likelihood": 211000.0764968086,
+      "log_likelihood": 211000.07649680853,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": -9.20329643264995
+    },
+    "SW-grid-2-0": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.65,
+        -2.375
+      ],
+      "reference_log_likelihood": 211014.6460847453,
+      "log_likelihood": 211014.64608474518,
+      "gaussian_arithmetic_error_nat": -1.1641532182693481e-10,
+      "direction_delta_nat": 5.366291504004039
+    },
+    "SW-grid-2-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.375
+      ],
+      "reference_log_likelihood": 211007.61726694036,
+      "log_likelihood": 211007.61726694027,
+      "gaussian_arithmetic_error_nat": -8.731149137020111e-11,
+      "direction_delta_nat": -1.6625263009045739
+    },
+    "SW-grid-2-2": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.35,
+        -2.375
+      ],
+      "reference_log_likelihood": 210997.75531864536,
+      "log_likelihood": 210997.75531864524,
+      "gaussian_arithmetic_error_nat": -1.1641532182693481e-10,
+      "direction_delta_nat": -11.524474595935317
+    },
+    "tail--2.995": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.995
+      ],
+      "reference_log_likelihood": 211029.35994985144,
+      "log_likelihood": 211029.35994985135,
+      "gaussian_arithmetic_error_nat": -8.731149137020111e-11,
+      "direction_delta_nat": 20.080156610172708
+    },
+    "tail--2.95": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.95
+      ],
+      "reference_log_likelihood": 211028.51606784386,
+      "log_likelihood": 211028.5160678438,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 19.236274602619233
+    },
+    "tail--2.8": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.8
+      ],
+      "reference_log_likelihood": 211023.8317879954,
+      "log_likelihood": 211023.83178799532,
+      "gaussian_arithmetic_error_nat": -8.731149137020111e-11,
+      "direction_delta_nat": 14.551994754147017
+    },
+    "tail--2.5": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211009.27979324124,
+      "log_likelihood": 211009.27979324118,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 0.0
+    },
+    "AST--1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.75,
+        1.2,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211036.45686846165,
+      "log_likelihood": 211036.4568684616,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 27.177075220417464
+    },
+    "AST-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.25,
+        0.8,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 210973.4549881304,
+      "log_likelihood": 210973.45498813034,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": -35.8248051108385
+    },
+    "GB-AST--1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.219999999999999,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.25,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 210930.9280278808,
+      "log_likelihood": 210930.92802788073,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": -78.35176536045037
+    },
+    "GB-AST-1": {
+      "theta": [
+        10.0,
+        10.0,
+        -15.18,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.75,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211054.83517238538,
+      "log_likelihood": 211054.83517238527,
+      "gaussian_arithmetic_error_nat": -1.1641532182693481e-10,
+      "direction_delta_nat": 45.55537914409069
+    },
+    "GB-ACC--1": {
+      "theta": [
+        11.0,
+        10.0,
+        -15.219999999999999,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 210868.40926886507,
+      "log_likelihood": 210868.40926886498,
+      "gaussian_arithmetic_error_nat": -8.731149137020111e-11,
+      "direction_delta_nat": -140.87052437619423
+    },
+    "GB-ACC-1": {
+      "theta": [
+        9.0,
+        10.0,
+        -15.18,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211142.5336257488,
+      "log_likelihood": 211142.53362574874,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 133.2538325075584
+    },
+    "GB-OMS--1": {
+      "theta": [
+        10.0,
+        11.0,
+        -15.219999999999999,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 210935.70717614045,
+      "log_likelihood": 210935.70717614045,
+      "gaussian_arithmetic_error_nat": 0.0,
+      "direction_delta_nat": -73.57261710072635
+    },
+    "GB-OMS-1": {
+      "theta": [
+        10.0,
+        9.0,
+        -15.18,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": 211072.6721136029,
+      "log_likelihood": 211072.67211360284,
+      "gaussian_arithmetic_error_nat": -5.820766091346741e-11,
+      "direction_delta_nat": 63.39232036165777
+    },
+    "zero-ACC-OMS": {
+      "theta": [
+        0.0,
+        0.0,
+        -15.2,
+        -5.45,
+        -6.16,
+        -5.95,
+        -11.5,
+        1.0,
+        -11.5,
+        -2.5
+      ],
+      "reference_log_likelihood": -38792160.44360992,
+      "log_likelihood": -38792160.44362375,
+      "gaussian_arithmetic_error_nat": -1.3828277587890625e-05,
+      "direction_delta_nat": -39003169.72341699
+    }
+  },
+  "gaussian_arithmetic_max_abs_nat": 1.4781951904296875e-05,
+  "qualified": true
+}
