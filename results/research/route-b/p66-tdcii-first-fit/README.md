@@ -37,7 +37,10 @@ The adapted P B-linear pilot passed with 24.82% global acceptance and 2, 6, 4
 and 8 retained crossings of the lowest peak-frequency boundary. Its formal
 run was resumed from the 6,400-transition checkpoint after the earlier
 interruption. The revised G B-linear pilot resumed from its 137-transition
-split for comparison with the uninterrupted run.
+split. The [restarted pilot](G-B-linear-tail3/restart/audit.json) reproduced
+the uninterrupted run exactly, with global acceptance 19.84%. The retained
+crossings at the lowest boundary were 2, 4, 4 and 0, so the pilot failed the
+per-chain crossing gate. A separate trial tests greater tail proposal mass.
 [Resumption snapshot](resumption-20261207.json) records the checkpoint hashes,
 call counts, and cumulative worker time.
 

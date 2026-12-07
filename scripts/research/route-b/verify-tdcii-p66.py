@@ -34,10 +34,10 @@ def verify(args):
     cfg, plan, frequencies, reg = P["registry"]()
     primary, replay = [json.loads((p / "generation.json").read_bytes()) for p in (args.primary, args.replay)]
     rows = [x for x in reg["observations"] if x["role"] == "gp_development"]
-    valid = rows[cfg["order"][0]]
+    valid, = [rows[i] for i in cfg["order"] if rows[i]["id"] == args.observation_id]
     assert primary["stream_keys"] == replay["stream_keys"] == valid["stream_keys"]
     assert primary["realization_id"] == replay["realization_id"] == valid["id"]
-    assert primary["stream_keys"] != rows[0]["stream_keys"]
+    assert all(primary["stream_keys"] != other["stream_keys"] for other in rows if other != valid)
     pairs = {}
     for folder, manifest in [(args.primary, primary), (args.replay, replay)]:
         expected = [x for x in reg["posterior_runs"] if x["id"] == valid["id"]]
@@ -210,4 +210,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("primary", "replay", "evaluation", "replay-evaluation", "targets", "admission", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    config, _, _, registry = P["registry"]()
+    groups = [row for row in registry["observations"] if row["role"] == "gp_development"]
+    ordered_ids = [groups[i]["id"] for i in config["order"]]
+    parser.add_argument("--observation-id", choices=ordered_ids, default=ordered_ids[0])
     verify(parser.parse_args())
