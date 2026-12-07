@@ -18,7 +18,10 @@ def archive(work, output):
         identity = data["identity"]
         key = "/".join(identity[k] for k in ("id", "cell", "method"))
         attempt = report.parent.parent.name
-        checkpoint = report.with_name("checkpoint.npz").read_bytes()
+        checkpoint_path = report.with_name("checkpoint.npz")
+        if not checkpoint_path.is_file():
+            continue  # A remote audit may arrive before the chain transfer finishes.
+        checkpoint = checkpoint_path.read_bytes()
         if sha256(checkpoint).hexdigest() != data["checkpoint_sha256"]:
             first = report.parent.parent / "formal-first-budget" / "audit.json"
             if report.parent.name == "formal" and data["extend_eligible"] and first.is_file():
