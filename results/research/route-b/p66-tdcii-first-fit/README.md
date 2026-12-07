@@ -66,6 +66,14 @@ The [continued run](P-A-matched-slice-boost2.0/formal/audit.json) passed at
 worst Rhat was 1.00514, its minimum bulk ESS was 686.3 and its minimum tail
 ESS was 258.4. All three peak-frequency regions passed their checks.
 
+The [A800 host CPU preflight](a800-probe.json) compared the admitted posterior
+at the center and `log_fp=-2.95` for all ten first-pair targets. The largest
+absolute difference from the saved values was 2.91e-11 nat. Repeated calls
+took about 0.0014–0.0019 s for Gaussian targets and 0.44–0.85 s for learned
+targets. [Host resources](a800-resources.txt) and this preflight refer to the
+isolated deployment. Server trials use distinct output directories and fresh
+checkpoints.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
