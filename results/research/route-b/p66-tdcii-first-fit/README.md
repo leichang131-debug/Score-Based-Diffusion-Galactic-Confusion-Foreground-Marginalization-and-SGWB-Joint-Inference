@@ -72,7 +72,9 @@ absolute difference from the saved values was 2.91e-11 nat. Repeated calls
 took about 0.0014–0.0019 s for Gaussian targets and 0.44–0.85 s for learned
 targets. [Host resources](a800-resources.txt) and this preflight refer to the
 isolated deployment. Server trials use distinct output directories and fresh
-checkpoints.
+checkpoints. A [CUDA spot check](a800-gpu-spotcheck.json) on the shared A800
+was slower for the existing adaptive implementation. The new server trials
+use the numerically verified CPU backend.
 
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
