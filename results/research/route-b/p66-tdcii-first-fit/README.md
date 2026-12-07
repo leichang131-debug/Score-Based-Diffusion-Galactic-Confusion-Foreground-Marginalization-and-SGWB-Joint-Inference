@@ -18,24 +18,39 @@ parameter-pair limit in the extended probe set. The sampling entry point continu
 to use the qualified adaptive target. Proposal fitting may use a surrogate; each
 retained transition is still corrected by the admitted posterior.
 
-## Interim acceptance
+## Findings from the first pair
 
-The archived snapshot has zero passing formal slots, two failed slots and
-38 pending slots. The G A-matched ensemble-tail attempt admitted its registered
-continuation after 12,288 transitions per chain (worst Rhat 1.01477, minimum
-bulk ESS 407.9, minimum tail ESS 140.7). The continued attempt reached 24,576
-transitions per chain, with Rhat 1.01849, bulk ESS 387.6 and tail ESS 343.0. It
-fails the Rhat and bulk gates. The first-budget report and checkpoint are
-retained separately. The second G A-matched continuation also failed at 24,576 steps
-(Rhat 1.01347, bulk ESS 267.9, tail ESS 131.0).
-Both earlier B-linear proposals completed exact restart checks, but the
-unadapted G/P global acceptance was 1.05% / 1.71%, below 5%.
-The adapted P B-linear pilot passed all gates, with 24.82% global acceptance
-and 2, 6, 4 and 8 retained crossings of the lowest boundary. Its formal run
-was launched with that proposal. The adapted G pilot failed one chain's tail
-crossing check and a revised trial was launched. The paired-status report
-records the current lack of converged pairs. Expansion and scientific handoff
-require converged first-pair fits.
+The [slot ledger](slot-outcomes.json) gives the current count of short-chain and
+formal passes, failures and pending fits. The [paired-status report](paired-status.json)
+shows which accepted fits share the same observation and the planned denominator
+for each comparison. An ongoing attempt is listed separately from its completed
+audit. Formal failures stay in the archive for diagnosis.
+
+The first two G A-matched extensions reached 24,576 transitions per chain.
+Their worst rank-normalized Rhat and minimum bulk/tail ESS were
+1.01849 / 387.6 / 343.0 and 1.01347 / 267.9 / 131.0. The initial A-original
+pilot passed on G and P, including the exact restart comparison. Both formal
+runs reached 12,288 transitions per chain and failed the convergence checks.
+The archive also preserves separate attempts with revised proposals.
+
+The adapted P B-linear pilot passed with 24.82% global acceptance and 2, 6, 4
+and 8 retained crossings of the lowest peak-frequency boundary. Its formal
+run was resumed from the 6,400-transition checkpoint after the earlier
+interruption. The revised G B-linear pilot resumed from its 137-transition
+split for comparison with the uninterrupted run.
+[Resumption snapshot](resumption-20261207.json) records the checkpoint hashes,
+call counts, and cumulative worker time.
+
+The directional slice proposal keeps the same posterior and uses a frozen
+Gaussian direction, randomized stepping-out and shrinkage for its local kernel.
+Independence proposals retain their Hastings correction. In a ten-dimensional
+correlated Gaussian control with four streams and 3,600 retained transitions
+per stream, the maximum absolute mean and sample covariance errors were 0.0511
+and 0.0821. Physical-target decisions use the original pilot and formal gates.
+
+Expansion to further injections and scientific handoff require accepted
+first-pair fits. All fits use the registered numerical targets and statistical
+thresholds.
 
 ## Replay
 

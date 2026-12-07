@@ -8,7 +8,7 @@ Execution order is indices 1, 2, 3, then the historical development index 0.
 The roster represents the planned fits. The [slot status](slot-status.json)
 separately records target qualification, short-chain acceptance and formal fit
 status for all 40 slots. Ten first-pair targets are qualified for short-chain
-tests. All 40 short-chain and formal-fit slots remain pending.
+tests. See the [first-pair sampling ledger](../p66-tdcii-first-fit/slot-outcomes.json) for subsequent restart and formal-fit outcomes.
 
 - [Generation manifest](observation/generation.json) binds all ten observation-only
   NPZ files. Within G and within P, all methods receive identical FFT values.

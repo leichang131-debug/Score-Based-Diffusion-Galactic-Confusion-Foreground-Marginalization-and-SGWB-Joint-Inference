@@ -54,6 +54,58 @@ def candidates(q, proposal, rngs, local, bank):
     return result, branch
 
 
+def slice_transition(p, proposal, rngs, q, values, logq, local):
+    """Mix independence MH with a reversible directional slice update."""
+    probability, axes, factor = local
+    branch = np.array([rng.random() < probability for rng in rngs])
+    actions = np.zeros(len(q), dtype=np.uint8)
+    for i, rng in enumerate(rngs):
+        if not branch[i]:
+            cand = proposal.draw(rng, 1)
+            actions[i] = M["batch_transition"](
+                p, proposal, [rng], q[i:i+1], values[i:i+1], None, logq[i:i+1], cand, np.zeros(1, dtype=bool)
+            )[0]
+            continue
+        direction = factor @ rng.standard_normal(len(axes))
+        height = values[i] - rng.exponential()
+
+        def evaluate(offset):
+            point = q[i].copy()
+            point[axes] += offset * direction
+            theta = p.transform(point)
+            if not np.all((theta > p.lower) & (theta < p.upper)):
+                p.calls["prior_boundary"] += 1
+                return point, -np.inf
+            return point, p.evaluate(point[None])[0]
+
+        left = -rng.random()
+        right = left + 1.
+        left_steps = rng.integers(16)
+        right_steps = 15 - left_steps
+        for _ in range(left_steps):
+            if evaluate(left)[1] <= height:
+                break
+            left -= 1.
+        for _ in range(right_steps):
+            if evaluate(right)[1] <= height:
+                break
+            right += 1.
+        for _ in range(1024):
+            offset = rng.uniform(left, right)
+            point, value = evaluate(offset)
+            if value >= height:
+                q[i], values[i], logq[i] = point, value, proposal.logpdf(point)
+                actions[i] = 2
+                break
+            if offset < 0:
+                left = offset
+            else:
+                right = offset
+        else:
+            raise RuntimeError("Directional slice failed to find a point at the sampled height")
+    return actions, branch
+
+
 def run(args):
     started = perf_counter()
     cfg = M["read"](SETTINGS)
@@ -74,6 +126,9 @@ def run(args):
         raise ValueError("Adapted proposal belongs to another target")
     proposal = M["Proposal"](fit, M["read"](M["CONFIG"]))
     local = M["local_update"](fit, 10)
+    slice_kernel = fit.get("directional_slice", False)
+    if slice_kernel and (local[0] <= 0 or "difference_bank" in fit):
+        raise ValueError("Directional slice requires a frozen local block and no difference bank")
     bank = None
     if "difference_bank" in fit:
         bank = np.asarray(fit["difference_bank"], dtype=float)
@@ -117,7 +172,8 @@ def run(args):
     initial = p.transform(q)
     run_id = dict(receipt_sha256=expected, generation_sha256=admission["generation_sha256"],
                   admission_sha256=digest(args.admission), proposal_sha256=digest(fit_path),
-                  protocol_sha256=digest(SETTINGS), implementation_sha256=(digest(Path(__file__)) if bank is not None else
+                  protocol_sha256=digest(SETTINGS), implementation_sha256=(digest(Path(__file__)) if slice_kernel else
+                      "eeb7fc5fbe123b99e28dedc6d81eb9f0f5f9c541035b8eb3f319dec24060b2d0" if bank is not None else
                       "753d7021b5ad98b77ebda7717731b37e4ca5a4365f9b7dc2bdd411f25c552452"),
                   stage=args.stage, rng_keys=keys, starts=initial.tolist(), **identity)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -142,9 +198,12 @@ def run(args):
     if len(draws) > limit:
         raise ValueError("Requested stop precedes checkpoint")
     for i in range(len(draws), limit):
-        cand, branch = candidates(q, proposal, rngs, local, bank)
         try:
-            action = M["batch_transition"](p, proposal, rngs, q, values, None, logq, cand, branch)
+            if slice_kernel:
+                action, branch = slice_transition(p, proposal, rngs, q, values, logq, local)
+            else:
+                cand, branch = candidates(q, proposal, rngs, local, bank)
+                action = M["batch_transition"](p, proposal, rngs, q, values, None, logq, cand, branch)
         except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError) as error:
             write(args.output / "failure.json", dict(step=i+1, error=str(error), calls=p.calls,
                   checkpoint_sha256=digest(checkpoint) if checkpoint.is_file() else None))
@@ -195,7 +254,8 @@ def run(args):
     wall = elapsed + perf_counter()-started
     write(args.output / "audit.json", dict(identity=run_id, passed=bool(passed), extend_eligible=bool(near),
           steps=limit, warmup=warmup, diagnostics=stat, regions=regions, local_acceptance=local_rate,
-          global_acceptance=global_rate, calls=p.calls, wall_seconds=wall, checkpoint_sha256=digest(checkpoint)))
+          global_acceptance=global_rate, calls=p.calls, wall_seconds=wall, checkpoint_sha256=digest(checkpoint),
+          **({"local_kernel_type": "directional_slice"} if slice_kernel else {})))
     print(key, "passed", passed, "Rhat", rh, "bulk", bulk, "tail", tail, "acceptance", local_rate, global_rate, flush=True)
 
 
