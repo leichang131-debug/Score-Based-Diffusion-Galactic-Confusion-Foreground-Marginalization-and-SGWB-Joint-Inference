@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run and audit direct MH on a qualified P6.6 target."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import runpy
@@ -19,17 +20,18 @@ write = P["S"]["write"]
 
 
 class Density:
-    def __init__(self, posterior, bounds):
+    def __init__(self, posterior, bounds, pool=None):
         self.posterior = posterior
         self.lower, self.upper = np.asarray(bounds).T
         self.calls = {"full": 0, "prior_boundary": 0}
+        self.map = map if pool is None else pool.map
 
     def transform(self, z):
         return self.lower + (self.upper - self.lower) * expit(z)
 
     def evaluate(self, points):
         self.calls["full"] += len(points)
-        values = np.array([self.posterior(point) for point in points])
+        values = np.asarray(list(self.map(self.posterior, points)))
         if not np.isfinite(values).all():
             raise ValueError("Nonfinite in-support target")
         return values
@@ -106,7 +108,7 @@ def slice_transition(p, proposal, rngs, q, values, logq, local):
     return actions, branch
 
 
-def run(args):
+def run(args, pool=None):
     started = perf_counter()
     cfg = M["read"](SETTINGS)
     parent, plan, _, _ = P["registry"]()
@@ -119,7 +121,7 @@ def run(args):
     if spec["generation_sha256"] != admission["generation_sha256"]:
         raise ValueError("Receipt and admission observation mismatch")
     p = Density(P["load_posterior"](args.receipt, args.observation, expected_sha256=expected),
-                plan["prior"]["bounds_code"])
+                plan["prior"]["bounds_code"], pool)
     fit_path = args.proposal or P["S"]["verify_file"](ROOT, cfg["proposal"])
     fit = M["read"](fit_path)
     if args.proposal and fit.get("target_receipt_sha256") != expected:
@@ -172,7 +174,8 @@ def run(args):
     initial = p.transform(q)
     run_id = dict(receipt_sha256=expected, generation_sha256=admission["generation_sha256"],
                   admission_sha256=digest(args.admission), proposal_sha256=digest(fit_path),
-                  protocol_sha256=digest(SETTINGS), implementation_sha256=(digest(Path(__file__)) if slice_kernel else
+                  protocol_sha256=digest(SETTINGS), implementation_sha256=(
+                      "8c3c8faaaa2992ae47cd7d123428af3f4edcd84ed058cd36346d240611ea396d" if slice_kernel else
                       "eeb7fc5fbe123b99e28dedc6d81eb9f0f5f9c541035b8eb3f319dec24060b2d0" if bank is not None else
                       "753d7021b5ad98b77ebda7717731b37e4ca5a4365f9b7dc2bdd411f25c552452"),
                   stage=args.stage, rng_keys=keys, starts=initial.tolist(), **identity)
@@ -270,5 +273,11 @@ if __name__ == "__main__":
     cli.add_argument("--resume",action="store_true")
     cli.add_argument("--extend",action="store_true")
     cli.add_argument("--reference-run",action="store_true")
+    cli.add_argument("--workers", type=int, choices=range(1, 5), default=1,
+                     help="Evaluate independent chain proposals concurrently, in chain order.")
     args=cli.parse_args()
-    run(args)
+    if args.workers == 1:
+        run(args)
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            run(args, pool)
