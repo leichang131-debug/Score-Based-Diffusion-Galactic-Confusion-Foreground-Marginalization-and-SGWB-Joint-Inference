@@ -85,6 +85,13 @@ point metadata. It restores the actual state and random streams from the
 checkpoint and retains the original run identity. The server continued
 from step 8,192 and the duplicate local process was stopped.
 
+The [P A-original server audit](P-A-original-linux/server-final-audit.json)
+passed after the registered extension to 24,576 transitions per chain, with
+maximum Rhat 1.00440, minimum bulk ESS 1,355.1 and minimum tail ESS 1,242.9.
+The server verified its checkpoint SHA-256. The snapshot ledger will include
+the posterior after the interrupted local transfer is complete and checked
+against that digest.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
