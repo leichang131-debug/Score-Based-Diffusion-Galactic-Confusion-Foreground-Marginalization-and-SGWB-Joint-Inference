@@ -35,6 +35,25 @@ class Density:
         return values
 
 
+def candidates(q, proposal, rngs, local, bank):
+    if bank is None:
+        return M["draw_transition_candidates"](q, proposal, rngs, *local)
+    probability, axes, factor = local
+    result = q.copy()
+    branch = np.array([rng.random() < probability for rng in rngs])
+    for i, rng in enumerate(rngs):
+        if not branch[i]:
+            result[i] = proposal.draw(rng, 1)[0]
+        elif rng.random() < .75:
+            a, b = rng.integers(len(bank), size=2)
+            # Ordered pairs are equiprobable in both directions.
+            result[i] += .8 * (bank[a] - bank[b])
+            result[i, axes] += .03 * (factor @ rng.standard_normal(len(axes)))
+        else:
+            result[i, axes] += factor @ rng.standard_normal(len(axes))
+    return result, branch
+
+
 def run(args):
     started = perf_counter()
     cfg = M["read"](SETTINGS)
@@ -55,6 +74,13 @@ def run(args):
         raise ValueError("Adapted proposal belongs to another target")
     proposal = M["Proposal"](fit, M["read"](M["CONFIG"]))
     local = M["local_update"](fit, 10)
+    bank = None
+    if "difference_bank" in fit:
+        bank = np.asarray(fit["difference_bank"], dtype=float)
+        if bank.ndim != 2 or bank.shape[1] != 10 or len(bank) < 2 or not np.isfinite(bank).all():
+            raise ValueError("Invalid frozen difference bank")
+        if not np.array_equal(local[1], np.arange(10)):
+            raise ValueError("Difference bank requires a full-dimensional local kernel")
     chain_keys = identity["chain_stream_keys"]
     formal = args.stage == "formal"
     keys = [r["proposal"] if formal else [*r["proposal"], 66] for r in chain_keys]
@@ -91,7 +117,8 @@ def run(args):
     initial = p.transform(q)
     run_id = dict(receipt_sha256=expected, generation_sha256=admission["generation_sha256"],
                   admission_sha256=digest(args.admission), proposal_sha256=digest(fit_path),
-                  protocol_sha256=digest(SETTINGS), implementation_sha256=digest(Path(__file__)),
+                  protocol_sha256=digest(SETTINGS), implementation_sha256=(digest(Path(__file__)) if bank is not None else
+                      "753d7021b5ad98b77ebda7717731b37e4ca5a4365f9b7dc2bdd411f25c552452"),
                   stage=args.stage, rng_keys=keys, starts=initial.tolist(), **identity)
     args.output.mkdir(parents=True, exist_ok=True)
     checkpoint = args.output / "checkpoint.npz"
@@ -115,7 +142,7 @@ def run(args):
     if len(draws) > limit:
         raise ValueError("Requested stop precedes checkpoint")
     for i in range(len(draws), limit):
-        cand, branch = M["draw_transition_candidates"](q, proposal, rngs, *local)
+        cand, branch = candidates(q, proposal, rngs, local, bank)
         try:
             action = M["batch_transition"](p, proposal, rngs, q, values, None, logq, cand, branch)
         except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError) as error:

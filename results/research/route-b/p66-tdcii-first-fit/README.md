@@ -26,9 +26,16 @@ continuation after 12,288 transitions per chain (worst Rhat 1.01477, minimum
 bulk ESS 407.9, minimum tail ESS 140.7). The continued attempt reached 24,576
 transitions per chain, with Rhat 1.01849, bulk ESS 387.6 and tail ESS 343.0. It
 fails the Rhat and bulk gates. The first-budget report and checkpoint are
-retained separately. The B-linear short-chain recovery jobs were active at
-this snapshot. Expansion and scientific handoff require converged first-pair
-fits.
+retained separately. The second G A-matched continuation also failed at 24,576 steps
+(Rhat 1.01347, bulk ESS 267.9, tail ESS 131.0).
+Both earlier B-linear proposals completed exact restart checks, but the
+unadapted G/P global acceptance was 1.05% / 1.71%, below 5%.
+The adapted P B-linear pilot passed all gates, with 24.82% global acceptance
+and 2, 6, 4 and 8 retained crossings of the lowest boundary. Its formal run
+was launched with that proposal. The adapted G pilot failed one chain's tail
+crossing check and a revised trial was launched. The paired-status report
+records the current lack of converged pairs. Expansion and scientific handoff
+require converged first-pair fits.
 
 ## Replay
 
