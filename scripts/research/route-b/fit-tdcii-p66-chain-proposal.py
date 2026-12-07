@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.cluster.vq import kmeans2
-from scipy.special import logit
+from scipy.special import logit, softmax
 
 
 def digest(path):
@@ -21,7 +21,8 @@ def fit(args):
     matrix = json.loads(args.matrix.read_text())
     low, high = np.asarray(matrix["prior"]["bounds_code"], dtype=float).T
     draws = []
-    for checkpoint in args.checkpoints:
+    rng = np.random.default_rng(args.seed)
+    for checkpoint in args.checkpoints or []:
         with np.load(checkpoint, allow_pickle=False) as data:
             identity = json.loads(data["identity"].item())
             if identity["receipt_sha256"] != proposal["target_receipt_sha256"]:
@@ -30,6 +31,18 @@ def fit(args):
             if chain.ndim != 3 or chain.shape[-1] != len(low) or chain.shape[1] <= args.discard:
                 raise ValueError(f"Invalid exploratory chain: {checkpoint}")
             draws.append(chain[:, args.discard::4].reshape(-1, len(low)))
+    if args.weighted:
+        with np.load(args.weighted, allow_pickle=False) as data:
+            if data["receipt_sha256"].item() != proposal["target_receipt_sha256"]:
+                raise ValueError("Weighted exploratory draws belong to another target")
+            weighted = data["samples"]
+            weights = softmax(data["logwt"])
+            if weighted.shape != (len(weights), len(low)) or not np.isfinite(weights).all():
+                raise ValueError("Invalid weighted exploratory draws")
+            # Nested development integrates in prior-unit coordinates.
+            draws.append(low + (high - low) * weighted[rng.choice(len(weights), size=16000, p=weights)])
+    if not draws:
+        raise ValueError("Supply an exploratory chain or weighted draws")
 
     units = (np.concatenate(draws) - low) / (high - low)
     if not np.all(np.isfinite(units) & (units > 0) & (units < 1)):
@@ -38,7 +51,7 @@ def fit(args):
     covariance = np.cov(draws, rowvar=False)
     whitened = np.linalg.solve(np.linalg.cholesky(covariance), (draws - draws.mean(axis=0)).T).T
     _, labels = kmeans2(whitened, args.components, iter=60, minit="++",
-                       seed=np.random.default_rng(args.seed), missing="raise")
+                       seed=rng, missing="raise")
     old = proposal["tail_mixture"]
     components, counts = [], []
     for label, count in zip(*np.unique(labels, return_counts=True)):
@@ -58,7 +71,8 @@ def fit(args):
                                     probability=args.local_probability,
                                     covariance=(args.local_scale * covariance).tolist())
     proposal["chain_proposal_fit"] = dict(base_sha256=digest(args.base), seed=args.seed,
-                                         input_sha256=[digest(p) for p in args.checkpoints],
+                                         input_sha256=[digest(p) for p in args.checkpoints or []],
+                                         weighted_sha256=digest(args.weighted) if args.weighted else None,
                                          discard=args.discard, thin=4, requested_components=args.components,
                                          retained_components=len(counts),
                                          scope="exploratory draws for proposal fitting only")
@@ -71,7 +85,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("matrix", "base", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
-    parser.add_argument("--checkpoints", nargs="+", type=Path, required=True)
+    parser.add_argument("--checkpoints", nargs="+", type=Path)
+    parser.add_argument("--weighted", type=Path)
     parser.add_argument("--discard", type=int, default=1024)
     parser.add_argument("--components", type=int, default=48)
     parser.add_argument("--seed", type=int, default=2606618)

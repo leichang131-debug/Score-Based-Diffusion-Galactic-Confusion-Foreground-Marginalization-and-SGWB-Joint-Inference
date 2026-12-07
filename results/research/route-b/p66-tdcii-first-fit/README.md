@@ -99,6 +99,14 @@ minimum bulk ESS 678.1 and minimum tail ESS 274.1. It qualified for the
 registered continuation. Its first-budget checkpoint was preserved before
 extending the same chain and frozen proposal on the server.
 
+The first same-observation contrast is P A-original versus P A-matched.
+For this injection, A-matched reduced the absolute median errors of
+`log_Omega_ast`, `alpha_ast` and `log_Omega_0` by 0.2983, 0.9992 and
+1.0657, respectively, in code coordinates. The absolute median error of
+`log_fp` increased by 0.3205. Both fits included the four injected values in
+their 95% marginal intervals. This is one Gaussian-model contrast on one
+registered observation.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
