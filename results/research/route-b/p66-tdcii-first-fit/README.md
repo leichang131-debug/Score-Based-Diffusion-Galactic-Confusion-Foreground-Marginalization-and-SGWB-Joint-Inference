@@ -116,6 +116,13 @@ Its retained crossings at the lowest peak-frequency boundary were 6, 6, 6 and
 checkpoints agree field by field except for runtime. This pilot triggered a
 fresh formal run with the same target and proposal.
 
+Both revised B-affine-VP proposals passed fresh short-chain and restart
+checks on the A800. The [evening server snapshot](a800-progress-20261207-evening.json)
+records completed transitions, calls and checkpoint hashes as of the audit.
+The G B-linear migration source on the server matched the local 512-transition
+checkpoint byte for byte. The server was started with that checkpoint before
+stopping the duplicate local process.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
