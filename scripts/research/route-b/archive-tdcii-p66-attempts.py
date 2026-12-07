@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Preserve completed P6.6 attempts and their exact restart evidence."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -12,14 +13,24 @@ def archive(work, output):
     output.mkdir(parents=True, exist_ok=True)
     index = {}
     for report in sorted(work.glob("*/*/audit.json")):
-        data = json.loads(report.read_text())
+        audit = report.read_bytes()
+        data = json.loads(audit)
         identity = data["identity"]
         key = "/".join(identity[k] for k in ("id", "cell", "method"))
         attempt = report.parent.parent.name
+        checkpoint = report.with_name("checkpoint.npz").read_bytes()
+        if sha256(checkpoint).hexdigest() != data["checkpoint_sha256"]:
+            first = report.parent.parent / "formal-first-budget" / "audit.json"
+            if report.parent.name == "formal" and data["extend_eligible"] and first.is_file():
+                if first.read_bytes() == report.read_bytes():
+                    continue  # The extension updates its checkpoint before its final audit.
+                if json.loads(report.read_bytes())["checkpoint_sha256"] != data["checkpoint_sha256"]:
+                    continue  # The final audit was written during this snapshot.
+            raise ValueError(f"Checkpoint does not match audit: {report}")
         dest = output / attempt / report.parent.name
         dest.mkdir(parents=True, exist_ok=True)
-        for name in ("audit.json", "checkpoint.npz"):
-            shutil.copy2(report.with_name(name), dest / name)
+        (dest / "audit.json").write_bytes(audit)
+        (dest / "checkpoint.npz").write_bytes(checkpoint)
         index.setdefault(key, []).append(str(dest / "audit.json"))
         if identity["stage"] == "pilot":
             reference = work / attempt / "continuous/checkpoint.npz"
