@@ -185,8 +185,15 @@ def run(args, pool=None):
     elapsed = 0.
     if args.resume:
         with np.load(checkpoint, allow_pickle=False) as z:
-            if json.loads(z["identity"].item()) != run_id:
-                raise ValueError("Checkpoint identity mismatch")
+            previous_id = json.loads(z["identity"].item())
+            if previous_id != run_id:
+                changed = [key for key in sorted(previous_id.keys() | run_id.keys())
+                           if previous_id.get(key) != run_id.get(key)]
+                if (changed != ["starts"] or not args.allow_platform_start_roundoff
+                        or not np.allclose(previous_id["starts"], run_id["starts"], rtol=0., atol=1e-12)):
+                    raise ValueError(f"Checkpoint identity mismatch in {changed}")
+                # The stored starts are metadata. Resume restores actual states and RNGs below.
+                run_id = previous_id
             q, values, logq = (z[k] for k in ("q", "values", "logq"))
             elapsed = z["wall_seconds"].item()
             p.calls = json.loads(z["calls"].item())
@@ -275,6 +282,8 @@ if __name__ == "__main__":
     cli.add_argument("--reference-run",action="store_true")
     cli.add_argument("--workers", type=int, choices=range(1, 5), default=1,
                      help="Evaluate independent chain proposals concurrently, in chain order.")
+    cli.add_argument("--allow-platform-start-roundoff", action="store_true",
+                     help="Keep saved initial-point metadata if cross-platform recomputation differs by at most 1e-12.")
     args=cli.parse_args()
     if args.workers == 1:
         run(args)

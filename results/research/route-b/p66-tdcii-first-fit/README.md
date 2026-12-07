@@ -75,6 +75,15 @@ isolated deployment. Server trials use distinct output directories and fresh
 checkpoints. A [CUDA spot check](a800-gpu-spotcheck.json) on the shared A800
 was slower for the existing adaptive implementation. The new server trials
 use the numerically verified CPU backend.
+The [four-chain worker check](a800-parallel-probe.json) returned identical
+likelihood values in serial and parallel on all sixteen tested points.
+The P B-linear [migration check](a800-p-linear-migration.json) verified the
+first 7,936 transitions in the server checkpoint field by field, then added
+256 transitions with the same frozen target and proposal. The opt-in
+cross-platform resume flag only permits rounding of regenerated initial
+point metadata. It restores the actual state and random streams from the
+checkpoint and retains the original run identity. The server continued
+from step 8,192 and the duplicate local process was stopped.
 
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
