@@ -8,7 +8,7 @@ import runpy
 from time import perf_counter
 
 import numpy as np
-from scipy.special import expit
+from scipy.special import expit, gammaln, logsumexp
 
 M = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-mixing.py")))
 P = runpy.run_path(str(Path(__file__).with_name("prepare-tdcii-p66.py")))
@@ -108,6 +108,87 @@ def slice_transition(p, proposal, rngs, q, values, logq, local):
     return actions, branch
 
 
+class ConditionalProposal:
+    """Condition the frozen multivariate Student-t mixture on the retained axes."""
+
+    def __init__(self, proposal, axes):
+        self.axes = np.asarray(axes)
+        self.fixed = np.setdiff1d(np.arange(10), axes)
+        self.weights = np.log(proposal.weights)
+        self.df = np.array([model.df for model in proposal.models])
+        means = np.array([model.loc for model in proposal.models])
+        shapes = np.array([model.shape for model in proposal.models])
+        fixed_cov = shapes[:, self.fixed][:, :, self.fixed]
+        cross = shapes[:, self.axes][:, :, self.fixed]
+        self.fixed_inv = np.linalg.inv(fixed_cov)
+        self.fixed_mean = means[:, self.fixed]
+        self.block_mean = means[:, self.axes]
+        self.regression = cross @ self.fixed_inv
+        covariance = shapes[:, self.axes][:, :, self.axes] - self.regression @ cross.swapaxes(1, 2)
+        covariance = (covariance + covariance.swapaxes(1, 2)) / 2
+        self.root = np.linalg.cholesky(covariance)
+        self.inverse = np.linalg.inv(covariance)
+        self.block_logdet = np.linalg.slogdet(covariance)[1]
+        self.fixed_logdet = np.linalg.slogdet(fixed_cov)[1]
+
+    @staticmethod
+    def log_kernel(mahalanobis, logdet, df, size):
+        return (gammaln((df + size) / 2) - gammaln(df / 2)
+                - (size * np.log(df * np.pi) + logdet) / 2
+                - (df + size) / 2 * np.log1p(mahalanobis / df))
+
+    def draw(self, point, rng):
+        delta = point[self.fixed] - self.fixed_mean
+        squared = np.einsum("ki,kij,kj->k", delta, self.fixed_inv, delta)
+        logweights = self.weights + self.log_kernel(squared, self.fixed_logdet, self.df, len(self.fixed))
+        logweights -= logsumexp(logweights)
+        df = self.df + len(self.fixed)
+        scale = (self.df + squared) / df
+        location = self.block_mean + np.einsum("kij,kj->ki", self.regression, delta)
+        logdet = self.block_logdet + len(self.axes) * np.log(scale)
+        component = rng.choice(len(df), p=np.exp(logweights))
+        new = (location[component] + self.root[component] @ rng.standard_normal(len(self.axes))
+               * np.sqrt(scale[component] * df[component] / rng.chisquare(df[component])))
+
+        def logpdf(block):
+            offset = block - location
+            mahalanobis = np.einsum("ki,kij,kj->k", offset, self.inverse, offset) / scale
+            return logsumexp(logweights + self.log_kernel(mahalanobis, logdet, df, len(self.axes)))
+
+        result = point.copy()
+        result[self.axes] = new
+        return result, logpdf(point[self.axes]) - logpdf(new)
+
+
+def conditional_transition(p, proposal, block, rngs, q, values, logq, probability):
+    branch = np.array([rng.random() < probability for rng in rngs])
+    proposals, ratios = [], []
+    for i, rng in enumerate(rngs):
+        if branch[i]:
+            candidate, ratio = block.draw(q[i], rng)
+        else:
+            candidate = proposal.draw(rng, 1)[0]
+            ratio = logq[i] - proposal.logpdf(candidate)
+        proposals.append(candidate)
+        ratios.append(ratio)
+    proposals = np.asarray(proposals)
+    transformed = p.transform(proposals)
+    valid = np.all((transformed > p.lower) & (transformed < p.upper), axis=1)
+    p.calls["prior_boundary"] += int((~valid).sum())
+    indices = np.flatnonzero(valid)
+    proposed = p.evaluate(proposals[valid])
+    accepted = np.log([rngs[i].random() for i in indices]) < np.minimum(
+        0., proposed - values[valid] + np.asarray(ratios)[valid])
+    updated = indices[accepted]
+    values[updated] = proposed[accepted]
+    q[updated] = proposals[updated]
+    if updated.size:
+        logq[updated] = proposal.logpdf(q[updated])
+    actions = np.where(valid, 1, 3).astype(np.uint8)
+    actions[updated] = 2
+    return actions, branch
+
+
 def run(args, pool=None):
     started = perf_counter()
     cfg = M["read"](SETTINGS)
@@ -131,6 +212,14 @@ def run(args, pool=None):
     slice_kernel = fit.get("directional_slice", False)
     if slice_kernel and (local[0] <= 0 or "difference_bank" in fit):
         raise ValueError("Directional slice requires a frozen local block and no difference bank")
+    conditional = fit.get("conditional_axes")
+    if conditional is not None:
+        axes = np.asarray(conditional)
+        if (local[0] <= 0 or slice_kernel or "difference_bank" in fit or axes.ndim != 1
+                or not 0 < len(axes) < 10 or axes.dtype.kind not in "iu"
+                or np.any((axes < 0) | (axes >= 10)) or len(set(axes)) != len(axes)):
+            raise ValueError("Invalid conditional mixture update")
+        conditional = ConditionalProposal(proposal, axes)
     bank = None
     if "difference_bank" in fit:
         bank = np.asarray(fit["difference_bank"], dtype=float)
@@ -175,6 +264,7 @@ def run(args, pool=None):
     run_id = dict(receipt_sha256=expected, generation_sha256=admission["generation_sha256"],
                   admission_sha256=digest(args.admission), proposal_sha256=digest(fit_path),
                   protocol_sha256=digest(SETTINGS), implementation_sha256=(
+                      digest(Path(__file__)) if conditional is not None else
                       "8c3c8faaaa2992ae47cd7d123428af3f4edcd84ed058cd36346d240611ea396d" if slice_kernel else
                       "eeb7fc5fbe123b99e28dedc6d81eb9f0f5f9c541035b8eb3f319dec24060b2d0" if bank is not None else
                       "753d7021b5ad98b77ebda7717731b37e4ca5a4365f9b7dc2bdd411f25c552452"),
@@ -209,7 +299,9 @@ def run(args, pool=None):
         raise ValueError("Requested stop precedes checkpoint")
     for i in range(len(draws), limit):
         try:
-            if slice_kernel:
+            if conditional is not None:
+                action, branch = conditional_transition(p, proposal, conditional, rngs, q, values, logq, local[0])
+            elif slice_kernel:
                 action, branch = slice_transition(p, proposal, rngs, q, values, logq, local)
             else:
                 cand, branch = candidates(q, proposal, rngs, local, bank)
@@ -265,7 +357,8 @@ def run(args, pool=None):
     write(args.output / "audit.json", dict(identity=run_id, passed=bool(passed), extend_eligible=bool(near),
           steps=limit, warmup=warmup, diagnostics=stat, regions=regions, local_acceptance=local_rate,
           global_acceptance=global_rate, calls=p.calls, wall_seconds=wall, checkpoint_sha256=digest(checkpoint),
-          **({"local_kernel_type": "directional_slice"} if slice_kernel else {})))
+          **({"local_kernel_type": "conditional_mixture"} if conditional is not None else
+             {"local_kernel_type": "directional_slice"} if slice_kernel else {})))
     print(key, "passed", passed, "Rhat", rh, "bulk", bulk, "tail", tail, "acceptance", local_rate, global_rate, flush=True)
 
 

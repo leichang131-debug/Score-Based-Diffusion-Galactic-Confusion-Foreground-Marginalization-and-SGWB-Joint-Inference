@@ -123,6 +123,21 @@ The G B-linear migration source on the server matched the local 512-transition
 checkpoint byte for byte. The server was started with that checkpoint before
 stopping the duplicate local process.
 
+## G A-matched formal acceptance
+
+The [conditional proposal check](conditional-proposal-check.json) compares the
+conditional Hastings log ratio with the full Student-t mixture ratio on 192
+draws. The weighted mixture used the saved exploratory nested draws to fit the
+proposal. Each accepted transition still used the admitted G A-matched target.
+
+The [first budget](G-A-matched-weighted-em-2345-conditional/formal-first-budget/audit.json)
+qualified for extension with worst Rhat 1.010559, minimum bulk ESS 613.9 and
+minimum tail ESS 186.5. The [continued formal chain](G-A-matched-weighted-em-2345-conditional/formal/audit.json)
+passed at 24,576 steps per chain with worst Rhat 1.006408, minimum bulk ESS
+1,040.2, minimum tail ESS 297.2 and at least 63 crossings per chain of the
+lowest peak-frequency boundary. It recorded 98,308 full target calls and
+73.12 seconds of cumulative sampler wall time on the local host.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
