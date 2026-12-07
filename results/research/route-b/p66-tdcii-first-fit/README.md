@@ -56,6 +56,13 @@ minimum bulk ESS 830.3 and minimum tail ESS 536.0. The corresponding
 [P attempt](P-A-original-chain-fit/formal/audit.json) achieved Rhat 1.01255,
 bulk ESS 167.4 and tail ESS 59.7, below the formal and extension requirements.
 
+The [P A-matched first budget](P-A-matched-slice-boost2.0/formal-first-budget/audit.json)
+qualified for extension with Rhat 1.01443, bulk ESS 326.6 and tail ESS 130.9.
+The [continued run](P-A-matched-slice-boost2.0/formal/audit.json) passed at
+24,576 transitions per chain on the same target and frozen proposal. Its
+worst Rhat was 1.00514, its minimum bulk ESS was 686.3 and its minimum tail
+ESS was 258.4. All three peak-frequency regions passed their checks.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
