@@ -129,6 +129,10 @@ The [conditional proposal check](conditional-proposal-check.json) compares the
 conditional Hastings log ratio with the full Student-t mixture ratio on 192
 draws. The weighted mixture used the saved exploratory nested draws to fit the
 proposal. Each accepted transition still used the admitted G A-matched target.
+The [weighted exploratory sample](G-A-matched-weighted-em-2345-conditional/exploratory-nested-weighted.npz)
+and [base proposal](G-A-matched-ensemble-tail/proposal.json) reproduce the final
+proposal JSON byte for byte with 14 components, seed 2606645 and the conditional
+update in the archived fitting script.
 
 The [first budget](G-A-matched-weighted-em-2345-conditional/formal-first-budget/audit.json)
 qualified for extension with worst Rhat 1.010559, minimum bulk ESS 613.9 and
