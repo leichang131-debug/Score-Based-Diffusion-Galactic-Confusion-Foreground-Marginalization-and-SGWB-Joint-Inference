@@ -88,9 +88,16 @@ from step 8,192 and the duplicate local process was stopped.
 The [P A-original server audit](P-A-original-linux/server-final-audit.json)
 passed after the registered extension to 24,576 transitions per chain, with
 maximum Rhat 1.00440, minimum bulk ESS 1,355.1 and minimum tail ESS 1,242.9.
-The server verified its checkpoint SHA-256. The snapshot ledger will include
-the posterior after the interrupted local transfer is complete and checked
-against that digest.
+The [full checkpoint](P-A-original-linux/formal/checkpoint.npz) was retrieved
+in resumable blocks. Its SHA-256 matches the server audit. The ledger includes
+the accepted fit and its first same-observation comparison with P A-matched.
+
+Both Hybrid pilots completed exact restart replay and met the pilot thresholds.
+The A800 G and P B-affine-VP first budgets completed without passing the formal
+mixing gates. P B-linear completed its first budget with worst Rhat 1.010043,
+minimum bulk ESS 678.1 and minimum tail ESS 274.1. It qualified for the
+registered continuation. Its first-budget checkpoint was preserved before
+extending the same chain and frozen proposal on the server.
 
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
