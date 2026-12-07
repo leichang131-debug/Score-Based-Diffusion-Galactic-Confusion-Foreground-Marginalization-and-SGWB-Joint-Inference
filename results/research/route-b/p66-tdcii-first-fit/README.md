@@ -107,6 +107,15 @@ For this injection, A-matched reduced the absolute median errors of
 their 95% marginal intervals. This is one Gaussian-model contrast on one
 registered observation.
 
+## P6.6.5 acceptance
+
+All ten first-pair targets have passed short-chain and interruption recovery
+checks. The last outstanding target was [G B-linear](G-B-linear-r1-2220/restart/audit.json).
+Its retained crossings at the lowest peak-frequency boundary were 6, 6, 6 and
+6, with 57.62% local and 21.55% global acceptance. The resumed and uninterrupted
+checkpoints agree field by field except for runtime. This pilot triggered a
+fresh formal run with the same target and proposal.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
