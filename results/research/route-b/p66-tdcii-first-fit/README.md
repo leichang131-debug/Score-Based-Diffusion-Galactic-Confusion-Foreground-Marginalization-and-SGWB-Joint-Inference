@@ -21,11 +21,14 @@ retained transition is still corrected by the admitted posterior.
 ## Interim acceptance
 
 The archived snapshot has zero passing formal slots, two failed slots and
-38 pending slots. Three A-matched formal attempts reached 12,288 draws per
-chain. The best worst-parameter Rhat among them was 1.2012, above 1.01.
-None met the frozen near-pass extension gate. The B-linear short-chain trials
-were still active when this snapshot was taken. Expansion and scientific
-handoff require converged first-pair fits.
+38 pending slots. The G A-matched ensemble-tail attempt admitted its registered
+continuation after 12,288 transitions per chain (worst Rhat 1.01477, minimum
+bulk ESS 407.9, minimum tail ESS 140.7). The continued attempt reached 24,576
+transitions per chain, with Rhat 1.01849, bulk ESS 387.6 and tail ESS 343.0. It
+fails the Rhat and bulk gates. The first-budget report and checkpoint are
+retained separately. The B-linear short-chain recovery jobs were active at
+this snapshot. Expansion and scientific handoff require converged first-pair
+fits.
 
 ## Replay
 
