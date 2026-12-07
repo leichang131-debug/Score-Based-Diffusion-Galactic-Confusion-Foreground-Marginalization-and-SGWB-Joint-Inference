@@ -48,6 +48,14 @@ correlated Gaussian control with four streams and 3,600 retained transitions
 per stream, the maximum absolute mean and sample covariance errors were 0.0511
 and 0.0821. Physical-target decisions use the original pilot and formal gates.
 
+The first accepted formal fit was [G A-original](G-A-original-chain-fit/formal/audit.json).
+The proposal used completed exploratory draws solely for fitting. The accepted
+run restarted from independently initialized registered streams with the proposal
+frozen. It completed 12,288 transitions per chain with maximum Rhat 1.00662,
+minimum bulk ESS 830.3 and minimum tail ESS 536.0. The corresponding
+[P attempt](P-A-original-chain-fit/formal/audit.json) achieved Rhat 1.01255,
+bulk ESS 167.4 and tail ESS 59.7, below the formal and extension requirements.
+
 Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
