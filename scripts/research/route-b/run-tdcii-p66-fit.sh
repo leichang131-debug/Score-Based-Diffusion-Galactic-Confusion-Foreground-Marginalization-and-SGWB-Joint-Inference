@@ -11,7 +11,7 @@ out=$3
 python_bin=${P66_PYTHON:-environments/taiji-sgwb-time-domain/.venv/bin/python}
 cmd=("$python_bin" scripts/research/route-b/sample-tdcii-p66.py
      --observation "$evidence/observation" --admission "$evidence/admission.json"
-     --receipt "$evidence/targets/$target.json")
+     --receipt "$evidence/targets/$target.json" --workers "${P66_WORKERS:-1}")
 if (( $# == 4 )); then cmd+=(--proposal "$4"); fi
 # In each stage an existing checkpoint is continued with the same identity.
 # A completed audit is retained and serves as the gate for the next stage.
