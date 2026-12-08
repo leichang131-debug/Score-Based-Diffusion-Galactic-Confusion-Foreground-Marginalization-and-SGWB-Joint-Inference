@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 
 
-def compare(ledger, matrix, development_id):
+def compare(ledger, matrix, development_id, proposal_priority=None):
+    proposal_priority = proposal_priority or {}
     primary = matrix["acceptance"]["metrics"]["primary_parameters"]
     order = matrix["prior"]["parameter_order"]
     by_cell = defaultdict(dict)
@@ -24,7 +25,11 @@ def compare(ledger, matrix, development_id):
             development_passed += 1
             continue
         if len(accepted) > 1:
-            raise ValueError(f"Select a single registered final fit for {slot['key']}")
+            priority = proposal_priority.get(slot["key"], [])
+            shas = [row["proposal_sha256"] for row in accepted]
+            if len(set(shas)) != len(shas) or not set(shas) <= set(priority):
+                raise ValueError(f"Select a single registered final fit for {slot['key']}")
+            accepted.sort(key=lambda row: priority.index(row["proposal_sha256"]))
         by_cell[law, method][group] = accepted[0]
 
     records = []
@@ -65,6 +70,8 @@ if __name__ == "__main__":
     for key in ("ledger","matrix","output"):
         cli.add_argument(f"--{key}",type=Path,required=True)
     cli.add_argument("--development-id",default="tdcii-p6-gp-development-000000")
+    cli.add_argument("--proposal-priority", type=Path)
     a = cli.parse_args()
-    result = compare(json.loads(a.ledger.read_text()), json.loads(a.matrix.read_text()), a.development_id)
+    priority = json.loads(a.proposal_priority.read_text()) if a.proposal_priority else None
+    result = compare(json.loads(a.ledger.read_text()), json.loads(a.matrix.read_text()), a.development_id, priority)
     a.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
