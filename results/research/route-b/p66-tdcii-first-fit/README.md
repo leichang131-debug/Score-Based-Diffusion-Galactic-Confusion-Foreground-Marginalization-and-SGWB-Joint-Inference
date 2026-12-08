@@ -146,6 +146,36 @@ Expansion to further injections and scientific handoff require accepted
 first-pair fits. All fits use the registered numerical targets and statistical
 thresholds.
 
+## P6.6.6 first-pair formal audit
+
+The six A800 runs reached their registered budgets. Their checksums and
+independently recomputed convergence diagnostics are in the
+[A800 formal audit summary](a800-formal-20261208.json). The first pair has ten
+completed formal fits, five accepted under the frozen convergence gates.
+
+| Simulation | Method | Steps per chain | Full calls | Wall hours | Max rank Rhat | Min bulk ESS | Min tail ESS | Accepted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| G | B-linear | 12,288 | 49,156 | 3.18 | 1.01843 | 195.4 | 32.5 | No |
+| P | B-linear | 24,576 | 98,308 | 6.18 | 1.00552 | 1141.6 | 356.9 | Yes |
+| G | B-affine-VP | 12,288 | 49,156 | 3.25 | 1.01877 | 278.6 | 96.8 | No |
+| P | B-affine-VP | 12,288 | 49,156 | 3.25 | 1.11766 | 26.6 | 26.0 | No |
+| G | Hybrid | 12,288 | 49,156 | 4.62 | 1.13557 | 22.8 | 8.4 | No |
+| P | Hybrid | 12,288 | 49,156 | 4.99 | 1.23922 | 13.2 | 25.9 | No |
+
+Each failed audit is below the registered gate for continuing the frozen run.
+For G B-linear, the weakest coordinate is `log_A2` on all three parameter
+diagnostics. Both B-affine-VP runs have at least one chain with zero crossings
+at `log_fp = -2.5`.
+
+## P6.6.7–P6.6.8 status
+
+The accepted P B-linear chain creates a same-observation A-matched/B-linear
+contrast on `000001`. The corresponding G contrast awaits a passing B-linear
+chain, the fourth core first-pair fit. Independent observations `000002` and
+`000003` have zero accepted fits. The
+[paired report](paired-status.json) gives the current denominators. The
+independent-injection comparison and formal handoff remain open.
+
 ## Replay
 
 From the repository root, set the environment used for P6.5:
