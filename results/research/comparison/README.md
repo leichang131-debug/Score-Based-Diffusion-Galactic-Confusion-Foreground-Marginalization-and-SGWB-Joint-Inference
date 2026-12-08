@@ -1,6 +1,6 @@
 # Paired Route A and Route B evidence
 
-Formal learned-likelihood comparisons are planned in the [v1.6 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.6-evidence.md). The [Route A G/P diagnostics](../route-a/p3-tdcii-figures/README.md) and [Route B P5.6 closeout](../route-b/p5-tdcii-closeout/README.md) provide pilot inputs.
+Formal learned-likelihood comparisons and the calibration follow-up are specified in the [v1.7 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.7-evidence.md). The first independent P pair provides a diagnostic warning, not an ensemble calibration conclusion; all paired denominators and failed attempts remain visible. The [Route A G/P diagnostics](../route-a/p3-tdcii-figures/README.md) and [Route B P5.6 closeout](../route-b/p5-tdcii-closeout/README.md) provide pilot inputs.
 
 Archive paired ten-parameter posteriors, independent injection coverage and bias, component spectra and runtime. Link each result to the shared observation, parameter and noise contracts, prior, frequency mask, model, sampler, chain hashes and figure inputs. Include G, P and PN according to their registered diagnostics and report the number of independent realizations.
 

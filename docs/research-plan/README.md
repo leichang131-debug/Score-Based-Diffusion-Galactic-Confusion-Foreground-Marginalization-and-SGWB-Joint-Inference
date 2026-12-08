@@ -2,7 +2,7 @@
 
 ## Active research plan
 
-The active [Route A and Route B plan v1.4](route-ab/README.md) defines the TDC II data migration, the ten-parameter study, algorithm steps, acceptance gates and planned figures. The v1.1 through v1.3 plans remain available in the version index.
+The active [Route A and Route B plan v1.7](route-ab/README.md) retains the TDC II ten-parameter model and three-configuration objective. It adds an explicit learned-likelihood calibration workflow, fresh-stream sampler confirmation, independent verification receipts and a staged P6/P7 handoff. See the [evidence register](route-ab/v1.7-evidence.md) for the pinned snapshot and the distinction between completed checks and planned tasks. Versions v1.1 through v1.6 remain in the version index.
 
 ## Current baseline
 

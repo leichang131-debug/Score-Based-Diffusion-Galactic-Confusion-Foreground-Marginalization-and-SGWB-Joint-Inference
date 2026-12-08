@@ -1,6 +1,6 @@
 # Route B evidence
 
-The [v1.4 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.4-evidence.md) links the P5.5 records to P5.6 calibration and the PN follow-up.
+The active [v1.7 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.7-evidence.md) links the P5/P6 numerical and sampler evidence to the open physical-calibration tasks. The plan preserves the existing P6.6 thresholds; new LC diagnostics, fresh-stream confirmation and mandatory verifier receipts are separate pending work.
 
 ## Active TDC II
 
