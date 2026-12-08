@@ -21,3 +21,17 @@ The runner saves a first-budget checkpoint before any eligible extension.
 The collector verifies the complete checkpoint SHA-256. The audit verifier
 then independently recomputes the sampling gates before the chain is used
 in the slot ledger or paired comparison.
+
+## B-affine-VP peak-frequency diagnosis
+
+Separate exact-target importance runs estimated the mass above the registered
+`log_fp=-2.5` cut as 1.10e-5 for [G](G-B-affine-VP-rare-peak.json) and 2.13e-5
+for [P](P-B-affine-VP-rare-peak.json). The rare-side effective sample sizes
+were 6.9 and 8.9. These small effective sample sizes support a diagnostic
+estimate and leave substantial uncertainty about the exact mass.
+
+Eight crossings per chain imply at least four above-cut retained draws in
+each chain. Four stationary chains at the maximum budget with these estimated
+masses would have about 1.1 and 2.1 above-cut draws in expectation across the
+entire retained sample, respectively. The original gate is unchanged. These
+runs do not provide formal acceptance or authorize modifying the target.
