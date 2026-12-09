@@ -58,6 +58,30 @@ acceptance are 0.3441 and 0.2580. The 1,024-step pilot has its own independent
 receipt. This admits the candidate as a pilot result. Formal convergence
 still requires the original registered budget and diagnostics.
 
+## A800 v2 formal result · 2026-12-09
+
+The A800 v1 pilot independently failed the minimum peak-frequency crossing
+rule. V2 passed its 1,024-step pilot and exact restart from step 137. Its
+lowest-cut crossing counts were 4, 2, 2 and 2. The resumed pilot used 4,100
+likelihood calls in 901.75 s.
+
+The v2 formal attempt finished its first budget at approximately 21:39
+China Standard Time. It ran four chains of 12,288 steps, discarded 256 steps
+per chain for diagnostics, and used 49,156 full likelihood calls in
+11,246.65 s (3 h 7 min 27 s, about 4.37 calls/s). The complete unthinned
+checkpoint, logs and audit are indexed by [the archive manifest](G-B-linear-joint-v2/a800/archive.json).
+The server and independent local receipts agree on the original decisions.
+
+The formal chain passed the regional gates. Its minimum crossing counts
+across chains at -2.95, -2.8 and -2.5 were 32, 192 and 744. The minimum
+region ESS was 426.44 and the maximum region MCSE was 0.02276. Formal
+acceptance failed on parameter mixing: maximum rank Rhat 1.02712
+(`delta_x_amp`), minimum bulk ESS 131.90 (`alpha2`), and minimum tail ESS
+20.87 (`alpha2`). The `alpha_ast` bulk/tail ESS were 231.21 / 27.29.
+V2 also failed the first-budget extension gate. The confirmation runner
+closed without starting either new stream. The failed attempt is indexed
+in the first-fit ledger and excluded from the pairwise posterior summaries.
+
 ## Fresh-stream agreement
 
 Before any fresh confirmation was run, the
