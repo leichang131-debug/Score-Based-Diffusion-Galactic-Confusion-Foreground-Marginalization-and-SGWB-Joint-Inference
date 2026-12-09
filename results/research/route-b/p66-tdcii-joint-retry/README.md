@@ -1,0 +1,53 @@
+# P6.6.6 joint proposal retries
+
+Run order is G B-linear, G B-affine-VP, P B-affine-VP, G Hybrid, P Hybrid.
+The G B-linear reconstruction uses archived chains for proposal development.
+The LC1-tested likelihood, priors, observations, solver and v1.7 sampling gates
+are fixed. Each attempt derives separate fitting, pilot, production and two
+confirmation streams. The sampler uses the original exact Hastings correction.
+
+The global candidate is a full-support mixture of ten-dimensional Student-t
+components. The local step conditions on the current peak frequency and updates
+the other nine coordinates, including OMS, Galactic shape and AST parameters.
+A full-dimensional independence step retains peak-frequency movement. Candidate
+v1 fits the previous failed G B-linear chain and retains a defensive mixture
+from that attempt and from the accepted G A-matched proposal. The latter is
+used only in the proposal density.
+
+## Run
+
+Use the pinned P6 CPU environment and the frozen P6.6 evidence. For v1 supply
+the default fitting plan and a directory named `G-B-linear-joint-v1`. The exact
+source snapshot used for the recorded v1 fit is retained alongside its proposal.
+Use the run-specific `proposal.json` and `rng-plan.json` for replay.
+
+```sh
+attempt=runs/route-b/p66-joint/G-B-linear-joint-v1
+python scripts/research/route-b/fit-tdcii-p66-joint-retry.py --output "$attempt"
+P66_RNG_PLAN="$attempt/rng-plan.json" \
+  bash scripts/research/route-b/run-tdcii-p66-retry.sh G-B-linear "$attempt" "$attempt/proposal.json"
+```
+
+The runner compares the uninterrupted pilot with the pilot resumed at step 137
+and verifies a receipt before a formal run can start. A formal run may extend
+only through the original first-budget gate. Keep candidate, pilot and final
+results as separate artifacts. Proposal selection uses the sampling diagnostics
+and does not inspect the known injection value.
+
+## First local screening and A800 deployment
+
+The v1 local pilot ran all four chains for 1,024 steps and replayed exactly
+after the registered step-137 split. The independent receipt reports local and
+global acceptance of 0.4174 and 0.3874. The lowest-cut crossing counts were
+0, 4, 2 and 4, so the pilot failed and no local formal budget was admitted.
+The A800 run independently repeats the pilot in the existing pinned CPU
+environment. Four target checks including boundary-near peak frequencies
+agree with the historical qualification values. The active deployment is
+under `/home/disk/sgwb-research/runs/p66-joint-20261209`.
+
+Candidate v2 allocates 18% of the global proposal mass to the fitted lowest
+peak-frequency region. The v1 allocation was 2.5%. The same nine-dimensional
+conditional update remains in place. The v2 fitting plan requires the
+verified v1 crossing failure and registers new master seeds. On A800 the
+staged v2 runner waits for v1 to finish, and starts only if v1 independently
+fails the same pilot gate. A formal run can start only from a passing pilot.
