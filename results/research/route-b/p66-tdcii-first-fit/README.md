@@ -18,6 +18,13 @@ parameter-pair limit in the extended probe set. The sampling entry point continu
 to use the qualified adaptive target. Proposal fitting may use a surrogate; each
 retained transition is still corrected by the admitted posterior.
 
+## Final outcome of the five A800 retries
+
+The five retries finished at the first registered budget and failed independent
+verification of the sampling gates. The [final archive](retry-20261208/final-20261209/README.md)
+contains complete chains, timings, logs and receipts. All titles and status
+counts below describe their corresponding historical snapshots.
+
 ## Findings from the first pair
 
 The [slot ledger](slot-outcomes.json) gives the current count of short-chain and

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from sgwb_diffusion.inference.p66_evidence import require_receipt
 from sgwb_diffusion.likelihoods.gaussian import spectrum_components
 
 
@@ -32,7 +33,14 @@ def summarize(args):
             checkpoint = path.with_name("checkpoint.npz")
             if digest(checkpoint) != report["checkpoint_sha256"]:
                 raise ValueError(f"Checkpoint changed for {key}")
-            row = dict(stage=ident["stage"], passed=report["passed"],
+            verification = path.with_name("verification-receipt.json")
+            receipt = None
+            if verification.is_file() or (report["passed"] and ident["stage"] == "formal"):
+                receipt = require_receipt(path)
+            stream = ident.get("rng_plan", {}).get("purpose", "legacy")
+            row = dict(stage=ident["stage"], passed=report["passed"], audit_path=str(path),
+                       stream=stream,
+                       verification_receipt_sha256=digest(verification) if receipt else None,
                        audit_sha256=digest(path), checkpoint_sha256=digest(checkpoint),
                        proposal_sha256=ident["proposal_sha256"], steps=report["steps"],
                        wall_seconds=report["wall_seconds"])
@@ -62,8 +70,9 @@ def summarize(args):
                                spectrum_quantiles=np.concatenate(quantile_blocks,axis=-1).tolist(),
                                injection_spectrum=spectrum_components(f,theta).tolist())
             attempts.append(row)
-        state = {stage: ("passed" if any(r["stage"]==stage and r["passed"] for r in attempts)
-                         else "failed" if any(r["stage"]==stage for r in attempts) else "pending")
+        eligible = [r for r in attempts if not r["stream"].startswith("confirm-")]
+        state = {stage: ("passed" if any(r["stage"]==stage and r["passed"] for r in eligible)
+                         else "failed" if any(r["stage"]==stage for r in eligible) else "pending")
                  for stage in ("pilot","formal")}
         slots.append(dict(key=key, **state, attempts=attempts))
     report = dict(slots=slots, formal_passed=sum(x["formal"]=="passed" for x in slots),

@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+from sgwb_diffusion.inference.p66_evidence import digest, require_receipt
+
 
 def compare(ledger, matrix, development_id, proposal_priority=None):
     proposal_priority = proposal_priority or {}
@@ -17,9 +19,24 @@ def compare(ledger, matrix, development_id, proposal_priority=None):
     development_passed = 0
     for slot in ledger["slots"]:
         group, law, method = slot["key"].split("/")
-        accepted = [x for x in slot["attempts"] if x["stage"] == "formal" and x["passed"]]
+        accepted = [x for x in slot["attempts"] if x["stage"] == "formal" and x["passed"]
+                    and not x.get("stream", "legacy").startswith("confirm-")]
         if not accepted:
             continue
+        for row in accepted:
+            if not row.get("audit_path") or not row.get("verification_receipt_sha256"):
+                raise ValueError(f"Regenerate the ledger with independent receipts for {slot['key']}")
+            path = Path(row["audit_path"])
+            receipt = require_receipt(path)
+            identity = receipt["identity"]
+            if (not receipt["passed"] or receipt["stage"] != "formal"
+                    or [identity[k] for k in ("id", "cell", "method")] != [group, law, method]
+                    or identity.get("rng_plan", {}).get("purpose", "legacy") != row.get("stream")
+                    or receipt["audit_sha256"] != row["audit_sha256"]
+                    or receipt["checkpoint_sha256"] != row["checkpoint_sha256"]
+                    or identity["proposal_sha256"] != row["proposal_sha256"]
+                    or digest(path.with_name("verification-receipt.json")) != row["verification_receipt_sha256"]):
+                raise ValueError(f"Ledger does not match the independent receipt for {slot['key']}")
         formal_passed += 1
         if group == development_id:
             development_passed += 1

@@ -12,10 +12,23 @@ proposal=$3
 ev=${P66_EVIDENCE:-results/research/route-b/p66-tdcii}
 py=${P66_PYTHON:-environments/taiji-sgwb-time-domain/.venv/bin/python}
 workers=${P66_WORKERS:-4}
+stream=${P66_STREAM:-production}
+rng=()
+if [[ -n "${P66_RNG_PLAN:-}" ]]; then
+    rng=(--rng-plan "$P66_RNG_PLAN")
+elif [[ ! -f "$attempt/restart/checkpoint.npz" ]]; then
+    echo "Set P66_RNG_PLAN for a new attempt" >&2
+    exit 2
+fi
 mkdir -p "$attempt"
 cmd=("$py" "${P66_SAMPLER:-scripts/research/route-b/sample-tdcii-p66.py}"
      --observation "$ev/observation" --admission "$ev/admission.json"
-     --receipt "$ev/targets/$key.json" --workers "$workers" --proposal "$proposal")
+     --receipt "$ev/targets/$key.json" --workers "$workers" --proposal "$proposal"
+     --stream "$stream" ${rng[@]+"${rng[@]}"})
+verify=("$py" scripts/research/route-b/verify-tdcii-p66-retry.py --admission "$ev/admission.json"
+        --target "$ev/targets/$key.json" --observation "$ev/observation" --proposal "$proposal"
+        --sampler "${P66_VERIFICATION_SAMPLER:-${P66_SAMPLER:-scripts/research/route-b/sample-tdcii-p66.py}}" --stream "$stream"
+        ${rng[@]+"${rng[@]}"})
 
 if [[ ! -f "$attempt/restart/audit.json" ]]; then
     reference=()
@@ -27,6 +40,7 @@ if [[ ! -f "$attempt/restart/audit.json" ]]; then
     fi
     "${cmd[@]}" --stage pilot --resume --uninterrupted "$attempt/continuous/checkpoint.npz" --output "$attempt/restart"
 fi
+"${verify[@]}" --audit "$attempt/restart/audit.json"
 if ! "$py" -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1]))["passed"])' "$attempt/restart/audit.json"; then
     echo "Pilot gate failed; no formal run was admitted"
     exit 3
@@ -35,22 +49,14 @@ fi
 formal=("${cmd[@]}" --stage formal --pilot "$attempt/restart/audit.json" --output "$attempt/formal")
 if [[ -f "$attempt/formal-first-budget/audit.json" ]] &&
    cmp -s "$attempt/formal-first-budget/audit.json" "$attempt/formal/audit.json"; then
+    "${verify[@]}" --audit "$attempt/formal-first-budget/audit.json"
     "${formal[@]}" --resume --extend
 elif [[ ! -f "$attempt/formal/audit.json" ]]; then
     resume=()
     [[ ! -f "$attempt/formal/checkpoint.npz" ]] || resume=(--resume)
     "${formal[@]}" ${resume[@]+"${resume[@]}"}
 fi
-"$py" - "$attempt" <<'PY'
-from hashlib import file_digest
-import json
-from pathlib import Path
-import sys
-p = Path(sys.argv[1]) / "formal"
-audit = json.loads((p / "audit.json").read_text())
-with (p / "checkpoint.npz").open("rb") as f:
-    assert file_digest(f, "sha256").hexdigest() == audit["checkpoint_sha256"]
-PY
+"${verify[@]}" --audit "$attempt/formal/audit.json"
 if "$py" -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1]))["extend_eligible"])' "$attempt/formal/audit.json"; then
     copy=$(mktemp -d "$attempt/.first-budget.XXXXXX")
     cp -p "$attempt/formal/"{audit.json,checkpoint.npz} "$copy/"
@@ -61,6 +67,8 @@ if "$py" -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1]))["extend_
         rm "$copy/"{audit.json,checkpoint.npz}
         rmdir "$copy"
     fi
+    "${verify[@]}" --audit "$attempt/formal-first-budget/audit.json"
     "${formal[@]}" --resume --extend
+    "${verify[@]}" --audit "$attempt/formal/audit.json"
 fi
 "$py" -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1]))["passed"])' "$attempt/formal/audit.json"

@@ -8,6 +8,8 @@ import runpy
 import numpy as np
 from scipy.special import logit
 
+from sgwb_diffusion.inference.p66_evidence import stream_keys
+
 HERE = Path(__file__).resolve().parent
 S = runpy.run_path(str(HERE / "sample-tdcii-p66.py"))
 F = runpy.run_path(str(HERE / "fit-tdcii-p66-weighted-mixture.py"))["fit"]
@@ -39,7 +41,12 @@ def fit_retry(args):
     root = np.linalg.cholesky(np.cov(coordinates.T))
     white = np.linalg.solve(root, (coordinates - mean).T).T
     weights = np.full(len(white), 1 / len(white))
-    centers, shapes, proportions, objective = F(white, weights, 18, args.seed)
+    binding = dict(source_checkpoint_sha256=source_sha, source_proposal_sha256=digest,
+                   target_sha256=audit["identity"]["receipt_sha256"], block=args.block,
+                   probability=args.probability)
+    fit_key, check_key = (stream_keys(args.seed, ["proposal-fit", purpose], binding, count=1)[0]
+                          for purpose in ("mixture", "validation"))
+    centers, shapes, proportions, objective = F(white, weights, 18, fit_key)
     fitted = [dict(center=(mean + root @ center).tolist(), shape=(root @ cov @ root.T).tolist(), df=12)
               for center, cov in zip(centers, shapes, strict=True)]
 
@@ -75,12 +82,14 @@ def fit_retry(args):
         covariance=(root @ root.T)[np.ix_(axes, axes)].tolist())
     proposal["retry_fit"] = dict(source_checkpoint_sha256=source_sha, source_proposal_sha256=digest,
         script_sha256=S["digest"](Path(__file__)), receipt_sha256=audit["identity"]["receipt_sha256"],
-        discard=protocol["discard"], thin=4, mixture_fit_seed=args.seed, fitted_components=len(fitted),
+        discard=protocol["discard"], thin=4, mixture_fit_seed=args.seed,
+        rng_plan=dict(master_seed=args.seed, mixture_key=fit_key, validation_key=check_key),
+        fitted_components=len(fitted),
         local_block=args.block, source_selected_counts=counts, defensive_mass=defensive_mass,
         tail_mass=tail_mass, objective=objective, stage="proposal development only")
     mixture = S["M"]["Proposal"](proposal, CONFIG)
     conditional = S["ConditionalProposal"](mixture, axes)
-    rng = np.random.default_rng(args.seed)
+    rng = np.random.default_rng(check_key)
     error = 0.
     for state in mixture.draw(rng, 128):
         proposed, ratio = conditional.draw(state, rng)

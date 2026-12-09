@@ -10,6 +10,8 @@ from time import perf_counter
 import numpy as np
 from scipy.special import expit, gammaln, logsumexp
 
+from sgwb_diffusion.inference.p66_evidence import require_receipt, run_streams
+
 M = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-mixing.py")))
 P = runpy.run_path(str(Path(__file__).with_name("prepare-tdcii-p66.py")))
 R5 = runpy.run_path(str(Path(__file__).with_name("run-tdcii-p6-independent-confirmation.py")))
@@ -205,7 +207,10 @@ def run(args, pool=None):
                 plan["prior"]["bounds_code"], pool)
     fit_path = args.proposal or P["S"]["verify_file"](ROOT, cfg["proposal"])
     fit = M["read"](fit_path)
-    if args.proposal and fit.get("target_receipt_sha256") != expected:
+    frozen_default = fit_path.resolve() == (ROOT / cfg["proposal"]["path"]).resolve()
+    if frozen_default and digest(fit_path) != cfg["proposal"]["sha256"]:
+        raise ValueError("Default proposal checksum changed")
+    if not frozen_default and fit.get("target_receipt_sha256") != expected:
         raise ValueError("Adapted proposal belongs to another target")
     proposal = M["Proposal"](fit, M["read"](M["CONFIG"]))
     local = M["local_update"](fit, 10)
@@ -230,18 +235,42 @@ def run(args, pool=None):
     chain_keys = identity["chain_stream_keys"]
     formal = args.stage == "formal"
     keys = [r["proposal"] if formal else [*r["proposal"], 66] for r in chain_keys]
+    initialization = [[*r["initialization"], int(formal)] for r in chain_keys]
+    rng_record = {}
+    if args.rng_plan:
+        streams = run_streams(args.rng_plan, args.stage, args.stream, expected, digest(fit_path))
+        if "rng_plan" in fit.get("retry_fit", {}):
+            if M["read"](args.rng_plan)["proposal_fit"] != fit["retry_fit"]["rng_plan"]["master_seed"]:
+                raise ValueError("RNG plan does not identify the proposal fitting master")
+        keys = streams["transition_keys"]
+        initialization = streams["initialization_keys"]
+        rng_record["rng_plan"] = streams
+    elif not args.resume or args.stream != "production":
+        raise ValueError("New sampling attempts require --rng-plan")
     rngs = [np.random.default_rng(key) for key in keys]
     budget = parent["first_budget_per_chain"] if formal else cfg["pilot_steps"]
     gate = None
     if formal:
         if not args.pilot:
             raise ValueError("Formal run requires a passing pilot")
-        gate = M["read"](args.pilot)
-        if (not gate["passed"] or gate["identity"]["receipt_sha256"] != expected
-                or gate["identity"]["proposal_sha256"] != digest(fit_path)):
+        gate = require_receipt(args.pilot)
+        pilot_id = gate["identity"]
+        if (not gate["passed"] or gate["stage"] != "pilot" or pilot_id["receipt_sha256"] != expected
+                or pilot_id["proposal_sha256"] != digest(fit_path)
+                or (args.rng_plan and pilot_id.get("rng_plan") !=
+                    run_streams(args.rng_plan, "pilot", "production", expected, digest(fit_path)))):
             raise ValueError("Pilot and formal target or proposal differ")
         if args.extend:
-            previous = M["read"](args.output / "audit.json")
+            first_audit = args.output.parent / "formal-first-budget/audit.json"
+            previous = require_receipt(first_audit)
+            if digest(args.output / "audit.json") != previous["audit_sha256"]:
+                raise ValueError("Formal extension audit differs from the verified first budget")
+            with np.load(first_audit.with_name("checkpoint.npz"), allow_pickle=False) as first, \
+                    np.load(args.output / "checkpoint.npz", allow_pickle=False) as current:
+                if first["identity"].item() != current["identity"].item():
+                    raise ValueError("Extension checkpoint does not match the verified first-budget identity")
+                for field in ("draws", "actions", "local"):
+                    np.testing.assert_array_equal(first[field], current[field][:, :previous["steps"]])
             if not previous["extend_eligible"]:
                 raise ValueError("Formal extension gate failed")
             budget = parent["maximum_budget_per_chain"]
@@ -249,8 +278,8 @@ def run(args, pool=None):
     if not 0 < limit <= budget:
         raise ValueError("Stop point outside the registered budget")
     q = []
-    for i, r in enumerate(chain_keys):
-        rng = np.random.default_rng([*r["initialization"], int(formal)])
+    for i, seed in enumerate(initialization):
+        rng = np.random.default_rng(seed)
         for _ in range(4096):
             z = proposal.draw(rng, 1)[0]
             f = p.transform(z)[9]
@@ -264,11 +293,12 @@ def run(args, pool=None):
     run_id = dict(receipt_sha256=expected, generation_sha256=admission["generation_sha256"],
                   admission_sha256=digest(args.admission), proposal_sha256=digest(fit_path),
                   protocol_sha256=digest(SETTINGS), implementation_sha256=(
-                      digest(Path(__file__)) if conditional is not None else
+                      digest(Path(__file__)) if args.rng_plan else
+                      "c6f7169d9672d301231c14969ccf8d16bf81f032aa0543afcc28ac5c003771db" if conditional is not None else
                       "8c3c8faaaa2992ae47cd7d123428af3f4edcd84ed058cd36346d240611ea396d" if slice_kernel else
                       "eeb7fc5fbe123b99e28dedc6d81eb9f0f5f9c541035b8eb3f319dec24060b2d0" if bank is not None else
                       "753d7021b5ad98b77ebda7717731b37e4ca5a4365f9b7dc2bdd411f25c552452"),
-                  stage=args.stage, rng_keys=keys, starts=initial.tolist(), **identity)
+                  stage=args.stage, rng_keys=keys, starts=initial.tolist(), **identity, **rng_record)
     args.output.mkdir(parents=True, exist_ok=True)
     checkpoint = args.output / "checkpoint.npz"
     draws, actions, local_rows = [], [], []
@@ -369,6 +399,8 @@ if __name__ == "__main__":
     cli.add_argument("--stage", choices=("pilot","formal"), required=True)
     for name in ("pilot","proposal","uninterrupted"):
         cli.add_argument(f"--{name}",type=Path)
+    cli.add_argument("--rng-plan", type=Path)
+    cli.add_argument("--stream", default="production")
     cli.add_argument("--stop-after",type=int)
     cli.add_argument("--resume",action="store_true")
     cli.add_argument("--extend",action="store_true")

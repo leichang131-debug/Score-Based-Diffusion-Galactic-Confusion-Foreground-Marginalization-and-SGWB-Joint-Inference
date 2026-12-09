@@ -34,6 +34,9 @@ def archive(work, output):
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "audit.json").write_bytes(audit)
         (dest / "checkpoint.npz").write_bytes(checkpoint)
+        receipt = report.with_name("verification-receipt.json")
+        if receipt.is_file():
+            shutil.copy2(receipt, dest / receipt.name)
         index.setdefault(key, []).append(str(dest / "audit.json"))
         if identity["stage"] == "pilot":
             reference = work / attempt / "continuous/checkpoint.npz"
