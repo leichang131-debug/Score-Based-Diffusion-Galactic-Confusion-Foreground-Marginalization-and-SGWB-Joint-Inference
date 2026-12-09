@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "source_commit": "695eb975a8ff0463717eceb14dd776a2dbfddc02",
+  "observation_id": "tdcii-p6-gp-development-000001",
+  "seed": 2606926,
+  "chain_archive": "results/research/route-b/p66-tdcii-first-fit",
+  "target_archive": "results/research/route-b/p66-tdcii",
+  "chains": {
+    "G": {
+      "A-matched": "G-A-matched-weighted-em-2345-conditional",
+      "B-linear": "G-B-linear-retry-20261208-tail"
+    },
+    "P": {
+      "A-matched": "P-A-matched-slice-boost2.0",
+      "B-linear": "P-B-linear-adapted"
+    }
+  },
+  "failed_chains_for_development_probes_only": ["G/B-linear"],
+  "central_radius_percentile": 50,
+  "tail_radius_percentile": 97,
+  "points_per_stratum": 4,
+  "peak_cuts": [-2.95, -2.8, -2.5],
+  "bridge_fractions": [0.25, 0.5, 0.75],
+  "axis_scan_coordinates": [-1.5, -1.0, -0.5, 0, 0.5, 1.0, 1.5],
+  "scan_max_prior_fraction": 0.15,
+  "edge_fraction": 0.05,
+  "credible_quantiles": [0.025, 0.16, 0.5, 0.84, 0.975],
+  "analyses": {
+    "LC1": "For each G/P B-linear target separately, compare original production against registered strict-comparison settings at T=1 and compare strict-comparison T=0.95 against T=1. Use the P6 parameter-pair gate <=0.1 nat and the inherited P5 physical terminal sensitivity gate <0.01 nat. Keep all failures in the denominator. Use region medoids to stress transitions between peak-frequency regions, without presuming separate posterior modes. G failed draws can expand numerical coverage but have no posterior interpretation.",
+    "LC4": "Evaluate both likelihoods on the same P coordinates. Scan pooled-chain conditional linear directions, the line between A and B centers and registered region bridges. Plot empirical two-dimensional marginal histograms and joint-draw spectrum envelopes. Use the full four retained chains for parameter, marginal, and boundary summaries. Report differences descriptively on this one injection."
+  }
+}

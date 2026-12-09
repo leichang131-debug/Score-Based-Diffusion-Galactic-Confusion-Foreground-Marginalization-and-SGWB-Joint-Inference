@@ -174,6 +174,13 @@ For G B-linear, the weakest coordinate is `log_A2` on all three parameter
 diagnostics. Both B-affine-VP runs have at least one chain with zero crossings
 at `log_fp = -2.5`.
 
+## v1.7 calibration on the first pair
+
+The [LC1 and LC4 audit](../p66-tdcii-lc1-lc4/README.md) tests production
+likelihood precision on the registered G and P probe sets and compares the two
+accepted P fits on the same observation. G B-linear failed-chain draws enter
+only the numerical stress test.
+
 ## P6.6.7–P6.6.8 status
 
 The accepted P B-linear chain creates a same-observation A-matched/B-linear
