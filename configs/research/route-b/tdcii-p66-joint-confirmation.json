@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "selection": "First proposal in chronological order passing the original A800 pilot and formal gates. Run both predeclared fresh streams on the selected frozen proposal. Preserve every result.",
+  "streams": ["production", "confirm-1", "confirm-2"],
+  "quantiles": [0.025, 0.5, 0.975],
+  "fp_cuts": [-2.95, -2.8, -2.5],
+  "joint_events": [
+    {"axis": 1, "cut": 8.2, "fp_cut": -2.5},
+    {"axis": 3, "cut": -5.30, "fp_cut": -2.5},
+    {"axis": 5, "cut": -5.90, "fp_cut": -2.5},
+    {"axis": 6, "cut": -13.70, "fp_cut": -2.8},
+    {"axis": 7, "cut": -0.90, "fp_cut": -2.8}
+  ],
+  "joint_event_rule": "Each event is theta[axis] < cut and log_fp < fp_cut. Thresholds are rounded development-chain coordinates and do not use injection truth.",
+  "agreement_max_combined_mcse_multiple": 4.0,
+  "agreement_rule": "Compare all three pairs. For each scalar statistic require absolute difference <=4 times the quadrature sum of independent ArviZ MCSEs. Undefined MCSE or a constant indicator across all retained draws is unresolved. The four-chain convergence and crossing rules apply separately to every stream.",
+  "scope": "Same-observation random-stream agreement. This is a diagnostic for sampler repeatability, not a physical calibration test."
+}

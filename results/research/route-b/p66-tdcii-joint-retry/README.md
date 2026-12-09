@@ -51,3 +51,21 @@ conditional update remains in place. The v2 fitting plan requires the
 verified v1 crossing failure and registers new master seeds. On A800 the
 staged v2 runner waits for v1 to finish, and starts only if v1 independently
 fails the same pilot gate. A formal run can start only from a passing pilot.
+
+The completed v2 local replay matched exactly after step 137. All four
+lowest-cut crossing counts meet the pilot rule (4, 2, 2, 2). Local and global
+acceptance are 0.3441 and 0.2580. The 1,024-step pilot has its own independent
+receipt. This admits the candidate as a pilot result. Formal convergence
+still requires the original registered budget and diagnostics.
+
+## Fresh-stream agreement
+
+Before any fresh confirmation was run, the
+[confirmation plan](../../../../configs/research/route-b/tdcii-p66-joint-confirmation.json)
+registered marginal quantiles, three peak-frequency probabilities, five joint
+events and a four-combined-MCSE agreement threshold. It supplements the
+original separate formal-chain gates. The runner waits for an independently
+verified production pass, then runs each reserved stream with its own
+dispersed chains and files. The comparison verifies evidence and reports
+undefined MCSE as unresolved. The metric calculation was exercised on the
+historical accepted P B-linear draws. The new G confirmations are pending.
