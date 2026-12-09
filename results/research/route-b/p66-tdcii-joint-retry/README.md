@@ -114,6 +114,13 @@ The runner automatically proceeds to the 12,288-step formal budget only
 after independent verification of the pilot and exact replay. The original
 formal and extension rules apply.
 
+A separately frozen v4 fallback preserves the v3 five-coordinate update and
+uses a mixture weighted 80% toward v2, which previously passed the A800
+crossing screen. It uses fresh registered trial and production seeds. Its
+A800 runner activates only after the v3 independent pilot receipt confirms
+a failure of the lowest-frequency crossing gate. See the
+[v4 fitting receipt](G-B-linear-joint-v4/fit-audit.json).
+
 ## Fresh-stream agreement
 
 Before any fresh confirmation was run, the
