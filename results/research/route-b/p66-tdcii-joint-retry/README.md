@@ -82,6 +82,38 @@ V2 also failed the first-budget extension gate. The confirmation runner
 closed without starting either new stream. The failed attempt is indexed
 in the first-fit ledger and excluded from the pairwise posterior summaries.
 
+## V3 retry targeting the joint tail
+
+In the v2 A800 formal chain, the second chain spent its last 1,758 retained
+steps at one state. The run began with one accepted move and was followed
+by 1,757 repeats. The same state was in the upper 5% of `alpha2`
+(`-5.70226`) and at the pooled lower 5% boundary of `alpha_ast`
+(`-0.994406`, inclusive under the quantile ESS definition). The upper and
+lower tail ESS for those two coordinates were 20.87 and 27.29 respectively.
+The opposite tails had ESS 6,307 and 8,230. This concentrates the proposal
+work on the joint boundary neighborhood rather than the peak-frequency
+crossing rule.
+
+The v3 fit uses the v2 and earlier failed attempts as development data. It
+balances the four source chains and caps the influence of repeated states
+during proposal fitting. The full-support ten-coordinate Student-t mixture
+includes dedicated components for the two problematic tails on both sides
+of `log_fp=-2.5`, components for all four registered peak regions, and 20%
+of the original v2 mixture. Its conditional update varies `alpha1`,
+`log_A2`, `alpha2`, `log_Omega_ast`, and `alpha_ast` together. The global
+update still varies all ten coordinates. Both updates retain the existing
+Hastings correction. The [fit audit](G-B-linear-joint-v3/fit-audit.json)
+records both tail ESS values, occupancy and longest visits per chain, and
+the numerical check of the conditional Hastings ratio.
+
+The [proposal](G-B-linear-joint-v3/proposal.json) and fresh
+[random streams](G-B-linear-joint-v3/rng-plan.json) are frozen before the A800
+short chain. The job runs in the existing P6 CPU environment under
+`/home/disk/sgwb-research/runs/p66-joint-20261209/joint-retry-20261209/G-B-linear-joint-v3`.
+The runner automatically proceeds to the 12,288-step formal budget only
+after independent verification of the pilot and exact replay. The original
+formal and extension rules apply.
+
 ## Fresh-stream agreement
 
 Before any fresh confirmation was run, the
