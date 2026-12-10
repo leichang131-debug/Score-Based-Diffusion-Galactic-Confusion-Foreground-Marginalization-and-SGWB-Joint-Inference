@@ -121,6 +121,21 @@ A800 runner activates only after the v3 independent pilot receipt confirms
 a failure of the lowest-frequency crossing gate. See the
 [v4 fitting receipt](G-B-linear-joint-v4/fit-audit.json).
 
+## A800 v4 pilot result · 2026-12-09
+
+V4 reached 1,024 steps on each of four chains. The independent verifier
+reproduced the exact replay from step 137, excluding the cumulative wall timer.
+The resumed pilot used 4,100 full calls in 916.94 s. Local and global acceptance
+were 56.82% and 33.10%. Retained crossing counts at `log_fp=-2.95` were
+0, 4, 4 and 4. The registered two-per-chain pilot rule therefore rejected
+v4 and the runner did not start the formal budget.
+
+During this short run the two targeted coordinates had tail ESS 447.21
+(`alpha2`) and 464.26 (`alpha_ast`). Those estimates are for the pilot
+and do not establish formal convergence. The complete pilot and replay
+checkpoints, server and local receipts, timing and original logs are in
+[the v4 archive](G-B-linear-joint-v4/a800/archive.json).
+
 ## Fresh-stream agreement
 
 Before any fresh confirmation was run, the
