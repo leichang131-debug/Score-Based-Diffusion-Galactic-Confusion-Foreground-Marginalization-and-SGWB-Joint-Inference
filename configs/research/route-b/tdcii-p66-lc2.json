@@ -1,0 +1,63 @@
+{
+  "schema": "p66-lc2-v1",
+  "research_revision": "602a828d1358c46d57126ff686296b209034ca5d",
+  "observation_id": "tdcii-p6-gp-development-000001",
+  "weight_indices": [
+    0,
+    1
+  ],
+  "positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "truth_grid": "results/research/route-b/p66-tdcii-truth-grid",
+  "directions": {
+    "galactic_A2": {
+      "4": -6.32
+    },
+    "galactic_A2_alpha2": {
+      "4": -6.32,
+      "5": -5.7
+    },
+    "sound_wave": {
+      "8": -13,
+      "9": -3
+    },
+    "acc_ast": {
+      "0": 5,
+      "6": -14
+    },
+    "ast_amplitude_index": {
+      "6": -14,
+      "7": -1
+    },
+    "oms": {
+      "1": 8.3
+    }
+  },
+  "fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "numerical": {
+    "covariance_relative": 1e-10,
+    "component_replay_state_peak_relative": 1e-10,
+    "explicit_oracle_and_zero_flow_abs_nat": 1e-7,
+    "projected_density_pair_nat": 0.1,
+    "projection_direct_vs_adjoint_state_relative": 1e-7,
+    "direct_full_vs_archived_nat": 0.01
+  },
+  "control_recipe": {
+    "generic": "configs/research/route-b/tdcii-p5-error-separation.json",
+    "structured": "configs/research/route-b/tdcii-p5-structured-learning-repair.json"
+  },
+  "affine_projection": "Backward map from standard normal T=1 using the adjoint of the complete fixed B-linear PF in its 4740 coordinates. Compare 60-coordinate marginals in a shared matched-Gaussian whitened coordinate system.",
+  "physical_scope": "Use the projected generator covariance as the Gaussian oracle on G. On P the same covariance defines a second-moment control. Use the inherited P5 Gaussian pair RMSE gate as a separately labeled finite-probe screen; one paired observation is development evidence.",
+  "locked_test_access": false,
+  "sampling_paused": true
+}

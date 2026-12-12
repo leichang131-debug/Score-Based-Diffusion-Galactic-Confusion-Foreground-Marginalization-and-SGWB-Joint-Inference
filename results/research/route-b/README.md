@@ -1,8 +1,10 @@
 # Route B evidence
 
-The active [v1.7 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.7-evidence.md) links the P5/P6 numerical and sampler evidence to the open physical-calibration tasks. The plan preserves the existing P6.6 thresholds; new LC diagnostics, fresh-stream confirmation and mandatory verifier receipts are separate pending work.
+The active [v1.7 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.7-evidence.md) links the P5/P6 numerical and sampler evidence to the open physical-calibration tasks. The plan preserves the existing P6.6 thresholds; LC results, fresh-stream confirmation and verifier receipts are tracked separately.
 
 ## Active TDC II
+
+- [LC2 same-coordinate known answers and physical G/P projection](p66-tdcii-lc2/README.md): numerical checks passed, both frozen B-linear weights failed the physical G screen, and long-chain retries remain paused.
 
 - [Chain-independent, same-observation G/P truth-conditioned likelihood grids](p66-tdcii-truth-grid/README.md): ten-parameter A-matched/B-linear comparisons, two frozen training seeds and four two-dimensional directions; long-chain retries remain paused. [Dual-axis comparison](p66-tdcii-truth-grid/dual-axis/README.md) additionally overlays B-linear PF slices and accepted same-observation A-matched posterior histograms with shared axes and full-sample normalization.
 
