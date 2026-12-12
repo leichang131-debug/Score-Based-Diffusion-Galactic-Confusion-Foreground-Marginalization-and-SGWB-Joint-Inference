@@ -4,6 +4,8 @@ The active [v1.7 evidence and acceptance register](../../../docs/research-plan/r
 
 ## Active TDC II
 
+- [LC3 independent directional parameter-score check](p66-tdcii-lc3/README.md): numerical budgets pass. Both frozen B-linear weights show repeatable projected mean-score shifts. Long chains remain paused.
+
 - [LC2 same-coordinate known answers and physical G/P projection](p66-tdcii-lc2/README.md): numerical checks passed, both frozen B-linear weights failed the physical G screen, and long-chain retries remain paused.
 
 - [Chain-independent, same-observation G/P truth-conditioned likelihood grids](p66-tdcii-truth-grid/README.md): ten-parameter A-matched/B-linear comparisons, two frozen training seeds and four two-dimensional directions; long-chain retries remain paused. [Dual-axis comparison](p66-tdcii-truth-grid/dual-axis/README.md) additionally overlays B-linear PF slices and accepted same-observation A-matched posterior histograms with shared axes and full-sample normalization.

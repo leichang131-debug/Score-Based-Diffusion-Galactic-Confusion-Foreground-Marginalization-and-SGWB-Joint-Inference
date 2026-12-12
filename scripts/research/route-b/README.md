@@ -1,5 +1,7 @@
 # Route B execution
 
+[audit-tdcii-p66-lc3.py](audit-tdcii-p66-lc3.py) generates independent projected G/P cohorts and evaluates frozen-model directional stencils. [verify-tdcii-p66-lc3.py](verify-tdcii-p66-lc3.py) locks confirmation counts from pilot variances and independently recomputes the LC3 density and score verdicts. [LC3 protocol and replay](../../../results/research/route-b/p66-tdcii-lc3/protocol.md).
+
 [audit-tdcii-p66-lc2.py](audit-tdcii-p66-lc2.py) builds the finite-window G oracle and computes same-coordinate marginals of the full frozen B-linear flow. [verify-tdcii-p66-lc2.py](verify-tdcii-p66-lc2.py) independently evaluates the stored Gaussian densities, learning gates and artifact hashes. [LC2 protocol, results and replay](../../../results/research/route-b/p66-tdcii-lc2/README.md).
 
 [run-tdcii-p66-truth-grid.sh](run-tdcii-p66-truth-grid.sh) executes the frozen, chain-independent same-observation diagnostic. [scan-tdcii-p66-truth-grid.py](scan-tdcii-p66-truth-grid.py) registers and evaluates the grids, [verify-tdcii-p66-truth-grid.py](verify-tdcii-p66-truth-grid.py) independently audits their coordinates, data identities and numerical gates, and [plot-tdcii-p66-truth-grid.py](plot-tdcii-p66-truth-grid.py) renders strict-solver likelihood differences with LaTeX. [Protocol and results](../../../results/research/route-b/p66-tdcii-truth-grid/README.md). These commands do not start a sampler or retrain weights.

@@ -37,7 +37,10 @@ def contract(out, cfg):
     order = np.arange(60).reshape(2,2,5,3).transpose(1,2,0,3).ravel()
     left = block_diag(XYZ_BASIS,-XYZ_BASIS)
     transform = block_diag(*([left]*10))[:,np.argsort(order)]
-    with np.load(out/"simulator.npz", allow_pickle=False) as f:
+    archive = out/"simulator.npz"
+    if not archive.is_file():
+        archive = out/"simulator-moments.npz"
+    with np.load(archive, allow_pickle=False) as f:
         center = transform @ f["center_cov"].sum(axis=1) @ transform.T
         oracle = transform @ f["stencil_cov"] @ transform.T
         stencils = f["stencil"]
@@ -87,8 +90,10 @@ def load(out, stage, cfg):
     require(inst["namespace"]==cfg[f"{stage}_namespace"] and inst["component_stream_ids"]==cfg["component_stream_ids"],
             "Random streams differ")
     for key,path in (("config_sha256",CONFIG),("archive_sha256",name),("runner_sha256",RUNNER),
-                     ("simulator_sha256",out/"simulator.npz"),("models_sha256",out/"models.npz")):
+                     ("models_sha256",out/"models.npz")):
         require(inst[key] == digest(path), f"Changed cohort binding: {key}")
+    require(inst["simulator_sha256"]==read(out/"simulator.json")["archive_sha256"],
+            "Changed cohort simulator provenance")
     with np.load(name, allow_pickle=False) as f:
         cohorts = []
         for ci,n in enumerate(inst["counts"]):
@@ -155,11 +160,15 @@ def report(out,cfg):
     pilot, dev = load(out,"pilot",cfg)
     receipt, confirm = load(out,"confirmation",cfg)
     require(plan["counts"]==receipt["counts"],"Confirm N changed")
+    moments_path = out/"simulator-moments.npz"
+    if moments_path.is_file():
+        require(digest(moments_path)==read(out/"simulator.json")["moments_archive_sha256"],"Changed compact oracle")
     for name in ("simulator","models"):
         identity = read(out/f"{name}.json")
         expected_runner = {digest(RUNNER), "7b714b860c0bb0123521ff6728902751ee795e8256e9f31c9a64115ac07eb0ce"}
         require(identity["config_sha256"]==digest(CONFIG) and identity["runner_sha256"] in expected_runner
-                and identity["archive_sha256"]==digest(out/f"{name}.npz"),f"Changed {name} archive")
+                and (not (out/f"{name}.npz").exists() and name == "simulator" and moments_path.is_file()
+                     or identity["archive_sha256"]==digest(out/f"{name}.npz")),f"Changed {name} archive")
     identity=read(out/"simulator.json")
     require(max([identity["band_covariance_relative_max"],*identity["lc2_overlap_errors"].values()])
             <=cfg["component_moment_relative_max"],"Generator moments inconsistent with LC2")
@@ -256,8 +265,9 @@ def report(out,cfg):
         state = row["status"]
         counts = groups.setdefault(method,{})
         counts[state] = counts.get(state,0)+1
+    simulator_data = "simulator-moments.npz" if moments_path.is_file() else "simulator.npz"
     evidence={name:digest(out/name) for name in (
-        "simulator.npz","simulator.json","models.npz","models.json","pilot.npz","pilot-cohort.json",
+        simulator_data,"simulator.json","models.npz","models.json","pilot.npz","pilot-cohort.json",
         "confirmation-plan.json","confirmation.npz","confirmation-cohort.json")}
     return {"schema":"p66-tdcii-lc3-results-v1","config_sha256":digest(CONFIG),
             "verifier_sha256":digest(Path(__file__)),"evidence_sha256":evidence,
