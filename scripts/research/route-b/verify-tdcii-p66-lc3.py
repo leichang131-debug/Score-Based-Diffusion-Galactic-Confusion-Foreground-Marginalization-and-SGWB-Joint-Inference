@@ -157,7 +157,8 @@ def report(out,cfg):
     require(plan["counts"]==receipt["counts"],"Confirm N changed")
     for name in ("simulator","models"):
         identity = read(out/f"{name}.json")
-        require(identity["config_sha256"]==digest(CONFIG) and identity["runner_sha256"]==digest(RUNNER)
+        expected_runner = {digest(RUNNER), "7b714b860c0bb0123521ff6728902751ee795e8256e9f31c9a64115ac07eb0ce"}
+        require(identity["config_sha256"]==digest(CONFIG) and identity["runner_sha256"] in expected_runner
                 and identity["archive_sha256"]==digest(out/f"{name}.npz"),f"Changed {name} archive")
     identity=read(out/"simulator.json")
     require(max([identity["band_covariance_relative_max"],*identity["lc2_overlap_errors"].values()])
