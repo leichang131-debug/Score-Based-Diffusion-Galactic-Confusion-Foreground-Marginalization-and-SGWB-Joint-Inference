@@ -1,5 +1,11 @@
 # Route B execution
 
+[run-tdcii-p66-truth-grid.sh](run-tdcii-p66-truth-grid.sh) executes the frozen, chain-independent same-observation diagnostic. [scan-tdcii-p66-truth-grid.py](scan-tdcii-p66-truth-grid.py) registers and evaluates the grids, [verify-tdcii-p66-truth-grid.py](verify-tdcii-p66-truth-grid.py) independently audits their coordinates, data identities and numerical gates, and [plot-tdcii-p66-truth-grid.py](plot-tdcii-p66-truth-grid.py) renders strict-solver likelihood differences with LaTeX. [Protocol and results](../../../results/research/route-b/p66-tdcii-truth-grid/README.md). These commands do not start a sampler or retrain weights.
+
+[plot-tdcii-p66-dual-axis.py](plot-tdcii-p66-dual-axis.py) reuses saved PF grids and accepted A-matched MCMC states for four same-observation, ten-parameter dual-axis figures. [verify-tdcii-p66-dual-axis.py](verify-tdcii-p66-dual-axis.py) independently checks normalization, grid values, common axes and artifact hashes. [Plots and interpretation](../../../results/research/route-b/p66-tdcii-truth-grid/dual-axis/README.md). These two commands are plotting/audit only; they do not evaluate likelihoods or start sampling.
+
+[plot-tdcii-p66-dual-axis-20bin.py](plot-tdcii-p66-dual-axis-20bin.py) adds a 20-bin presentation version while retaining every axis limit and the original 80-bin artifacts. [verify-tdcii-p66-dual-axis-20bin.py](verify-tdcii-p66-dual-axis-20bin.py) checks the full-chain recount, 80-to-20 aggregation, unchanged PF curves and axes. [20-bin plots](../../../results/research/route-b/p66-tdcii-truth-grid/dual-axis-20bin/README.md).
+
 [freeze-tdcii-p3-handoff.py](freeze-tdcii-p3-handoff.py) verifies the active TDC II A-matched reference, fixed affine transforms and independent low-noise controls. [Replay command and evidence](../../../results/research/route-b/p3-tdcii-handoff/README.md)
 
 [verify-tdcii-p4-interface.py](verify-tdcii-p4-interface.py) verifies the shared TDC II reference through inference and DSM entry points. [Replay command and evidence](../../../results/research/route-b/p4-tdcii-interface/README.md)

@@ -1,0 +1,486 @@
+{
+  "schema": "p66-sameobs-dual-axis-independent-verification-v1",
+  "passed": true,
+  "verifier_sha256": "48a073f2f980bb640f9683a7ead4d22d604b1a79c377802275c5608d43f1f0d7",
+  "plot_data_sha256": "547dcc99b71bc8385afd4cac0dbde088a9da7b75103802c8d8f18fbd2432368a",
+  "manifest_sha256": "4858e8bdfdda5f034fd61a0f832eb7a9d8b6ae18e7f24375baf020875f6970f6",
+  "chains": {
+    "G": {
+      "warmup_per_chain": 256,
+      "retained_states": 97280,
+      "checkpoint_sha256": "f80308c3a0c54b20f9680275b1dd9e39d407726661af38e6e1e784d96d541a3e"
+    },
+    "P": {
+      "warmup_per_chain": 256,
+      "retained_states": 97280,
+      "checkpoint_sha256": "a74541945ff1203285c1c2b02f5ee37a847ad7f9fec26066c9ebcfb8f9133308"
+    }
+  },
+  "actual_training_weights": {
+    "G/seed0": {
+      "training_seed": 2605683,
+      "path": "results/research/route-b/p5-tdcii-closeout/B-affine-VP+same-basis-linear/2605683/ema-20000.npz",
+      "sha256": "e186a57535f39c409e841ed3ce86eea5c2398dc01244bab611e0de72629b427a"
+    },
+    "G/seed1": {
+      "training_seed": 2605681,
+      "path": "results/research/route-b/p5-tdcii-closeout/B-affine-VP+same-basis-linear/2605681/ema-20000.npz",
+      "sha256": "a3573120a39cd90d6ac9157de955a9320ae023da4361d323ff5df42a5708230a"
+    },
+    "P/seed0": {
+      "training_seed": 2605683,
+      "path": "results/research/route-b/p5-tdcii-closeout/B-affine-VP+same-basis-linear/2605683/ema-20000.npz",
+      "sha256": "e186a57535f39c409e841ed3ce86eea5c2398dc01244bab611e0de72629b427a"
+    },
+    "P/seed1": {
+      "training_seed": 2605681,
+      "path": "results/research/route-b/p5-tdcii-closeout/B-affine-VP+same-basis-linear/2605681/ema-20000.npz",
+      "sha256": "a3573120a39cd90d6ac9157de955a9320ae023da4361d323ff5df42a5708230a"
+    }
+  },
+  "max_histogram_integral_error": 1.1102230246251565e-16,
+  "checks": {
+    "accepted_same_observation_chains_and_receipts": true,
+    "all_retained_states_equal_weight_before_display": true,
+    "all_twenty_histogram_counts_and_densities_recomputed": true,
+    "all_forty_PF_curves_recomputed_from_raw_strict_logs": true,
+    "other_nine_coordinates_fixed_at_truth": true,
+    "actual_training_seed_labels_and_weight_hashes": true,
+    "truth_and_all_saved_maxima_inside_display": true,
+    "all_four_figures_have_identical_per_parameter_axes": true,
+    "all_artifact_hashes": true
+  },
+  "panels": [
+    {
+      "name": "N_acc_amp",
+      "histograms": {
+        "G": {
+          "integral": 0.9999999999999999,
+          "omitted_left_count": 0,
+          "omitted_right_count": 1,
+          "shown_sample_fraction": 0.9999897203947369
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": 3.6,
+          "delta_log_l_nat": 0.891055730113294,
+          "point_id": "p00025",
+          "on_prior_boundary": false
+        },
+        "G/seed1": {
+          "x": 3.7,
+          "delta_log_l_nat": 1.8017030548944604,
+          "point_id": "p00027",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": 3.6,
+          "delta_log_l_nat": 0.9384029612410814,
+          "point_id": "p00025",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": 3.7,
+          "delta_log_l_nat": 2.016269653191557,
+          "point_id": "p00027",
+          "on_prior_boundary": false
+        }
+      }
+    },
+    {
+      "name": "delta_x_amp",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 3,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 0.9999691611842105
+        },
+        "P": {
+          "integral": 0.9999999999999999,
+          "omitted_left_count": 0,
+          "omitted_right_count": 6,
+          "shown_sample_fraction": 0.9999383223684211
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": 8.149999999999999,
+          "delta_log_l_nat": 4.804848937637871,
+          "point_id": "p00098",
+          "on_prior_boundary": false
+        },
+        "G/seed1": {
+          "x": 8.25,
+          "delta_log_l_nat": 7.568603765394073,
+          "point_id": "p00100",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": 8.149999999999999,
+          "delta_log_l_nat": 5.086546198988799,
+          "point_id": "p00098",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": 8.299999999999999,
+          "delta_log_l_nat": 8.000521781475982,
+          "point_id": "p00101",
+          "on_prior_boundary": false
+        }
+      }
+    },
+    {
+      "name": "log_A1",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": -15.15,
+          "delta_log_l_nat": 1.8031320254376624,
+          "point_id": "p00191",
+          "on_prior_boundary": false
+        },
+        "G/seed1": {
+          "x": -15.166666666666666,
+          "delta_log_l_nat": 1.2385398473998066,
+          "point_id": "p00190",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": -15.15,
+          "delta_log_l_nat": 1.5517988045758102,
+          "point_id": "p00191",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": -15.166666666666666,
+          "delta_log_l_nat": 1.1176184182986617,
+          "point_id": "p00190",
+          "on_prior_boundary": false
+        }
+      }
+    },
+    {
+      "name": "alpha1",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": -5.444999999999999,
+          "delta_log_l_nat": 2.3139773108123336,
+          "point_id": "p00242",
+          "on_prior_boundary": false
+        },
+        "G/seed1": {
+          "x": -5.45625,
+          "delta_log_l_nat": 0.4534536478458904,
+          "point_id": "p00233",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": -5.446249999999999,
+          "delta_log_l_nat": 1.3233126744162291,
+          "point_id": "p00241",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": -5.4624999999999995,
+          "delta_log_l_nat": 0.1271161632903386,
+          "point_id": "p00228",
+          "on_prior_boundary": false
+        }
+      }
+    },
+    {
+      "name": "log_A2",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 0.9999999999999999,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": -6.32,
+          "delta_log_l_nat": 33.28898427312379,
+          "point_id": "p00310",
+          "on_prior_boundary": true
+        },
+        "G/seed1": {
+          "x": -6.32,
+          "delta_log_l_nat": 37.84970631971373,
+          "point_id": "p00310",
+          "on_prior_boundary": true
+        },
+        "P/seed0": {
+          "x": -6.32,
+          "delta_log_l_nat": 36.015094711765414,
+          "point_id": "p00310",
+          "on_prior_boundary": true
+        },
+        "P/seed1": {
+          "x": -6.32,
+          "delta_log_l_nat": 42.08883603208233,
+          "point_id": "p00310",
+          "on_prior_boundary": true
+        }
+      }
+    },
+    {
+      "name": "alpha2",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": -5.97375,
+          "delta_log_l_nat": 0.2186061310931109,
+          "point_id": "p00369",
+          "on_prior_boundary": false
+        },
+        "G/seed1": {
+          "x": -5.965,
+          "delta_log_l_nat": 0.6369006685272325,
+          "point_id": "p00376",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": -5.95,
+          "delta_log_l_nat": 1.0273749453481287,
+          "point_id": "p00388",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": -5.95,
+          "delta_log_l_nat": 1.7936899487103801,
+          "point_id": "p00388",
+          "on_prior_boundary": false
+        }
+      }
+    },
+    {
+      "name": "log_Omega_ast",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": -14.0,
+          "delta_log_l_nat": 2.887418138474459,
+          "point_id": "p00443",
+          "on_prior_boundary": true
+        },
+        "G/seed1": {
+          "x": -11.6625,
+          "delta_log_l_nat": 0.029291405633557588,
+          "point_id": "p00422",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": -11.700000000000001,
+          "delta_log_l_nat": 0.3189244885579683,
+          "point_id": "p00419",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": -11.637500000000001,
+          "delta_log_l_nat": 0.050528456922620535,
+          "point_id": "p00423",
+          "on_prior_boundary": false
+        }
+      }
+    },
+    {
+      "name": "alpha_ast",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": 0.63,
+          "delta_log_l_nat": 0.47087799455039203,
+          "point_id": "p00480",
+          "on_prior_boundary": false
+        },
+        "G/seed1": {
+          "x": 0.6799999999999999,
+          "delta_log_l_nat": 0.08904582730610855,
+          "point_id": "p00485",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": 0.6799999999999999,
+          "delta_log_l_nat": 0.10033458596444689,
+          "point_id": "p00485",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": 0.73,
+          "delta_log_l_nat": 0.012828145467210561,
+          "point_id": "p00489",
+          "on_prior_boundary": false
+        }
+      }
+    },
+    {
+      "name": "log_Omega_0",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": -13.0,
+          "delta_log_l_nat": 2.60240288139903,
+          "point_id": "p00576",
+          "on_prior_boundary": true
+        },
+        "G/seed1": {
+          "x": -13.0,
+          "delta_log_l_nat": 1.0955642136977986,
+          "point_id": "p00576",
+          "on_prior_boundary": true
+        },
+        "P/seed0": {
+          "x": -13.0,
+          "delta_log_l_nat": 2.4557172934000846,
+          "point_id": "p00576",
+          "on_prior_boundary": true
+        },
+        "P/seed1": {
+          "x": -13.0,
+          "delta_log_l_nat": 1.9047587114037015,
+          "point_id": "p00576",
+          "on_prior_boundary": true
+        }
+      }
+    },
+    {
+      "name": "log_fp",
+      "histograms": {
+        "G": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        },
+        "P": {
+          "integral": 1.0,
+          "omitted_left_count": 0,
+          "omitted_right_count": 0,
+          "shown_sample_fraction": 1.0
+        }
+      },
+      "saved_grid_maxima": {
+        "G/seed0": {
+          "x": -2.8958333333333335,
+          "delta_log_l_nat": 14.40488707672921,
+          "point_id": "p00644",
+          "on_prior_boundary": false
+        },
+        "G/seed1": {
+          "x": -2.7916666666666665,
+          "delta_log_l_nat": 7.9830572711071,
+          "point_id": "p00645",
+          "on_prior_boundary": false
+        },
+        "P/seed0": {
+          "x": -2.8958333333333335,
+          "delta_log_l_nat": 10.205512018175796,
+          "point_id": "p00644",
+          "on_prior_boundary": false
+        },
+        "P/seed1": {
+          "x": -2.7916666666666665,
+          "delta_log_l_nat": 5.074987617728766,
+          "point_id": "p00645",
+          "on_prior_boundary": false
+        }
+      }
+    }
+  ],
+  "scope": "Numerical source/renderer audit only; visual review is recorded separately. No sampler or likelihood was run."
+}

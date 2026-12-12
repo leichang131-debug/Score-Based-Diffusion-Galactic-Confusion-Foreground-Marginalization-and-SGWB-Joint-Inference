@@ -4,6 +4,8 @@ The active [v1.7 evidence and acceptance register](../../../docs/research-plan/r
 
 ## Active TDC II
 
+- [Chain-independent, same-observation G/P truth-conditioned likelihood grids](p66-tdcii-truth-grid/README.md): ten-parameter A-matched/B-linear comparisons, two frozen training seeds and four two-dimensional directions; long-chain retries remain paused. [Dual-axis comparison](p66-tdcii-truth-grid/dual-axis/README.md) additionally overlays B-linear PF slices and accepted same-observation A-matched posterior histograms with shared axes and full-sample normalization.
+
 - [P3-TDCII.8 normalized A-matched reference and replay evidence](p3-tdcii-handoff/README.md)
 - [P4-TDCII shared reference for the inference and DSM entry points](p4-tdcii-interface/README.md)
 - [P4-TDCII.1 frozen validation matrix, Gaussian oracles and replay](p4-tdcii-analytic-controls/README.md)
