@@ -1,0 +1,90 @@
+{
+  "schema": "p66-tdcii-lc3-v1",
+  "revision": "e771e6ee273a88ac2e3576dcab37743ead24f4db",
+  "lc2_oracle_sha256": "c38f0a057dfdcfa69c659382b2e48d1a1b05d7e5424aee22676d85e81fb17e9b",
+  "lc2_receipt_sha256": "5462079d243a0cca49f246488309576cea4b36dd5a4b308157319f0192995634",
+  "grid_registry_sha256": "591d5eef3c5877cab7718c185e05abdb8bc151baa7efdc2dd5ca5d443c9df331",
+  "positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "direction_names": [
+    "galactic_A2_alpha2",
+    "acc_ast",
+    "sound_wave"
+  ],
+  "centers": [
+    [
+      "truth",
+      null,
+      0
+    ],
+    [
+      "galactic_interior",
+      "galactic_A2_alpha2",
+      0.75
+    ],
+    [
+      "acc_ast_interior",
+      "acc_ast",
+      0.75
+    ],
+    [
+      "sw_interior",
+      "sound_wave",
+      0.75
+    ]
+  ],
+  "model_names": [
+    "G_star",
+    "A_matched",
+    "B_linear_2605683",
+    "B_linear_2605681"
+  ],
+  "statistics": [
+    "G_star",
+    "A_matched",
+    "B_linear_2605683",
+    "B_linear_2605681",
+    "A_matched_minus_G_star",
+    "B_linear_2605683_minus_G_star",
+    "B_linear_2605681_minus_G_star"
+  ],
+  "direction_units": "nat per unit u in theta=center+u*v; v is the complete signed displacement from LC2 truth to the respective endpoint in P6 code coordinates",
+  "h": 0.0078125,
+  "finite_difference_levels": [
+    1,
+    0.5
+  ],
+  "primary_level": 0.5,
+  "alpha_family": 0.05,
+  "equivalence_abs": 0.5,
+  "minimum_effect_nat_per_u": 0.5,
+  "preferred_halfwidth": 0.25,
+  "planning_power": 0.8,
+  "max_ode_error": 0.05,
+  "max_step_error": 0.05,
+  "oracle_normalization_abs_nat": 1e-7,
+  "component_moment_relative_max": 1e-10,
+  "pilot_n": 32,
+  "confirmation_min_n": 64,
+  "confirmation_cap_n": 1024,
+  "round_confirmation_to": 32,
+  "pilot_namespace": 261266031,
+  "confirmation_namespace": 261266032,
+  "component_stream_ids": {
+    "DWD_phase": 21,
+    "DWD_gaussian": 22,
+    "ACC": 11,
+    "OMS": 12,
+    "AST": 13,
+    "SW": 14
+  },
+  "rng": "PCG64(SeedSequence([namespace, condition_index, component, realization_index])); G/P share stationary components within each pair only",
+  "batch_size": 32,
+  "sampling_paused": true,
+  "locked_test_access": false
+}
