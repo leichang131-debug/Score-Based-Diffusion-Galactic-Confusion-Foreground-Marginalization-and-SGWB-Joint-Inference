@@ -288,7 +288,7 @@ def generate(out, cfg, n_per_center, stage):
         logdet = (2*(np.log(scale)+np.log(diag))).sum(axis=-1)
         loglike = np.empty((*means.shape[1:-1],2,n))
         for address in np.ndindex(means.shape[1:-1]):
-            x = (sample - means[(ci,*address)])/scale[(ci,*address)]
+            x = (sample - means[(ci,*address)])/scale[address]
             standardized = solve_triangular(L[address],x.reshape(2*n,60).T,lower=True)
             loglike[address] = -.5*(60*np.log(2*np.pi)+logdet[address]
                                    +np.sum(standardized**2,axis=0).reshape(2,n))
