@@ -1,0 +1,9 @@
+{
+  "schema": "tdcii-p66-lc54-curvature-method-v1",
+  "trigger": "On an archived G diagnostic the initial direct full-frequency curvature check exceeded the frozen threshold. Preserve its independent result and apply a difference-first congruence and direct likelihood-ratio evaluation on the same problem.",
+  "method": "W fixed at the center. Delta=W(C-C0)W^T. Use logdet(I+Delta) and the quadratic difference identity y^T(I+Delta)^-1 Delta y in whitened coordinates. Evaluate curvature by subtracting center-relative likelihoods, and compare with an analytical Gaussian curvature expression using Richardson-extrapolated matrix derivatives.",
+  "change_to_frozen_parameter_grid": false,
+  "change_to_frozen_thresholds": false,
+  "validation_nodes": "Registered nodes at h,h/2,h/4 already frozen, report initial gate, stable recheck, and per-direction/per-step comparison. If full-frequency h step fails, test h/2 to h/4 only as additional diagnostic with original h gate visible.",
+  "scope": "LC5.4 numerical follow-up, no candidate acceptance or independent confirmation"
+}
