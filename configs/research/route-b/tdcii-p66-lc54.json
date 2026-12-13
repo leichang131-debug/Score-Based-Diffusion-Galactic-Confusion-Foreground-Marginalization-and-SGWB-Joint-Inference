@@ -1,0 +1,106 @@
+{
+  "schema": "tdcii-p66-lc54-v1",
+  "revision": "975bd8c82b6910c8cd003ec5dcdac1dc1a91c251",
+  "plan": "v1.8 sections 25.5 and 26.2",
+  "pinned_inputs": {
+    "results/research/route-b/p66-tdcii-lc5/registration.json": "d87c57da28dcf78d6c7d5f31e1ff58042f1ac4add70ba667179c4a79a75a6333",
+    "results/research/route-b/p66-tdcii-lc5/generator.json": "09abe3f7e6e065a5b04c9baf83294fa11dba3f7baf107ee0f37799e36a31a501",
+    "results/research/route-b/p66-tdcii-lc5/dense-stable.json": "2824e28597a2d1853a4e84ebef8456cde9c2226da5f076c222f4108fea91df0b",
+    "results/research/route-b/p66-tdcii-lc5/verification.json": "c1bec5d9c396927d44a66b2ae0b2e7d1d738ae342bc9fbb003c7896e17450e5d",
+    "results/research/route-b/p66-tdcii-lc5/diagnostic.npz": "3ee1e6d387185a298c5736484dfa89d35006285199e509005e90a000a05f2403",
+    "configs/research/route-b/tdcii-p66-lc5.json": "dd4f842276076d2eac90c607b90eb40ae0e5976d3cd1bbeca8ae776b8a21d884",
+    "configs/research/route-b/tdcii-p66-lc2.json": "0fbc5fd4dac4af0d40926e01098b6ca7be0f29705b01a8fe8577f9f42b63b52c",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0"
+  },
+  "center": "LC5.1-3 joint interior center",
+  "direction_names": [
+    "galactic_A2_alpha2",
+    "acc_ast",
+    "sound_wave"
+  ],
+  "steps": [
+    0.0078125,
+    0.00390625,
+    0.001953125
+  ],
+  "far_offsets": [
+    -0.3125,
+    0.5625
+  ],
+  "interior_edge_fraction": 0.9,
+  "interior_edge_axes": {
+    "0": "upper",
+    "1": "lower",
+    "4": "lower",
+    "5": "upper",
+    "6": "lower",
+    "8": "lower",
+    "9": "lower"
+  },
+  "coordinates": {
+    "full_bins": 395,
+    "projection": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "days": 2,
+    "features": "Re(U XYZ), -Im(U XYZ)",
+    "report_density_in_raw_fft_measure": true
+  },
+  "draws": {
+    "namespace": 2612660541,
+    "count": 64,
+    "flow_draws": 8,
+    "migration_full_draws": 8,
+    "training_or_locked_test_access": false
+  },
+  "candidates": [
+    "original",
+    "matched",
+    "within_day_dense",
+    "proper_dense",
+    "radius_64",
+    "radius_128"
+  ],
+  "seeds": [
+    2605683,
+    2605681
+  ],
+  "p6_long_chains_paused": true,
+  "thresholds": {
+    "zero_absolute_nat": 1e-07,
+    "reference_factorization_nat": 1e-07,
+    "component_moment_relative": 1e-10,
+    "production_pair_span_nat": 0.1,
+    "strict_pair_span_nat": 0.01,
+    "terminal_pair_span_nat": 0.01,
+    "step_score_nat_per_u": 0.05,
+    "ode_score_nat_per_u": 0.05,
+    "correlated_rmse_cap_nat": 0.5,
+    "correlated_fraction_of_a_matched": 0.5,
+    "zero_training_score_rmse": 0.05,
+    "near_pair_max_nat": 0.1,
+    "far_pair_max_nat": 0.1,
+    "approx_direction_rmse_nat_per_u": 0.05,
+    "approx_curvature_scaled_rmse": 0.01,
+    "curvature_step_scaled_max": 0.01,
+    "curvature_identity_absolute_nat_per_u2": 0.05,
+    "curvature_identity_relative": 0.001,
+    "center_whitened_reconstruction": 1e-08,
+    "zero_state_abs": 1e-12
+  },
+  "budget": {
+    "cpu_threads": 2,
+    "rss_gib": 8,
+    "seconds_per_stage": 5400
+  },
+  "references": {
+    "analytic_direction": "exact Gaussian differentiation with independently differenced covariance derivatives and Richardson extrapolation",
+    "curvature_scale": "max(1, abs(pointwise oracle curvature)) for approximation and step differences",
+    "endpoints": "symmetric local h through h/4, two far endpoints per direction and one interior edge probe",
+    "evidence": "The LC3 equivalence/power and learned-candidate confirmation remain LC5.8. LC5.4 trains no new model. Archived zero-training control is verified separately."
+  }
+}
