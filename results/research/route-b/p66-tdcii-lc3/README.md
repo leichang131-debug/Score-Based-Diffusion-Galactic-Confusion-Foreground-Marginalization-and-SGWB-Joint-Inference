@@ -6,6 +6,8 @@ tests, 46 show a material shift and two are unresolved. All 46 confirmed
 shifts have the same sign as their respective 32-pair pilot estimate. The
 original P6.6.6 long-chain work remains paused.
 
+**Coordinate follow-up.** The LC5 audit found an extra imaginary sign flip in the historical model-moment projection. A packed-coordinate replay preserves all 48 raw B classifications. The original table retains its historical ordinates. For corrected numerical values, see the [LC5 coordinate correction](../p66-tdcii-lc5/README.md#coordinate-correction-uncovered-by-the-adapter-check).
+
 ## Frozen experiment
 
 The [protocol](protocol.md) and [machine configuration](../../../../configs/research/route-b/tdcii-p66-lc3.json)

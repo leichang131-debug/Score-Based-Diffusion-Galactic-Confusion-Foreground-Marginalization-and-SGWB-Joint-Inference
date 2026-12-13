@@ -4,6 +4,7 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
+- [LC5.1–LC5.3 likelihood repair diagnostics](p66-tdcii-lc5/README.md). Registered new G/P pairs, repeated both seed attributions and verified dense finite-window likelihoods through 395 bins. See the coordinate correction in the same report.
 - [LC3 independent directional parameter-score check](p66-tdcii-lc3/README.md): numerical budgets pass. Both frozen B-linear weights show repeatable projected mean-score shifts. Long chains remain paused.
 
 - [LC2 same-coordinate known answers and physical G/P projection](p66-tdcii-lc2/README.md): numerical checks passed, both frozen B-linear weights failed the physical G screen, and long-chain retries remain paused.
