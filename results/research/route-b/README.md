@@ -1,6 +1,6 @@
 # Route B evidence
 
-The active [v1.7 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.7-evidence.md) links the P5/P6 numerical and sampler evidence to the open physical-calibration tasks. The plan preserves the existing P6.6 thresholds; LC results, fresh-stream confirmation and verifier receipts are tracked separately.
+The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.8-evidence.md) links the truth grids and LC1–LC4 results to the LC5 repair plan. The current B-linear weights fail the projected physical-G screen and show repeated mean-score shifts. Long-chain retries remain paused. A repaired likelihood gets a separate target identity, numerical checks and fresh-stream validation. Original P6.6 outcomes and thresholds stay fixed.
 
 ## Active TDC II
 

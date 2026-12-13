@@ -2,7 +2,7 @@
 
 ## Active research plan
 
-The active [Route A and Route B plan v1.7](route-ab/README.md) retains the TDC II ten-parameter model and three-configuration objective. It adds an explicit learned-likelihood calibration workflow, fresh-stream sampler confirmation, independent verification receipts and a staged P6/P7 handoff. See the [evidence register](route-ab/v1.7-evidence.md) for the pinned snapshot and the distinction between completed checks and planned tasks. Versions v1.1 through v1.6 remain in the version index.
+The active [Route A and Route B plan v1.8](route-ab/README.md) retains the TDC II ten-parameter model and three planned detector configurations. Its [evidence register](route-ab/v1.8-evidence.md) separates the observed calibration failure from the proposed finite-window reference, simulation-based supervision and independent confirmation. The [PDF](route-ab/route-ab-implementation-plan-v1.8.pdf) lists LC5.1–LC5.9 and the P6/P7 handoff criteria. Versions v1.1 through v1.7 remain in the index.
 
 ## Current baseline
 

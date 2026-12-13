@@ -1,6 +1,6 @@
 # Galactic Foreground and SGWB Joint Inference
 
-Research on joint inference of the Galactic foreground, stochastic gravitational-wave background (SGWB), and instrument noise. The current baseline is the full-covariance Taiji framework of Liang et al. The next research phase is a paired study of Gaussian inference and score-based likelihood correction under the same ten-parameter model.
+Research on joint inference of the Galactic foreground, stochastic gravitational-wave background (SGWB), and instrument noise. The baseline is the full-covariance Taiji framework of Liang et al. The current two-day pilot compares Gaussian and score-based likelihoods on paired observations under the same ten-parameter model.
 
 ## Full-covariance reference baseline
 
@@ -18,9 +18,9 @@ The three full fits supply the joint posteriors. Each matched null fit supplies 
 
 ## Active research program
 
-The active [Route A/B implementation plan v1.7](docs/research-plan/route-ab/README.md) uses official TDC II data and source catalogues. It defines the official-data benchmark, the controlled ten-parameter injection study, and acceptance for non-stationary and non-Gaussian noise, learned likelihood and paired posteriors. The formal P cohort includes paired A/B posteriors for static equal-arm FD, equal-arm TD and unequal-arm TD, with a staged validation plan. Each paired A/B comparison shares the same observation, priors and preprocessing. The [residual architecture audit](results/research/route-b/residual-architecture-review/README.md) supports the P5 model comparisons and acceptance gates.
+The [Route A/B implementation plan v1.8](docs/research-plan/route-ab/route-ab-implementation-plan-v1.8.pdf) uses official TDC II data and source catalogues. The controlled study shares observations, priors and preprocessing across methods. It retains the three planned detector configurations, the separate official-data benchmark and the non-stationary and non-Gaussian noise controls. See the [plan index and source](docs/research-plan/route-ab/README.md) and the [residual architecture audit](results/research/route-b/residual-architecture-review/README.md).
 
-The [v1.7 evidence register](docs/research-plan/route-ab/v1.7-evidence.md) adds a diagnosis–repair–independent-confirmation workflow for learned likelihood calibration. At its pinned snapshot `561599ca`, the first P6.6 pair has five accepted formal fits and core acceptance of 3/4. An accepted P B-linear fit has a smaller peak-frequency error but larger errors and narrower intervals for three other SGWB parameters. Numerical density checks and fixed-target sampler correctness do not by themselves establish physical calibration. Current work remains a two-day equal-arm pilot; the new calibration and verification-receipt tasks are not marked complete by this plan update.
+The [v1.8 evidence register](docs/research-plan/route-ab/v1.8-evidence.md) records a reproducible calibration problem in the 60-coordinate projection. Of 48 raw B-linear mean-score tests, 46 show a material shift and two are inconclusive. The next experiments test finite-window correlations, likelihood differences and parameter scores on new data. P6.6.6 long-chain retries remain paused with 5/10 first-pair fits accepted and 3/4 core fits accepted at `341803b`. The repair and independent confirmation remain open.
 
 | Workstream | Scope | Configuration and evidence |
 | --- | --- | --- |
