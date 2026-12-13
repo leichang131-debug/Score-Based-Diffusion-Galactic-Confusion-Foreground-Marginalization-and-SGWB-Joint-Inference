@@ -51,6 +51,8 @@ The full-window G screen uses `min(0.5, 0.5E0)`, approximately 0.04381 nat, with
 
 The run used separate pinned CPU environments for Triangle waveform generation and JAX model evaluation. See the receipts for per-stage timings, memory, hashes, and inference solver metadata. In `scale.json` the wall entry for A-matched alone measures retrieval of precomputed likelihoods, so it should not be used for an efficiency comparison. It is included in the whole-window elapsed time.
 
+The [LC5.4 follow-up](../p66-tdcii-lc54/README.md) validates the exact G reference and zero residual on nearby and remote nodes and reports the full-band approximation failures.
+
 ## Replay
 
 Run from the repository root. Use the existing Triangle environment for `physical` with `src`, `scripts/research/route-a` and `external/triangle-simulator` on `PYTHONPATH`. For the other stages use the P6 CPU environment with `src` on `PYTHONPATH`. Below, `triangle_python` and `p6_python` are paths to the corresponding Python interpreters. The full matrices require local scratch space and are reproducible from the generator and pinned inputs. Their fingerprints are recorded in `generator.json`.
