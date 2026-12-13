@@ -1,0 +1,112 @@
+{
+  "schema": "tdcii-p66-lc5.1-3-v1",
+  "plan_revision": "304958d6dfc5b57a8f0765ada6ae20591602e003",
+  "scope": "P6 two-day equal-arm TD, raw FFT XYZ, 395 bins, 218547 guarded DWD sources, stationary ACC/OMS/AST/SW",
+  "lc3_config": "configs/research/route-b/tdcii-p66-lc3.json",
+  "frozen_seed_order": [
+    2605683,
+    2605681
+  ],
+  "new_center": {
+    "fractions": {
+      "galactic_A2_alpha2": 0.375,
+      "acc_ast": 0.375,
+      "sound_wave": 0.375
+    }
+  },
+  "stencil_h": [
+    0.0078125,
+    0.00390625
+  ],
+  "probes": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "band_slices": {
+    "16": [
+      0,
+      190,
+      379
+    ],
+    "32": [
+      0,
+      182,
+      363
+    ],
+    "64": [
+      0,
+      166,
+      331
+    ],
+    "128": [
+      0,
+      134,
+      267
+    ],
+    "395": [
+      0
+    ]
+  },
+  "retained_neighbor_radii": [
+    0,
+    2,
+    8,
+    32,
+    64,
+    128
+  ],
+  "comparison_modes": [
+    "block_width_one_exact_moments",
+    "A_matched",
+    "same_day_dense",
+    "proper_dense",
+    "frequency_banded_with_cross_day",
+    "dense"
+  ],
+  "diagnostic": {
+    "namespace": 261266051,
+    "count": 64
+  },
+  "reserved": {
+    "namespace": 261266058,
+    "count_per_center": 1024,
+    "centers": "LC3 four registered centers, unused by LC5.1-3"
+  },
+  "components": {
+    "ACC": 11,
+    "OMS": 12,
+    "AST": 13,
+    "SW": 14,
+    "DWD_phase": 21,
+    "DWD_gaussian": 22
+  },
+  "budget": {
+    "cpu_threads": 2,
+    "peak_rss_gib": 8,
+    "stage_seconds": 5400,
+    "local_scratch_gib": 8
+  },
+  "thresholds": {
+    "moment_peak_relative": 1e-10,
+    "normalized_operator_abs": 1e-8,
+    "normalized_logpdf_abs_nat": 1e-7,
+    "strict_pair_span_nat": 0.01,
+    "production_pair_span_nat": 0.1,
+    "step_nat_per_u": 0.05,
+    "ode_nat_per_u": 0.05,
+    "gaussian_pair_rmse_absolute_nat": 0.5,
+    "gaussian_pair_rmse_fraction_of_a_matched": 0.5
+  },
+  "acceptance": {
+    "registration": "freeze matrix and checksums before any evaluation; distinct namespaces; paired observations kept together; no prior locked samples decoded",
+    "decomposition": "match archived 4x3 LC3 means and split terms; repeat new condition on both seeds G/P with two finite difference levels and strict-vs-medium ode; report quadratic, determinant, zero mean, center-moment substitution and derivative substitution; retain unsupported or failed methods",
+    "scale": "verify each dense reference with independent projected operator and second factorization at each size, including bands at both edges and cross-day covariance; report candidate SPD failures, paired likelihood RMSE and span, directions, elapsed time and RSS; do not jitter",
+    "statistics": "LC5.1-3 is diagnostic. LC3 population equivalence and power gates remain for LC5.8; local structural screen uses G finite probes, P reports differences from the moment control.",
+    "failure": "Do not advance a candidate that fails any registered band or budgets. Keep exact solved domains and structural failures as evidence."
+  },
+  "p6_long_chains_paused": true,
+  "locked_test_access": false
+}
