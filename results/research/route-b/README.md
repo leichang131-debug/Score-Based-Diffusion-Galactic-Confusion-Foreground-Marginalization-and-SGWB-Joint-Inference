@@ -4,6 +4,7 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
+- [LC5.7 conditional response follow-up](p66-tdcii-lc57-repair/README.md). The moment-preserving model improves the ACC–AST response on the new screen and misses the original noninferiority upper bound. LC5.8 is unopened.
 - [LC5.7 same-budget likelihood ablation](p66-tdcii-lc57/README.md). Eight learned arms were tested on the analytic mixture and fresh physical G/P. All eight missed the frozen physical ACC–AST noninferiority bound.
 - [LC5.6 physical parameter coverage and learning curves](p66-tdcii-lc56/README.md). The 60-coordinate pilot passed the registered coverage and held-out checks on 1,400 simulations. Both seeds improve with more physical realizations and retain excess score risk relative to exact G.
 - [LC5.5 joint-score label validation](p66-tdcii-lc55/README.md). The mixture score and gradient controls passed, along with the physical P label and phase-free observation checks.

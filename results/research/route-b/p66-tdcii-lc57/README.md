@@ -66,3 +66,5 @@ runner=scripts/research/route-b/run-tdcii-p66-lc57.py
 ```
 
 The verifier checks archived hashes and recomputes decision metrics. The generation receipts record the earlier runner version before the synthetic fitting loader was restricted to open only the training arrays. All formal fits and comparisons use the published loader. Regenerating floating-point data or timed checkpoints on different hardware can change checksums.
+
+The [LC5.7 follow-up](../p66-tdcii-lc57-repair/README.md) reports the moment-preserving model on a separate independent screen. Its ACC–AST primary gate also remains unmet.
