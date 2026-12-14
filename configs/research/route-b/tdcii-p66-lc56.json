@@ -1,0 +1,109 @@
+{
+  "schema": "tdcii-p66-lc56-v1",
+  "revision": "978824963f2e783680686bcff9fc6bdce756f70d",
+  "plan": "v1.8 sections 25.7\u201326.1; LC5.6",
+  "sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.8.tex": "b44770886637b0979311889529cd78eb8b320bc8b78adbd491203922e6cf404f",
+    "configs/research/route-b/tdcii-p66-lc55.json": "2b16928a0bbf6d66533ff2c657b5f34ef5bfa8019a6cc7273f8e2a74e594d30c",
+    "results/research/route-b/p66-tdcii-lc55/replay.json": "68e65470da694ac3cbaff4a9a346dd2f9e15fe1dfa722d54a9cb6e6881e7881a",
+    "results/research/route-b/p66-tdcii-lc55/physical.json": "fd6882172851b7c3d8407fd879520d5a7b3e8a4be144af1dfabab13331025c73",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "scripts/research/route-b/audit-tdcii-p66-lc55.py": "6fa501f13d197e031a4ea4054f480fa206e501ea53c1d7edac3ceb7abb428345",
+    "src/sgwb_diffusion/likelihoods/joint_score.py": "95e2f23155095588b841b2d3a944dc0ef384edb14e6d8dc434368d2b4fc8fc32"
+  },
+  "seed_design": 2612660560,
+  "namespaces": {
+    "train": 2612660561,
+    "dev": 2612660562,
+    "seen_test": 2612660563,
+    "direction_test": 2612660564,
+    "ten_test": 2612660565,
+    "G_control": 2612660566
+  },
+  "reserved_confirmation": 261266058,
+  "phase_and_component_tags": {
+    "phase": 21,
+    "G_DWD": 22,
+    "ACC": 11,
+    "OMS": 12,
+    "AST": 13,
+    "SW": 14
+  },
+  "registered_design": {
+    "direction_u": [
+      -0.3,
+      -0.15,
+      0.15,
+      0.3
+    ],
+    "direction_test_u": [
+      -0.23,
+      0.23
+    ],
+    "neighborhood_frac": 0.0125,
+    "broad_min_prior_fraction": 0.15,
+    "broad_max_prior_fraction": 0.85,
+    "min_dist_normalized": 0.014,
+    "mixture_10d_centers": 16,
+    "retained_bin_positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "same_center_development_per_center": 2,
+    "same_center_test_per_center": 2,
+    "new_direction_per_center": 8,
+    "new_ten_per_center": 4,
+    "G_control_per_center": 2
+  },
+  "cohort_sizes": [
+    64,
+    256,
+    1024
+  ],
+  "architectural_pilot": {
+    "components": 3,
+    "hidden": 24,
+    "batch": 32,
+    "updates": 20000,
+    "seed_model": [
+      261266561,
+      261266562
+    ],
+    "learning_rate": 0.001,
+    "ema": 0.99,
+    "lambda_dsm": 1.0,
+    "lambda_nll": 0.5,
+    "lambda_joint": 0.15,
+    "axis_extra_train_rungs": [
+      64,
+      256
+    ],
+    "low_t_eval": 0.08,
+    "score_floor": 0.5,
+    "near_u": 0.01,
+    "far_u": 0.2,
+    "bootstrap": 1000,
+    "architecture": "Normalized conditional Gaussian mixture in exact G-whitened 60D. Analytic VP forward marginals. Shared scalar density defines all score labels. Includes DSM, normalized NLL and detached joint supervision. Fixed architecture pilot, no architecture selection.",
+    "loss": "Mean DSM per coordinate, NLL per coordinate, and multitask joint-score error scaled by analytic complete-data SD and floored. Thirteen directions (three physical and ten scaled coordinate axes)."
+  },
+  "gates": {
+    "min_affine_rank_final": 10,
+    "minimum_parameter_dist": 0.014,
+    "component_cov_rel": 1e-10,
+    "exact_G_center_abs_nat": 1e-07,
+    "label_replay_max": 0.05,
+    "heldout_prediction_finite": true,
+    "max_residual_noise_deviation": 8.0
+  },
+  "budgets": {
+    "threads": 2,
+    "rss_gib": 8,
+    "max_seconds_compute": 7200
+  },
+  "pd_no_sampling": true,
+  "locked_test_access": false
+}
