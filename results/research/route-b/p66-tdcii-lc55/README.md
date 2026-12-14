@@ -77,3 +77,5 @@ export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
 ```
 
 [Physical receipt](physical.json) · [Phase-free observations](observations.npz) · [Diagnostic label sidecar](teacher-diagnostic.npz) · [Variance and finite-difference arrays](physical-label-audit.npz) · [Replayed gates](replay.json)
+
+[LC5.6 coverage and learning curves](../p66-tdcii-lc56/README.md) extend this projected physical check to 68 distinct parameter centers.

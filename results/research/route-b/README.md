@@ -4,6 +4,7 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
+- [LC5.6 physical parameter coverage and learning curves](p66-tdcii-lc56/README.md). The 60-coordinate pilot passed the registered coverage and held-out checks on 1,400 simulations. Both seeds improve with more physical realizations and retain excess score risk relative to exact G.
 - [LC5.5 joint-score label validation](p66-tdcii-lc55/README.md). The mixture score and gradient controls passed, along with the physical P label and phase-free observation checks.
 - [LC5.4 G known-answer validation](p66-tdcii-lc54/README.md). Stable dense and zero-correction controls passed in 4,740 and 60 coordinates. The compressed candidates did not pass all full-grid checks.
 - [LC5.1–LC5.3 likelihood repair diagnostics](p66-tdcii-lc5/README.md). Registered new G/P pairs, repeated both seed attributions and verified dense finite-window likelihoods through 395 bins. See the coordinate correction in the same report.
