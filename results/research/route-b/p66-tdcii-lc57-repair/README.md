@@ -59,3 +59,5 @@ runner=scripts/research/route-b/run-tdcii-p66-lc57-repair.py
 ```
 
 [Archive replay](replay.json) checks weight digests, stage inputs, forked random streams, timing outputs, and recomputes the registered bounds from the saved row-level predictions. Floating-point results and timing receipts can vary across systems. The sequential receipts retain the runner hashes at their respective execution times.
+
+The separately registered [normalized shrinkage screen](../p66-tdcii-lc57-shrink/README.md) passed all LC5.7 gates at lambda 0.50 on independent data. The original results above retain their decisions.
