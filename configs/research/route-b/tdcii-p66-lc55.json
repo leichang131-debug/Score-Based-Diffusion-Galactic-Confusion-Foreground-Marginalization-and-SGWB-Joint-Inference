@@ -1,0 +1,126 @@
+{
+  "schema": "tdcii-p66-lc55-v1",
+  "baseline": "3e943d4ef6bdfdec4008edfd51cc2f272022bbc9",
+  "plan": "v1.8 sections 25.6\u201325.7 and 26.1 LC5.5",
+  "artifacts": {
+    "results/research/route-b/p66-tdcii-lc54/replay.json": "a6769ac5937e28ad067b94ab8c81e5fe01db76232159142f186c74e420ae04fd",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc54/curvature.json": "9d58ec8b9055ea11696b3cc463a0a22ad7ab5f92f21692be9dab2a110ebf0313",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "results/research/route-b/p66-tdcii-lc54/generator.json": "6f8ab075c9d6be93b956ad1f478826a1985c9634dd33f354789a43adbc4e2391",
+    "configs/research/route-b/tdcii-p66-lc5.json": "dd4f842276076d2eac90c607b90eb40ae0e5976d3cd1bbeca8ae776b8a21d884",
+    "configs/research/route-b/tdcii-p66-lc54.json": "74bebfeb4e642543cde72dd82b8e272c7cbac846d4923e6e1a37c4068ad38d76",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.8.tex": "b44770886637b0979311889529cd78eb8b320bc8b78adbd491203922e6cf404f"
+  },
+  "physical": {
+    "namespace": 2612660551,
+    "count": 256,
+    "phase_tag": 21,
+    "noise_tags": {
+      "ACC": 11,
+      "OMS": 12,
+      "AST": 13,
+      "SW": 14
+    },
+    "nfinite_draws": 8,
+    "center": "LC5.4 joint interior center",
+    "directions": [
+      "galactic_A2_alpha2",
+      "acc_ast",
+      "sound_wave"
+    ],
+    "code_steps": [
+      0.0078125,
+      0.00390625
+    ],
+    "component_scope": "P6 G/P stationary ACC, OMS, AST, SW plus DWD; exact 395-bin finite-window joint coordinate with 60D projection",
+    "variance": "Complete-data uncertainty uses 256 fresh realizations. Match full Fisher covariance via analytic moments and a preregistered Monte Carlo check. For conditional noise report an upper bound on integrated conditional variance using the frozen G score predictor. Report one-source conditional quadrature lower-bound pilot as optional.",
+    "finite_checks": "All ten coordinate labels and three direction labels in 60D; three full-dimensional directions via projected PSD differences and fixed center finite-window solves. Coarse/fine finite differences at fixed y,z."
+  },
+  "mixture": {
+    "dim": 2,
+    "states": 3,
+    "centers": [
+      [
+        0.17,
+        -0.32
+      ],
+      [
+        -0.3,
+        0.25
+      ]
+    ],
+    "direction": [
+      [
+        0.75,
+        -0.3
+      ],
+      [
+        -0.2,
+        0.6
+      ]
+    ],
+    "known_x": [
+      [
+        -3,
+        0.2
+      ],
+      [
+        -1.2,
+        -0.75
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0.6,
+        0.95
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        3.3,
+        2.2
+      ]
+    ],
+    "fd_h": [
+      0.0002,
+      0.0001
+    ],
+    "student_weight": [
+      0.21,
+      -0.17,
+      0.34
+    ],
+    "student_projection_time": 0.13
+  },
+  "tolerances": {
+    "mixture_joint_fd": 2e-06,
+    "mixture_marginal_fd": 2e-06,
+    "fisher_identity_abs": 1e-11,
+    "conditional_risk_abs": 1e-10,
+    "loss_gradient_abs": 1e-07,
+    "component_overlap_rel": 1e-10,
+    "g_replay_likelihood_pair_span_nat": 0.01,
+    "g_replay_center_abs_nat": 1e-05,
+    "physical_fd_abs_nat_per_u": 0.05,
+    "physical_axis_fd_abs_nat_per_code": 0.05,
+    "coordinate_invariance_abs": 1e-08,
+    "noise_cov_operator_rel": 1e-10,
+    "chi2_mean_sigmas": 5,
+    "fisher_empirical_relative_diag": 0.35,
+    "score_mean_standard_error_max": 4.0
+  },
+  "budget": {
+    "rss_gib": 8,
+    "seconds_per_stage": 5400,
+    "blas_threads": 2
+  },
+  "sampling_paused": true,
+  "locked_data_access": false,
+  "training_weights_updated": false
+}
