@@ -1,0 +1,138 @@
+{
+  "schema": "tdcii-p66-lc57-v1",
+  "base_commit": "66065ba4b4fe469ddf7d1c15b1948c22ad29fcfc",
+  "source_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.8.tex": "b44770886637b0979311889529cd78eb8b320bc8b78adbd491203922e6cf404f",
+    "configs/research/route-b/tdcii-p66-lc56.json": "178d54b75689fcad4ac8e0020065f7367e0ad08709e5b1873995ceb630126d32",
+    "scripts/research/route-b/run-tdcii-p66-lc56.py": "f0c81ec4a678ee32daa1b3ecec9dcebd2de7cc28c90403e2daf45ce8724d103e",
+    "scripts/research/route-b/run-tdcii-p6-gp-sampler.py": "43ce520bf08b5f5eb2c37db19f0ac25f41158ba4f61d26204cde0ecae22ed2ee",
+    "src/sgwb_diffusion/likelihoods/probability_flow.py": "4381ff7d0be58a8b070b49dde1465c1ef86116dd507497895b7aa7b4fa84f9bb",
+    "results/research/route-b/p66-tdcii-lc56/replay.json": "4f442a2a0fca7e62bcdceb079ea23772ea974b33ef5230d0ccf0cdba78091983",
+    "results/research/route-b/p66-tdcii-lc56/physical.json": "26a05a09dff592d856f8bca28338d8fdf571d58296dfeaf38270dab4fd35fa91",
+    "results/research/route-b/p66-tdcii-lc56/predictions.npz": "5bc3c7c6503cba4dd11c240589da4da9c9b72fe5780c50afb745d485f181c842"
+  },
+  "physical_namespaces": {
+    "train": 2612660711,
+    "dev": 2612660712,
+    "seen_test": 2612660713,
+    "direction_test": 2612660714,
+    "ten_test": 2612660715,
+    "G_control": 2612660716
+  },
+  "physical_design_seed": 2612660700,
+  "synthetic_namespaces": {
+    "train": 2612660721,
+    "dev": 2612660722,
+    "seen_test": 2612660723,
+    "direction_test": 2612660724,
+    "ten_test": 2612660725
+  },
+  "seeds": [
+    261266571,
+    261266572
+  ],
+  "synthetic_pair_u": [
+    -0.2,
+    -0.01,
+    0.01,
+    0.2
+  ],
+  "physical_test_rows_per_center": 16,
+  "optimizer": {
+    "batch": 32,
+    "updates": [
+      1000,
+      5000,
+      20000
+    ],
+    "block": 100,
+    "learning_rate": 0.001,
+    "ema": 0.99,
+    "weight_decay": 0.0001,
+    "hidden": 24,
+    "rank": 8,
+    "lambda_nll": 0.5,
+    "lambda_joint": 0.15,
+    "score_floor": 0.5,
+    "beta_start": 0.1,
+    "beta_end": 20.0
+  },
+  "arms": {
+    "affine-dsm": [
+      "affine",
+      0,
+      0
+    ],
+    "linear-dsm": [
+      "linear",
+      0,
+      0
+    ],
+    "hybrid-dsm": [
+      "hybrid",
+      0,
+      0
+    ],
+    "hybrid-nll": [
+      "hybrid",
+      1,
+      0
+    ],
+    "hybrid-joint": [
+      "hybrid",
+      0,
+      1
+    ],
+    "hybrid-full": [
+      "hybrid",
+      1,
+      1
+    ],
+    "linear-full": [
+      "linear",
+      1,
+      1
+    ],
+    "symmetric-full": [
+      "symmetric",
+      1,
+      1
+    ]
+  },
+  "primary": {
+    "direction_index": 1,
+    "excess_risk_limit": 0.25,
+    "excess_nll_limit": 0.01,
+    "bootstrap_seed": 2612660701,
+    "bootstrap_samples": 16000,
+    "family_size": 24,
+    "alpha": 0.05,
+    "mixture_pair_abs": 0.1,
+    "mixture_pair_ratio": 0.7
+  },
+  "cost": {
+    "equal_wall_seconds": 8,
+    "postjit_max_seconds": 60,
+    "compile_max_seconds": 120,
+    "peak_rss_gib": 8,
+    "p95_full_ms": 100,
+    "threads": 2,
+    "timing_cases": 24
+  },
+  "numerical": {
+    "lc1_range_nat": 0.1,
+    "strict_or_terminal_nat": 0.01,
+    "strict_rtol": 1e-09,
+    "strict_atol": 1e-10,
+    "tighter_rtol": 1e-11,
+    "tighter_atol": 1e-12,
+    "score_fd_max": 0.05,
+    "score_step_u": 0.0009765625,
+    "flow_probe_domains": [
+      "physical",
+      "mixture"
+    ]
+  },
+  "p66_long_chains_paused": true,
+  "lc58_or_p5_locked_read": false
+}
