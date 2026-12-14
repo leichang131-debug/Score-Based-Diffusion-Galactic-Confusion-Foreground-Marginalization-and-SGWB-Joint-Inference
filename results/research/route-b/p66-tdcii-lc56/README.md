@@ -75,3 +75,5 @@ runner=scripts/research/route-b/run-tdcii-p66-lc56.py
 ```
 
 The verification command defaults to the repository's evidence directory and recomputes the archived metrics there. Regeneration on a different system can yield small floating-point differences.
+
+[LC5.7 same-budget ablation](../p66-tdcii-lc57/README.md) uses a separate randomized physical cohort to isolate the remaining ACC–AST score risk.

@@ -4,6 +4,7 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
+- [LC5.7 same-budget likelihood ablation](p66-tdcii-lc57/README.md). Eight learned arms were tested on the analytic mixture and fresh physical G/P. All eight missed the frozen physical ACC–AST noninferiority bound.
 - [LC5.6 physical parameter coverage and learning curves](p66-tdcii-lc56/README.md). The 60-coordinate pilot passed the registered coverage and held-out checks on 1,400 simulations. Both seeds improve with more physical realizations and retain excess score risk relative to exact G.
 - [LC5.5 joint-score label validation](p66-tdcii-lc55/README.md). The mixture score and gradient controls passed, along with the physical P label and phase-free observation checks.
 - [LC5.4 G known-answer validation](p66-tdcii-lc54/README.md). Stable dense and zero-correction controls passed in 4,740 and 60 coordinates. The compressed candidates did not pass all full-grid checks.
