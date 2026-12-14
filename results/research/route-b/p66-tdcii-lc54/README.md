@@ -44,6 +44,8 @@ Both P-trained weights fail in both coordinate sets. Their stricter-versus-tight
 
 The RMSE limit is `min(0.5 nat, 0.5 E0)` with A-matched defining `E0` in the relevant coordinates and draw subset. The protocol also requires local and remote worst-pair errors ≤ 0.1 nat, directional RMSE ≤ 0.05 nat/u and pointwise-scaled curvature RMSE ≤ 0.01. Absolute density errors are archived for all candidates. These control and migration tests apply to the registered G simulator. The statistical calibration criteria, independent confirmation and candidate construction for P belong to later LC5 tasks. P6.6.6 remains paused.
 
+[LC5.5](../p66-tdcii-lc55/README.md) reuses this accepted G reference to validate the physical conditional score labels.
+
 ## Evidence and replay
 
 - [Primary verification](verification.json), [likelihood, derivative and G state arrays](known-answer.npz), [independent gate replay](replay.json).

@@ -1,0 +1,62 @@
+{
+  "config_sha256": "2b16928a0bbf6d66533ff2c657b5f34ef5bfa8019a6cc7273f8e2a74e594d30c",
+  "protocol_sha256": "903e1c2a522d032f5aba9d5e935737fc02b6f9ed6f0dfed93f4e83f0c03b19a4",
+  "runner_sha256": "6fa501f13d197e031a4ea4054f480fa206e501ea53c1d7edac3ceb7abb428345",
+  "label_kernel_sha256": "95e2f23155095588b841b2d3a944dc0ef384edb14e6d8dc434368d2b4fc8fc32",
+  "machine": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.14",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "rss_bytes": 384761856,
+  "wall_seconds": 1.014958500000148,
+  "gates": {
+    "complete_label_fd": true,
+    "marginal_fd": true,
+    "fisher_identity": true,
+    "conditional_risk": true,
+    "loss_gradient": true,
+    "latent_negative_control": true,
+    "detached_labels": true,
+    "student_pf_normalization": true
+  },
+  "passed": true,
+  "checks": [
+    {
+      "joint_component_fd_max": 7.559830095260622e-09,
+      "mixture_marginal_fd_max": 1.6358692178641832e-09,
+      "fisher_autodiff_error_max": 3.3306690738754696e-16,
+      "probability_normalization_error": 3.3306690738754696e-16,
+      "conditional_risk_identity_max": 1.925543058334256e-15,
+      "scalar_loss_identity_error": 8.881784197001252e-16,
+      "gradient_manual_error": 1.2434497875801753e-14,
+      "gradient_central_fd_max": 1.573044468017315e-06,
+      "gradient_richardson_fd_error": 1.4212186982831554e-11,
+      "stopped_teacher_gradient_max": 0.0,
+      "latent_omission_delta": 0.7304458643355313
+    },
+    {
+      "joint_component_fd_max": 9.860524841087681e-09,
+      "mixture_marginal_fd_max": 4.688228749660794e-09,
+      "fisher_autodiff_error_max": 2.7755575615628914e-16,
+      "probability_normalization_error": 2.220446049250313e-16,
+      "conditional_risk_identity_max": 2.489263135896369e-14,
+      "scalar_loss_identity_error": 3.552713678800501e-15,
+      "gradient_manual_error": 1.4210854715202004e-14,
+      "gradient_central_fd_max": 7.956199524983276e-06,
+      "gradient_richardson_fd_error": 7.791101097609499e-11,
+      "stopped_teacher_gradient_max": 0.0,
+      "latent_omission_delta": 0.6273182057611496
+    }
+  ],
+  "gradient_refinement_sha256": "b52dac0dd263b6824b7e4f4abed89b3aac0765e8cdbdcca6a70a4728fac626c9",
+  "archive_sha256": "8e6c96e8501f5c9aa7c9e78057649d1c85a495dd1fdd0cd4c0315c598ba56530",
+  "jax": "0.4.30",
+  "loss": [
+    4.757237097519018,
+    19.85421993487807
+  ],
+  "pf_density_errors": [
+    8.881784197001252e-16,
+    8.881784197001252e-16
+  ]
+}

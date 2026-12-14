@@ -1,0 +1,35 @@
+{
+  "config_sha256": "2b16928a0bbf6d66533ff2c657b5f34ef5bfa8019a6cc7273f8e2a74e594d30c",
+  "protocol_sha256": "903e1c2a522d032f5aba9d5e935737fc02b6f9ed6f0dfed93f4e83f0c03b19a4",
+  "runner_sha256": "6fa501f13d197e031a4ea4054f480fa206e501ea53c1d7edac3ceb7abb428345",
+  "label_kernel_sha256": "95e2f23155095588b841b2d3a944dc0ef384edb14e6d8dc434368d2b4fc8fc32",
+  "machine": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.14",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "rss_bytes": 243761152,
+  "wall_seconds": 0.2031366670000807,
+  "tests": {
+    "packed_phase_or_truth_rejected": true,
+    "teacher_file_rejected_as_observation": true,
+    "diagnostic_teacher_rejected_in_training": true,
+    "teacher_rejected_in_inference": true,
+    "ordered_join_enforced": true,
+    "nonfinite_observation_rejected": true,
+    "loader_reads_only_observation": true,
+    "explicit_candidate_and_no_phase_model_input": true,
+    "physical_labels_detached": true,
+    "diagnostic_join_labels_finite": true
+  },
+  "passed": true,
+  "reads": [
+    "observations.npz"
+  ],
+  "model_inputs": [
+    "whitened_noised_observation",
+    "diffusion_time",
+    "explicit_candidate"
+  ],
+  "physical_receipt_sha256": "fd6882172851b7c3d8407fd879520d5a7b3e8a4be144af1dfabab13331025c73",
+  "observation_order_checked": true
+}
