@@ -28,6 +28,8 @@ The new fixed design has 19,200 physical observations. Its namespace differs fro
 
 ## Execution readiness
 
+The preparation records below describe the original freeze. The subsequent [dedicated confirmation executor and development acceptance](../p66-tdcii-lc58-executor/README.md) track the implementation and launch decision.
+
 **The LC5.8 preparation deliverables are complete. The full confirmation suite is not yet launch-ready.** The weight identity, score and grid primitives, observation and node registrations, and statistical plan are frozen. The preparation runner deliberately exposes development-only stages. Before the independent queue is opened, bind the frozen plan and probe registrations to a dedicated confirmation driver with bounded chunks, per-chunk replica and artifact checksums, double-run/resume verification on development streams, and fail-closed handling for missing or invalid required evaluations. It must enforce the LC1 → LC2 → LC3 → LC4 sequence and record the actual seal state. The confirmation stage remains a separate execution request.
 
 A development rehearsal measured a 512-row block for each law. Foreground quadrature generation took 9.04 s and 9.49 s on the local two-thread arm64 CPU. Combined rehearsal RSS was 3.37 GiB. Forty chunks at the conservative rate project about 26 minutes for the physical score cohort, within the registered 90-minute stage budget. This estimate is not a measured end-to-end wall time for the formal suite. LC1/LC2/LC4 preflights and I/O must be accounted for separately. No A800 timing was performed. [Chunk benchmark](chunk-benchmark.json) · [Independent archive replay](replay.json)

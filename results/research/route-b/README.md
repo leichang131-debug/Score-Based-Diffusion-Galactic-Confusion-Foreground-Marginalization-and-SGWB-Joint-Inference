@@ -4,6 +4,7 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
+- [LC5.8 dedicated confirmation executor](p66-tdcii-lc58-executor/README.md). The development replay checks batch custody, resume, invalid input rejection and the ordered LC1–LC4 interface. The formal data remain sealed.
 - [LC5.8 projected confirmation preparation](p66-tdcii-lc58-prep/README.md). Lambda 0.50 and the two weights are frozen, the three-direction and grid interfaces are tested, and the 19,200-observation confirmation plan is registered. The confirmation queue remains sealed.
 - [LC5.7 normalized shrinkage screen](p66-tdcii-lc57-shrink/README.md). The frozen lambda 0.50 primary passed all independent screening gates and is eligible for LC5.8 target and protocol freeze. Confirmation remains sealed.
 - [LC5.7 conditional response follow-up](p66-tdcii-lc57-repair/README.md). The moment-preserving model improves the ACC–AST response on the new screen and misses the original noninferiority upper bound. LC5.8 is unopened.
