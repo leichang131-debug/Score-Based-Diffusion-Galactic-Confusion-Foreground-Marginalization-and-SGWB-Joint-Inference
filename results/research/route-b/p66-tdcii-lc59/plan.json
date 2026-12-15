@@ -1,0 +1,153 @@
+{
+  "formal_gates": {
+    "chains": 4,
+    "discard": 256,
+    "ess_bulk_min": 400,
+    "ess_tail_min": 200,
+    "first_steps": 12288,
+    "limit_steps": 24576,
+    "region_crossings_per_chain": 8,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "rhat_rank_max": 1.01
+  },
+  "formal_sampling_authorized": false,
+  "hashes": {
+    "configs/research/route-b/tdcii-p6-matrix.json": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "configs/research/route-b/tdcii-p66-sampling.json": "4dc31037050bbc43cbe4d2884baeda7558fe993c6b12bc4dcd1a8eda3ae12ffe",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.8.tex": "b44770886637b0979311889529cd78eb8b320bc8b78adbd491203922e6cf404f",
+    "results/research/route-b/p66-tdcii-lc58-lc4/acceptance.json": "e53c0c163953d8f507584818c5218f3643783a4d4b3241f6e41a18b60f70bb4a",
+    "results/research/route-b/p66-tdcii-lc58-lc4/admission.json": "c303836fec20eb774b42b81f08d3d3538af5ded8df02090f2ccd0c993c76f299",
+    "results/research/route-b/p66-tdcii-lc58-lc4/lc4/lc4-grids.npz": "5cb5df2dc12c4b00d4ba94bb62c298ab13c6d031f75b7599ec8e31f4b94b7c09",
+    "results/research/route-b/p66-tdcii-lc58-lc4/lc4/receipt.json": "9bfaa82e972f4d2ef2f18090825b6a456d47cd6fe282fc7a6c85b70041346b79",
+    "results/research/route-b/p66-tdcii-lc58-lc4/lc59-handoff.json": "306f6a8c6dad45fdb97dcd0944b54cc20b39703dfed53a9babed5f0785bbd5d1",
+    "results/research/route-b/p66-tdcii-lc59/fit-proposal.py": "cbb010bc5213a89014eadb58f57336f733a65cc83d36724e79a731e9ca57baee",
+    "scripts/research/route-b/run-tdcii-p6-mixing.py": "4b7998f4d8fbdd9b6c174b1f31ce408f6b947052d88b2afde6898b41b044db3c",
+    "src/sgwb_diffusion/data/checkpoint.py": "2383df584b77ea11ac7c72b2a93ee4ef2139b705c64dba53c29d69128dfb05bd",
+    "src/sgwb_diffusion/inference/p66_evidence.py": "b1c211e83fbd417bb0d2a12f22780eee6dd7b197e177d30ff0c79daaaa685c1a"
+  },
+  "lambda_value": 0.5,
+  "laws": {
+    "G": {
+      "center": 0,
+      "law": "G",
+      "observation_hash": "c1023467287f144194e28b4ce610deaba0965e2b07efdfec3ec08d3b95be010e",
+      "probe_receipt_sha256": "93d3b42184dd5288823b4adae12eecf4365ef445c39878c272b7fb256a938556",
+      "replicate": 0
+    },
+    "P": {
+      "center": 0,
+      "law": "P",
+      "observation_hash": "32094dfc68ff680a44dcfd3cbdfe2bdb9675c5c76c42a476d1e6608a3c26519e",
+      "probe_receipt_sha256": "689ad0e98fa45962ed7be75782429d2823aa8a1922f4fc14c04e7b5f4a716dd4",
+      "replicate": 0
+    }
+  },
+  "model": "LC5.8 normalized shrinkage likelihood, exact analytic t=0 endpoint in raw projected coordinates",
+  "p66_long_chains_paused": true,
+  "parameter_sampling_coordinates": "logit of prior fractions; normalized uniform code prior with exact change-of-variables term",
+  "positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "prior": {
+    "bounds_code": [
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14,
+        -9
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -13,
+        -10
+      ],
+      [
+        -3,
+        -0.5
+      ]
+    ],
+    "kind": "engineering_local_uniform_code",
+    "parameter_order": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ]
+  },
+  "proposal": "deterministic conditional Laplace Student-t mixture with frozen frequency fractions, fixed mixture of global independence and symmetric full-vector local kernels",
+  "random_key_derivation": "stable p66_evidence.stream_keys; namespace includes purpose, law, plan SHA and proposal SHA, with per-chain key; restore uses exactly the same stream",
+  "resources": {
+    "cpu_threads": 2,
+    "max_rss_gib": 8,
+    "scratch_minimum_bytes": 11980800,
+    "stage_seconds": 5400
+  },
+  "scope": "two-day equal-arm projection, five frequency bins, 60 real dimensions; ten-dimensional parameter posterior",
+  "short_chain": {
+    "checkpoint_every": 256,
+    "pilot_discard": 128,
+    "pilot_min_crossings_per_chain": 2,
+    "pilot_min_global_acceptance": 0.05,
+    "pilot_min_local_acceptance": 0.08,
+    "pilot_split": 137,
+    "pilot_steps": 1024,
+    "regions": [
+      -2.95,
+      -2.8,
+      -2.5
+    ]
+  },
+  "streams": {
+    "confirmation_1_reserved": 261268751,
+    "confirmation_2_reserved": 261268752,
+    "pilot": 261268731,
+    "production_reserved": 261268741,
+    "proposal_fit": null
+  },
+  "supplemental_short_chain": {
+    "both_sides_require_nonempty_per_chain": true,
+    "high_cut": -2.5,
+    "high_cut_crossings_per_chain_min": 2,
+    "lower_cut": -2.95,
+    "region_ess_mcse_required_finite_at_end_cuts": true
+  },
+  "target_selection": "same-injection center 0 G/P pair, both originally frozen LC4 replicate zero; no new observation draws",
+  "training_seed": 261267571,
+  "weight_sha256": "7ad1530fa92e9f89e7c9c343d570a5a05a5e34183facebc574ca0461ffd0fa11"
+}
