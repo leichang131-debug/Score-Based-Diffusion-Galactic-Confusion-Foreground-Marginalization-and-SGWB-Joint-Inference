@@ -1,0 +1,98 @@
+{
+  "artifacts": {
+    "lc2-values.npz": "7129a08382bcd130f6280561d1da11c27503f18989f61634df98203ef8acadff"
+  },
+  "bindings": {
+    "lc1": "29db60ade3447a2b9988f2e2547a1cdabe06ebcee236c66a2e91d45ec341fe7f",
+    "probe_receipts": {
+      "0-G-00000-00001": "93d3b42184dd5288823b4adae12eecf4365ef445c39878c272b7fb256a938556",
+      "0-P-00000-00001": "689ad0e98fa45962ed7be75782429d2823aa8a1922f4fc14c04e7b5f4a716dd4",
+      "1-G-00000-00001": "dd8053f4a239510f826615d955a2d47c243009b7943ad9fe0bd21a68e2852e2a",
+      "1-P-00000-00001": "f95a0b8fa856a5c0a32ffb7c7320cdf46412d19d63b2a4489adfe8162b672b9c",
+      "2-G-00000-00001": "209ddc640c8f6a9d10c7c5fd9e70fb3073e2508fa11d0a9481889bf686c86845",
+      "2-P-00000-00001": "eda1a85f0be777a54336700d7176084bc8126c50eae3a8b95d4cfbf9a4a870da",
+      "3-G-00000-00001": "5b52b5d07c83a2f04f3dda56e45175b87675b128dd794348487d574322f04cb9",
+      "3-P-00000-00001": "603897764da92db1a02ec1c9bc9aab1bb321b32e55ac22fa763ee3fbecfee18d"
+    },
+    "run_sha256": "8e8e72e5fd6aa4af05eb27db84a3f6c15e5402b721407d798013be9f39108627"
+  },
+  "error": null,
+  "peak_rss_bytes": 344506368,
+  "result": {
+    "analytic_null_score_rmse": 0.0,
+    "archive": {
+      "path": "lc2-values.npz",
+      "sha256": "7129a08382bcd130f6280561d1da11c27503f18989f61634df98203ef8acadff"
+    },
+    "execution_passed": true,
+    "gates": {
+      "exact_zero_correction": true,
+      "physical_gaussian": true,
+      "same_moment_mixture": true,
+      "zero_correction_score_identity": true
+    },
+    "identity_error_nat": 9.094947017729282e-13,
+    "identity_threshold_nat": 1e-07,
+    "mixture_E0_nat": 0.05633739098694356,
+    "mixture_centers": 44,
+    "mixture_namespace": 261268583,
+    "mixture_observations": 704,
+    "offsets_u": [
+      -0.2,
+      -0.01,
+      0.01,
+      0.2
+    ],
+    "passed": true,
+    "physical_G_E0_nat": 0.1671749436512903,
+    "physical_columns": [
+      "A-correlated-dense independent oracle",
+      "A-correlated-dense Cholesky",
+      "analytic zero-correction",
+      "A-matched",
+      "B-seed-1",
+      "B-seed-2"
+    ],
+    "physical_gaussian": [
+      {
+        "passed": true,
+        "relative_gate_applicable": true,
+        "rmse_nat": 0.01315438714894743,
+        "seed": 261267571,
+        "threshold_nat": 0.08358747182564515
+      },
+      {
+        "passed": true,
+        "relative_gate_applicable": true,
+        "rmse_nat": 0.022326017174441288,
+        "seed": 261267572,
+        "threshold_nat": 0.08358747182564515
+      }
+    ],
+    "physical_gaussian_pair_policy": "all unordered pairs among anchor and direction nodes",
+    "physical_gaussian_total_pairs": 312,
+    "same_moment_mixture": [
+      {
+        "broad_rmse_nat": 0.04367762391399725,
+        "density_rmse_nat": 0.1774071613151614,
+        "passed": true,
+        "relative_gate_applicable": true,
+        "rmse_nat": 0.03752684667042359,
+        "seed": 261267571,
+        "stress_rmse_nat": 0.008737424965812776,
+        "threshold_nat": 0.03943617369086049
+      },
+      {
+        "broad_rmse_nat": 0.04429224920794414,
+        "density_rmse_nat": 0.18039316141564737,
+        "passed": true,
+        "relative_gate_applicable": true,
+        "rmse_nat": 0.03807316123473613,
+        "seed": 261267572,
+        "stress_rmse_nat": 0.00914321153058962,
+        "threshold_nat": 0.03943617369086049
+      }
+    ]
+  },
+  "wall_seconds": 1.6463895840001896
+}

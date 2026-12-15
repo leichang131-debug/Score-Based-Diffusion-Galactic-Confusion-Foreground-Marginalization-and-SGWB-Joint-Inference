@@ -4,7 +4,8 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
-- [LC5.8 formal LC1](p66-tdcii-lc58-lc1/README.md). The eight registered probes and both frozen EMA weights pass the v1.8 numerical gate. LC2 is eligible and has not started.
+- [LC5.8 formal LC2](p66-tdcii-lc58-lc2/README.md). The zero-correction identity and both seeds' physical G and same-moment mixture checks pass. LC3 is eligible and has not started.
+- [LC5.8 formal LC1](p66-tdcii-lc58-lc1/README.md). The eight registered probes and both frozen EMA weights pass the v1.8 numerical gate. The accepted probe payloads were reused in formal LC2.
 - [LC5.8 dedicated confirmation executor](p66-tdcii-lc58-executor/README.md). The development replay checks batch custody, resume, invalid input rejection and the ordered LC1–LC4 interface. This rehearsal predates the formal LC1 run.
 - [LC5.8 projected confirmation preparation](p66-tdcii-lc58-prep/README.md). Lambda 0.50 and the two weights are frozen, the three-direction and grid interfaces are tested, and the 19,200-observation confirmation plan is registered. The plan was frozen before opening formal LC1.
 - [LC5.7 normalized shrinkage screen](p66-tdcii-lc57-shrink/README.md). The frozen lambda 0.50 primary passed all independent screening gates and is eligible for LC5.8 target and protocol freeze. This screen predates formal confirmation.
