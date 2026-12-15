@@ -4,6 +4,7 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
+- [LC5.8 independent LC3 precision replication](p66-tdcii-lc58-lc3-precision/README.md). Both preregistered rows pass on 3,200 new G observations. The LC4 fixed-observation grid meets the supplemental evidence criterion.
 - [LC5.8 formal LC3](p66-tdcii-lc58-lc3/README.md). All 48 tests were evaluated. 46 passed equivalence and the formal LC4 gate remains closed.
 - [LC5.8 formal LC2](p66-tdcii-lc58-lc2/README.md). The zero-correction identity and both seeds' physical G and same-moment mixture checks pass. Its accepted receipt admitted the formal LC3 cohort.
 - [LC5.8 formal LC1](p66-tdcii-lc58-lc1/README.md). The eight registered probes and both frozen EMA weights pass the v1.8 numerical gate. The accepted probe payloads were reused in formal LC2.
