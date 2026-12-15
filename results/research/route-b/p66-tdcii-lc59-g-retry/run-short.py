@@ -128,7 +128,7 @@ def fit(plan,target,root):
         centered=points-mean
         cov=(centered.T*scaled)@centered
         alpha=.45*min(1.,ess/120)
-        location=(1-alpha)*old_component["center"]+alpha*mean
+        location=(1-alpha)*np.asarray(old_component["center"])+alpha*mean
         shape=(1-alpha)*reference+alpha*cov+.004*np.eye(10)
         new_components.append(dict(center=location.tolist(),shape=((shape+shape.T)/2).tolist(),
                                    df=old_component["df"]))
