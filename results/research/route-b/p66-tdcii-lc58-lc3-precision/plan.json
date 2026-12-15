@@ -1,0 +1,128 @@
+{
+  "alpha_family": 0.05,
+  "center": 3,
+  "chunk_rows": 512,
+  "condition": "sw_interior",
+  "coordinate_positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "custody": {
+    "adaptive_extension": false,
+    "attempts": 1,
+    "lc4_grid_only": "eligible under supplementary evidence only if original LC1/LC2 pass and original 46 passing rows are intact and both follow-up rows pass; original formal LC3 outcome remains unchanged",
+    "lc4_run_authorized": false,
+    "original_cohort_appended": false,
+    "p66_long_chains_paused": true,
+    "use_both_seeds": true
+  },
+  "direction": "acc_ast",
+  "direction_index": 1,
+  "direction_vector": [
+    1.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -2.3499999999999996,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "hashes": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.8.tex": "b44770886637b0979311889529cd78eb8b320bc8b78adbd491203922e6cf404f",
+    "results/research/route-b/p66-tdcii-lc58-lc1/acceptance.json": "8cda0166f990b6583733fba81d91f73f66bacd1166f8704fb80500b3ccad384d",
+    "results/research/route-b/p66-tdcii-lc58-lc2/acceptance.json": "4b806c1ebef00ef774a1f9979e0755f0581dff6d7f4ffe523529c0fdd7cbd1c2",
+    "results/research/route-b/p66-tdcii-lc58-lc3/acceptance.json": "d245d895bca209d1254804c81e50cfdd7911719c1dde9ca3091dcafdb72009d8",
+    "results/research/route-b/p66-tdcii-lc58-lc3/custody.json": "75dcfbbb6e43ef1fb65fd8ce4fee88351b448fbe41da4350b1a63c1762a611fa",
+    "results/research/route-b/p66-tdcii-lc58-lc3/lc3/lc3-scores.npz": "10ef53ae387bdf676759906525aa51a565602c15ed26f7df7e51ae9cf5bfbaf1",
+    "results/research/route-b/p66-tdcii-lc58-lc3/lc3/receipt.json": "1292f8cc79fb17ec6259a6447c51825d3c6558a9da5b6d33bdd8902bee0535c7",
+    "results/research/route-b/p66-tdcii-lc58-prep/confirmation-plan.json": "01b7d8de08742ab4b490900ea9543230d6a393d4fe4ac9a1fd21684040a597ae",
+    "results/research/route-b/p66-tdcii-lc58-prep/protocol.md": "baf49454847ec72298456a1cc7a4d5b23183bcad7498c99fadb74e398e350f54"
+  },
+  "lambda_value": 0.5,
+  "law": "G",
+  "n": 3200,
+  "namespace": 261268621,
+  "planning": {
+    "minimum_round32": 2784,
+    "n_choice": "3200 fixed for a buffered planning half-width below 0.235 nat/u, providing headroom under the original 0.250 acceptance limit",
+    "planned_buffers": {
+      "ode": 0.001,
+      "step": 0.003
+    },
+    "predicted_buffered_halfwidth": 0.23232392801576948,
+    "predicted_power": 0.9999523337334039,
+    "target_planning_halfwidth": 0.235,
+    "upper_planning_sd": 3.9353446279141635,
+    "variance_inputs": [
+      {
+        "n": 2464,
+        "one_sided_95_sd_upper": 3.9353446279141635,
+        "sd": 3.84294923258918,
+        "seed": 261267571
+      },
+      {
+        "n": 2464,
+        "one_sided_95_sd_upper": 3.9348316311078078,
+        "sd": 3.8424482801009727,
+        "seed": 261267572
+      }
+    ],
+    "variance_source": "original formal LC3 only, no pooling in any test"
+  },
+  "prior_sealed_namespace": 261266058,
+  "purpose": "one independent precision repeat for both nonpassing G ACC-AST rows",
+  "reference_family_size": 48,
+  "resources": {
+    "cpu_threads": 2,
+    "max_rss_gib": 8,
+    "projected_chunk_count": 7,
+    "projected_wall_seconds_from_original_two_thread_rate": 90,
+    "scratch_minimum_bytes": 11980800,
+    "stage_seconds": 5400
+  },
+  "schema": 1,
+  "seeds": [
+    261267571,
+    261267572
+  ],
+  "stream_tags": {
+    "ACC": 11,
+    "AST": 13,
+    "G_DWD": 22,
+    "OMS": 12,
+    "SW": 14,
+    "phase": 21
+  },
+  "theta": [
+    3.4,
+    7.7,
+    -15.19,
+    -5.47,
+    -6.11,
+    -5.99,
+    -11.65,
+    0.72,
+    -12.6575,
+    -2.875
+  ],
+  "thresholds": {
+    "buffered_halfwidth": 0.25,
+    "derivative_numerical_budget_each": 0.05,
+    "equivalence_abs_nat_per_u": 0.5,
+    "h": 0.0078125,
+    "lc1_pair_range_nat": 0.1,
+    "lc1_refinement_and_terminal_sensitivity_nat": 0.01,
+    "target_power": 0.8
+  },
+  "unused_p_namespace": 261268622,
+  "weight_sha256": {
+    "261267571": "7ad1530fa92e9f89e7c9c343d570a5a05a5e34183facebc574ca0461ffd0fa11",
+    "261267572": "070d171239cae9614c5002a5c4975005597af8f98cd6974290fdd0a36fa6e243"
+  }
+}
