@@ -4,10 +4,11 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
-- [LC5.8 dedicated confirmation executor](p66-tdcii-lc58-executor/README.md). The development replay checks batch custody, resume, invalid input rejection and the ordered LC1–LC4 interface. The formal data remain sealed.
-- [LC5.8 projected confirmation preparation](p66-tdcii-lc58-prep/README.md). Lambda 0.50 and the two weights are frozen, the three-direction and grid interfaces are tested, and the 19,200-observation confirmation plan is registered. The confirmation queue remains sealed.
-- [LC5.7 normalized shrinkage screen](p66-tdcii-lc57-shrink/README.md). The frozen lambda 0.50 primary passed all independent screening gates and is eligible for LC5.8 target and protocol freeze. Confirmation remains sealed.
-- [LC5.7 conditional response follow-up](p66-tdcii-lc57-repair/README.md). The moment-preserving model improves the ACC–AST response on the new screen and misses the original noninferiority upper bound. LC5.8 is unopened.
+- [LC5.8 formal LC1](p66-tdcii-lc58-lc1/README.md). The eight registered probes and both frozen EMA weights pass the v1.8 numerical gate. LC2 is eligible and has not started.
+- [LC5.8 dedicated confirmation executor](p66-tdcii-lc58-executor/README.md). The development replay checks batch custody, resume, invalid input rejection and the ordered LC1–LC4 interface. This rehearsal predates the formal LC1 run.
+- [LC5.8 projected confirmation preparation](p66-tdcii-lc58-prep/README.md). Lambda 0.50 and the two weights are frozen, the three-direction and grid interfaces are tested, and the 19,200-observation confirmation plan is registered. The plan was frozen before opening formal LC1.
+- [LC5.7 normalized shrinkage screen](p66-tdcii-lc57-shrink/README.md). The frozen lambda 0.50 primary passed all independent screening gates and is eligible for LC5.8 target and protocol freeze. This screen predates formal confirmation.
+- [LC5.7 conditional response follow-up](p66-tdcii-lc57-repair/README.md). The moment-preserving model improves the ACC–AST response on the new screen and misses the original noninferiority upper bound. This follow-up used only development streams.
 - [LC5.7 same-budget likelihood ablation](p66-tdcii-lc57/README.md). Eight learned arms were tested on the analytic mixture and fresh physical G/P. All eight missed the frozen physical ACC–AST noninferiority bound.
 - [LC5.6 physical parameter coverage and learning curves](p66-tdcii-lc56/README.md). The 60-coordinate pilot passed the registered coverage and held-out checks on 1,400 simulations. Both seeds improve with more physical realizations and retain excess score risk relative to exact G.
 - [LC5.5 joint-score label validation](p66-tdcii-lc55/README.md). The mixture score and gradient controls passed, along with the physical P label and phase-free observation checks.
