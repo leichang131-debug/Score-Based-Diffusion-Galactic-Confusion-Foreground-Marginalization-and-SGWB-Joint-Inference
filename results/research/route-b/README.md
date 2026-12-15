@@ -4,6 +4,7 @@ The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab
 
 ## Active TDC II
 
+- [LC5.9 G proposal retry](p66-tdcii-lc59-g-retry/README.md). Independent G and preserved P pilots qualify the pair for separate production registration.
 - [LC5.9 projected short-chain qualification](p66-tdcii-lc59/README.md). The two-day projected targets were tested with exact restart. The original thresholds block paired formal sampling.
 - [LC5.8 formal LC4 grids](p66-tdcii-lc58-lc4/README.md). Supplemental admission preserved the original LC3 verdict. All 192 fixed-observation cuts passed, and the projected LC5.9 target can enter qualification.
 - [LC5.8 independent LC3 precision replication](p66-tdcii-lc58-lc3-precision/README.md). Both preregistered rows pass on 3,200 new G observations. The LC4 fixed-observation grid meets the supplemental evidence criterion.
