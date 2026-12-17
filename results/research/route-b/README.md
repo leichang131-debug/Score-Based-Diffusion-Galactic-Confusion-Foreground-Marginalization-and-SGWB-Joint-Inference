@@ -1,14 +1,14 @@
 # Route B evidence
 
-The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.8-evidence.md) links the truth grids and LC1–LC4 results to the LC5 repair plan. The current B-linear weights fail the projected physical-G screen and show repeated mean-score shifts. Long-chain retries remain paused. A repaired likelihood gets a separate target identity, numerical checks and fresh-stream validation. Original P6.6 outcomes and thresholds stay fixed.
+The [v1.9 evidence register](../../../docs/research-plan/route-ab/v1.9-evidence.md) separates the frozen five-bin candidate (60 real coordinates) from the 395-bin engineering input (4,740 real coordinates). The [audit](../../../docs/research-plan/route-ab/v1.9-audit/README.md) checks P chain 4, training support, higher-order statistics and gains over the dense Gaussian. The next steps address these risks before formal sampling and test transfer on wider bands. Historical B-linear failures and P6.6.6 thresholds remain recorded. The original long chains remain paused.
 
 ## Active TDC II
 
-- [LC5.9 G proposal retry](p66-tdcii-lc59-g-retry/README.md). Independent G and preserved P pilots qualify the pair for separate production registration.
-- [LC5.9 projected short-chain qualification](p66-tdcii-lc59/README.md). The two-day projected targets were tested with exact restart. The original thresholds block paired formal sampling.
+- [LC5.9 G proposal retry](p66-tdcii-lc59-g-retry/README.md). The new G and preserved P pilots passed the original short-chain and restart criteria. Formal sampling remains pending.
+- [LC5.9 projected short-chain qualification](p66-tdcii-lc59/README.md). Both original pilots reproduced the checkpoints. G chain 4 missed the low-frequency crossing gate, prompting the separate retry above.
 - [LC5.8 formal LC4 grids](p66-tdcii-lc58-lc4/README.md). Supplemental admission preserved the original LC3 verdict. All 192 fixed-observation cuts passed, and the projected LC5.9 target can enter qualification.
 - [LC5.8 independent LC3 precision replication](p66-tdcii-lc58-lc3-precision/README.md). Both preregistered rows pass on 3,200 new G observations. The LC4 fixed-observation grid meets the supplemental evidence criterion.
-- [LC5.8 formal LC3](p66-tdcii-lc58-lc3/README.md). All 48 tests were evaluated. 46 passed equivalence and the formal LC4 gate remains closed.
+- [LC5.8 formal LC3](p66-tdcii-lc58-lc3/README.md). 46 of 48 tests passed equivalence. Two G precision misses required the independent follow-up above.
 - [LC5.8 formal LC2](p66-tdcii-lc58-lc2/README.md). The zero-correction identity and both seeds' physical G and same-moment mixture checks pass. Its accepted receipt admitted the formal LC3 cohort.
 - [LC5.8 formal LC1](p66-tdcii-lc58-lc1/README.md). The eight registered probes and both frozen EMA weights pass the v1.8 numerical gate. The accepted probe payloads were reused in formal LC2.
 - [LC5.8 dedicated confirmation executor](p66-tdcii-lc58-executor/README.md). The development replay checks batch custody, resume, invalid input rejection and the ordered LC1–LC4 interface. This rehearsal predates the formal LC1 run.

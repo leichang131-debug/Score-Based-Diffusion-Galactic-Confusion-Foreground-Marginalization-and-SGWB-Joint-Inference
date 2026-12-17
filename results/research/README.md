@@ -1,6 +1,8 @@
 # Ten-parameter research results
 
-The [v1.8 plan and evidence](../../docs/research-plan/route-ab/README.md) cover a two-day TDC II controlled study. At `341803b`, P6.6 first-pair formal acceptance is 5/10 and core acceptance is 3/4. LC3 identifies repeated parameter-score shifts in the projection. The next stage tests the reference covariance and likelihood calibration before sampling a new target. See [Route B](route-b/README.md) for stage records.
+The [v1.9 plan](../../docs/research-plan/route-ab/README.md) tracks two distinct ten-parameter experiments on two days of equal-arm TDC II data. The full grid has 395 bins per day (4,740 real coordinates). [LC5.9](route-b/p66-tdcii-lc59-g-retry/README.md) checks the five-bin projection (60 real coordinates). Its G retry and original P short chains passed the pilot criteria. Formal projected sampling and full-grid migration remain pending. The original [P6.6.6 ledger](route-b/p66-tdcii-first-fit/slot-outcomes.json) retains 5/10 first-pair fits and 3/4 core fits accepted.
+
+See the [v1.9 audit](../../docs/research-plan/route-ab/v1.9-audit/README.md) for the projection comparison, fourth cumulants, training support and P chain 4 replay. The [comparison index](comparison/README.md) defines the same-observation controls needed to assess incremental benefit.
 
 Historical Route A P2 passed for the four-day equal-arm engineering pilot on the `fit_081` reference. The [P2 acceptance and P3 input package](route-a/p2.7-p3-handoff/README.md) records the frozen pair and likelihood checks. The [P1 acceptance and P2 handoff](shared/p1.8-acceptance/README.md) records the verified interfaces, timings and remaining scope.
 

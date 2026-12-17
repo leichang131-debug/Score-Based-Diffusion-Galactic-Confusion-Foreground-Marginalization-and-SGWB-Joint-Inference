@@ -2,6 +2,8 @@
 
 ## Active TDC II
 
+The [v1.9 plan](../../../docs/research-plan/route-ab/README.md) retains the [five diagnostic bin positions](tdcii-p2-ensemble.json) and the [395-bin two-day grid](../../../results/research/shared/p1-tdcii-observation-windows/README.md). Match the retained coordinates before comparing Route A and Route B.
+
 [tdcii-p3-results.json](tdcii-p3-results.json) freezes the A1–A5 observation, plot grid and posterior rendering options.
 
 [tdcii-p3-diagnostic-fits.json](tdcii-p3-diagnostic-fits.json) registers the E1–E6 sampler budget and independent realization choices. [tdcii-p3-diagnostic-refinement.json](tdcii-p3-diagnostic-refinement.json) defines the targeted refits.

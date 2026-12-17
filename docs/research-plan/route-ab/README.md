@@ -1,10 +1,18 @@
 # Route A and Route B implementation plan
 
-**v1.8 is the active execution plan.** Start on printed page 5 for the same-observation likelihood slice. Sections 23–24 cover the evidence for a repeated directional bias and the exploratory covariance tests. Sections 25–27 give the training equations, controls, LC5 acceptance criteria and P6/P7 sequence.
+**[v1.9 is the active execution plan](route-ab-implementation-plan-v1.9.pdf).** The ten-parameter TDC II study asks whether score learning improves inference beyond a Gaussian with the same full second moments. It retains separate tests for the three detector configurations, time-varying instrument noise and the official data products.
 
-At `341803b`, the two-day pilot has five accepted first-pair formal fits out of ten and three accepted core fits out of four. LC3 found shifts in 46 of 48 raw B-linear tests on the 60-coordinate projection. Two were inconclusive. The plan keeps the old chains paused and separates new candidate validation from historical acceptance. The [LC5.1–LC5.3 evidence](../../../results/research/route-b/p66-tdcii-lc5/README.md) qualifies the finite-window dense reference on the registered two-day grid and corrects the LC3 projection convention. [LC5.4](../../../results/research/route-b/p66-tdcii-lc54/README.md) qualified the stabilized full and 60D G reference and zero-residual path. The full-grid approximations and both P-trained migration weights remain outside the LC5.4 acceptance criteria. [LC5.5](../../../results/research/route-b/p66-tdcii-lc55/README.md) validates the joint-label gradient on a normalized mixture and measures the physical P label variance and isolation. [LC5.6](../../../results/research/route-b/p66-tdcii-lc56/README.md) provides the registered rank-10 parameter design and learning curves on independent simulated data. The two seeds retain excess risk relative to exact G on the projected held-out inputs. [LC5.7](../../../results/research/route-b/p66-tdcii-lc57/README.md) compares equal-budget projected models on independent G/P and a known mixture. No candidate passed the frozen advancement screen.
+| Scope | Evidence and next decision |
+| --- | --- |
+| Two days, 395 bins/day, 4,740 real coordinates | [LC5.1–3](../../../results/research/route-b/p66-tdcii-lc5/README.md) corrected the historical projection convention. The [LC5.4 dense Gaussian](../../../results/research/route-b/p66-tdcii-lc54/README.md) passed. The tested fast approximations missed at least one full-grid criterion. Validate each wider band and the learned density separately. |
+| Two days, five bins/day, 60 real coordinates | [LC5.5 joint labels](../../../results/research/route-b/p66-tdcii-lc55/README.md) and [LC5.6 learning curves](../../../results/research/route-b/p66-tdcii-lc56/README.md) preceded the [eight-arm screen](../../../results/research/route-b/p66-tdcii-lc57/README.md). All eight missed the primary bound. The later [λ = 0.50 candidate](../../../results/research/route-b/p66-tdcii-lc57-shrink/README.md) passed noninferiority. Superiority over the dense Gaussian remains unproven. |
+| Projected confirmation | [LC3](../../../results/research/route-b/p66-tdcii-lc58-lc3/README.md) passed 46 of 48 directional tests. An [independent repeat](../../../results/research/route-b/p66-tdcii-lc58-lc3-precision/README.md) resolved the two precision misses. The [LC4 grids](../../../results/research/route-b/p66-tdcii-lc58-lc4/README.md) use both receipts. |
+| Sampling | The [G retry and original P pilot](../../../results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. Check P chain 4, outlying parameter combinations and fourth cumulants before formal sampling. Keep the [original P6.6.6 results](../../../results/research/route-b/p66-tdcii-first-fit/slot-outcomes.json) separate. Those chains remain paused. |
 
-- [v1.8 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.8.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.8.tex) · [Evidence and replay](v1.8-evidence.md) · [Build verification](v1.8-verification.json)
+## Versions
+
+- [v1.9 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.9.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.tex) · [Evidence register](v1.9-evidence.md) · [Audit replay](v1.9-audit/README.md) · [Build verification](v1.9-verification.json)
+- [v1.8 historical plan (PDF)](route-ab-implementation-plan-v1.8.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.8.tex) · [Evidence and replay](v1.8-evidence.md) · [Build verification](v1.8-verification.json)
 - [v1.7 historical plan (PDF)](route-ab-implementation-plan-v1.7.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.7.tex) · [Evidence register](v1.7-evidence.md) · [Build verification](v1.7-verification.json)
 - [v1.6 historical plan (PDF)](route-ab-implementation-plan-v1.6.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.6.tex) · [Evidence and acceptance register](v1.6-evidence.md)
 - [v1.5 historical plan (PDF)](route-ab-implementation-plan-v1.5.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.5.tex) · [Evidence and acceptance register](v1.5-evidence.md)
@@ -21,7 +29,7 @@ The [P2.8 handoff](../../../results/research/route-a/p2-tdcii-handoff/README.md)
 
 The [TDC II P1 acceptance and P2 handoff](../../../results/research/shared/p1-tdcii-acceptance/README.md) registers the equal-arm short pilot, unequal-arm response control and catalogue-selection checks.
 
-| Area | Action under v1.8 |
+| Area | Action under v1.9 |
 | --- | --- |
 | Data and catalogue | Retain the verified official `2.8_EQ` inputs, catalogue fields, short-window grid and response contract. Revalidate support and closure when extending the observation domain. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |
 | Route A | Reuse the [P3.8 frozen A-matched reference](../../../results/research/route-b/p3-tdcii-handoff/README.md) and the [A1–A5 pilot evidence](../../../results/research/route-a/p3-tdcii-figures/README.md). Compare the [finite-window reference](../../../results/research/route-a/p3-tdcii-correlated/README.md) with contiguous frequency blocks on new observations. |
@@ -34,29 +42,37 @@ Sangria-based P1–P5 engineering evidence and the original Figure 8 reproductio
 
 ## Rebuild the PDF
 
-From the repository root, use XeLaTeX, latexmk, Songti SC and Heiti SC. The two vector figures are embedded in the source. Printed page numbers exclude the cover.
+From the repository root, use XeLaTeX, latexmk, Songti SC and Heiti SC. The LaTeX source includes the figures.
+
+```sh
+build=$(mktemp -d)
+plan=docs/research-plan/route-ab
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$build" \
+  "$plan/route-ab-implementation-plan-v1.9.tex"
+```
+
+## Replay the tables
+
+Run the [v1.9 statistics verifier](verify-v1.9-statistics.py) from the same shell with the evidence revision available in Git.
+
+```sh
+python3 "$plan/verify-v1.9-statistics.py" --root . --output "$build/statistics.json"
+cmp "$plan/v1.9-statistics.json" "$build/statistics.json"
+```
+
+The [audit instructions](v1.9-audit/README.md) list which checks can run from a clone and which need the local TDC II data or archived confirmation blocks. The [evidence register](v1.9-evidence.md) separates registered outcomes from exploratory checks. The [v1.8 evidence register](v1.8-evidence.md) preserves the previous analysis.
+
+### Historical v1.8 replay
+
+Use the P6 environment and a new build directory for the archived v1.8 calculations. See the [LC5.1–3 coordinate correction](../../../results/research/route-b/p66-tdcii-lc5/README.md) when interpreting historical LC3 values.
 
 ```sh
 build=$(mktemp -d)
 plan=docs/research-plan/route-ab
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$build" \
   "$plan/route-ab-implementation-plan-v1.8.tex"
-```
-
-## Replay the tables
-
-With the pinned revision available in the Git history, use Python 3.9 or later. The first replay uses the standard library, Git and the two published figures in the LaTeX source.
-
-```sh
 python3 "$plan/verify-v1.8-statistics.py" --root . --output "$build/statistics.json"
 cmp "$plan/v1.8-statistics.json" "$build/statistics.json"
-```
-
-The separate exploratory replay reads the working tree. Use the P6 Python environment and verify the input fingerprints in [checksums.json](v1.8-exploratory/recomputed/checksums.json). Choose a fresh output directory. Minor floating-point differences are possible across BLAS implementations.
-
-```sh
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   python3 -B "$plan/v1.8-exploratory/recompute.py" --output "$build/recalculation"
 ```
-
-Both replays use archived inputs only. The [evidence register](v1.8-evidence.md) explains which conclusions remain open.

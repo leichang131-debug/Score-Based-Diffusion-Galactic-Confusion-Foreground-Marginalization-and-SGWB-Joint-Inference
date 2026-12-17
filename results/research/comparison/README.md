@@ -1,6 +1,8 @@
 # Paired Route A and Route B evidence
 
-The [v1.8 evidence and acceptance register](../../../docs/research-plan/route-ab/v1.8-evidence.md) distinguishes a single observed posterior pair, conditional slices and the independent LC3 score experiment. Posterior coverage and spectral recovery require new paired injections. Retain failed fits and all planned denominators. The [Route A G/P diagnostics](../route-a/p3-tdcii-figures/README.md) and [Route B P5.6 closeout](../route-b/p5-tdcii-closeout/README.md) provide pilot inputs.
+The [v1.9 evidence register](../../../docs/research-plan/route-ab/v1.9-evidence.md) separates changes in the physical spectrum, full covariance and learned higher-order correction. Compare A-original, A-matched, the dense correlated Gaussian and B on identical data and priors within each observation grid. Compare B with a linear model on the same basis to isolate nonlinear gains. Keep the five-bin projections and 395-bin posteriors in separate tables.
+
+The [exploratory audit](../../../docs/research-plan/route-ab/v1.9-audit/README.md) compares log densities at the generating parameters. The [shrinkage screen](../route-b/p66-tdcii-lc57-shrink/README.md) tests noninferiority. Posterior improvement and coverage require new paired injections. The [Route A G/P diagnostics](../route-a/p3-tdcii-figures/README.md) and [Route B P5.6 closeout](../route-b/p5-tdcii-closeout/README.md) provide pilot inputs.
 
 Archive paired ten-parameter posteriors, independent injection coverage and bias, component spectra and runtime. Link each result to the shared observation, parameter and noise contracts, prior, frequency mask, model, sampler, chain hashes and figure inputs. Include G, P and PN according to their registered diagnostics and report the number of independent realizations.
 

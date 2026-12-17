@@ -1,5 +1,7 @@
 # Route B configuration
 
+The [v1.9 plan](../../../docs/research-plan/route-ab/README.md) distinguishes the [LC5.4 full and projected references](tdcii-p66-lc54.json) from the [LC5.8 projected confirmation](tdcii-p66-lc58-prep.json). See the [LC5.9 pilot plan](../../../results/research/route-b/p66-tdcii-lc59/plan.json) and [G retry](../../../results/research/route-b/p66-tdcii-lc59-g-retry/plan.json) for the frozen five-bin targets and proposals.
+
 [tdcii-p3-handoff.json](tdcii-p3-handoff.json) freezes the active TDC II pilot coordinate system, Gaussian reference, replay controls and seed namespaces. [Verified TDC II handoff](../../../results/research/route-b/p3-tdcii-handoff/README.md)
 
 [tdcii-p4-analytic-controls.json](tdcii-p4-analytic-controls.json) fixes the current P4.1 validation scope, candidate construction, Gaussian controls and gates. [Frozen matrix and evidence](../../../results/research/route-b/p4-tdcii-analytic-controls/README.md)
@@ -48,6 +50,6 @@
 
 [p5-preflight.json](p5-preflight.json) records the four-day interface smoke and the planned first physical cohort. [P5 interface evidence](../../../results/research/route-b/p5-interface-preflight/README.md)
 
-The [active v1.3 plan](../../../docs/research-plan/route-ab/README.md) schedules formal physical training after TDC II data, injection and new-domain baseline acceptance. The P5 preflight configuration remains the Sangria engineering replay.
+The P5 preflight configuration remains the Sangria engineering replay.
 
 [P5.6 learned likelihood matrix protocol](tdcii-p5-likelihood-matrix.json) freezes the validation cases, parameter points, ODE settings and acceptance gates.

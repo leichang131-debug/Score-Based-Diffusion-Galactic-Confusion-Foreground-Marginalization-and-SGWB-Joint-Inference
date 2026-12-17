@@ -2,7 +2,7 @@
 
 ## Active research plan
 
-The active [Route A and Route B plan v1.8](route-ab/README.md) retains the TDC II ten-parameter model and three planned detector configurations. Its [evidence register](route-ab/v1.8-evidence.md) separates the observed calibration failure from the proposed finite-window reference, simulation-based supervision and independent confirmation. The [PDF](route-ab/route-ab-implementation-plan-v1.8.pdf) lists LC5.1–LC5.9 and the P6/P7 handoff criteria. Versions v1.1 through v1.7 remain in the index.
+The [Route A/B v1.9 plan](route-ab/route-ab-implementation-plan-v1.9.pdf) defines the next tests for higher-order foreground statistics, parameter extrapolation, full-band transfer and the added value of score learning. It distinguishes the 60-coordinate LC5.9 projection from the 4,740-coordinate two-day input. Both use the ten-parameter TDC II model. See the [execution and evidence index](route-ab/README.md), [v1.9 evidence register](route-ab/v1.9-evidence.md) and [audit replay](route-ab/v1.9-audit/README.md). The index preserves v1.1 through v1.8.
 
 ## Current baseline
 
