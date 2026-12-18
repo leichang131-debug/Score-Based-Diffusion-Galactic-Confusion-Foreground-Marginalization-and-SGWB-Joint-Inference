@@ -28,6 +28,8 @@ The [v1.9 plan](../../../docs/research-plan/route-ab/README.md) distinguishes th
 
 [P5.5 learning recipes](../../../results/research/route-b/p5-tdcii-learning/README.md) record the frozen comparison, follow-up objectives, VP-affine confirmation and physical smoke settings.
 
+The [v1.9 item 01 registration](tdcii-v19-step01.json) freezes the source IDs, observation coordinates, nuisance draws, training domain and reserved random streams used by the [cross-dimension verification](../../../results/research/route-b/v19-step01/README.md).
+
 ## Historical Sangria engineering configurations
 
 [p3.8-handoff.json](p3.8-handoff.json) pins the A-matched reference, A-original comparator, observation defaults and evaluation contract. It reserves separate seed namespaces for fresh training, validation and test realizations. The diffusion schedule, training cohorts and probability-flow solver settings follow in P4 and later stages. [Verified handoff](../../../results/research/route-b/p3.8-handoff/README.md)
