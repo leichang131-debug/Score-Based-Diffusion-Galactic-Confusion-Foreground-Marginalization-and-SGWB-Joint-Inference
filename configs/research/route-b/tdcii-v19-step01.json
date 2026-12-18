@@ -1,0 +1,231 @@
+{
+  "schema": "tdcii-route-ab-v19-step01-v1",
+  "evidence_revision": "8b69048a3f9426a5cb2712dda5f7543c260e9e7b",
+  "plan_section": "v1.9 sections 29–32, 38 item 01",
+  "geometry": "TDC II two-day equal-arm TD / p2_two_day / XYZ2",
+  "observation": {
+    "cadence_s": 5,
+    "days": 2,
+    "raw_samples_per_day": 17280,
+    "fft_samples": 17214,
+    "crop_each_side": 33,
+    "raw_day_starts_tcb_s": [
+      180.0,
+      86580.0
+    ],
+    "processing": [
+      "crop",
+      "subtract_retained_mean",
+      "symmetric_Hann",
+      "unscaled_rFFT",
+      "frequency_selection"
+    ],
+    "full_fft_bin_inclusive": [
+      87,
+      481
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "projection_fft_bins": [
+      87,
+      88,
+      284,
+      285,
+      481
+    ],
+    "full_real_dimension": 4740,
+    "projection_real_dimension": 60,
+    "complex_channels": [
+      "X2",
+      "Y2",
+      "Z2"
+    ],
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "packing": "C-order [day, bin, Re(U@XYZ), -Im(U@XYZ)], each part has 3 channels",
+    "byte_encoding": "C-order little-endian float64 or int64; complex128 before packing"
+  },
+  "source": {
+    "phase_epoch_tcb_s": 0,
+    "canonical_ids": "Official full catalogue zero-based row IDs in recommended_guarded_row_ids order",
+    "canonical_count": 218547,
+    "radius_fft_bins": 28,
+    "projection_union_count": 126308,
+    "projection_counts": [
+      117198,
+      119161,
+      6325,
+      6241,
+      747
+    ],
+    "legacy_status": "Existing archived LC5.x realizations are retained as historical, never paired with new draws."
+  },
+  "parameter_support": {
+    "prior": {
+      "bounds_code": [
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          -15.4,
+          -15.0
+        ],
+        [
+          -5.7,
+          -5.2
+        ],
+        [
+          -6.32,
+          -6.0
+        ],
+        [
+          -6.2,
+          -5.7
+        ],
+        [
+          -14,
+          -9
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -13,
+          -10
+        ],
+        [
+          -3,
+          -0.5
+        ]
+      ],
+      "kind": "engineering_local_uniform_code",
+      "parameter_order": [
+        "N_acc_amp",
+        "delta_x_amp",
+        "log_A1",
+        "alpha1",
+        "log_A2",
+        "alpha2",
+        "log_Omega_ast",
+        "alpha_ast",
+        "log_Omega_0",
+        "log_fp"
+      ]
+    },
+    "existing_training_centers": 40,
+    "existing_training_rows": 1024,
+    "training_support": "Unique reference theta rows indexed by the LC5.7 train center array; box is diagnostic.",
+    "identity_theta_code": [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.5
+    ]
+  },
+  "randomness": {
+    "generator": "PCG64 with NumPy SeedSequence",
+    "namespaces": {
+      "step_01_identity": 2612691901,
+      "step_02_development_reserved": 2612691902,
+      "step_02_independent_evaluation_reserved": 2612691903,
+      "step_03_domain_checks_reserved": 2612691904,
+      "later_confirmation_reserved": 2612691905
+    },
+    "opened_namespaces": [
+      "step_01_identity"
+    ],
+    "pair_indices": [
+      0,
+      1
+    ],
+    "component_tags": {
+      "ACC": 11,
+      "OMS": 12,
+      "AST": 13,
+      "SW": 14,
+      "P_phase": 21,
+      "G_DWD": 22
+    },
+    "P_phase_key": "[namespace, P_phase, pair, official_row_id], uniform [0,2pi), reused across days/bins/XYZ",
+    "G_coefficient_key": "[namespace, G_DWD, pair, official_row_id], (N1+i*N2)/sqrt(2) reused across days/bins/XYZ",
+    "stationary_key": "[namespace, 0, component, pair], draw a full time stream shared by G and P"
+  },
+  "acceptance": {
+    "identity": "Ordered catalogue IDs, phase/coefficient rows by ID, frequency/real indices and stored canonical gather match exactly.",
+    "direct_foreground_peak_relative": 1e-10,
+    "direct_error_scale": "Per pair, day and packed coordinate, divide peak absolute difference across five bins by that reference peak. Zero reference requires exact zero.",
+    "direct_gaussian_components": "Reusing the same raw time arrays, full-read/projected and direct narrow-read FFT output coincide exactly.",
+    "wave_paths": "Full computes all 395 bins first; direct narrow traverses supported groups and IDs in reverse and re-evaluates Triangle and Hann response only on five bins.",
+    "total": "Test both G and P on both pairs, component-by-component and total with the frozen peak-relative tolerance; canonical 60 real vector is always the exact gather.",
+    "resource_budget": {
+      "cpu_threads": 1,
+      "peak_rss_gib": 8,
+      "wall_seconds": 5400
+    }
+  },
+  "next_stage_contract": {
+    "deterministic_axes": "Type-II orthonormal DCT of the 60D packed real marginal; compare all 60 diagonal and all 1770 mixed iijj entries.",
+    "fixed_directions": "Use additional separately frozen unit directions for step 02. Set their count, seeds, centers and weights before evaluating step 02.",
+    "baseline": "Exact finite-window dense Gaussian at the same coordinates, with zero fourth cumulants.",
+    "discarded_information": "No claim of posterior equivalence, full-band learned-parameter calibration or fourth-order improvement."
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "pinned_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.tex": "97141a275901a25be46b18d1c9d8af89010c9d7ae66ddf5c0950195eeecdc5fb",
+    "docs/research-plan/route-ab/v1.9-audit/physical-sources.json": "99d9b2b0fd311fc5f12368739d61a656bfc826952512e084f27e257a770cee0a",
+    "results/research/route-b/p66-tdcii-lc59/plan.json": "b51eb25a80026a91080887497b563b10f6e1415d13b16f55b867a28d619fd3f6",
+    "results/research/route-b/p66-tdcii-lc57/physical/cohort/train.npz": "8a75df4fa6144e2e32c21713290219987f81fed657d5f3f1b5be9f4426c861df",
+    "results/research/route-b/p66-tdcii-lc57/physical/cohort/reference.npz": "0fc72fa1583b75470dc99cd408c42f8dd950f6c66481ed4b2b63f2feaccc26bf",
+    "results/research/route-b/p66-tdcii-lc5/diagnostic.npz": "3ee1e6d387185a298c5736484dfa89d35006285199e509005e90a000a05f2403",
+    "results/research/route-b/p66-tdcii-lc5/generator.json": "09abe3f7e6e065a5b04c9baf83294fa11dba3f7baf107ee0f37799e36a31a501",
+    "results/research/route-b/p66-tdcii-lc55/model-inputs.npz": "43b0aec9dcbd7d0343d6bc56cf5fcaa845de1dc54aad2f6225fa1feef68ccede",
+    "configs/research/shared/tdcii-observation-windows.json": "1fe9fca92380152cef18dfa39a22630ea3615d70cba44e8866cb0c068f6c8bf3",
+    "configs/research/shared/tdcii-gb-catalogue.json": "6ce0a159a1b85d3143c4620a561bc8f66fe58e4e7d1e111ee20ca815e79369f5",
+    "configs/research/route-b/tdcii-p5-fresh-pair.json": "e7f19d516b45ec6a17a0d6ca5d89309302498c36f08555e2e8f16867a5ab74ae",
+    "configs/research/route-b/tdcii-p6-matrix.json": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "scripts/research/route-b/run-tdcii-p6-pn.py": "ce05ac16c08f934c52a0aedab77a3f9a4aa48091c08c96073cedef77d284a511",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "src/sgwb_diffusion/physics/tdcii_population.py": "454165d93cfd9cfaad0162cdc15c2b0217ae96f0badadab09f758185ab34937a",
+    "src/sgwb_diffusion/physics/tdcii_convergence.py": "b45a474d316364f759449f9e48236063acc7a83d55be9b8e1d768d83860b79a7",
+    "src/sgwb_diffusion/physics/tdcii_detector.py": "45427a2a6732626b7079acd8be1282e080a6fa5cf240c36b6131758101d3a339",
+    "src/sgwb_diffusion/data/tdcii_preprocessing.py": "fa9b7a9f76e8796daccebe80226d78efc35ef53fa5b9c64b9cbf1c9e5de71477",
+    "src/sgwb_diffusion/likelihoods/tdcii_null_basis.py": "77a10f09787a98bac8cc54af4478c9502c49debdd5ca852aa26d10ceb91be044",
+    "src/sgwb_diffusion/physics/tdcii_pair.py": "6dc577f382d9a225d5417439214d4b1e66f33fd13bfe535cbaca0fd2f98715e0",
+    "src/sgwb_diffusion/physics/tdcii_sgwb.py": "191ae24ef23cedc5f1e73b609a22b908edd383b31a268eb4251e4dfde43f1f13"
+  }
+}
