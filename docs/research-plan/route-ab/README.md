@@ -1,5 +1,7 @@
 # Route A and Route B implementation plan
 
+**v1.9 item 02 physical audit completed.** The [independent 64-center comparison](../../../results/research/route-b/v19-step02/README.md) verifies the source sum and covariance. Both frozen learned seeds missed the diagonal fourth-cumulant gate. Formal item 03 awaits an eligible candidate.
+
 **v1.9 item 01 passed.** The [acceptance packet](../../../results/research/route-b/v19-step01/README.md) records the frozen source phase contract and the verified 4,740-to-60 projection. Item 02 can register independent centers for the fourth-cumulant comparison.
 
 **[v1.9 is the active execution plan](route-ab-implementation-plan-v1.9.pdf).** The ten-parameter TDC II study asks whether score learning improves inference beyond a Gaussian with the same full second moments. It retains separate tests for the three detector configurations, time-varying instrument noise and the official data products.

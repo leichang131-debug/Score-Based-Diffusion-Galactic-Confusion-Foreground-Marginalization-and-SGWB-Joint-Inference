@@ -1,0 +1,138 @@
+{
+  "protocol_commit": "647427008dbf4c193bcc67f2785e3d11a0e360c4",
+  "protocol_sha256": "f51bfa95fd0cb4ea15c5f7d39ad04fdb9977e8dcc7dc8a5c84617860afbc0cbe",
+  "runner_sha256": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+  "cumulants_sha256": "ce0cf2faf4e842276e2e93884fc16f9bd13871c2130f3101b0e5fb305ea902e3",
+  "physical_identity_passed": true,
+  "sum_error": 2.2882018066867008e-12,
+  "band_covariance_relative_error": 1.2659619219707093e-14,
+  "closure": {
+    "white_covariance": 2.7644553313166398e-14,
+    "source_variance": 8.326672684688674e-16,
+    "diagonal_match": 1.734723475976807e-18,
+    "phase_mean": 5.082197683525802e-21,
+    "phase_quadrature_cumulant": 7.703719777548943e-33,
+    "cumulant_symmetry": 0.0
+  },
+  "development": {
+    "protocol_commit": "647427008dbf4c193bcc67f2785e3d11a0e360c4",
+    "data_sha256": "100fe68a80b595d20ce8049b345fadd26c43dbf824781dc907c2bfdadfb731d4",
+    "development_controls": {
+      "zero": {
+        "diagonal_rmse": 0.00020243144884281818,
+        "mixed_rmse": 5.298254313479574e-05,
+        "direction_rmse": 0.0001487032708665289
+      },
+      "amplitude_rank8": {
+        "diagonal_rmse": 0.00020015031294066948,
+        "mixed_rmse": 5.298254313479574e-05,
+        "direction_rmse": 0.00014854941908615856
+      },
+      "rotated_rank8": {
+        "diagonal_rmse": 0.00019615742851311223,
+        "mixed_rmse": 5.2064544048551905e-05,
+        "direction_rmse": 0.0001479145522416125
+      }
+    },
+    "closure": [
+      2.2315482794965646e-14,
+      4.440892098500626e-16,
+      1.0842021724855044e-18,
+      3.8116482626443515e-21,
+      1.5407439555097887e-33,
+      0.0
+    ],
+    "sum_error": 6.0650099990470296e-12,
+    "gram_error": 1.3282807226303083e-14,
+    "error_scales": [
+      0.00020243144884281818,
+      5.298254313479574e-05
+    ]
+  },
+  "development_commit": "5e369baa814b2de8d739304afea40c8525fef079",
+  "comparison": {
+    "scales": [
+      0.00020243144884281818,
+      5.298254313479574e-05
+    ],
+    "tests": [
+      {
+        "seed": 261267571,
+        "metric": "diagonal",
+        "mean": 54053.84585975766,
+        "raw_rmse_B": 0.04706476111319799,
+        "raw_rmse_G": 0.0002160476440811756,
+        "simultaneous_upper_95": 72406.39653363884,
+        "positive_center_count": 64,
+        "passes": false
+      },
+      {
+        "seed": 261267571,
+        "metric": "mixed",
+        "mean": 0.0,
+        "raw_rmse_B": 5.7057529153606186e-05,
+        "raw_rmse_G": 5.7057529153606186e-05,
+        "simultaneous_upper_95": 0.0,
+        "positive_center_count": 0,
+        "passes": true
+      },
+      {
+        "seed": 261267572,
+        "metric": "diagonal",
+        "mean": 52215.48946916446,
+        "raw_rmse_B": 0.0462575255169595,
+        "raw_rmse_G": 0.0002160476440811756,
+        "simultaneous_upper_95": 72284.59200731883,
+        "positive_center_count": 64,
+        "passes": false
+      },
+      {
+        "seed": 261267572,
+        "metric": "mixed",
+        "mean": 0.0,
+        "raw_rmse_B": 5.7057529153606186e-05,
+        "raw_rmse_G": 5.7057529153606186e-05,
+        "simultaneous_upper_95": 0.0,
+        "positive_center_count": 0,
+        "passes": true
+      }
+    ],
+    "all_four_pass": false,
+    "physical_improvement": false,
+    "independent_projection_raw_rmse": {
+      "G": 0.00016030510043796645,
+      "261267571": 0.0008013484002491899,
+      "261267572": 0.0007055452272051206
+    }
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "historical_guards": {
+    "status": "archived checks for the identical frozen candidate",
+    "source": "results/research/route-b/p66-tdcii-lc57-shrink/screen-decision.json",
+    "adjusted_upper": {
+      "risk": 0.13043006878035232,
+      "P_nll": 0.00015705561052430894,
+      "G_nll": 0.0001956033057967325
+    },
+    "limits": {
+      "risk": 0.25,
+      "P_nll": 0.01,
+      "G_nll": 0.01
+    },
+    "mixture_pair_gate": 0.04022250621317817,
+    "mixture_rmse": {
+      "261267571": 0.037970900879830405,
+      "261267572": 0.038170311209122045
+    }
+  },
+  "formal_step_03_admitted": false,
+  "resources": {
+    "seconds": 19.979635207999763,
+    "peak_rss_bytes": 3563208704,
+    "numpy": "1.26.4",
+    "python": "3.11.14"
+  }
+}
