@@ -1,8 +1,8 @@
 # Route B evidence
 
-The [v1.9 item 02 results](v19-step02/README.md) include the source closure, fixed-axis and independent-direction cumulants, and simultaneous bounds for the two frozen seeds. Item 03 remains pending.
+The [v1.9 item 02 results](v19-step02/README.md) include the source closure, fixed-axis and independent-direction cumulants, and simultaneous bounds for the two frozen seeds. Item 03 remains pending. The [v1.9.1 replay](../../../docs/research-plan/route-ab/v1.9.1-audit/README.md) adds leave-one-center-out projections, tensor and sixth-cumulant checks, score variances and an independent verifier. Work resumes at 02.4 on development data. LC5.9 production and the original P6.6.6 long chains remain paused.
 
-The [v1.9 evidence register](../../../docs/research-plan/route-ab/v1.9-evidence.md) separates the frozen five-bin candidate (60 real coordinates) from the 395-bin engineering input (4,740 real coordinates). The [audit](../../../docs/research-plan/route-ab/v1.9-audit/README.md) checks P chain 4, training support, higher-order statistics and gains over the dense Gaussian. The next steps address these risks before formal sampling and test transfer on wider bands. Historical B-linear failures and P6.6.6 thresholds remain recorded. The original long chains remain paused.
+The [v1.9.1 evidence register](../../../docs/research-plan/route-ab/v1.9.1-evidence.md) separates the frozen five-bin candidate (60 real coordinates) from the 395-bin engineering input (4,740 real coordinates). The [audit](../../../docs/research-plan/route-ab/v1.9-audit/README.md) checks P chain 4, training support, higher-order statistics and gains over the dense Gaussian. The next steps address these risks before formal sampling and test transfer on wider bands. Historical B-linear failures and P6.6.6 thresholds remain recorded. The original long chains remain paused.
 
 The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID and phase mapping and tests the complete 4,740-to-60 projection on two new paired observations. The archive contains the full observations and direct five-bin replays.
 

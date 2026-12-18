@@ -1,10 +1,12 @@
 # Route A and Route B implementation plan
 
-**v1.9 item 02 physical audit completed.** The [independent 64-center comparison](../../../results/research/route-b/v19-step02/README.md) verifies the source sum and covariance. Both frozen learned seeds missed the diagonal fourth-cumulant gate. Formal item 03 awaits an eligible candidate.
+**[v1.9.1 is the active plan](route-ab-implementation-plan-v1.9.1.pdf).** Sections 40–51 define items 02.1–02.10. Start with the development work in 02.4. Read the [evidence register](v1.9.1-evidence.md) and the [replay instructions](v1.9.1-audit/README.md) before interpreting the two rotation controls. LC5.9 production sampling and the original P6.6.6 long chains remain paused.
 
-**v1.9 item 01 passed.** The [acceptance packet](../../../results/research/route-b/v19-step01/README.md) records the frozen source phase contract and the verified 4,740-to-60 projection. Item 02 can register independent centers for the fourth-cumulant comparison.
+**Historical v1.9 item 02.** The [independent 64-center comparison](../../../results/research/route-b/v19-step02/README.md) verifies the source sum and covariance. Both frozen learned seeds missed the diagonal fourth-cumulant gate. Formal item 03 awaits an eligible candidate.
 
-**[v1.9 is the active execution plan](route-ab-implementation-plan-v1.9.pdf).** The ten-parameter TDC II study asks whether score learning improves inference beyond a Gaussian with the same full second moments. It retains separate tests for the three detector configurations, time-varying instrument noise and the official data products.
+**v1.9 item 01 passed.** The [acceptance packet](../../../results/research/route-b/v19-step01/README.md) records the frozen source phase contract and the verified 4,740-to-60 projection.
+
+The ten-parameter TDC II study asks whether score learning improves inference beyond a Gaussian with the same full second moments. It retains separate tests for the three detector configurations, time-varying instrument noise and the official data products.
 
 | Scope | Evidence and next decision |
 | --- | --- |
@@ -15,7 +17,8 @@
 
 ## Versions
 
-- [v1.9 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.9.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.tex) · [Evidence register](v1.9-evidence.md) · [Audit replay](v1.9-audit/README.md) · [Build verification](v1.9-verification.json)
+- [v1.9.1 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.9.1.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.1.tex) · [Evidence register](v1.9.1-evidence.md) · [Audit replay](v1.9.1-audit/README.md) · [Build verification](v1.9.1-verification.json)
+- [v1.9 historical plan (PDF)](route-ab-implementation-plan-v1.9.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.tex) · [Evidence register](v1.9-evidence.md) · [Audit replay](v1.9-audit/README.md) · [Build verification](v1.9-verification.json)
 - [v1.8 historical plan (PDF)](route-ab-implementation-plan-v1.8.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.8.tex) · [Evidence and replay](v1.8-evidence.md) · [Build verification](v1.8-verification.json)
 - [v1.7 historical plan (PDF)](route-ab-implementation-plan-v1.7.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.7.tex) · [Evidence register](v1.7-evidence.md) · [Build verification](v1.7-verification.json)
 - [v1.6 historical plan (PDF)](route-ab-implementation-plan-v1.6.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.6.tex) · [Evidence and acceptance register](v1.6-evidence.md)
@@ -33,7 +36,7 @@ The [P2.8 handoff](../../../results/research/route-a/p2-tdcii-handoff/README.md)
 
 The [TDC II P1 acceptance and P2 handoff](../../../results/research/shared/p1-tdcii-acceptance/README.md) registers the equal-arm short pilot, unequal-arm response control and catalogue-selection checks.
 
-| Area | Action under v1.9 |
+| Area | Action under v1.9.1 |
 | --- | --- |
 | Data and catalogue | Retain the verified official `2.8_EQ` inputs, catalogue fields, short-window grid and response contract. Revalidate support and closure when extending the observation domain. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |
 | Route A | Reuse the [P3.8 frozen A-matched reference](../../../results/research/route-b/p3-tdcii-handoff/README.md) and the [A1–A5 pilot evidence](../../../results/research/route-a/p3-tdcii-figures/README.md). Compare the [finite-window reference](../../../results/research/route-a/p3-tdcii-correlated/README.md) with contiguous frequency blocks on new observations. |
@@ -52,10 +55,20 @@ From the repository root, use XeLaTeX, latexmk, Songti SC and Heiti SC. The LaTe
 build=$(mktemp -d)
 plan=docs/research-plan/route-ab
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$build" \
-  "$plan/route-ab-implementation-plan-v1.9.tex"
+  "$plan/route-ab-implementation-plan-v1.9.1.tex"
 ```
 
-## Replay the tables
+## Replay v1.9.1
+
+Use NumPy and Python 3.11 at the repository root. The [source-level replay](v1.9.1-audit/README.md) also requires the local TDC II files. The independent verifier checks the archived folds without drawing any new observations.
+
+~~~sh
+plan=docs/research-plan/route-ab
+(cd "$plan/v1.9.1-audit" && shasum -a 256 -c SHA256SUMS)
+python3 -B "$plan/v1.9.1-audit/verify.py"
+~~~
+
+### Historical v1.9 replay
 
 Run the [v1.9 statistics verifier](verify-v1.9-statistics.py) from the same shell with the evidence revision available in Git.
 

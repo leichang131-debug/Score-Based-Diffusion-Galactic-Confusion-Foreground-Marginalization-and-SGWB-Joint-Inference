@@ -2,7 +2,7 @@
 
 ## Active TDC II
 
-The [v1.9 plan](../../../docs/research-plan/route-ab/README.md) compares Gaussian references on the same observations as Route B. E1–E4 use all 395 daily bins. E5/E6 use the five registered probes. See the [same-coordinate comparisons](p3-tdcii-diagnostic-fits/README.md), [dense reference checks on both grids](../route-b/p66-tdcii-lc54/README.md) and [source counts and fourth cumulants](../../../docs/research-plan/route-ab/v1.9-audit/README.md).
+The [v1.9.1 plan](../../../docs/research-plan/route-ab/README.md) compares Gaussian references on the same observations as Route B. E1–E4 use all 395 daily bins. E5/E6 use the five registered probes. See the [same-coordinate comparisons](p3-tdcii-diagnostic-fits/README.md), [dense reference checks on both grids](../route-b/p66-tdcii-lc54/README.md) and [source counts and fourth cumulants](../../../docs/research-plan/route-ab/v1.9-audit/README.md).
 
 - [P2.8 frozen two-day equal-arm data](p2-tdcii-handoff/README.md)
 - [P3-TDCII.1 frozen matrix and prior](p3-tdcii-experiment-matrix/README.md)

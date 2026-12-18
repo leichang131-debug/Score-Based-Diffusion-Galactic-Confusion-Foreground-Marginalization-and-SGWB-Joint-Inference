@@ -2,7 +2,9 @@
 
 ## Active research plan
 
-The [Route A/B v1.9 plan](route-ab/route-ab-implementation-plan-v1.9.pdf) defines the next tests for higher-order foreground statistics, parameter extrapolation, full-band transfer and the added value of score learning. It distinguishes the 60-coordinate LC5.9 projection from the 4,740-coordinate two-day input. Both use the ten-parameter TDC II model. See the [execution and evidence index](route-ab/README.md), [v1.9 evidence register](route-ab/v1.9-evidence.md) and [audit replay](route-ab/v1.9-audit/README.md). The index preserves v1.1 through v1.8.
+The [Route A/B v1.9.1 plan](route-ab/route-ab-implementation-plan-v1.9.1.pdf) defines the next tests for higher-order foreground statistics, parameter extrapolation, full-band transfer and the added value of score learning. It distinguishes the 60-coordinate LC5.9 projection from the 4,740-coordinate two-day input. Both use the ten-parameter TDC II model. See the [execution and evidence index](route-ab/README.md), [v1.9.1 evidence register](route-ab/v1.9.1-evidence.md) and [audit replay](route-ab/v1.9.1-audit/README.md). The index preserves v1.1 through v1.9.
+
+The physical source and covariance checks passed. Both frozen learned models missed the fourth-cumulant criterion. Item 02 continues with the development study in 02.4. Formal item 03, LC5.9 production sampling and the original P6.6.6 long chains remain on hold.
 
 ## Current baseline
 
