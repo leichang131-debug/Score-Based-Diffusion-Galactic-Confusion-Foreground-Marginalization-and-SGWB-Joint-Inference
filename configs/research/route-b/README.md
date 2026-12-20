@@ -1,5 +1,7 @@
 # Route B configuration
 
+The [02.4 registration](tdcii-v191-step024.json) freezes separate development streams for source-strength cutpoints and effect estimation. See the [stratified pilot and 02.5 handoff](../../../results/research/route-b/v191-step024/README.md).
+
 The [v1.9 item 02 registration](tdcii-v19-step02.json) records the independent centers and fixed directions, development-only scaling, held-out random stream and one-sided family. See the [physical comparison](../../../results/research/route-b/v19-step02/README.md).
 
 The [v1.9.1 plan](../../../docs/research-plan/route-ab/README.md) distinguishes the [LC5.4 full and projected references](tdcii-p66-lc54.json) from the [LC5.8 projected confirmation](tdcii-p66-lc58-prep.json). See the [LC5.9 pilot plan](../../../results/research/route-b/p66-tdcii-lc59/plan.json) and [G retry](../../../results/research/route-b/p66-tdcii-lc59-g-retry/plan.json) for the frozen five-bin targets and proposals.

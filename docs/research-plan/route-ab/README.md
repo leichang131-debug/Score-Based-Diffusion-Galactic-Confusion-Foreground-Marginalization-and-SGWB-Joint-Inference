@@ -1,6 +1,6 @@
 # Route A and Route B implementation plan
 
-**[v1.9.1 is the active plan](route-ab-implementation-plan-v1.9.1.pdf).** Sections 40–51 define items 02.1–02.10. Start with the development work in 02.4. Read the [evidence register](v1.9.1-evidence.md) and the [replay instructions](v1.9.1-audit/README.md) before interpreting the two rotation controls. LC5.9 production sampling and the original P6.6.6 long chains remain paused.
+**[v1.9.1 is the active plan](route-ab-implementation-plan-v1.9.1.pdf).** Sections 40–51 define items 02.1–02.10. The [02.4 pilot](../../../results/research/route-b/v191-step024/README.md) passed its development checks and admits the 02.5 explicit control prototype. Read the [evidence register](v1.9.1-evidence.md) and the [replay instructions](v1.9.1-audit/README.md) before interpreting the two rotation controls. LC5.9 production sampling and the original P6.6.6 long chains remain paused.
 
 **Historical v1.9 item 02.** The [independent 64-center comparison](../../../results/research/route-b/v19-step02/README.md) verifies the source sum and covariance. Both frozen learned seeds missed the diagonal fourth-cumulant gate. Formal item 03 awaits an eligible candidate.
 
