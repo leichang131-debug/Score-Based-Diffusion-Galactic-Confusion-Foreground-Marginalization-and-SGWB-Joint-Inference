@@ -1,0 +1,252 @@
+{
+  "schema": "tdcii-route-ab-v191-step024-v1",
+  "base_revision": "67beebcf6fbfbc4e43912ab83fde7ef7b4abc015",
+  "scope": "Developer pilot for v1.9.1 section 42. Exact phase-integrated moments on two-day equal-arm 60D TDC II with fixed source bank and finite Hann window. No new target, training, sampler, or confirmation cohort.",
+  "observation": {
+    "d": 60,
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "source_count": 126308,
+    "basis": "orthonormal DCT-II",
+    "law": "Independent uniform initial phase per source; analytically marginalized; remaining components Gaussian",
+    "projection": "tdcii-v19-step01.json and original spectrally weighted triangle response",
+    "cross_validation": "Step 01 P source-sum replay and Gram; eight fixed equally spaced phases for independent contractions; analytic covariance-derivative verifier"
+  },
+  "design": {
+    "bounds": [
+      [
+        0.0,
+        20.0
+      ],
+      [
+        0.0,
+        20.0
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14.0,
+        -9.0
+      ],
+      [
+        -1.0,
+        3.0
+      ],
+      [
+        -13.0,
+        -10.0
+      ],
+      [
+        -3.0,
+        -0.5
+      ]
+    ],
+    "quantile_support": [
+      0.15,
+      0.85
+    ],
+    "cutpoint_centers": 36,
+    "pilot_centers": 120,
+    "rng": "numpy.default_rng(integer) PCG64; separate fixed seeds",
+    "streams": {
+      "cutpoints": 2612692401,
+      "pilot": 2612692402,
+      "intervals": 2612692403,
+      "power": 2612692404
+    },
+    "sealed": [
+      2612691904,
+      2612691905
+    ],
+    "quadrant_reference_indices": [
+      36,
+      95,
+      155
+    ],
+    "historical_theta_archives": [
+      "results/research/route-b/p66-tdcii-lc56/reference.npz",
+      "results/research/route-b/p66-tdcii-lc57/physical/cohort/reference.npz",
+      "results/research/route-b/p66-tdcii-lc57-repair/pilot/observations.npz",
+      "results/research/route-b/p66-tdcii-lc57-repair/screen/observations.npz",
+      "results/research/route-b/p66-tdcii-lc57-shrink/physical/observations.npz",
+      "results/research/route-b/p66-tdcii-lc54/known-answer.npz",
+      "results/research/route-b/p66-tdcii-lc5/diagnostic.npz"
+    ],
+    "extra_history_from_step02": [
+      "dev_centers",
+      "evaluation_centers"
+    ],
+    "deduplication": "Reject overlapping ten-coordinate parameter vectors within relative width-normalized L-infinity distance 1e-10, including both new cohorts and pinned history; no replacement."
+  },
+  "strata": {
+    "columns": [
+      "max_white_source_trace",
+      "effective_source_count",
+      "foreground_trace_fraction"
+    ],
+    "definitions": [
+      "max_s p_s",
+      "(sum_s p_s)^2 / sum_s p_s^2",
+      "sum_s p_s / 60"
+    ],
+    "source_trace": "p_s=(||a_s||^2+||b_s||^2)/2 in the shared whitened coordinates",
+    "cutoff_quantiles": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "quantile_method": "linear",
+    "side": "right",
+    "rules": "Calibrate each marginal tertile only on the 36 cutpoint centers, stratify the 120 pilots via searchsorted(side=right). Do not cross product tertiles. Cutpoints are fixed for conditional interval estimation.",
+    "min_per_stratum": 8,
+    "internal_source_tiers": [
+      "bottom90",
+      "next9",
+      "top1"
+    ],
+    "tier_rule": "Sort p_s ascending with frozen projected response order as tie-break. Bottom N-ceil(0.10*N), next ceil(0.10*N)-ceil(0.01*N), top ceil(0.01*N). Share of white power and of directional variance drop."
+  },
+  "estimands": {
+    "names": [
+      "galactic_A2_alpha2",
+      "acc_ast",
+      "sound_wave",
+      "AST_amp",
+      "AST_slope",
+      "SW_amp",
+      "SW_peak",
+      "nuisance_projected_AST_amp",
+      "nuisance_projected_AST_slope",
+      "nuisance_projected_SW_amp",
+      "nuisance_projected_SW_peak"
+    ],
+    "primary_indices": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9,
+      10
+    ],
+    "score": "Frozen Gaussian score at each center. V_D=tr(A*A)/2; loss=V_D-V_P via independent source cumulants. Report V_D, V_P, absolute loss and 100*loss/V_D separately.",
+    "nuisance": "Frobenius projection subtracts two instrument and four Galactic tangents (rcond=1e-12); other SGWB tangents retained.",
+    "absolute_floor_vd": 1e-12,
+    "eps": [
+      1e-05,
+      5e-06
+    ],
+    "rcond": 1e-12
+  },
+  "analysis": {
+    "group_order": [
+      "overall",
+      "max_white_source_trace:low",
+      "max_white_source_trace:mid",
+      "max_white_source_trace:high",
+      "effective_source_count:low",
+      "effective_source_count:mid",
+      "effective_source_count:high",
+      "foreground_trace_fraction:low",
+      "foreground_trace_fraction:mid",
+      "foreground_trace_fraction:high"
+    ],
+    "weighting": "Equal weight to independent pilot centers in each group. Report mean, median and whole-center bootstrap percentile intervals. Identical uniforms across outcomes within a group; phase distributions integrated analytically.",
+    "intervals_draws": 16000,
+    "alpha": 0.05,
+    "intervals": "Pointwise 95% in each group for all 11 directions and both absolute and percent scales. Also 95% Bonferroni simultaneous for 7 overall relative endpoints. Ratios at or below the V_D or half-step floor are masked; a primary endpoint with unavailable ratios receives an unresolved result, and absolute effects remain archived.",
+    "alternative_pp": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "practical_reference_pp": 0.01,
+    "n_candidates": [
+      64,
+      128,
+      256
+    ],
+    "power_draws": 8192,
+    "target_power": 0.8,
+    "power": "Pilot SD and Bonferroni-normal critical value for one-sided comparison with nonzero practical reference. MDE is required excess, in percentage points, above reference. Joint centered-residual resampling with common whole-center draws, fixed SD from pilot, all 7 endpoints must clear critical thresholds; Monte Carlo error retained. No formal sample size or posterior-power claim."
+  },
+  "engineering": {
+    "threads": 1,
+    "wall_seconds": 900,
+    "rss_gib": 8,
+    "white_covariance_abs": 1e-07,
+    "source_sum_peak_relative": 1e-10,
+    "band_covariance_peak_relative": 1e-10,
+    "eight_phase_abs": 1e-10,
+    "eight_phase_rel": 1e-10,
+    "derivative_rel": 5e-05,
+    "derivative_abs": 1e-08,
+    "half_loss_rel": 0.0001,
+    "half_loss_abs": 1e-13,
+    "density_lambda_for_feasibility": 0.5,
+    "delta_max": 0.97,
+    "cost": "Time matched Gaussian factor and both tangent evaluations and physical paired increment on same theta. Store shared source-build cost and peak RSS. CPU timings exclude future inference."
+  },
+  "criteria": {
+    "complete": "Both independent streams fixed in Git before generating centers; all 156 rows finite and pinned, no duplicates, all nine pilot strata >=8, closure and numerical checks pass, paired costs and all intervals and power grids saved. Freeze outcomes when a group is underfilled or a denominator cannot be resolved.",
+    "step025": "Admit 02.5 explicit control prototype in same observation scope once development receipt independently reproduced. Low effect or inadequate power narrows claims; report MDE. Check analytic construction for delta cap and record infeasible centers; no extrapolation, no candidate or sampling admission."
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "pinned_sha256": {
+    "configs/research/route-b/tdcii-v19-step01.json": "266a566ee4a738cdaea54069704563e62c15c19114c196b8209b4b0e5c002321",
+    "results/research/route-b/v19-step01/verification.json": "77ce02a73b52a8954508b120d9078b4de53323a6088b5ace98cd01bdc3ec80db",
+    "results/research/route-b/v19-step01/observations.npz": "ed5cd853738302874a9e92e98356e79497e2510180bdd7a32a68a17a56fff385",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.json": "558450905de39575a62818899b05e818f6ef7937e63933ecd9eaf1e364725984",
+    "results/research/route-a/p3-tdcii-correlated/finite-window-cache.npz": "ea9c3d1462bb88e0e96896b99dbcc9de996794e5a565b85944a214a0408c060a",
+    "results/research/route-b/p66-tdcii-lc58-prep/confirmation-plan.json": "01b7d8de08742ab4b490900ea9543230d6a393d4fe4ac9a1fd21684040a597ae",
+    "results/research/route-b/p66-tdcii-lc58-lc4/lc4/lc4-grids.npz": "5cb5df2dc12c4b00d4ba94bb62c298ab13c6d031f75b7599ec8e31f4b94b7c09",
+    "results/research/route-b/p66-tdcii-lc57-shrink/screen-decision.json": "f463cd146891766837d4d8971e3a8bbd9242017b49ac58d5a33de00e255d8b3f",
+    "results/research/route-b/p66-tdcii-lc58-lc2/acceptance.json": "4b806c1ebef00ef774a1f9979e0755f0581dff6d7f4ffe523529c0fdd7cbd1c2",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/fits.json": "4642eaaa2694e845d50fd10565b3d53154f7a574a9da8ad8df096f5a64d7f2bb",
+    "scripts/research/route-b/verify-tdcii-v19-step01.py": "307b8e218241de7faa627999c31ef12c0220d249d416979f018179297ca33c83",
+    "scripts/research/route-b/run-tdcii-p66-lc57.py": "de739ba19f040cc028bc454d0adbd0ef6d926b9730827ca2832282c8e41e5902",
+    "src/sgwb_diffusion/likelihoods/joint_score.py": "95e2f23155095588b841b2d3a944dc0ef384edb14e6d8dc434368d2b4fc8fc32",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.tex": "97141a275901a25be46b18d1c9d8af89010c9d7ae66ddf5c0950195eeecdc5fb",
+    "results/research/route-b/p66-tdcii-lc56/reference.npz": "68338b4faf8489b8a6551ac20e429f29df3d120286cc8113c6dae60e5a286f5f",
+    "results/research/route-b/p66-tdcii-lc57/physical/cohort/reference.npz": "0fc72fa1583b75470dc99cd408c42f8dd950f6c66481ed4b2b63f2feaccc26bf",
+    "results/research/route-b/p66-tdcii-lc57-repair/pilot/observations.npz": "17c8f08b8b933a8563050aa38e370b708764c33efe0abe3aee7572b7713bc0d4",
+    "results/research/route-b/p66-tdcii-lc57-repair/screen/observations.npz": "7d68103d9f755e8889f0e6237add4f7b059f8bb7689d614e86119d16e1c617bf",
+    "results/research/route-b/p66-tdcii-lc57-shrink/physical/observations.npz": "509d16fbdd7b787be55c3cc2f1faba2fc28b58886cac4c2a6aba017ba82412d3",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc5/diagnostic.npz": "3ee1e6d387185a298c5736484dfa89d35006285199e509005e90a000a05f2403",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/physical-moment-hybrid-261267571/ema-20000.npz": "7ad1530fa92e9f89e7c9c343d570a5a05a5e34183facebc574ca0461ffd0fa11",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/physical-moment-hybrid-261267572/ema-20000.npz": "070d171239cae9614c5002a5c4975005597af8f98cd6974290fdd0a36fa6e243",
+    "configs/research/route-b/tdcii-v19-step02.json": "f51bfa95fd0cb4ea15c5f7d39ad04fdb9977e8dcc7dc8a5c84617860afbc0cbe",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "docs/research-plan/route-ab/v1.9.1-audit/summary.json": "02d7eaf75b2d98ce2cbe74f138589d88d287c5b66945cf22c20b3f2a87eb7906",
+    "docs/research-plan/route-ab/v1.9.1-audit/verify.py": "6e7f396ae63eae038f860047cb5f9f5cc49f4a7ebd165d24eeb01e62cbacdeba",
+    "results/research/route-b/v19-step02/cumulants.npz": "ce0cf2faf4e842276e2e93884fc16f9bd13871c2130f3101b0e5fb305ea902e3",
+    "results/research/route-b/v19-step02/verification.json": "b7a3900adb651014f003f2d0e88505c421dd368dffc21d660d0ad3604af4c716",
+    "results/research/route-b/v19-step02/development-cumulants.npz": "100fe68a80b595d20ce8049b345fadd26c43dbf824781dc907c2bfdadfb731d4",
+    "results/research/route-b/v19-step02/development.json": "3514b6a7f0790cc7fd1a978160738001d253114b0efb1f165d0145885e7691f6",
+    "scripts/research/route-b/verify-tdcii-v19-step02.py": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+    "scripts/research/route-b/run-tdcii-p6-pn.py": "ce05ac16c08f934c52a0aedab77a3f9a4aa48091c08c96073cedef77d284a511"
+  }
+}
