@@ -1,5 +1,7 @@
 # Route B configuration
 
+The [02.5 registration](tdcii-v191-step025.json) binds the exact explicit E panel, fixed source subsets, derivatives and timing. See the [02.5 evidence and admission decision](../../../results/research/route-b/v191-step025/README.md).
+
 The [02.4 registration](tdcii-v191-step024.json) freezes separate development streams for source-strength cutpoints and effect estimation. See the [stratified pilot and 02.5 handoff](../../../results/research/route-b/v191-step024/README.md).
 
 The [v1.9 item 02 registration](tdcii-v19-step02.json) records the independent centers and fixed directions, development-only scaling, held-out random stream and one-sided family. See the [physical comparison](../../../results/research/route-b/v19-step02/README.md).
