@@ -1,0 +1,343 @@
+{
+  "schema": "tdcii-route-ab-v191-step028-v1",
+  "base_revision": "f0c7d577e1c82d0db04966a4c2e23a3697679d5c",
+  "scope": "Section 48, two-day equal-arm five bins/day, 60 real coordinates and ten unchanged code-prior parameters. Development only, no posterior or formal blind evaluation.",
+  "bounds": [
+    [
+      0,
+      20
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14,
+      -9
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      -13,
+      -10
+    ],
+    [
+      -3,
+      -0.5
+    ]
+  ],
+  "observation": {
+    "dimension": 60,
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "source_count": 126308,
+    "phase_count_full": 8,
+    "phase_count_after_sign_merge": 4,
+    "covariance": "Frozen exact finite-window dense Gaussian; unchanged for every compression",
+    "basis": "Frozen DCT-II for tensor slices; density and parameter gradients invariant under fixed output rotation",
+    "zero_terms": "Drop only structurally zero raw source-phase vectors. H=0 exactly reverts to D. Reject delta>=.97 and any nonfinite input."
+  },
+  "models": [
+    "D",
+    "L",
+    "E",
+    "B",
+    "B_noDSM",
+    "E1_diagnostic"
+  ],
+  "selection": {
+    "order": [
+      "B"
+    ],
+    "exact_controls": [
+      "D",
+      "E"
+    ],
+    "negative_controls": [
+      "L",
+      "B_noDSM"
+    ],
+    "diagnostic": [
+      "E1_diagnostic"
+    ],
+    "max_candidates": 1,
+    "admissibility": "Both B seeds must pass finite normalized fixed-y inference replay, cost and development credible physical screening feasibility. Same-moment mixture uses dedicated fitted weights and passes its own exact threshold for both seeds. No posterior nor DSM-superiority claims from development. Ties or worse B minus controls are archived; no substitution, tuning or released held-out data on failure."
+  },
+  "streams": {
+    "initialization": [
+      2612692801,
+      2612692802
+    ],
+    "batches": [
+      2612692811,
+      2612692812
+    ],
+    "perturbations": [
+      2612692821,
+      2612692822
+    ],
+    "physical_training": 2612692841,
+    "physical_power_centers": 2612692842,
+    "physical_power_realizations": 2612692843,
+    "mixture_centers": [
+      2612692851,
+      2612692852,
+      2612692853
+    ],
+    "mixture_realizations": [
+      2612692861,
+      2612692862,
+      2612692863
+    ],
+    "projections": 2612692871,
+    "sealed": [
+      2612691904,
+      2612691905
+    ]
+  },
+  "training": {
+    "methods": [
+      "L",
+      "B",
+      "B_noDSM"
+    ],
+    "fit_domains": [
+      "physical",
+      "mixture"
+    ],
+    "hidden": 32,
+    "rank": 8,
+    "steps": 600,
+    "batch_size": 64,
+    "lr": 0.002,
+    "ema": 0.98,
+    "dtype": "float64",
+    "backend": "torch CPU",
+    "thread_count": 1,
+    "architectures": {
+      "B": "Rank eight symmetric independent-sign product inside normalized D mixture; conditional displacement is 0.97 sigmoid of linear logits plus width-32 tanh residual.",
+      "B_noDSM": "Identical to B, paired initialization, only DSM coefficient zero.",
+      "L": "Same eight axes, zero-mean linear-in-state Gaussian score with affine conditioning of bounded log variance, exp(.7*tanh(log-variance affine)). Fourth and sixth cumulants zero. Physical constraints diagnose L and their gradients vanish."
+    },
+    "schedule": {
+      "beta_start": 0.1,
+      "beta_end": 20.0,
+      "time_min": 0.001
+    },
+    "checkpoint_update": 600,
+    "max_models_per_arm": 1,
+    "hyperparameter_trials": 1,
+    "early_stopping": "Fixed terminal EMA. Tune is diagnostic only.",
+    "loss": {
+      "dsm": 1.0,
+      "nll": 0.25,
+      "parameter": 0.15,
+      "diag": 0.25,
+      "mixed": 0.25,
+      "projection": 0.25,
+      "tensor": 0.5
+    },
+    "same_inputs": "P only in physical fit. Matched G/P used to evaluate all methods. The sole B vs B_noDSM loss difference is w_DSM=0. Within each domain use the same PCG64 batch indices and VP innovation arrays for all methods and seeds. Centers, data ordering, temperatures, optimizer and update counts are fixed."
+  },
+  "experiments": {
+    "physical": {
+      "train_centers": 38,
+      "pairs_per_train_center": 16,
+      "tune_centers": 24,
+      "holdout_centers": 48,
+      "power_centers": 64,
+      "power_q_interval": [
+        0.15,
+        0.85
+      ],
+      "power_pairs_per_center": 16,
+      "lambda_value": 0.5,
+      "delta_cap": 0.97,
+      "initial_delta": 0.1,
+      "axes_indices": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "projection_policy": "Own axis labels are reserved for audit, not an extra training projection loss. Use directions 0:60 for fixed diagonal/mixed and 16 independent training-only directions under 2612692871. Core 24 directions 76:100 never feed training. Full tensor normalized by train mean exact tensor norm squared.",
+      "power_projection_policy": "24 independently generated development directions from [2612692871,2], distinct from train [2612692871,1] and archive 02.7. For actual 02.9 fresh registered audit projections are required.",
+      "duplicate_policy": "Check scales, ordered source IDs, historical theta (02.7 ledger), nuisance, phase/source amplitudes and y; sharing Gaussian noise only within matched pair; refuse colliding namespaces. 02.7 tune/holdout reused as labeled diagnostic, power and train realizations fresh."
+    },
+    "mixture": {
+      "counts": [
+        128,
+        32,
+        32
+      ],
+      "repeats": 16,
+      "q_interval": [
+        -0.65,
+        0.65
+      ],
+      "offsets": [
+        -0.2,
+        -0.01,
+        0.01,
+        0.2
+      ],
+      "law": "z0 is a symmetric two-normal equal mixture with mu=.72+.24*tanh(2*q dot unit(ACC\u2013AST)) and variance 1-mu^2. Other axes independent N(0,1). Joint sign teacher for fit, analytic conditional likelihood ratio held out.",
+      "axes_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lambda_value": 1.0,
+      "delta_cap": 0.97,
+      "initial_delta": [
+        0.7,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ]
+    },
+    "scale": {
+      "parameter_floor": 0.5,
+      "physical_moment_floor": 1e-10,
+      "parameter": "RMS of teacher minus dense D on training rows, by direction.",
+      "moment": "Training center RMS per diagonal, mixed, projection; sqrt(mean true tensor squared norm). Sigmas shared across training arms and seeds and frozen before fitting."
+    }
+  },
+  "numerical": {
+    "replay_abs": 1e-09,
+    "normalized_moment_abs": 1e-10,
+    "vp_score_fd_abs": 1e-06,
+    "parameter_score_fd_abs": 0.001,
+    "fd_steps": [
+      0.0001,
+      5e-05
+    ],
+    "cap": 0.97,
+    "likelihood_pair_bias_allowance_nat": 1e-07
+  },
+  "cost": {
+    "arm_wall_seconds": 180,
+    "pipeline_wall_seconds": 3600,
+    "peak_rss_gib": 10,
+    "p95_learned_full_ms": 100,
+    "call_centers": 24,
+    "repetitions": 3,
+    "report": "Archive preprocessing, update and search wall clock, host and versions, peak RSS/device, deterministic D/E/E1 precompute and single-call costs under same CPU snapshot. Fixed-y teacher and dense covariance preprocessing included in the accounting."
+  },
+  "power": {
+    "physical_sizes": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "physical_repeats": 32,
+    "mixture_min_centers": 32,
+    "mixture_divisor": 8,
+    "mixture_repeats": 16,
+    "simulation_draws": 2048,
+    "moment_bootstrap_draws": 16000,
+    "development_seed": 2612692831,
+    "required_joint_power": 0.8,
+    "minimum_development_physical_centers": 64,
+    "minimum_development_physical_repeats": 16,
+    "minimum_development_mixture_centers": 32,
+    "minimum_development_mixture_repeats": 16,
+    "planning_gap_confidence": 0.9,
+    "fourth_bias_allowance": [
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08
+    ],
+    "physical_bias_allowance": [
+      1e-05,
+      1e-08,
+      1e-08
+    ],
+    "thresholds": {
+      "original_alpha": 0.0125,
+      "expanded_alpha": 0.00625,
+      "risk_alpha": 0.0020833333333333333,
+      "acc_ast": 0.25,
+      "p_nll": 0.01,
+      "g_nll": 0.01,
+      "mixture_abs": 0.1,
+      "mixture_relative": 0.7
+    },
+    "scope": "Planning only. Use honest paired observed effects and hierarchical paired resimulation, no assumed favorable shift. Lock smallest size with defensible gaps and lower simulation bound >=.80. If none, preserve no sample size. Do not generate 02.9 or 03 data."
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "pinned_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "src/sgwb_diffusion/models/vp.py": "0ad3be9fbaa76e10d3fd11105ed0022b94f0e968742e5a255d9e26d3fb6d27ab",
+    "configs/research/route-b/tdcii-v191-step027.json": "bf9ff92764f36faaff4644b9958ccd3a7c293fff59f8645d2b1fba32cb82e64c",
+    "configs/research/route-b/tdcii-v191-step026.json": "9655b43c346be1d87060ddcb8d4d9888b938aff7b712718167219f980674c437",
+    "configs/research/route-b/tdcii-v19-step02.json": "f51bfa95fd0cb4ea15c5f7d39ad04fdb9977e8dcc7dc8a5c84617860afbc0cbe",
+    "configs/research/route-b/tdcii-p66-lc57.json": "5e9c3db4a51ba61250396c00a16bf107d02d17619bf1dac38f15d3286cf0e950",
+    "results/research/route-b/v191-step027/panel.npz": "b0e22b881c8c8b87ebb8c7d644f59766fb332a25219b0bc19d0ac40bac6885f5",
+    "results/research/route-b/v191-step027/verification.json": "0550f4c33b71e4bf8403b362fc004cd672f4c2d9fdb7ef59e47ec323a812815c",
+    "results/research/route-b/v191-step026/panel.npz": "f7e6e053fa437be2cd95b930d0dcacfd845472e9bf9114e57def7251584db5d1",
+    "results/research/route-b/v191-step025/panel.npz": "ea015508b8b35320279bd50ece23185c3b3cb20db093c7cf30f966f151edd12f",
+    "results/research/route-b/v19-step02/cumulants.npz": "ce0cf2faf4e842276e2e93884fc16f9bd13871c2130f3101b0e5fb305ea902e3",
+    "results/research/route-b/p66-tdcii-lc58-prep/confirmation-plan.json": "01b7d8de08742ab4b490900ea9543230d6a393d4fe4ac9a1fd21684040a597ae",
+    "results/research/route-b/p66-tdcii-lc57/synthetic/mixture.npz": "1797c926c02571355a5b300991544c96e5813a0105b7c0bbbe578a68a9c97a13",
+    "results/research/route-b/p66-tdcii-lc57-repair/screen/mixture.npz": "d284d5962b98c4f555a7df2bf8216bd420a961233d0632be9eeb9937c1434440",
+    "results/research/route-b/p66-tdcii-lc57-shrink/synthetic.npz": "e830fa39e7859f357c18c5c7efcd2aeb60c365037645663c9e3cfdee0adce5a9",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v191-step024/pilot.npz": "05c214a0b0a349cf58a7fbee13d5f2ada758f063f5e0bb69ce19d76072d255cf",
+    "results/research/route-b/v19-step01/verification.json": "77ce02a73b52a8954508b120d9078b4de53323a6088b5ace98cd01bdc3ec80db",
+    "scripts/research/route-b/verify-tdcii-v19-step02.py": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+    "scripts/research/route-b/tdcii_domain_pairs.py": "01af04a5b7cd84c7a9d3daff6ec2222dd29fe2dc3a63c7a33158d9d6b418d93c",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/tdcii_explicit_density.py": "880d256fd60eda3bd2ba73805de83d9fc236037e2484b30ee2b44150eadb85e2",
+    "scripts/research/route-b/tdcii_explicit_tensor.py": "56d8d764be13062257e3c9b26430ca37d0256da6d0a9a5f6e254b1127959812b",
+    "scripts/research/route-b/tdcii_axis_diagnostics.py": "f18c3a16bc8d1d00391d750bb79676f25b6270dd37fb412ebfe22d3e1d693c40",
+    "scripts/research/route-b/tdcii_axis_tail.py": "ad44d6d2c8888ee7b6de67a8eb382de774ccb8115b0148bc93ea39b7f6cf0707",
+    "scripts/research/route-b/run-tdcii-v191-step027.py": "25157c35e0b949ff71f02a2f7a0c5f3aac081692d153498f56e150fa63b74b97",
+    "scripts/research/route-b/run-tdcii-p6-pn.py": "ce05ac16c08f934c52a0aedab77a3f9a4aa48091c08c96073cedef77d284a511",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "scripts/research/route-b/run-tdcii-p66-lc57.py": "de739ba19f040cc028bc454d0adbd0ef6d926b9730827ca2832282c8e41e5902",
+    "scripts/research/route-b/run-tdcii-v191-step026.py": "6158960edbaa4b49bd11bf991adac1d37294eaa0c05a1b4324c3819fff9d5df3"
+  }
+}
