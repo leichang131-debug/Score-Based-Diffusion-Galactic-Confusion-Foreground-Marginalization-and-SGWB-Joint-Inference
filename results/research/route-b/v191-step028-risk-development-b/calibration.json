@@ -1,0 +1,208 @@
+{
+  "stage": "development_B",
+  "design": {
+    "n": 512,
+    "r": 32,
+    "method": "percentile",
+    "cost_pairs": 16384,
+    "mixture_centers": 64
+  },
+  "protocol_sha256": "e19b38cb195ecfe6623d7827efe2b5e00cecfc88d61cb671a9fa5946e22b1435",
+  "gates": {
+    "null_false_pass": true,
+    "joint_power": true,
+    "direct_screen": true,
+    "calibration_runtime": true
+  },
+  "passed_statistical_validation": true,
+  "null_scenarios": [
+    "translated_boundary",
+    "rare_center",
+    "rare_realization",
+    "combined"
+  ],
+  "endpoint_groups": [
+    "fourth_original",
+    "fourth_expanded",
+    "physical_risk"
+  ],
+  "alternatives": [
+    "observed_gap",
+    "half_gap"
+  ],
+  "risk_labels": [
+    "P_ACC_AST",
+    "P_NLL_per_dim",
+    "G_NLL_per_dim"
+  ],
+  "fourth_coordinates": [
+    "diag",
+    "mixed",
+    "projection",
+    "tensor"
+  ],
+  "null_counts": [
+    [
+      87,
+      48,
+      65
+    ],
+    [
+      87,
+      48,
+      70
+    ],
+    [
+      87,
+      48,
+      68
+    ],
+    [
+      87,
+      48,
+      118
+    ]
+  ],
+  "risk_endpoint_null_counts": [
+    [
+      21,
+      22,
+      22
+    ],
+    [
+      26,
+      22,
+      22
+    ],
+    [
+      24,
+      22,
+      22
+    ],
+    [
+      74,
+      22,
+      22
+    ]
+  ],
+  "null_upper": [
+    [
+      0.014052019033250018,
+      0.008522239645516159,
+      0.010961338982603493
+    ],
+    [
+      0.014052019033250018,
+      0.008522239645516159,
+      0.011669253737220636
+    ],
+    [
+      0.014052019033250018,
+      0.008522239645516159,
+      0.011386526564486
+    ],
+    [
+      0.014052019033250018,
+      0.008522239645516159,
+      0.01832591551791321
+    ]
+  ],
+  "joint_counts": [
+    8192,
+    8192
+  ],
+  "joint_lower": [
+    0.9993123959803355,
+    0.9993123959803355
+  ],
+  "finite_registered_trials": 8192,
+  "bootstrap_repeats": 16000,
+  "mc_alpha_each": 0.0035714285714285718,
+  "simultaneous_mc_claims": 14,
+  "direct_screen": {
+    "passed": true,
+    "gates": {
+      "fourth_original": true,
+      "fourth_expanded": true,
+      "physical_risk": true,
+      "mixture_two_seeds": true
+    },
+    "original_fourth_upper": [
+      -0.4161131418274099,
+      -0.3988171570813179,
+      -0.41602019199643325,
+      -0.39872094585677775
+    ],
+    "expanded_fourth_upper": [
+      -0.4083534759738161,
+      -0.39087405535136205,
+      -0.7416333290470906,
+      -0.41616656538768004,
+      -0.4083089816315054,
+      -0.39080993305485656,
+      -0.7416170824663652,
+      -0.41617604962938504
+    ],
+    "physical_risk_upper": [
+      0.0017778381440927697,
+      1.7231203920110704e-06,
+      3.9815148817835165e-06
+    ],
+    "mean_fourth": [
+      [
+        -0.48909057938641254,
+        -0.4698615544942778,
+        -0.8949097445578956,
+        -0.4924733943420368
+      ],
+      [
+        -0.48902017904973977,
+        -0.46980515341429174,
+        -0.8948159750222944,
+        -0.49237950198508046
+      ]
+    ],
+    "mean_physical_risk": [
+      -0.0007890074668773959,
+      -1.2307059861175386e-06,
+      9.548087084911063e-07
+    ],
+    "mixture_rmse_by_seed": [
+      0.01463013018259342,
+      0.014664207928230205
+    ],
+    "mixture_zero_rmse": 0.058247707444028296,
+    "mixture_rmse_ceiling": 0.0407733952108198,
+    "common_bootstrap_index_sha256": "9c32713b1d3647f3b8f3ac770efea779b6e1e8c6c79a03e32af09ecf8d4ca521"
+  },
+  "physical_pool": {
+    "centers": 512,
+    "realized_pairs_per_center": 32,
+    "unique_observations": 32768
+  },
+  "mixture_pool": {
+    "centers": 64,
+    "realized_draws_per_center": 16
+  },
+  "elapsed_seconds": 305.9267128749998,
+  "block_compute_seconds": 305.8252291680019,
+  "peak_rss_gib": 0.2739715576171875,
+  "identity": {
+    "protocol_sha256": "e19b38cb195ecfe6623d7827efe2b5e00cecfc88d61cb671a9fa5946e22b1435",
+    "cohort_sha256": {
+      "physical.npz": "188e554a9fb7b4fe52065dd503e3e5d31d0e8583628320b8ad3b2a03b8edd092",
+      "mixture.npz": "98c00b1ff87a1e3951b55703d949cb5995de9e9f989b3fa9e61a62308ae00294"
+    },
+    "script_sha256": "7caa484161fc0fcb65a7f92976d8092f9f2612694a7b53ccee98cd110f3025bd",
+    "shared_math_sha256": "534193519eacd64850e3e9cab9629a436fb1d468560280939cc11519a97dc8c4",
+    "block_size": 256,
+    "n_blocks": 32,
+    "bootstrap_draws": 16000,
+    "stage": "development_B"
+  },
+  "calibration_trials_sha256": "e00f7de484c296bbe11eb33c7ae5da52c41ea8f7b12773b515aa2305d244226a",
+  "block_receipt_sha256": "a00e02c43e3128ac4b68169242fb616da0a9d9edf8a40733965faed51a345fc8",
+  "scope": "Predesign coverage and power are conditional on the independent Development B empirical pool and the four preregistered boundary shapes. No posterior sampling.",
+  "formal_02_9_stream_opened": false,
+  "item_03_stream_opened": false
+}

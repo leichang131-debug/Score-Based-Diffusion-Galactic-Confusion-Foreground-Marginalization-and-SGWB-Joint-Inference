@@ -26,6 +26,8 @@ The [02.8 nonorthogonal redo](results/research/route-b/v191-step028-redo/README.
 
 [02.8 physical-risk calibration](results/research/route-b/v191-step028-risk-calibration/README.md) completed the registered 256-center pilot. Development A nominates 512 centers with 32 G/P pairs per center for independent development B. Formal 02.9 awaits the required independent development acceptance.
 
+The [02.8 independent development B](results/research/route-b/v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. The formal cohorts remain sealed.
+
 **Two-day equal-arm study.** Both data layouts use the same ten parameters. The full input retains 395 bins per day (4,740 real coordinates). LC5.9 uses five bins per day (60 real coordinates). The [Gaussian (G) retry and original discrete-source (P) pilot](results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. Before formal sampling, check higher-order moments, parameter extrapolation and mixing in P chain 4. The [dense Gaussian reference](results/research/route-b/p66-tdcii-lc54/README.md) passed on both grids. Full-band transfer of the learned model and improvement over that reference remain open.
 
 | Workstream | Scope | Configuration and evidence |

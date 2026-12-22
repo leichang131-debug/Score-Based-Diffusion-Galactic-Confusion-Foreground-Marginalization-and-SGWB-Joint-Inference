@@ -1,0 +1,117 @@
+{
+  "protocol_commit": "80c5db23521cbb06c22630c7bcad1e502c3c8219",
+  "protocol_sha256": "e19b38cb195ecfe6623d7827efe2b5e00cecfc88d61cb671a9fa5946e22b1435",
+  "development_B_complete": true,
+  "development_B_passed": true,
+  "eligible_for_formal_02_9": true,
+  "formal_sample_size_lock": {
+    "physical_centers": 512,
+    "physical_pairs_per_center": 32,
+    "mixture_centers": 64,
+    "mixture_repeats": 16,
+    "risk_interval": "percentile",
+    "bootstrap_resamples": 16000,
+    "physical_dimension": 60,
+    "formal_streams": {
+      "broad_centers": 2612693501,
+      "broad_pairs": 2612693502,
+      "projection": 2612693503,
+      "mixture_centers": 2612693504,
+      "mixture_realizations": 2612693505,
+      "inference": 2612693506,
+      "stress": 2612693507
+    },
+    "sampling": {
+      "LC5.9_formal_paused": true,
+      "P6.6.6_original_paused": true
+    },
+    "executed": false,
+    "protocol_sha256": "e19b38cb195ecfe6623d7827efe2b5e00cecfc88d61cb671a9fa5946e22b1435",
+    "prior_fraction_interval": [
+      0.15,
+      0.85
+    ],
+    "physical_risk_margins": [
+      0.25,
+      0.01,
+      0.01
+    ],
+    "physical_risk_numerical_allowance": [
+      1e-05,
+      1e-08,
+      1e-08
+    ],
+    "physical_risk_endpoint_alpha": 0.0020833333333333333,
+    "original_fourth_endpoint_alpha": 0.0125,
+    "expanded_fourth_endpoint_alpha": 0.00625,
+    "fourth_numerical_allowance": [
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08
+    ],
+    "require_strict_complete_tensor_upper_both_seeds": true,
+    "mixture_rmse_max": 0.1,
+    "mixture_rmse_relative_max": 0.7,
+    "quantile_method": "Ordinary NumPy linear quantile; one common 16,000-resample center index bank per trial. Seed and endpoint evaluation paired.",
+    "pinned_inputs_sha256": {
+      "results/research/route-b/v191-step028-redo/fit-scales.json": "083a5229d4e2ebf5473748ee6409014b29e2b6c576cb28e22d4d467705aceed0",
+      "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f",
+      "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+      "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+      "results/research/route-b/v191-step028-redo/weights/mixture-anchor.npz": "7251de2aba0d62098be05ee3b6e4fb9849a8ec24683f8c8f52316f658eb87178",
+      "results/research/route-b/v191-step028-redo/weights/mixture-B-2612692931.npz": "d9ec5a70b3a40815a8f809df95daa3408ea97c2941e83310748d5de8df853763",
+      "results/research/route-b/v191-step028-redo/weights/mixture-B-2612692932.npz": "ceb00f4f14e1be7160a9e22ea4d64a23f3e348f1a026bdd9c218f3e6071b0d8c"
+    },
+    "prerequisite_file_sha256": {
+      "calibration.json": "5541eca4c6c86ee1f0a3d823d1a9da254a7d142765bed0c14b4b15a96b8ec59a",
+      "independent-verification.json": "20e5e1f336d9a710e5c830b4199d98889b2bf223598a1ca361c11bb8c57c1326",
+      "registration.json": "6b015f19ae337a0f2aba5ff31b416fb8ad92b7c185475e9c65c6622f33af865e"
+    },
+    "note": "Generate the formal 02.9 physical and known mixture observations on their own sealed streams."
+  },
+  "formal_02_9_executed": false,
+  "formal_02_9_stream_opened": false,
+  "reserved_item_03_opened": false,
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "coverage_and_direct_gates": {
+    "null_false_pass": true,
+    "joint_power": true,
+    "direct_screen": true,
+    "calibration_runtime": true
+  },
+  "known_mixture_gate": true,
+  "resource_gate": true,
+  "aggregate_wall_seconds": 646.1675746260007,
+  "wall_components_seconds": {
+    "physical": 209.60957087499992,
+    "mixture": 0.16931808400113368,
+    "coverage": 305.9267128749998,
+    "independent": 130.46197279199987
+  },
+  "peak_rss_gib": 3.9730377197265625,
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "code_sha256": {
+    "run-tdcii-risk-b.py": "6fc56a661da57a210cd1da329d6b24bd1a03f70947fb99ce78ef4eaa5705ce23",
+    "tdcii_risk_b_physical.py": "6d09f48379671b3200b1ff81935561b3e850293bcdfeda7d985b90c7dc47fc7b",
+    "tdcii_risk_b_statistics.py": "7caa484161fc0fcb65a7f92976d8092f9f2612694a7b53ccee98cd110f3025bd",
+    "verify-tdcii-risk-b.py": "60e8368fdb6cbefff966c35e54c1b3c07807fdea62f8bf3e61379f38defee4b4"
+  },
+  "evidence_sha256": {
+    "calibration-block-receipt.json": "a00e02c43e3128ac4b68169242fb616da0a9d9edf8a40733965faed51a345fc8",
+    "calibration-trials.npz": "e00f7de484c296bbe11eb33c7ae5da52c41ea8f7b12773b515aa2305d244226a",
+    "calibration.json": "5541eca4c6c86ee1f0a3d823d1a9da254a7d142765bed0c14b4b15a96b8ec59a",
+    "formal-029-sample-lock.json": "9d8af021f172ad31bd369dde15a461894103ea9f8bc3c556a4e081c0c11b9fa7",
+    "independent-verification.json": "20e5e1f336d9a710e5c830b4199d98889b2bf223598a1ca361c11bb8c57c1326",
+    "mixture-receipt.json": "e05c4e4f6d4ea2406bf9e04597a4b9a5850a25b295a962984370b4c072b34262",
+    "mixture-replay.json": "94d3de2929717580f67144c7fe27e6606cd3b59ec18de3ed6625cc6edff0e499",
+    "mixture.npz": "98c00b1ff87a1e3951b55703d949cb5995de9e9f989b3fa9e61a62308ae00294",
+    "physical-chunk-receipt.json": "c75b9851e5d9307b9b44be6edb4d691023e17cde749a02ba86edb95ce77e7735",
+    "physical-receipt.json": "f83a377f3b6358dcf09d28429b1aba5f245501140ea6f93b999e7add159f45d1",
+    "physical.npz": "188e554a9fb7b4fe52065dd503e3e5d31d0e8583628320b8ad3b2a03b8edd092",
+    "registration.json": "6b015f19ae337a0f2aba5ff31b416fb8ad92b7c185475e9c65c6622f33af865e"
+  }
+}
