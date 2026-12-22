@@ -1,0 +1,91 @@
+{
+  "center_index_sha256": "7586e18f379e5295b6261895af9bceb9cbfbfbf9b5ec9e1e14ed94ddf55f5538",
+  "block_indices_sha256": "9ee1ee2d8dc71d0dbd8682c241e3e3e0f998e784d8bd6ce96646a07650ed6c3c",
+  "common_bootstrap_indices_sha256": "8de7d9f59f2d70d31874a228dc5fa5b112672e2eb3af0093b85aabc649dd8db0",
+  "mixed_center_repeats_sha256": "300fdec6ccfd9469e9fa052e97694e637c00dd7702bc555871889313c7114fd9",
+  "stress_draw_sha256": "d601b8804234bf4e095604f38c8d1feaa9ab5a0d70e7a919f745fd692e483f13",
+  "seconds": 61.28613804199995,
+  "peak_rss_gib": 0.1219024658203125,
+  "n": 256,
+  "stream": 2612693307,
+  "pilot_sha256": "dbb28e88588806654bd616546034b03d45790050faed0c68d4bde34974f38150",
+  "mixture_sha256": "85b7044e18713db85592f47205fd832733c98dd85a50bc5250888691144e4c01",
+  "code_sha256": "534193519eacd64850e3e9cab9629a436fb1d468560280939cc11519a97dc8c4",
+  "statistics": {
+    "centers": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "repeats": [
+      32,
+      64
+    ],
+    "methods": [
+      "percentile",
+      "bootstrap_t"
+    ],
+    "outer_draws": 2048,
+    "bootstrap_draws": 16000,
+    "mc_alpha": 0.05,
+    "family_false_pass_max": 0.05,
+    "joint_power_min": 0.8,
+    "risk_alpha": 0.0020833333333333333,
+    "fourth_original_alpha": 0.0125,
+    "fourth_expanded_alpha": 0.00625,
+    "risk_margins": [
+      0.25,
+      0.01,
+      0.01
+    ],
+    "risk_allowance": [
+      1e-05,
+      1e-08,
+      1e-08
+    ],
+    "fourth_allowance": [
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08
+    ],
+    "weak_alt_gap_fraction": 0.5,
+    "null_scenarios": [
+      "translated_boundary",
+      "rare_center",
+      "rare_realization",
+      "combined"
+    ],
+    "stress_parameters": {
+      "center_probability": 0.015625,
+      "center_size": 0.12,
+      "realization_probability": 0.0009765625,
+      "realization_size": 1.75,
+      "combined_conditional_probability": 0.0625
+    },
+    "empirical_design": "Sample one complete center and either one of its two disjoint 32-repeat halves or its full 64-repeat block. Do not resample individual realizations within the chosen block. N>256 is an empirical planning extrapolation, not new physical data.",
+    "stress_law": "All endpoints are centered at their frozen boundaries. Add to the ACC\u2013AST entry only: rare_center .12(Z-1/64) with Z Bernoulli(1/64); rare_realization 1.75[Bin(R,1/1024)/R-1/1024]; combined .12(Z-1/64)+1.75[Z Bin(R,1/16)/R-(1/64)(1/16)]. Use independent paired outer RNG for the known-mean shocks. Never replace a measured physical row.",
+    "alternatives": "Observed means and a weak alternative with half each endpoint gap to its margin; all original four plus eight fourth endpoints, physical risks and known mixture joint. Apply preset numerical allowances. Mixture uses paired squared-error contrasts and both limits.",
+    "mixture_rule": {
+      "min_centers": 32,
+      "divisor": 8,
+      "repeats": 16,
+      "abs_rmse": 0.1,
+      "ratio": 0.7
+    },
+    "mixture_policy": "The A power calculations are conditional on the frozen old mixture pilot only. B must verify mixture on a fresh independently registered cohort, with its own namespaces.",
+    "bootstrap_t": "Risk only. Resample complete centers, use sample SD divided by sqrt(N), one-sided lower pivot percentile. Degenerate non-exact SE or nonfinite pivot closes the affected design and is reported. Fourth families keep ordinary percentile. No winsorizing, dropping or reweighting centers.",
+    "multiplicity_A": "20 designs \u00d7 (4 null scenarios \u00d7 3 family uppers + 2 alternative joint lowers). Use one-sided exact Clopper\u2013Pearson at .05/280 per conditional MC statement. Compare the union for each family separately. Each risk endpoint retains .05/24.",
+    "multiplicity_B": "Once a single design has been committed, allocate .05/14 across the same family-scenario MC statements. At least 8192 outer trials and the locked 16000 inner draws. Use fresh physical cohort and mixture, disjoint from A; align replication-block estimator with nominated R. Independently verify boundary construction, conditional power and calibrated coverage; report extrapolation beyond cohort support.",
+    "selector": "A candidate needs every null family upper <=.05 and both alternative joint lower bounds >=.80, all numerical gates and at most 65536 formal physical pairs. Minimize N*R, then prefer ordinary percentile, then larger N. Numerical ties to zero require a documented identity; complete fourth tensor strictly negative for both seeds. Existing signed constants and seed order stay fixed.",
+    "candidate_precedence": [
+      "physical_pairs",
+      "percentile_before_bootstrap_t",
+      "larger_N"
+    ],
+    "prospective_instruments": "N, R, family rule, method, repetition count, quantile convention, mixture centers, weights and implementation hashes become immutable at nomination. If B fails, no sample-size lock and a new prospective protocol and independent stream are needed."
+  },
+  "chunk_sha256": "7ca1f2deb30f56b871db954a59e07d1a73db9ba4a5ef3680f2320e05657a17c2"
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "tdcii-v191-028-development-risk-calibration-v1",
+  "development_A_complete": true,
+  "independent_verification_passed": true,
+  "eligible_for_development_B": true,
+  "development_B_design_nomination": {
+    "n": 512,
+    "r": 32,
+    "method": "percentile",
+    "cost_pairs": 16384,
+    "mixture_centers": 64
+  },
+  "exploratory_design_selection": {
+    "n": 512,
+    "r": 32,
+    "method": "percentile",
+    "cost_pairs": 16384,
+    "mixture_centers": 64
+  },
+  "selected_design_development_bounds": {
+    "n": 512,
+    "r": 32,
+    "method": "percentile",
+    "cost_pairs": 16384,
+    "eligible": true,
+    "empirical_extrapolation_past_pool": true,
+    "null_counts": [
+      [
+        34,
+        16,
+        10
+      ],
+      [
+        34,
+        16,
+        14
+      ],
+      [
+        34,
+        16,
+        12
+      ],
+      [
+        34,
+        16,
+        30
+      ]
+    ],
+    "null_upper": [
+      [
+        0.029164813089211865,
+        0.01736538702608063,
+        0.013067681667552426
+      ],
+      [
+        0.029164813089211865,
+        0.01736538702608063,
+        0.015965309371838248
+      ],
+      [
+        0.029164813089211865,
+        0.01736538702608063,
+        0.014535140948518209
+      ],
+      [
+        0.029164813089211865,
+        0.01736538702608063,
+        0.026630863724835547
+      ]
+    ],
+    "risk_endpoint_null_counts": [
+      [
+        2,
+        1,
+        7
+      ],
+      [
+        6,
+        1,
+        7
+      ],
+      [
+        4,
+        1,
+        7
+      ],
+      [
+        22,
+        1,
+        7
+      ]
+    ],
+    "joint_counts": [
+      2048,
+      2048
+    ],
+    "joint_lower": [
+      0.9957947449421936,
+      0.9957947449421936
+    ],
+    "invalid_studentization": null
+  },
+  "formal_sample_size_lock": null,
+  "development_B_executed": false,
+  "formal_02_9_admitted": false,
+  "formal_02_9_executed": false,
+  "reserved_item_03_opened": false,
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "prospective_B_requirements": {
+    "fresh_physical_realizations_and_mixture": true,
+    "outer_draws": 8192,
+    "bootstrap_draws": 16000,
+    "mc_alpha_each": 0.0035714285714285718,
+    "family_false_pass_max": 0.05,
+    "joint_power_min": 0.8,
+    "risk_margins": [
+      0.25,
+      0.01,
+      0.01
+    ],
+    "risk_alpha": 0.0020833333333333333,
+    "mixture_repeats": 16,
+    "method_and_N_R_from_nomination": true,
+    "locked_design_requires_separate_registration": true,
+    "mixture_rmse_limit": [
+      0.1,
+      0.7
+    ],
+    "registered_B_streams": {
+      "broad_centers": 2612693401,
+      "broad_pairs": 2612693402,
+      "projection": 2612693403,
+      "mixture_centers": 2612693404,
+      "mixture_realizations": 2612693405,
+      "confirmation": 2612693406,
+      "stress": 2612693407
+    },
+    "protocol_sha256": "fc33e519fce87a182f4f07dda072a8176c4f7cb5276e694390ee302ba0b23b22"
+  },
+  "code_sha256": {
+    "run-tdcii-risk-development.py": "f29fca2a935d0652f9a22abb54de17c3652874bdd630d0e5b6b79ef830190591",
+    "tdcii_risk_design.py": "534193519eacd64850e3e9cab9629a436fb1d468560280939cc11519a97dc8c4",
+    "tdcii_risk_physical.py": "d67ab6ee0f4d2ddf94565906174f2d2438fb96419bd5dee9b99660bd69953a4a",
+    "verify-tdcii-risk-development.py": "da7e0bc4b00c6f6d6dc66248b2eb988566fbe0bb5d9bcc362c133c69d6d83f05"
+  },
+  "resource_gate": true,
+  "elapsed_components_seconds": {
+    "comparison": 436.29197741700045,
+    "physical_all_panels": 204.3264446250014,
+    "independent_verification": 82.45933620799951
+  },
+  "total_recorded_elapsed_seconds": 723.0777582500014,
+  "peak_rss_gib": 3.66943359375,
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "evidence_sha256": {
+    "acc-ast-diagnostic.json": "8d13885ea09a763b1d07653ba426aade4b264ac902a659a992607d38699247fe",
+    "comparison-n1024.json": "f123af8c3e9b33203edb9f6fd0621e51a60996b0aa15707860a9fc0215bc0784",
+    "comparison-n1024.npz": "9bc81a55e053ac719ceed149993302cda8128b790eb80bf8a8587ae3c211103e",
+    "comparison-n128.json": "5e1e24edaa9716ed0db50cbb514fb976a7c4791d2fd5810b131995176174c6e0",
+    "comparison-n128.npz": "4e2bb6cacc4d9775de28a6fa2d3cf0bc023dd4f6a42a2cb9e7797be195b11bbc",
+    "comparison-n256.json": "e6bc20b4d5fbadaad940ba4ce7c7dec1b0c0ffd6b7b107d56667ca42e12166d0",
+    "comparison-n256.npz": "7ca1f2deb30f56b871db954a59e07d1a73db9ba4a5ef3680f2320e05657a17c2",
+    "comparison-n512.json": "76b855fbf18c2cbf8a44e7af097384ccc732a1ed97c5263c5d08ecda965f2b59",
+    "comparison-n512.npz": "116bbc62d447c5be08d4296c4d0aadb46f2f8ec8d083ba88dd32736faca31a52",
+    "comparison-n64.json": "ae3aa9dca2b83156396cb84a0d27a456c7b9b3c2db1560dfff68ea1d29a20b94",
+    "comparison-n64.npz": "146802264759f0307491674dc371261f5e0386c90fe7827a0cdbd17f185abebf",
+    "design.json": "1422768c0e61db2ed47c4187361edbd038e7338c58ecacded2d619cde0f405f5",
+    "development-b-nomination.json": "8cb2ed4d4142d84c895d84682b9ad849db5a78d556fef5facc50ee7376469748",
+    "independent-verification.json": "f1e1ec9ee35587c2a246815a9c3a65b51a5d1faacb1f3b873fbad5dc792334ee",
+    "physical-chunk-receipt.json": "33e98611de75cc89eda1b10a56a5c214b1eced13c41b6939a1e320acf0d52532",
+    "physical-receipt.json": "26e7aa6760b8550a7d3db15859d050ef7d6f079ecdf6d64b072abfe418443884",
+    "physical.npz": "dbb28e88588806654bd616546034b03d45790050faed0c68d4bde34974f38150",
+    "registration.json": "50b3d495eeac7345c09a5973ed7b186324c74109a80df416dea416e443839cb8",
+    "special-neighbors.npz": "c4c4e920eb86a70c35072eaffcfc9dbe9b611accaa707d5761ddc4126216e6f2",
+    "special-receipt.json": "55027ac2c5aa0c9d0056216fa45f1fdb48c5ccaf0a6a43445a282da1fa262866",
+    "special-target.npz": "7627a1bc876f7b049b8767b299931ad9e402336443830f174604d21dc1513ca0"
+  },
+  "disposition": "Nomination proposed for separate untouched development B, formal lock requires B."
+}

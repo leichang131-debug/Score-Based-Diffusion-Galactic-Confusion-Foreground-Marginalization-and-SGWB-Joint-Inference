@@ -1,0 +1,96 @@
+{
+  "stage": "development_B_nomination",
+  "status": "design_nominated_no_data_opened",
+  "design": {
+    "n": 512,
+    "r": 32,
+    "method": "percentile",
+    "cost_pairs": 16384,
+    "mixture_centers": 64
+  },
+  "prior_fraction_interval": [
+    0.15,
+    0.85
+  ],
+  "selector": [
+    "physical_pairs",
+    "percentile_before_bootstrap_t",
+    "larger_N"
+  ],
+  "fixed_risk_margins": [
+    0.25,
+    0.01,
+    0.01
+  ],
+  "risk_one_sided_endpoint_alpha": 0.0020833333333333333,
+  "risk_numeric_allowances": [
+    1e-05,
+    1e-08,
+    1e-08
+  ],
+  "fourth_alphas": [
+    0.0125,
+    0.00625
+  ],
+  "fourth_numeric_allowances": [
+    1e-08,
+    1e-08,
+    1e-08,
+    1e-08
+  ],
+  "scope": "Two-day equal-arm, five bins/day, 60 real coordinates, ten unchanged priors. Develop and nominate a design only. No retraining, new posterior, formal 02.9 inference, or item 03.",
+  "null_scenarios": [
+    "translated_boundary",
+    "rare_center",
+    "rare_realization",
+    "combined"
+  ],
+  "stress_parameters": {
+    "center_probability": 0.015625,
+    "center_size": 0.12,
+    "realization_probability": 0.0009765625,
+    "realization_size": 1.75,
+    "combined_conditional_probability": 0.0625
+  },
+  "outer_draws": 8192,
+  "inner_draws": 16000,
+  "monte_carlo_alpha_each": 0.0035714285714285718,
+  "monte_carlo_interval": "exact Clopper–Pearson",
+  "quantile_method": "numpy linear percentile (method default); bootstrap-t uses lower pivot quantile",
+  "min_joint_power": 0.8,
+  "max_family_false_pass": 0.05,
+  "mixture_rule": {
+    "min_centers": 32,
+    "divisor": 8,
+    "repeats": 16,
+    "abs_rmse": 0.1,
+    "ratio": 0.7
+  },
+  "weak_alt_gap_fraction": 0.5,
+  "reserved_B_namespaces": {
+    "broad_centers": 2612693401,
+    "broad_pairs": 2612693402,
+    "projection": 2612693403,
+    "mixture_centers": 2612693404,
+    "mixture_realizations": 2612693405,
+    "confirmation": 2612693406,
+    "stress": 2612693407
+  },
+  "formal_02_9_executed": false,
+  "reserved_item_03_opened": false,
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "frozen_inputs_sha256": {
+    "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+    "configs/research/route-b/tdcii-v191-step028-risk-calibration.json": "fc33e519fce87a182f4f07dda072a8176c4f7cb5276e694390ee302ba0b23b22"
+  },
+  "evidence_sha256": {
+    "registration.json": "50b3d495eeac7345c09a5973ed7b186324c74109a80df416dea416e443839cb8",
+    "design.json": "1422768c0e61db2ed47c4187361edbd038e7338c58ecacded2d619cde0f405f5",
+    "independent-verification.json": "f1e1ec9ee35587c2a246815a9c3a65b51a5d1faacb1f3b873fbad5dc792334ee"
+  }
+}
