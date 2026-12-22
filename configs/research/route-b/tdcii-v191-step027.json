@@ -1,0 +1,455 @@
+{
+  "schema": "tdcii-route-ab-v191-step027-v1",
+  "base_revision": "7e6e85ec177770b52cda43dd8bb8d5843f95c466",
+  "scope": "v1.9.1 section 47. Develop support around low ACC, high shallow AST, past P4 stall, three SW split neighborhoods plus upper tail, Galactic degeneracy, all 20 prior faces, and independent interior replication. Fixed two-day equal-arm finite-window 60 dimensions. D, full E and fixed E1, no training or sampling.",
+  "observation": {
+    "dimension": 60,
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "source_count": 126308,
+    "phase_count_full": 8,
+    "phase_count_after_sign_merge": 4,
+    "covariance": "Frozen exact finite-window dense Gaussian; unchanged for every compression",
+    "basis": "Frozen DCT-II for tensor slices; density and parameter gradients invariant under fixed output rotation",
+    "zero_terms": "Drop only structurally zero raw source-phase vectors. H=0 exactly reverts to D. Reject delta>=.97 and any nonfinite input."
+  },
+  "design": {
+    "bounds": [
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14,
+        -9
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -13,
+        -10
+      ],
+      [
+        -3,
+        -0.5
+      ]
+    ],
+    "parameter_order": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ],
+    "counts": [
+      2,
+      1,
+      2
+    ],
+    "splits": [
+      "train",
+      "tune",
+      "development_holdout"
+    ],
+    "base_quantiles": [
+      0.15,
+      0.85
+    ],
+    "layers": [
+      {
+        "name": "interior",
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "low_acc",
+        "q_ranges": {
+          "0": [
+            0.025,
+            0.15
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "high_ast_low_slope",
+        "q_ranges": {
+          "6": [
+            0.75,
+            0.98
+          ],
+          "7": [
+            0.0025,
+            0.15
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "acc_ast_overlap",
+        "q_ranges": {
+          "0": [
+            0.025,
+            0.15
+          ],
+          "6": [
+            0.75,
+            0.98
+          ],
+          "7": [
+            0.0025,
+            0.15
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "P4_stall_neighborhood",
+        "code_ranges": {
+          "0": [
+            1.3,
+            1.65
+          ],
+          "1": [
+            7.3,
+            8.3
+          ],
+          "2": [
+            -15.25,
+            -15.15
+          ],
+          "3": [
+            -5.6,
+            -5.51
+          ],
+          "4": [
+            -6.12,
+            -6.04
+          ],
+          "5": [
+            -6.15,
+            -6.06
+          ],
+          "6": [
+            -10.34,
+            -10.03
+          ],
+          "7": [
+            -0.999,
+            -0.96
+          ],
+          "8": [
+            -12.28,
+            -11.9
+          ],
+          "9": [
+            -1.74,
+            -1.43
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_295_below",
+        "code_ranges": {
+          "9": [
+            -2.975,
+            -2.96
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_295_above",
+        "code_ranges": {
+          "9": [
+            -2.9400000000000004,
+            -2.9250000000000003
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_280_below",
+        "code_ranges": {
+          "9": [
+            -2.8249999999999997,
+            -2.8099999999999996
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_280_above",
+        "code_ranges": {
+          "9": [
+            -2.79,
+            -2.775
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_250_below",
+        "code_ranges": {
+          "9": [
+            -2.525,
+            -2.51
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_250_above",
+        "code_ranges": {
+          "9": [
+            -2.49,
+            -2.475
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "high_peak_tail",
+        "code_ranges": {
+          "9": [
+            -0.58,
+            -0.515
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "galactic_minus",
+        "galactic_side": -1,
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "galactic_plus",
+        "galactic_side": 1,
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "prior_faces",
+        "counts": [
+          10,
+          10,
+          20
+        ],
+        "weight": 0.06666666666666667
+      }
+    ],
+    "galactic_anchor": [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.65
+    ],
+    "galactic_step": [
+      0.15,
+      0.25
+    ],
+    "galactic_direction": [
+      -0.21,
+      0.29
+    ],
+    "peak_splits": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "membership": "Declared layer retains its design weight even when physical predicates overlap. Report threshold-based cross-membership and full prior endpoints. All other coordinates draw from U[.15,.85] in prior fractions.",
+    "jointly_stressed": "Accidental overlap is tracked. Low ACC <=3, high shallow AST log amplitude >=-10.25 and slope <=-.4, intersection is both. Geometric split labels eta in [-.025,-.010] or [.010,.025] where eta=log_fp-threshold.",
+    "streams": {
+      "centers": [
+        2612692701,
+        2612692702,
+        2612692703
+      ],
+      "phase_and_noise": [
+        2612692711,
+        2612692712,
+        2612692713
+      ]
+    },
+    "reserved": [
+      2612691904,
+      2612691905
+    ],
+    "component_tags": {
+      "acc": 1,
+      "oms": 2,
+      "sgwb": 3,
+      "P_phase": 4,
+      "G_coeff": 5
+    },
+    "replicates": 2,
+    "fixture": "For (split, center, replicate, component) use independent PCG64 streams. Draw DWD phases and Gaussian coefficient pairs in sorted physical source ID order and scatter to canonical support. Share ACC/OMS/SGWB realization within each G/P pair. Split cohorts are disjoint and held-out rows do not inform fitting.",
+    "historical_theta_archives": [
+      "results/research/route-b/p66-tdcii-lc56/reference.npz",
+      "results/research/route-b/p66-tdcii-lc57/physical/cohort/reference.npz",
+      "results/research/route-b/p66-tdcii-lc57-repair/pilot/observations.npz",
+      "results/research/route-b/p66-tdcii-lc57-repair/screen/observations.npz",
+      "results/research/route-b/p66-tdcii-lc57-shrink/physical/observations.npz",
+      "results/research/route-b/p66-tdcii-lc54/known-answer.npz",
+      "results/research/route-b/p66-tdcii-lc5/diagnostic.npz"
+    ],
+    "historical_checkpoints": [
+      "results/research/route-b/p66-tdcii-lc59/G/continuous/checkpoint.npz",
+      "results/research/route-b/p66-tdcii-lc59/P/continuous/checkpoint.npz",
+      "results/research/route-b/p66-tdcii-lc59-g-retry/G/continuous/checkpoint.npz"
+    ],
+    "nearest_training": "40 registered LC5.7 physical training centers recovered from train.npz center IDs and reference.npz theta. Report normalized L2 nearest point plus coordinate-wise box violations. Exact duplicate tolerance is prior-width-normalized L-infinity <=1e-10.",
+    "comparisons": [
+      "D",
+      "E",
+      "E1"
+    ],
+    "lambda_value": 0.5,
+    "delta_cap": 0.97,
+    "tail_direction_count": 8,
+    "all_slices": 100,
+    "tail_panels": "Exactly 02.6 directions, including the same 8 fixed tail roles and 24 independent projections. Compare to projected fixed-catalogue P on every held-out center. Development train/tune centers get paired raw observations and cap, tensor, derivatives and score diagnostics.",
+    "fixed_observation_directions": "Three LC3 directions plus ten coordinate axes scaled by prior width. Use h and h/2. Centered when feasible, second-order one-sided at a face. Preserve y and do not resample latent components. Log raw density includes Jacobian."
+  },
+  "evaluation": {
+    "thresholds": {
+      "fd_abs": 0.001,
+      "steps": [
+        0.0001,
+        5e-05
+      ],
+      "lr_pair_max": 0.1,
+      "compression_score_abs": 0.05,
+      "compression_tensor_rel": 0.05,
+      "full_tensor_abs": 1e-12,
+      "full_k4_abs": 1e-12,
+      "phase_k6_abs": 1e-12,
+      "weight_abs": 1e-12,
+      "mean_cov_abs": 1e-07,
+      "tail_refine": [
+        1e-05,
+        1e-05,
+        1e-07
+      ],
+      "tail_mixture_root_abs": 1e-10,
+      "source_sum_rel": 1e-10,
+      "gram_rel": 1e-10,
+      "max_wall_seconds": 1800,
+      "max_rss_gib": 8
+    },
+    "cap_policy": "Report full E and E1 cap at centers and all required stencils. Never clip. Invalid E density is missing, but analytic physical and potential formal E algebraic tensor remain diagnostic. Difference and moment quantities only computed for valid models. If ANY full E cap or stability failure at required points, retain an explicit block on full-scope 02.8. Unavailable directions through incompatible boundaries block if any, and analyzed as missing.",
+    "admission": "Pass coverage, independence, full E support and fixed-y derivative, four/six and tail numerical gates for the registered domain. Compression failure alone holds E1 as diagnostic and does not block full E if full E passes; sixth/tail differences are diagnostics without an accuracy veto.",
+    "loss": "P joint score from fixed-phase mean gradient and Gaussian remainder; G analytic D score. Use matched observation labels and report per-layer score distance and paired teacher squared loss contrasts, small development panels only.",
+    "interval_scope": "Report design-weighted means of layer means, plus layer-wise maxima, no extrapolation power result. Conditional fixed-catalogue diagnosis. No posterior claims.",
+    "threads": 1
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "pinned_sha256": {
+    "configs/research/route-b/tdcii-v19-step01.json": "266a566ee4a738cdaea54069704563e62c15c19114c196b8209b4b0e5c002321",
+    "results/research/route-b/v19-step01/verification.json": "77ce02a73b52a8954508b120d9078b4de53323a6088b5ace98cd01bdc3ec80db",
+    "results/research/route-b/v19-step01/observations.npz": "ed5cd853738302874a9e92e98356e79497e2510180bdd7a32a68a17a56fff385",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.json": "558450905de39575a62818899b05e818f6ef7937e63933ecd9eaf1e364725984",
+    "results/research/route-a/p3-tdcii-correlated/finite-window-cache.npz": "ea9c3d1462bb88e0e96896b99dbcc9de996794e5a565b85944a214a0408c060a",
+    "results/research/route-b/p66-tdcii-lc58-prep/confirmation-plan.json": "01b7d8de08742ab4b490900ea9543230d6a393d4fe4ac9a1fd21684040a597ae",
+    "results/research/route-b/p66-tdcii-lc58-lc4/lc4/lc4-grids.npz": "5cb5df2dc12c4b00d4ba94bb62c298ab13c6d031f75b7599ec8e31f4b94b7c09",
+    "results/research/route-b/p66-tdcii-lc57-shrink/screen-decision.json": "f463cd146891766837d4d8971e3a8bbd9242017b49ac58d5a33de00e255d8b3f",
+    "results/research/route-b/p66-tdcii-lc58-lc2/acceptance.json": "4b806c1ebef00ef774a1f9979e0755f0581dff6d7f4ffe523529c0fdd7cbd1c2",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/fits.json": "4642eaaa2694e845d50fd10565b3d53154f7a574a9da8ad8df096f5a64d7f2bb",
+    "scripts/research/route-b/verify-tdcii-v19-step01.py": "307b8e218241de7faa627999c31ef12c0220d249d416979f018179297ca33c83",
+    "scripts/research/route-b/run-tdcii-p66-lc57.py": "de739ba19f040cc028bc454d0adbd0ef6d926b9730827ca2832282c8e41e5902",
+    "src/sgwb_diffusion/likelihoods/joint_score.py": "95e2f23155095588b841b2d3a944dc0ef384edb14e6d8dc434368d2b4fc8fc32",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.tex": "97141a275901a25be46b18d1c9d8af89010c9d7ae66ddf5c0950195eeecdc5fb",
+    "results/research/route-b/p66-tdcii-lc56/reference.npz": "68338b4faf8489b8a6551ac20e429f29df3d120286cc8113c6dae60e5a286f5f",
+    "results/research/route-b/p66-tdcii-lc57/physical/cohort/reference.npz": "0fc72fa1583b75470dc99cd408c42f8dd950f6c66481ed4b2b63f2feaccc26bf",
+    "results/research/route-b/p66-tdcii-lc57-repair/pilot/observations.npz": "17c8f08b8b933a8563050aa38e370b708764c33efe0abe3aee7572b7713bc0d4",
+    "results/research/route-b/p66-tdcii-lc57-repair/screen/observations.npz": "7d68103d9f755e8889f0e6237add4f7b059f8bb7689d614e86119d16e1c617bf",
+    "results/research/route-b/p66-tdcii-lc57-shrink/physical/observations.npz": "509d16fbdd7b787be55c3cc2f1faba2fc28b58886cac4c2a6aba017ba82412d3",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc5/diagnostic.npz": "3ee1e6d387185a298c5736484dfa89d35006285199e509005e90a000a05f2403",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/physical-moment-hybrid-261267571/ema-20000.npz": "7ad1530fa92e9f89e7c9c343d570a5a05a5e34183facebc574ca0461ffd0fa11",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/physical-moment-hybrid-261267572/ema-20000.npz": "070d171239cae9614c5002a5c4975005597af8f98cd6974290fdd0a36fa6e243",
+    "configs/research/route-b/tdcii-v19-step02.json": "f51bfa95fd0cb4ea15c5f7d39ad04fdb9977e8dcc7dc8a5c84617860afbc0cbe",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "docs/research-plan/route-ab/v1.9.1-audit/summary.json": "02d7eaf75b2d98ce2cbe74f138589d88d287c5b66945cf22c20b3f2a87eb7906",
+    "docs/research-plan/route-ab/v1.9.1-audit/verify.py": "6e7f396ae63eae038f860047cb5f9f5cc49f4a7ebd165d24eeb01e62cbacdeba",
+    "results/research/route-b/v19-step02/cumulants.npz": "ce0cf2faf4e842276e2e93884fc16f9bd13871c2130f3101b0e5fb305ea902e3",
+    "results/research/route-b/v19-step02/verification.json": "b7a3900adb651014f003f2d0e88505c421dd368dffc21d660d0ad3604af4c716",
+    "results/research/route-b/v19-step02/development-cumulants.npz": "100fe68a80b595d20ce8049b345fadd26c43dbf824781dc907c2bfdadfb731d4",
+    "results/research/route-b/v19-step02/development.json": "3514b6a7f0790cc7fd1a978160738001d253114b0efb1f165d0145885e7691f6",
+    "scripts/research/route-b/verify-tdcii-v19-step02.py": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+    "scripts/research/route-b/run-tdcii-p6-pn.py": "ce05ac16c08f934c52a0aedab77a3f9a4aa48091c08c96073cedef77d284a511",
+    "configs/research/route-b/tdcii-v191-step024.json": "9d87e61d2bad25d690519729080f3775429dc0350673dddf5050226d41024fae",
+    "docs/research-plan/route-ab/v1.9.1-audit/check_tensor.py": "fbe2bf2d4bd3b1597c89b3d4908fc311a814864be34276bf1cf25e1b754c3532",
+    "results/research/route-b/v191-step024/verification.json": "4b50114e7b74a9691cfa56f62e08e1300e3471ab21dfaa2c47ac4f34bf1f8b30",
+    "results/research/route-b/v191-step024/pilot.npz": "05c214a0b0a349cf58a7fbee13d5f2ada758f063f5e0bb69ce19d76072d255cf",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "configs/research/route-b/tdcii-v191-step025.json": "5fb54142a34346108ff1dfc801b35ed05b6af092b1357ee7a11da851a21dc71b",
+    "results/research/route-b/v191-step025/verification.json": "431d1a3a6468e66d233c523b600c87ac57315ed5d4df4dd7b3473d478f48c602",
+    "results/research/route-b/v191-step025/panel.npz": "ea015508b8b35320279bd50ece23185c3b3cb20db093c7cf30f966f151edd12f",
+    "docs/research-plan/route-ab/v1.9.1-audit/loo.csv": "8e1f1250a26460a5af332c7a33be3710f4da1a2a628267267e837534da070176",
+    "docs/research-plan/route-ab/v1.9.1-audit/own_axes.csv": "44855923276149c522cedca266d7427420fb365935d4e6c3f46f6a3f654eada0",
+    "docs/research-plan/route-ab/v1.9.1-audit/fit_contracted.csv": "1c03ef3123f22120f0936f00e8eb6335e7aa0e5d80f63a9f7967dc7cf2ce2de4",
+    "scripts/research/route-b/run-tdcii-v191-step025.py": "1c4056675806bbbc0fbfe741aa8d6d8948b7e0df9374728926806c213c803e09",
+    "scripts/research/route-b/tdcii_explicit_tensor.py": "56d8d764be13062257e3c9b26430ca37d0256da6d0a9a5f6e254b1127959812b",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/tdcii_explicit_density.py": "880d256fd60eda3bd2ba73805de83d9fc236037e2484b30ee2b44150eadb85e2",
+    "scripts/research/route-b/verify-tdcii-v191-step025.py": "457b0ce4e2cc8612b1f189d4efe5958836de16a8300b5129816d5931606ba5df",
+    "configs/research/route-b/tdcii-v191-step026.json": "9655b43c346be1d87060ddcb8d4d9888b938aff7b712718167219f980674c437",
+    "results/research/route-b/v191-step026/verification.json": "7322fe995ae4c097ac234b9809e830c919277c829ded08bf4d59cd65ce18fad4",
+    "results/research/route-b/v191-step026/panel.npz": "f7e6e053fa437be2cd95b930d0dcacfd845472e9bf9114e57def7251584db5d1",
+    "results/research/route-b/v191-step026/fit.npz": "544736d05bcc8ce46b564862eed07a494fcbaf76130b6e000444e6533ae13496",
+    "scripts/research/route-b/run-tdcii-v191-step026.py": "6158960edbaa4b49bd11bf991adac1d37294eaa0c05a1b4324c3819fff9d5df3",
+    "scripts/research/route-b/verify-tdcii-v191-step026.py": "181bb37e1c9c6188726068b660ce6b3a5442ef337769608aa974ba99260beb99",
+    "scripts/research/route-b/tdcii_axis_tail.py": "ad44d6d2c8888ee7b6de67a8eb382de774ccb8115b0148bc93ea39b7f6cf0707",
+    "scripts/research/route-b/tdcii_axis_diagnostics.py": "f18c3a16bc8d1d00391d750bb79676f25b6270dd37fb412ebfe22d3e1d693c40",
+    "configs/research/route-b/tdcii-p6-matrix.json": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "configs/research/route-b/tdcii-p5-fresh-pair.json": "e7f19d516b45ec6a17a0d6ca5d89309302498c36f08555e2e8f16867a5ab74ae",
+    "results/research/route-b/p66-tdcii-lc57/physical/cohort/train.npz": "8a75df4fa6144e2e32c21713290219987f81fed657d5f3f1b5be9f4426c861df",
+    "results/research/route-b/p66-tdcii-lc59/plan.json": "b51eb25a80026a91080887497b563b10f6e1415d13b16f55b867a28d619fd3f6",
+    "results/research/route-b/p66-tdcii-lc59/G/continuous/checkpoint.npz": "ccaeb99eaad98eaebaa46b803a19b668140dcd108686d04841a2f3118e628dbb",
+    "results/research/route-b/p66-tdcii-lc59/P/continuous/checkpoint.npz": "d0fe40d83144f86c087777a881d90230156b6247f5c4b084ec3ad945e5ee5e1a",
+    "results/research/route-b/p66-tdcii-lc59-g-retry/G/continuous/checkpoint.npz": "77303f08953d18be6214e65ef5ee44fccbf93e015cb7d9a1e43b3aafc4b37be7"
+  }
+}
