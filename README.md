@@ -20,7 +20,9 @@ The three full fits supply the joint posteriors. Each matched null fit supplies 
 
 The [Route A/B implementation plan v1.9.1](docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.pdf) asks how much score learning adds after accounting for finite-window covariance. The controlled TDC II study compares methods on identical observations, priors and preprocessing. Each of the three planned detector configurations requires its own validation. See the [LaTeX source and plan history](docs/research-plan/route-ab/README.md), [evidence register](docs/research-plan/route-ab/v1.9.1-evidence.md) and [audit replay](docs/research-plan/route-ab/v1.9.1-audit/README.md).
 
-The physical source and covariance checks passed. Both frozen learned models missed the fourth-cumulant criterion. Item 02 continues with the development study in 02.4. Formal item 03, LC5.9 production sampling and the original P6.6.6 long chains remain on hold.
+In the first item 02 audit, the physical source and covariance checks passed and both frozen learned models missed the fourth-cumulant criterion. Formal item 03, LC5.9 production sampling and the original P6.6.6 long chains remain on hold.
+
+The [02.8 nonorthogonal redo](results/research/route-b/v191-step028-redo/README.md) selected rank 64 and repaired the fourth-tensor gap in both seeds. The final gate withheld 02.9 admission. See the archived amplitude attribution, shared-budget DSM controls and paired power calibration.
 
 **Two-day equal-arm study.** Both data layouts use the same ten parameters. The full input retains 395 bins per day (4,740 real coordinates). LC5.9 uses five bins per day (60 real coordinates). The [Gaussian (G) retry and original discrete-source (P) pilot](results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. Before formal sampling, check higher-order moments, parameter extrapolation and mixing in P chain 4. The [dense Gaussian reference](results/research/route-b/p66-tdcii-lc54/README.md) passed on both grids. Full-band transfer of the learned model and improvement over that reference remain open.
 

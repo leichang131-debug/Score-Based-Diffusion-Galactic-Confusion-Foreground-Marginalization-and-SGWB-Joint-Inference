@@ -1,0 +1,92 @@
+{
+  "physical_candidate_replay": [
+    {
+      "method": "physics_anchor",
+      "seed": 2612692931,
+      "maximum_covariance_error": 4.440892098500626e-16
+    },
+    {
+      "method": "physics_anchor",
+      "seed": 2612692932,
+      "maximum_covariance_error": 4.440892098500626e-16
+    },
+    {
+      "method": "B",
+      "seed": 2612692931,
+      "maximum_covariance_error": 4.440892098500626e-16
+    },
+    {
+      "method": "B",
+      "seed": 2612692932,
+      "maximum_covariance_error": 4.440892098500626e-16
+    },
+    {
+      "method": "B_noDSM",
+      "seed": 2612692931,
+      "maximum_covariance_error": 4.440892098500626e-16
+    },
+    {
+      "method": "B_noDSM",
+      "seed": 2612692932,
+      "maximum_covariance_error": 4.440892098500626e-16
+    }
+  ],
+  "independent_forecast": {
+    "blocking_endpoints": [],
+    "minimum_eligible_size": 64,
+    "maximum_joint_power_lower": 0.9986806767735468
+  },
+  "sixth_and_tail_models": [
+    "L",
+    "E",
+    "physics_anchor",
+    "B",
+    "B_noDSM",
+    "E1_diagnostic"
+  ],
+  "mixture_gate": {
+    "candidate_rmse": [
+      0.015230755849413628,
+      0.015284761157260346
+    ],
+    "ceiling": 0.04872796754320562,
+    "passed": true
+  },
+  "amplitude_attribution": [
+    {
+      "method": "physics_anchor",
+      "seed": "shared",
+      "broad_overshoot": 23,
+      "broad_amplitude_gap": 0.12849246827773328,
+      "broad_shape_gap": 0.0024069002302889017
+    },
+    {
+      "method": "B",
+      "seed": "2612692931",
+      "broad_overshoot": 23,
+      "broad_amplitude_gap": 0.1727067408922987,
+      "broad_shape_gap": 0.0031698871253127182
+    },
+    {
+      "method": "B",
+      "seed": "2612692932",
+      "broad_overshoot": 23,
+      "broad_amplitude_gap": 0.17285606481625349,
+      "broad_shape_gap": 0.0031549923411345977
+    },
+    {
+      "method": "B_noDSM",
+      "seed": "2612692931",
+      "broad_overshoot": 23,
+      "broad_amplitude_gap": 0.17270669152874826,
+      "broad_shape_gap": 0.0031698923144356686
+    },
+    {
+      "method": "B_noDSM",
+      "seed": "2612692932",
+      "broad_overshoot": 23,
+      "broad_amplitude_gap": 0.1728562976286634,
+      "broad_shape_gap": 0.0031549936080907345
+    }
+  ]
+}
