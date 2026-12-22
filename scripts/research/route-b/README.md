@@ -1,5 +1,7 @@
 # Route B execution
 
+[Run 02.8](run-tdcii-v191-step028.py) generates the frozen development inputs, trains the matched arms and assesses the likelihood, costs and power. [Explicit moment replay](tdcii_budget_explicit.py) runs before assessment. [Independent verifier](verify-tdcii-v191-step028.py) replays the experiment archive. [Reproduction and findings](../../../results/research/route-b/v191-step028/README.md).
+
 [Run 02.7](run-tdcii-v191-step027.py) to rebuild the paired development observations and check fixed-y differences, amplitude caps and fourth- and sixth-order projections. [Summarize the layers](summarize-tdcii-v191-step027.py) and [verify the archive](verify-tdcii-v191-step027.py). [Reproduction and admission](../../../results/research/route-b/v191-step027/README.md).
 
 [audit-tdcii-p66-lc3.py](audit-tdcii-p66-lc3.py) generates independent projected G/P cohorts and evaluates frozen-model directional stencils. [verify-tdcii-p66-lc3.py](verify-tdcii-p66-lc3.py) locks confirmation counts from pilot variances and independently recomputes the LC3 density and score verdicts. [LC3 protocol and replay](../../../results/research/route-b/p66-tdcii-lc3/protocol.md).
