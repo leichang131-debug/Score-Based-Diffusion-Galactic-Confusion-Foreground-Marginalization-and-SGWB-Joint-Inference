@@ -1,0 +1,642 @@
+{
+  "schema": "tdcii-route-ab-v191-step028-redo-v1",
+  "base_revision": "a37fca2605d05c9d542042e27c8b26954329fe12",
+  "scope": "Two-day equal-arm, five bins/day, 60 real coordinates, ten unchanged physical priors. New independent development only. First freeze the dictionary gate. Archive previous negative disposition. Never generate 02.9 or 03 within this execution.",
+  "design": {
+    "bounds": [
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14,
+        -9
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -13,
+        -10
+      ],
+      [
+        -3,
+        -0.5
+      ]
+    ],
+    "parameter_order": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ],
+    "counts": [
+      2,
+      1,
+      2
+    ],
+    "splits": [
+      "train",
+      "tune",
+      "development_holdout"
+    ],
+    "base_quantiles": [
+      0.15,
+      0.85
+    ],
+    "layers": [
+      {
+        "name": "interior",
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "low_acc",
+        "q_ranges": {
+          "0": [
+            0.025,
+            0.15
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "high_ast_low_slope",
+        "q_ranges": {
+          "6": [
+            0.75,
+            0.98
+          ],
+          "7": [
+            0.0025,
+            0.15
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "acc_ast_overlap",
+        "q_ranges": {
+          "0": [
+            0.025,
+            0.15
+          ],
+          "6": [
+            0.75,
+            0.98
+          ],
+          "7": [
+            0.0025,
+            0.15
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "P4_stall_neighborhood",
+        "code_ranges": {
+          "0": [
+            1.3,
+            1.65
+          ],
+          "1": [
+            7.3,
+            8.3
+          ],
+          "2": [
+            -15.25,
+            -15.15
+          ],
+          "3": [
+            -5.6,
+            -5.51
+          ],
+          "4": [
+            -6.12,
+            -6.04
+          ],
+          "5": [
+            -6.15,
+            -6.06
+          ],
+          "6": [
+            -10.34,
+            -10.03
+          ],
+          "7": [
+            -0.999,
+            -0.96
+          ],
+          "8": [
+            -12.28,
+            -11.9
+          ],
+          "9": [
+            -1.74,
+            -1.43
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_295_below",
+        "code_ranges": {
+          "9": [
+            -2.975,
+            -2.96
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_295_above",
+        "code_ranges": {
+          "9": [
+            -2.9400000000000004,
+            -2.9250000000000003
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_280_below",
+        "code_ranges": {
+          "9": [
+            -2.8249999999999997,
+            -2.8099999999999996
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_280_above",
+        "code_ranges": {
+          "9": [
+            -2.79,
+            -2.775
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_250_below",
+        "code_ranges": {
+          "9": [
+            -2.525,
+            -2.51
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "peak_250_above",
+        "code_ranges": {
+          "9": [
+            -2.49,
+            -2.475
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "high_peak_tail",
+        "code_ranges": {
+          "9": [
+            -0.58,
+            -0.515
+          ]
+        },
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "galactic_minus",
+        "galactic_side": -1,
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "galactic_plus",
+        "galactic_side": 1,
+        "weight": 0.06666666666666667
+      },
+      {
+        "name": "prior_faces",
+        "counts": [
+          10,
+          10,
+          20
+        ],
+        "weight": 0.06666666666666667
+      }
+    ],
+    "galactic_anchor": [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.65
+    ],
+    "galactic_step": [
+      0.15,
+      0.25
+    ],
+    "galactic_direction": [
+      -0.21,
+      0.29
+    ],
+    "peak_splits": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "membership": "Declared layer retains its design weight even when physical predicates overlap. Report threshold-based cross-membership and full prior endpoints. All other coordinates draw from U[.15,.85] in prior fractions.",
+    "jointly_stressed": "Accidental overlap is tracked. Low ACC <=3, high shallow AST log amplitude >=-10.25 and slope <=-.4, intersection is both. Geometric split labels eta in [-.025,-.010] or [.010,.025] where eta=log_fp-threshold.",
+    "streams": {
+      "centers": [
+        2612692901,
+        2612692902,
+        2612692903
+      ],
+      "phase_and_noise": [
+        2612692911,
+        2612692912,
+        2612692913,
+        2612692914
+      ]
+    },
+    "reserved": [
+      2612691904,
+      2612691905
+    ],
+    "component_tags": {
+      "acc": 1,
+      "oms": 2,
+      "sgwb": 3,
+      "P_phase": 4,
+      "G_coeff": 5
+    },
+    "replicates": 2,
+    "fixture": "For (split, center, replicate, component) use independent PCG64 streams. Draw DWD phases and Gaussian coefficient pairs in sorted physical source ID order and scatter to canonical support. Share ACC/OMS/SGWB realization within each G/P pair. Split cohorts are disjoint and held-out rows do not inform fitting.",
+    "historical_theta_archives": [
+      "results/research/route-b/p66-tdcii-lc56/reference.npz",
+      "results/research/route-b/p66-tdcii-lc57/physical/cohort/reference.npz",
+      "results/research/route-b/p66-tdcii-lc57-repair/pilot/observations.npz",
+      "results/research/route-b/p66-tdcii-lc57-repair/screen/observations.npz",
+      "results/research/route-b/p66-tdcii-lc57-shrink/physical/observations.npz",
+      "results/research/route-b/p66-tdcii-lc54/known-answer.npz",
+      "results/research/route-b/p66-tdcii-lc5/diagnostic.npz"
+    ],
+    "historical_checkpoints": [
+      "results/research/route-b/p66-tdcii-lc59/G/continuous/checkpoint.npz",
+      "results/research/route-b/p66-tdcii-lc59/P/continuous/checkpoint.npz",
+      "results/research/route-b/p66-tdcii-lc59-g-retry/G/continuous/checkpoint.npz"
+    ],
+    "nearest_training": "40 registered LC5.7 physical training centers recovered from train.npz center IDs and reference.npz theta. Report normalized L2 nearest point plus coordinate-wise box violations. Exact duplicate tolerance is prior-width-normalized L-infinity <=1e-10.",
+    "comparisons": [
+      "D",
+      "E",
+      "E1"
+    ],
+    "lambda_value": 0.5,
+    "delta_cap": 0.97,
+    "tail_direction_count": 8,
+    "all_slices": 100,
+    "tail_panels": "Exactly 02.6 directions, including the same 8 fixed tail roles and 24 independent projections. Compare to projected fixed-catalogue P on every held-out center. Development train/tune centers get paired raw observations and cap, tensor, derivatives and score diagnostics.",
+    "fixed_observation_directions": "Three LC3 directions plus ten coordinate axes scaled by prior width. Use h and h/2. Centered when feasible, second-order one-sided at a face. Preserve y and do not resample latent components. Log raw density includes Jacobian."
+  },
+  "observations": {
+    "dimension": 60,
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "source_count": 126308,
+    "phase_count_full": 8,
+    "phase_count_after_sign_merge": 4,
+    "covariance": "Frozen exact finite-window dense Gaussian; unchanged for every compression",
+    "basis": "Frozen DCT-II for tensor slices; density and parameter gradients invariant under fixed output rotation",
+    "zero_terms": "Drop only structurally zero raw source-phase vectors. H=0 exactly reverts to D. Reject delta>=.97 and any nonfinite input."
+  },
+  "streams": {
+    "centers": [
+      2612692901,
+      2612692902,
+      2612692903
+    ],
+    "phase_and_noise": [
+      2612692911,
+      2612692912,
+      2612692913,
+      2612692914
+    ],
+    "projections": 2612692921,
+    "power_centers": 2612692922,
+    "initialization": [
+      2612692931,
+      2612692932
+    ],
+    "batches": [
+      2612692933,
+      2612692934
+    ],
+    "perturbations": [
+      2612692935,
+      2612692936
+    ],
+    "mixture_centers": [
+      2612692941,
+      2612692942,
+      2612692943
+    ],
+    "mixture_realizations": [
+      2612692944,
+      2612692945,
+      2612692946
+    ],
+    "power": 2612692951
+  },
+  "dictionary": {
+    "ranks": [
+      64,
+      128,
+      256
+    ],
+    "shortlist_per_support": 256,
+    "representative_train_indices": [
+      0,
+      7,
+      14,
+      22,
+      29,
+      37
+    ],
+    "shortlist": "Four antipodal-merged equally spaced phases per source. Score by average band-amplitude-adjusted whitened norm^4 over representative train centers divided by respective physical tensor squared norm. Select highest 256 per raw support group. Stable canonical source/phase order. Remove antipodes at cosine 1-1e-10.",
+    "selection": "Rank positive greedy matching pursuit using average b and G over the same six train centers, weighted equally after dividing by physical tensor norm squared. Choose highest squared positive residual divided by Gram diagonal, deterministic canonical tie break. Remove chosen atom, archive common nested order and immutable raw responses. Whiten and normalize in working chart as a smooth function of theta; no theta-dependent selection.",
+    "oracle": "Each center and each nested prefix solve nonnegative constrained full fourth-tensor squared error; archive exact G cross terms, b, all scalar contractions, and KKT incl cap. Preserve all declared evaluation rows.",
+    "oracle_relative_kkt": 1e-08,
+    "oracle_delta_limit": 0.965,
+    "delta_limit": 0.97,
+    "lambda_value": 0.5,
+    "evaluation_splits": [
+      "design_train",
+      "tune"
+    ],
+    "projection_roles": {
+      "train": 16,
+      "tune": 24,
+      "heldout": 24,
+      "power": 24
+    },
+    "gate": {
+      "confidence": 0.9,
+      "weighted_strata": true,
+      "max_upper_diag": 0.0,
+      "max_upper_mixed": 0.0,
+      "max_upper_projection": 0.0,
+      "max_upper_tensor": -0.01,
+      "max_leave_one_tensor_mean": 0.0,
+      "upper_rule": "Each stratum equal, then each center within stratum equal. Weighted variance sum(w_i*(x_i-mean)^2)/(1-sum(w_i^2)), SE=s sqrt(sum(w_i^2)), df=floor(1/sum(w_i^2))-1. Pointwise 90% weighted Student development screen with conservatively pooled heterogeneity; not a formal 02.9 bound. Leave one center: equal weight on nonempty strata, within-layer equal.",
+      "numerical_closure_limit": 1e-09,
+      "selection": "All three ranks evaluated. Select smallest eligible prefix. If none pass: no calibration, no training, no power draws and no new candidate."
+    },
+    "timing": {
+      "cases": 24,
+      "repetitions": 3,
+      "score_directions": 13,
+      "full_p95_ms": 100,
+      "call": "Same raw fixed y all K. Include physical covariance, Cholesky, normalization, fixed-y direction derivatives plus shared conditional-head computations. Use smooth deterministic proxy head with fixed oracle strength at timing center (dense affine-logits operations like candidate) and report arithmetic and precompute transparently. Full learned costs rechecked after training."
+    }
+  },
+  "post_screen": {
+    "entry": "Generate no validation/power/mixture realizations or fit anything unless registered dictionary gate passes. Do not use the 02.7/old 02.8 evaluated panels as new validation.",
+    "methods": [
+      "D",
+      "L",
+      "E",
+      "physics_anchor",
+      "B",
+      "B_noDSM",
+      "E1_diagnostic"
+    ],
+    "physical_pairs_per_fit_center": 16,
+    "physical_pairs_per_holdout_center": 16,
+    "physical_pairs_per_tune_center": 2,
+    "physical_power_centers": 64,
+    "physical_power_pairs": 16,
+    "mixture_definition": {
+      "counts": [
+        128,
+        32,
+        32
+      ],
+      "repeats": 16,
+      "q_interval": [
+        -0.65,
+        0.65
+      ],
+      "offsets": [
+        -0.2,
+        -0.01,
+        0.01,
+        0.2
+      ],
+      "law": "z0 is a symmetric two-normal equal mixture with mu=.72+.24*tanh(2*q dot unit(ACC\u2013AST)) and variance 1-mu^2. Other axes independent N(0,1). Joint sign teacher for fit, analytic conditional likelihood ratio held out.",
+      "axes_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lambda_value": 1.0,
+      "delta_cap": 0.97,
+      "initial_delta": [
+        0.7,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ]
+    },
+    "theta_ridge": 0.001,
+    "anchor_features": "1, q, q\u00b2 fit only; ridge 0.001, simplex floor 1e-6/K; use numerical interior for total strength",
+    "anchor_covariance": "Positive single-axis mixture. All weights nonnegative, sum lambda; each antipodal pair has identity covariance. For shared delta enforce smooth total-cap parameterization with anchor. Fit-only regularized Gram distance to oracle with weight 1.",
+    "weights": {
+      "dsm": 1.0,
+      "nll": 0.25,
+      "parameter": 0.15,
+      "diag": 0.25,
+      "mixed": 0.25,
+      "projection": 0.25,
+      "tensor": 0.5,
+      "anchor": 1.0
+    },
+    "steps": 600,
+    "batch_size": 64,
+    "lr": 0.002,
+    "ema": 0.98,
+    "hidden": 32,
+    "residual_logit_limit": 0.15,
+    "schedule": {
+      "beta_start": 0.1,
+      "beta_end": 20.0,
+      "time_min": 0.001
+    },
+    "optimizer": "Adam, single thread float64",
+    "checkpoints": "Terminal EMA only. B and B_noDSM share data, initial parameters, perturbation draws and batches; remove DSM coefficient only.",
+    "eligibility": "Two seeds must pass numerical, budget, physical four direction families with credible negative complete T gap, risk, mixture, and power. Retain all negative ablations. Do not substitute control for B. E1 diagnostic.",
+    "power": {
+      "physical_sizes": [
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "physical_repeats": 32,
+      "mixture_min_centers": 32,
+      "mixture_divisor": 8,
+      "mixture_repeats": 16,
+      "simulation_draws": 2048,
+      "moment_bootstrap_draws": 16000,
+      "development_seed": 2612692951,
+      "required_joint_power": 0.8,
+      "minimum_development_physical_centers": 64,
+      "minimum_development_physical_repeats": 16,
+      "minimum_development_mixture_centers": 32,
+      "minimum_development_mixture_repeats": 16,
+      "planning_gap_confidence": 0.9,
+      "fourth_bias_allowance": [
+        1e-08,
+        1e-08,
+        1e-08,
+        1e-08
+      ],
+      "physical_bias_allowance": [
+        1e-05,
+        1e-08,
+        1e-08
+      ],
+      "thresholds": {
+        "original_alpha": 0.0125,
+        "expanded_alpha": 0.00625,
+        "risk_alpha": 0.0020833333333333333,
+        "acc_ast": 0.25,
+        "p_nll": 0.01,
+        "g_nll": 0.01,
+        "mixture_abs": 0.1,
+        "mixture_relative": 0.7
+      },
+      "scope": "Planning only. Use honest paired observed effects and hierarchical paired resimulation, no assumed favorable shift. Lock smallest size with defensible gaps and lower simulation bound >=.80. If none, preserve no sample size. Do not generate 02.9 or 03 data.",
+      "positive_lock_requirement": "Before admitting positive lock, validate exact final paired percentile center bootstrap on new development null and alternative at chosen size, accounting for MC uncertainty and leverage."
+    }
+  },
+  "numeric": {
+    "replay_abs": 1e-09,
+    "normalized_moment_abs": 1e-10,
+    "vp_score_fd_abs": 1e-06,
+    "parameter_score_fd_abs": 0.001,
+    "fd_steps": [
+      0.0001,
+      5e-05
+    ],
+    "cap": 0.97,
+    "likelihood_pair_bias_allowance_nat": 1e-07
+  },
+  "cost": {
+    "arm_wall_seconds": 180,
+    "pipeline_wall_seconds": 3600,
+    "peak_rss_gib": 10,
+    "p95_learned_full_ms": 100,
+    "call_centers": 24,
+    "repetitions": 3,
+    "report": "Archive preprocessing, update and search wall clock, host and versions, peak RSS/device, deterministic D/E/E1 precompute and single-call costs under same CPU snapshot. Fixed-y teacher and dense covariance preprocessing included in the accounting."
+  },
+  "reserved": [
+    2612691904,
+    2612691905
+  ],
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "previous_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "src/sgwb_diffusion/models/vp.py": "0ad3be9fbaa76e10d3fd11105ed0022b94f0e968742e5a255d9e26d3fb6d27ab",
+    "configs/research/route-b/tdcii-v191-step027.json": "bf9ff92764f36faaff4644b9958ccd3a7c293fff59f8645d2b1fba32cb82e64c",
+    "configs/research/route-b/tdcii-v191-step026.json": "9655b43c346be1d87060ddcb8d4d9888b938aff7b712718167219f980674c437",
+    "configs/research/route-b/tdcii-v19-step02.json": "f51bfa95fd0cb4ea15c5f7d39ad04fdb9977e8dcc7dc8a5c84617860afbc0cbe",
+    "configs/research/route-b/tdcii-p66-lc57.json": "5e9c3db4a51ba61250396c00a16bf107d02d17619bf1dac38f15d3286cf0e950",
+    "results/research/route-b/v191-step027/panel.npz": "b0e22b881c8c8b87ebb8c7d644f59766fb332a25219b0bc19d0ac40bac6885f5",
+    "results/research/route-b/v191-step027/verification.json": "0550f4c33b71e4bf8403b362fc004cd672f4c2d9fdb7ef59e47ec323a812815c",
+    "results/research/route-b/v191-step026/panel.npz": "f7e6e053fa437be2cd95b930d0dcacfd845472e9bf9114e57def7251584db5d1",
+    "results/research/route-b/v191-step025/panel.npz": "ea015508b8b35320279bd50ece23185c3b3cb20db093c7cf30f966f151edd12f",
+    "results/research/route-b/v19-step02/cumulants.npz": "ce0cf2faf4e842276e2e93884fc16f9bd13871c2130f3101b0e5fb305ea902e3",
+    "results/research/route-b/p66-tdcii-lc58-prep/confirmation-plan.json": "01b7d8de08742ab4b490900ea9543230d6a393d4fe4ac9a1fd21684040a597ae",
+    "results/research/route-b/p66-tdcii-lc57/synthetic/mixture.npz": "1797c926c02571355a5b300991544c96e5813a0105b7c0bbbe578a68a9c97a13",
+    "results/research/route-b/p66-tdcii-lc57-repair/screen/mixture.npz": "d284d5962b98c4f555a7df2bf8216bd420a961233d0632be9eeb9937c1434440",
+    "results/research/route-b/p66-tdcii-lc57-shrink/synthetic.npz": "e830fa39e7859f357c18c5c7efcd2aeb60c365037645663c9e3cfdee0adce5a9",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v191-step024/pilot.npz": "05c214a0b0a349cf58a7fbee13d5f2ada758f063f5e0bb69ce19d76072d255cf",
+    "results/research/route-b/v19-step01/verification.json": "77ce02a73b52a8954508b120d9078b4de53323a6088b5ace98cd01bdc3ec80db",
+    "scripts/research/route-b/verify-tdcii-v19-step02.py": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+    "scripts/research/route-b/tdcii_domain_pairs.py": "01af04a5b7cd84c7a9d3daff6ec2222dd29fe2dc3a63c7a33158d9d6b418d93c",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/tdcii_explicit_density.py": "880d256fd60eda3bd2ba73805de83d9fc236037e2484b30ee2b44150eadb85e2",
+    "scripts/research/route-b/tdcii_explicit_tensor.py": "56d8d764be13062257e3c9b26430ca37d0256da6d0a9a5f6e254b1127959812b",
+    "scripts/research/route-b/tdcii_axis_diagnostics.py": "f18c3a16bc8d1d00391d750bb79676f25b6270dd37fb412ebfe22d3e1d693c40",
+    "scripts/research/route-b/tdcii_axis_tail.py": "ad44d6d2c8888ee7b6de67a8eb382de774ccb8115b0148bc93ea39b7f6cf0707",
+    "scripts/research/route-b/run-tdcii-v191-step027.py": "25157c35e0b949ff71f02a2f7a0c5f3aac081692d153498f56e150fa63b74b97",
+    "scripts/research/route-b/run-tdcii-p6-pn.py": "ce05ac16c08f934c52a0aedab77a3f9a4aa48091c08c96073cedef77d284a511",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "scripts/research/route-b/run-tdcii-p66-lc57.py": "de739ba19f040cc028bc454d0adbd0ef6d926b9730827ca2832282c8e41e5902",
+    "scripts/research/route-b/run-tdcii-v191-step026.py": "6158960edbaa4b49bd11bf991adac1d37294eaa0c05a1b4324c3819fff9d5df3",
+    "configs/research/route-b/tdcii-v191-step028.json": "c976f1b636e8da1d1d6498a275945ba75d18e2504004f300ebb1c53ac7de81a3",
+    "results/research/route-b/v191-step028/decision.json": "ddc85ed01350b4b850afba3ba0d207448c27257627e0a1b1f97a087b8f8aeee0",
+    "results/research/route-b/v191-step028/physical.npz": "a314f30e5a8e90b9306ddaf010eafe1bb4769a82023aa48f1c7801b37c2a2c54",
+    "results/research/route-b/v191-step028/mixture.npz": "3ec45625d61ea879e929e8b121dcf05e9980e6ecd562653db7e301aee1602440",
+    "results/research/route-b/v191-step028/independent-verification.json": "702940c77235d61d4cb03e66d98055a882016081c44ca512e3ab0ca64db0a7d5",
+    "scripts/research/route-b/tdcii_budget_data.py": "03ea3a339f663dd3b295f50d950902f8c349f69f8d817a6a0e05564a4f082a56",
+    "scripts/research/route-b/tdcii_domain_design.py": "98f9dfcc497a6249b4bbc04f1910dff1ed7cd6d99a028d56f77a83135069626e",
+    "scripts/research/route-b/tdcii_step028_power.py": "161e889c9f5cdf7a42ce094dfc91513b909dfcb5f3a6f2a963ad352d04ec06b2"
+  }
+}
