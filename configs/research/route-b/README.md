@@ -1,5 +1,7 @@
 # Route B configuration
 
+The [02.6 registration](tdcii-v191-step026.json) freezes four rank-eight fits, a development holdout, independent projections and tail checks. See the [02.6 evidence and 02.7 admission](../../../results/research/route-b/v191-step026/README.md).
+
 The [02.5 registration](tdcii-v191-step025.json) binds the exact explicit E panel, fixed source subsets, derivatives and timing. See the [02.5 evidence and admission decision](../../../results/research/route-b/v191-step025/README.md).
 
 The [02.4 registration](tdcii-v191-step024.json) freezes separate development streams for source-strength cutpoints and effect estimation. See the [stratified pilot and 02.5 handoff](../../../results/research/route-b/v191-step024/README.md).
