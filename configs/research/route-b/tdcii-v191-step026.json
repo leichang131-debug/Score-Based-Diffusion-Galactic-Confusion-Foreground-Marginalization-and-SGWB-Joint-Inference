@@ -1,0 +1,166 @@
+{
+  "schema": "tdcii-route-ab-v191-step026-v1",
+  "base_revision": "1c179d6883f309dde8c5703ae54f4eae3fc60f97",
+  "scope": "Sections 45\u201346, exact finite-window 60D DCT-II whitening. Rank-eight directions/amplitudes engineering. Frozen complete E quartic reference and fixed 02.5 top-1-percent source control. No new training, posterior or formal confirmation.",
+  "observation": {
+    "dimension": 60,
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "source_count": 126308,
+    "phase_count_full": 8,
+    "phase_count_after_sign_merge": 4,
+    "covariance": "Frozen exact finite-window dense Gaussian; unchanged for every compression",
+    "basis": "Frozen DCT-II for tensor slices; density and parameter gradients invariant under fixed output rotation",
+    "zero_terms": "Drop only structurally zero raw source-phase vectors. H=0 exactly reverts to D. Reject delta>=.97 and any nonfinite input."
+  },
+  "design": {
+    "rank": 8,
+    "lambda_value": 0.5,
+    "delta_cap": 0.97,
+    "training": "Original 12 item-02 development centers. Reproduce their 12 leave-one-center-out fits, then freeze a single fit trained on all 12 before deriving new development evidence.",
+    "fitting": "Fixed first eight DCT axes, reselected eight by decreasing mean squared training diagonal, common top eight eigenvectors of negative mean K in the two rotation methods. Ascending DCT index breaks selection ties. Rotation signs fixed by largest absolute coordinate. Nonnegative slice NNLS with separately scaled diagonal/mixed training losses versus a signed physical-axis contraction averaged across training centers.",
+    "holdout_centers": 16,
+    "holdout_quantiles": [
+      0.15,
+      0.85
+    ],
+    "streams": {
+      "centers": 2612692601,
+      "independent_projections": 2612692602,
+      "tail_counts": 2612692603,
+      "intervals": 2612692604
+    },
+    "reserved": [
+      2612691904,
+      2612691905
+    ],
+    "observation_noise": "Independent uniform source phases and Gaussian remainder with full physical second moments. The 1% control uses exactly the 02.5 anchor ranking and full covariance.",
+    "independence": "Holdout drawn by PCG64 from its stream, compare width-normalized L-infinity nearest distance to all 02 archived centers and 02.4 centers and pinned LC4 grid plus preregistered older theta archives, reject <=1e-10. All rank-eight parameters estimated without holdout values.",
+    "independent_direction_count": 24,
+    "projection_order": [
+      "fixed_DCT_60",
+      "reselected_8",
+      "shared_rotation_8",
+      "unseen_unit_24"
+    ],
+    "own_axes": "Fixed and reselected methods use their respective DCT axes; both rotation methods use shared rotation. Save all models on all 100 registered directions.",
+    "tail_direction_indices": [
+      0,
+      1,
+      60,
+      61,
+      68,
+      69,
+      76,
+      77
+    ],
+    "tail_direction_labels": [
+      "fixed_1",
+      "fixed_2",
+      "reselected_1",
+      "reselected_2",
+      "rotation_1",
+      "rotation_2",
+      "independent_1",
+      "independent_2"
+    ],
+    "tail_statistics": [
+      "absolute_q95",
+      "absolute_q99",
+      "abs_gt_3"
+    ],
+    "physical_tail_reference": "CF inversion of independent phase projections and matched Gaussian remainder. Fixed 96/192 Gauss-Legendre nodes, Gaussian exponents 32/44, direct J0 above max fine argument .5 and bounded log-J0 series for weaker terms. Refine on the same 8 roles.",
+    "mixture_tail_reference": "Evaluate P(|X|>q) and quantile root on the projected normalized Gaussian mixture using exact component weights. Rank-eight enumerate all 256 signs for each direction; E and E1 use merged source phases with their registered weights. No held observation used.",
+    "tail_count_check": "256 independent P realizations per center using the same phases and common 8D Gaussian remainder across roles. Archive observed counts at analytic P q95, q99 and 3. Also store exact expected counts. Report within-role counts by center; do not pool directions as independent.",
+    "draws_per_center": 256,
+    "fourth_near_zero_floor": 1e-12,
+    "sixth_near_zero_floor": 1e-15
+  },
+  "statistics": {
+    "bootstrap_centers": 16000,
+    "confidence": 0.95,
+    "interval_target": "paired per-center errors, arithmetic means. Unit of resampling is the 16 independently generated evaluation centers, conditional on the one frozen fit and source catalogue. Pointwise intervals, no significance or confirmation claim.",
+    "ratio": "Aggregate RMSE by square-root of protocol mean squared losses. Record errors and truth scales on all axes; suppress relative per-row figures below frozen floors. Own-axis improvement and full-tensor delta share the same information when axes are orthogonal."
+  },
+  "engineering": {
+    "threads": 1,
+    "max_rss_gib": 8,
+    "max_wall_seconds": 1500,
+    "source_sum_rel": 1e-10,
+    "band_gram_rel": 1e-10,
+    "white_and_projection_cov_abs": 1e-07,
+    "orthogonality_abs": 1e-12,
+    "fourth_closure_abs": 1e-12,
+    "sixth_closure_abs": 1e-12,
+    "legacy_loo_rtol": 1e-07,
+    "legacy_loo_abs": 1e-12,
+    "tail_refinement_abs": [
+      1e-05,
+      1e-05,
+      1e-07
+    ],
+    "tail_mixture_root_abs": 1e-10,
+    "validation_rule": "All input and reference closures, original LOO replay, shapes, finite moments, cap, deterministic tail refinement and archived counts pass. Comparative errors versus D/E/P are diagnostics and may increase. A passing 02.6 allows only 02.7 development. No promotion or posterior sampling."
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "pinned_sha256": {
+    "configs/research/route-b/tdcii-v19-step01.json": "266a566ee4a738cdaea54069704563e62c15c19114c196b8209b4b0e5c002321",
+    "results/research/route-b/v19-step01/verification.json": "77ce02a73b52a8954508b120d9078b4de53323a6088b5ace98cd01bdc3ec80db",
+    "results/research/route-b/v19-step01/observations.npz": "ed5cd853738302874a9e92e98356e79497e2510180bdd7a32a68a17a56fff385",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.json": "558450905de39575a62818899b05e818f6ef7937e63933ecd9eaf1e364725984",
+    "results/research/route-a/p3-tdcii-correlated/finite-window-cache.npz": "ea9c3d1462bb88e0e96896b99dbcc9de996794e5a565b85944a214a0408c060a",
+    "results/research/route-b/p66-tdcii-lc58-prep/confirmation-plan.json": "01b7d8de08742ab4b490900ea9543230d6a393d4fe4ac9a1fd21684040a597ae",
+    "results/research/route-b/p66-tdcii-lc58-lc4/lc4/lc4-grids.npz": "5cb5df2dc12c4b00d4ba94bb62c298ab13c6d031f75b7599ec8e31f4b94b7c09",
+    "results/research/route-b/p66-tdcii-lc57-shrink/screen-decision.json": "f463cd146891766837d4d8971e3a8bbd9242017b49ac58d5a33de00e255d8b3f",
+    "results/research/route-b/p66-tdcii-lc58-lc2/acceptance.json": "4b806c1ebef00ef774a1f9979e0755f0581dff6d7f4ffe523529c0fdd7cbd1c2",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/fits.json": "4642eaaa2694e845d50fd10565b3d53154f7a574a9da8ad8df096f5a64d7f2bb",
+    "scripts/research/route-b/verify-tdcii-v19-step01.py": "307b8e218241de7faa627999c31ef12c0220d249d416979f018179297ca33c83",
+    "scripts/research/route-b/run-tdcii-p66-lc57.py": "de739ba19f040cc028bc454d0adbd0ef6d926b9730827ca2832282c8e41e5902",
+    "src/sgwb_diffusion/likelihoods/joint_score.py": "95e2f23155095588b841b2d3a944dc0ef384edb14e6d8dc434368d2b4fc8fc32",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.tex": "97141a275901a25be46b18d1c9d8af89010c9d7ae66ddf5c0950195eeecdc5fb",
+    "results/research/route-b/p66-tdcii-lc56/reference.npz": "68338b4faf8489b8a6551ac20e429f29df3d120286cc8113c6dae60e5a286f5f",
+    "results/research/route-b/p66-tdcii-lc57/physical/cohort/reference.npz": "0fc72fa1583b75470dc99cd408c42f8dd950f6c66481ed4b2b63f2feaccc26bf",
+    "results/research/route-b/p66-tdcii-lc57-repair/pilot/observations.npz": "17c8f08b8b933a8563050aa38e370b708764c33efe0abe3aee7572b7713bc0d4",
+    "results/research/route-b/p66-tdcii-lc57-repair/screen/observations.npz": "7d68103d9f755e8889f0e6237add4f7b059f8bb7689d614e86119d16e1c617bf",
+    "results/research/route-b/p66-tdcii-lc57-shrink/physical/observations.npz": "509d16fbdd7b787be55c3cc2f1faba2fc28b58886cac4c2a6aba017ba82412d3",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc5/diagnostic.npz": "3ee1e6d387185a298c5736484dfa89d35006285199e509005e90a000a05f2403",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/physical-moment-hybrid-261267571/ema-20000.npz": "7ad1530fa92e9f89e7c9c343d570a5a05a5e34183facebc574ca0461ffd0fa11",
+    "results/research/route-b/p66-tdcii-lc57-repair/fits/physical-moment-hybrid-261267572/ema-20000.npz": "070d171239cae9614c5002a5c4975005597af8f98cd6974290fdd0a36fa6e243",
+    "configs/research/route-b/tdcii-v19-step02.json": "f51bfa95fd0cb4ea15c5f7d39ad04fdb9977e8dcc7dc8a5c84617860afbc0cbe",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "docs/research-plan/route-ab/v1.9.1-audit/summary.json": "02d7eaf75b2d98ce2cbe74f138589d88d287c5b66945cf22c20b3f2a87eb7906",
+    "docs/research-plan/route-ab/v1.9.1-audit/verify.py": "6e7f396ae63eae038f860047cb5f9f5cc49f4a7ebd165d24eeb01e62cbacdeba",
+    "results/research/route-b/v19-step02/cumulants.npz": "ce0cf2faf4e842276e2e93884fc16f9bd13871c2130f3101b0e5fb305ea902e3",
+    "results/research/route-b/v19-step02/verification.json": "b7a3900adb651014f003f2d0e88505c421dd368dffc21d660d0ad3604af4c716",
+    "results/research/route-b/v19-step02/development-cumulants.npz": "100fe68a80b595d20ce8049b345fadd26c43dbf824781dc907c2bfdadfb731d4",
+    "results/research/route-b/v19-step02/development.json": "3514b6a7f0790cc7fd1a978160738001d253114b0efb1f165d0145885e7691f6",
+    "scripts/research/route-b/verify-tdcii-v19-step02.py": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+    "scripts/research/route-b/run-tdcii-p6-pn.py": "ce05ac16c08f934c52a0aedab77a3f9a4aa48091c08c96073cedef77d284a511",
+    "configs/research/route-b/tdcii-v191-step024.json": "9d87e61d2bad25d690519729080f3775429dc0350673dddf5050226d41024fae",
+    "docs/research-plan/route-ab/v1.9.1-audit/check_tensor.py": "fbe2bf2d4bd3b1597c89b3d4908fc311a814864be34276bf1cf25e1b754c3532",
+    "results/research/route-b/v191-step024/verification.json": "4b50114e7b74a9691cfa56f62e08e1300e3471ab21dfaa2c47ac4f34bf1f8b30",
+    "results/research/route-b/v191-step024/pilot.npz": "05c214a0b0a349cf58a7fbee13d5f2ada758f063f5e0bb69ce19d76072d255cf",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "configs/research/route-b/tdcii-v191-step025.json": "5fb54142a34346108ff1dfc801b35ed05b6af092b1357ee7a11da851a21dc71b",
+    "results/research/route-b/v191-step025/verification.json": "431d1a3a6468e66d233c523b600c87ac57315ed5d4df4dd7b3473d478f48c602",
+    "results/research/route-b/v191-step025/panel.npz": "ea015508b8b35320279bd50ece23185c3b3cb20db093c7cf30f966f151edd12f",
+    "docs/research-plan/route-ab/v1.9.1-audit/loo.csv": "8e1f1250a26460a5af332c7a33be3710f4da1a2a628267267e837534da070176",
+    "docs/research-plan/route-ab/v1.9.1-audit/own_axes.csv": "44855923276149c522cedca266d7427420fb365935d4e6c3f46f6a3f654eada0",
+    "docs/research-plan/route-ab/v1.9.1-audit/fit_contracted.csv": "1c03ef3123f22120f0936f00e8eb6335e7aa0e5d80f63a9f7967dc7cf2ce2de4",
+    "scripts/research/route-b/run-tdcii-v191-step025.py": "1c4056675806bbbc0fbfe741aa8d6d8948b7e0df9374728926806c213c803e09",
+    "scripts/research/route-b/tdcii_explicit_tensor.py": "56d8d764be13062257e3c9b26430ca37d0256da6d0a9a5f6e254b1127959812b",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/tdcii_explicit_density.py": "880d256fd60eda3bd2ba73805de83d9fc236037e2484b30ee2b44150eadb85e2",
+    "scripts/research/route-b/verify-tdcii-v191-step025.py": "457b0ce4e2cc8612b1f189d4efe5958836de16a8300b5129816d5931606ba5df"
+  }
+}
