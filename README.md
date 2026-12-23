@@ -28,7 +28,7 @@ The [02.8 nonorthogonal redo](results/research/route-b/v191-step028-redo/README.
 
 The [02.8 independent development B](results/research/route-b/v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. At that handoff, the formal cohorts were still sealed.
 
-The [formal 02.9 independent screen](results/research/route-b/v191-step029-formal/README.md) passed and is ready for the 02.10 handoff review. Item 03 remains sealed.
+The [formal 02.9 independent screen](results/research/route-b/v191-step029-formal/README.md) passed. The [02.10 handoff audit](results/research/route-b/v191-step0210-handoff/README.md) reproduced all formal gates. Item 03 remains sealed pending independent physical stress-stratum risk evidence.
 
 **Two-day equal-arm study.** Both data layouts use the same ten parameters. The full input retains 395 bins per day (4,740 real coordinates). LC5.9 uses five bins per day (60 real coordinates). The [Gaussian (G) retry and original discrete-source (P) pilot](results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. Before formal sampling, check higher-order moments, parameter extrapolation and mixing in P chain 4. The [dense Gaussian reference](results/research/route-b/p66-tdcii-lc54/README.md) passed on both grids. Full-band transfer of the learned model and improvement over that reference remain open.
 
