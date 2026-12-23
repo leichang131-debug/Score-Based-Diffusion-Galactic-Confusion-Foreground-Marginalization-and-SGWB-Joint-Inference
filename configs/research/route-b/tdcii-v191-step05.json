@@ -1,0 +1,303 @@
+{
+  "schema": "v1.9.1 item 05 new-target short-chain qualification",
+  "item04_receipt": "results/research/route-b/v191-step04-confirmation/decision.json",
+  "observation_path": "results/research/route-b/v191-step04-confirmation/probe-physical.npz",
+  "observation_center": 0,
+  "observation_pair": 0,
+  "observation_sha256": {
+    "G": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+    "P": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6"
+  },
+  "injection": [
+    3.4,
+    7.7,
+    -15.19,
+    -5.47,
+    -6.11,
+    -5.99,
+    -11.65,
+    0.72,
+    -11.63,
+    -2.5
+  ],
+  "geometry": {
+    "seeds": [
+      2612692931,
+      2612692932
+    ],
+    "source_count": 126308,
+    "normal_indices": [
+      [
+        3
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        3,
+        9,
+        10
+      ],
+      [],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        3
+      ],
+      [
+        10
+      ]
+    ],
+    "score_G": "E_G[g_B-g_D] = E_G[g_B] because E_G[g_D]=0.",
+    "score_P": "The paired law has E_P[yy^T]=C(theta). Therefore E_P[g_D]=0 by the Gaussian trace identity, so E_P[g_B-g_D]=E_P[g_B]. Latent teacher expectation is separately inspected.",
+    "law_and_packing": "Same 02.9 and independent 02.10 moments, fixed window, white chart, and catalogue. G/P share ACC, OMS, isotropic SGWB. P alone uses independent source phase and G independent proper complex source coefficients."
+  },
+  "positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "seed": 2612692931,
+  "secondary_density_audit_seed": 2612692932,
+  "prior_bounds": [
+    [
+      0,
+      20
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14,
+      -9
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      -13,
+      -10
+    ],
+    [
+      -3,
+      -0.5
+    ]
+  ],
+  "parameter_order": [
+    "N_acc_amp",
+    "delta_x_amp",
+    "log_A1",
+    "alpha1",
+    "log_A2",
+    "alpha2",
+    "log_Omega_ast",
+    "alpha_ast",
+    "log_Omega_0",
+    "log_fp"
+  ],
+  "prior": "normalized uniform in ten original code coordinates; posterior Jacobian under prior logits",
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "formal_sampling_authorized": false,
+  "short": {
+    "steps": 1024,
+    "discard": 128,
+    "split": 137,
+    "cuts": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "min_crossings": 2,
+    "local_acceptance_min": 0.08,
+    "global_acceptance_min": 0.05,
+    "per_chain_each_half_global_accepts_min": 1,
+    "require_all_three_region_ess_mcse_finite": true,
+    "half_boundaries": [
+      128,
+      576,
+      1024
+    ]
+  },
+  "formal_gates": {
+    "chains": 4,
+    "discard": 256,
+    "ess_bulk_min": 400,
+    "ess_tail_min": 200,
+    "first_steps": 12288,
+    "limit_steps": 24576,
+    "region_crossings_per_chain": 8,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "rhat_rank_max": 1.01
+  },
+  "formal_extension": {
+    "first_steps": 12288,
+    "last_steps": 24576,
+    "rhat_max": 1.05,
+    "bulk_ess_min": 150,
+    "tail_and_regional_ess_min": 100,
+    "crossings_min_all_cuts": 8,
+    "require_unchanged_target_and_proposal_and_verified_prefix": true
+  },
+  "fit_seeds": {
+    "G": 2612695010,
+    "P": 2612695011
+  },
+  "pilot_seeds": {
+    "G": [
+      2612695020,
+      2612695021,
+      2612695022,
+      2612695023
+    ],
+    "P": [
+      2612695030,
+      2612695031,
+      2612695032,
+      2612695033
+    ]
+  },
+  "historical_reserved": [
+    2612691904,
+    2612691905,
+    261268731,
+    261268741,
+    261268751,
+    261268752
+  ],
+  "new_formal_reserved": {
+    "production": 2612695100,
+    "confirmation_1": 2612695101,
+    "confirmation_2": 2612695102
+  },
+  "proposal": {
+    "branch_probabilities": [
+      0.36,
+      0.18,
+      0.21,
+      0.09,
+      0.1,
+      0.06
+    ],
+    "conditional_axes": [
+      [
+        0,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "fp_region_edges": [
+      -3.0,
+      -2.95,
+      -2.8,
+      -2.5,
+      -0.5
+    ],
+    "fp_region_mass": [
+      0.08,
+      0.14,
+      0.22,
+      0.56
+    ],
+    "random_walk_scale": [
+      0.25,
+      0.25,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.3,
+      0.3,
+      0.34,
+      0.38
+    ]
+  },
+  "proposals": {
+    "G": {
+      "path": "configs/research/route-b/tdcii-v191-step05-proposals/G/proposal.json",
+      "sha256": "8d99490d470249b25bb8bce8ba7be33c508286e75ded014a066d9e755dd72d47"
+    },
+    "P": {
+      "path": "configs/research/route-b/tdcii-v191-step05-proposals/P/proposal.json",
+      "sha256": "ae50248e475c3d17c435fb188131d23767e025c65992859524170ce434b8d501"
+    }
+  },
+  "pinned_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "results/research/route-b/p66-tdcii-lc59/plan.json": "b51eb25a80026a91080887497b563b10f6e1415d13b16f55b867a28d619fd3f6",
+    "results/research/route-b/v191-step04-confirmation/independent-verification.json": "613b29a97b39675c0e4ebeebf4d3b2687f4722a1b0986a4518d3bac27efce68c",
+    "results/research/route-b/v191-step04-confirmation/decision.json": "bd51ac9a21154c307570cda99416b44e46bb49cdead7a3461d42e639c2988484",
+    "results/research/route-b/v191-step04-confirmation/lc1-receipt.json": "f070c160ae3b9dfd70c2a28c60887c057bbeed4ecc1400039cb73552aeb00104",
+    "results/research/route-b/v191-step04-confirmation/lc4-receipt.json": "0ff1e391dce59dab1c69098b939661f9d521b272135e49b0f1315e51973d9a4d",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz": "ee125d58e0a2450e55c186a8637a6fd86d83ac252708ed14e60ce97f80708854",
+    "configs/research/route-b/tdcii-v191-step04.json": "46b4ab3eeb835eb9d3d67a8f3f63b9a2f173ddab1ae0320eba60880440398034",
+    "configs/research/route-b/tdcii-v191-step028-redo.json": "a798e289c91762ed698f06c0bc8fb9faf0e88608314b1d5dc1fc58d848437657",
+    "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+    "results/research/route-b/v191-step028-redo/physical.npz": "e68bf5e487b8c8824d0bdbb8d460b09aa183e2ab771e9d98e1518fca3456cb26",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "scripts/research/route-b/sample-tdcii-p66.py": "facbbd8e00d84a3b297de9e1822eec1cde230be45508de76a55f7ceea8711564",
+    "scripts/research/route-b/tdcii_item03_physical.py": "e6308ca06cd04d462d637eadbd8af6bc75886260cee2d2e07e3d37f132495d9c",
+    "scripts/research/route-b/tdcii_item04_grid.py": "0472b90fba7ed32594f669301ec57188fd80872166c01f52f9fcb427c51bb274",
+    "scripts/research/route-b/tdcii_risk_physical.py": "d67ab6ee0f4d2ddf94565906174f2d2438fb96419bd5dee9b99660bd69953a4a",
+    "scripts/research/route-b/tdcii_dictionary_fit.py": "575064b0cb82da7ff351223ecd8bf4eb62317b0855bc3264c64ea763b77e7257",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "configs/research/route-b/tdcii-p6-matrix.json": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "src/sgwb_diffusion/data/checkpoint.py": "2383df584b77ea11ac7c72b2a93ee4ef2139b705c64dba53c29d69128dfb05bd",
+    "src/sgwb_diffusion/inference/p6_diagnostics.py": "ee38753a4fc58046a8a8423e4db61e3ed9ffa97e6d0ce815cda1049c66748b9c",
+    "scripts/research/route-b/run-tdcii-item05.py": "37d7c48fb929fdbbd89ded3ddaa102a0bec8157bc2f676041cd999bc6045f7be",
+    "scripts/research/route-b/tdcii_item05_target.py": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+    "scripts/research/route-b/tdcii_item05_sampler.py": "f6b3d23ba8869175647a992565b244eb286d4b1093213d42399049138dff951a",
+    "scripts/research/route-b/tdcii_item05_proposal.py": "fe44978cfbb3093476c7a28efae13a795f7f256ecbe33fbdda6d3ae3596f6cca",
+    "scripts/research/route-b/fit-tdcii-item05-proposal.py": "422600112ee7323d2eb77f23c5dfaa16fd70f17e7d371278bdd915569eb85ef8"
+  },
+  "resources": {
+    "cpu_threads": 2,
+    "max_rss_gib": 8,
+    "scratch_minimum_bytes": 11980800,
+    "stage_seconds": 5400
+  },
+  "policy": "At most one preregistered pilot per law here; no post-result changes or substitution; formal remains closed."
+}
