@@ -81,3 +81,5 @@ Track source revisions, inputs, effective settings, sampling seeds, run diagnost
 Project-owned material is distributed under the [MIT License](LICENSE). Referenced or later incorporated third-party code retains its original license and attribution; the root MIT license does not relicense it.
 
 Maintained by [leichang131-debug](https://github.com/leichang131-debug). See [CONTRIBUTING.md](CONTRIBUTING.md) for collaboration and reporting conventions.
+
+[Item 05 pilot and exact restart](results/research/route-b/v191-step05-short/README.md) is archived. New-target formal sampling is eligible for registration.

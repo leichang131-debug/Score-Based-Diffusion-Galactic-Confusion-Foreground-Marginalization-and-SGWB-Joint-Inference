@@ -117,3 +117,5 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 - [P6.5 R4 local and global kernel qualification and restart verification](p6-tdcii-sampler-r4/README.md)
 
 - [P6.5 R5 two independent P seeds and full-chain convergence audit](p6-tdcii-sampler-r5/README.md)
+
+[Item 05 pilot and exact restart](v191-step05-short/README.md) is archived. New-target formal sampling is eligible for registration.

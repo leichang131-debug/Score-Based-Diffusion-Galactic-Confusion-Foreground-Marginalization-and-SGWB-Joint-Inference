@@ -1,5 +1,7 @@
 # Route B configuration
 
+[Item 05 frozen pilot](protocol-05.md) · [Evidence](../../../results/research/route-b/v191-step05-short/README.md).
+
 [Item 04 independent confirmation](protocol-04.md) · [Formal results](../../../results/research/route-b/v191-step04-confirmation/README.md).
 
 [Item 03 extrapolation](tdcii-v191-step03.json) freezes eight strata, active score directions, random stream isolation and evaluation bounds. [Power design](tdcii-v191-step03-design-power.json) · [Independent results](../../../results/research/route-b/v191-step03-extrapolation/README.md).
