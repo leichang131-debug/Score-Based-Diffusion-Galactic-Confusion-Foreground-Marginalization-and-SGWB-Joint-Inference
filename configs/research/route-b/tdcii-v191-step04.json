@@ -1,0 +1,948 @@
+{
+  "previous_config": "configs/research/route-b/tdcii-v191-step028-redo.json",
+  "previous_redo": "results/research/route-b/v191-step028-redo",
+  "development_a": "results/research/route-b/v191-step028-risk-calibration",
+  "development_b": "results/research/route-b/v191-step028-risk-development-b",
+  "physical": {
+    "broad_centers": 512,
+    "broad_pairs": 32,
+    "near_duplicate_prior_fraction": 1e-10,
+    "numerical_score_tolerance": 0.001,
+    "numerical_replay_tolerance": 1e-09,
+    "covariance_tolerance": 1e-10,
+    "prior_fraction_interval": [
+      0.15,
+      0.85
+    ],
+    "source_count": 126308,
+    "dimension": 60,
+    "seed_order": [
+      2612692931,
+      2612692932
+    ],
+    "global_repeats_broad_blocks": [
+      32
+    ],
+    "independent_projections": 24,
+    "source_and_component_tags": {
+      "acc": 1,
+      "oms": 2,
+      "sgwb": 3,
+      "P_phase": 4,
+      "G_coeff": 5
+    },
+    "broad_population": "IID prior-normalized U[.15,.85]^10. Positive and negative values stay in denominator.",
+    "unit": "Outer independent parameter center, equal weighting; share centers, observations, and conditional realization indices across endpoints, seed, and methods. Each G/P pair shares ACC, OMS, SGWB draw. Average the two frozen seed risk differences before center averages.",
+    "fd_audit_centers": 16
+  },
+  "mixture": {
+    "counts": [
+      64
+    ],
+    "repeats": 16,
+    "q_interval": [
+      -0.65,
+      0.65
+    ],
+    "offsets": [
+      -0.2,
+      -0.01,
+      0.01,
+      0.2
+    ],
+    "law": "z0 is a symmetric two-normal equal mixture with mu=.72+.24*tanh(2*q dot unit(ACC\u2013AST)) and variance 1-mu^2. Other axes independent N(0,1). Joint sign teacher for fit, analytic conditional likelihood ratio held out.",
+    "axes_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "lambda_value": 1.0,
+    "delta_cap": 0.97,
+    "initial_delta": [
+      0.7,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03
+    ]
+  },
+  "schema": "v1.9.1 item 04 independent likelihood confirmation",
+  "root_stream": 2612691905,
+  "stream_labels": {
+    "risk_pairs_0": [
+      1,
+      0,
+      2
+    ],
+    "risk_pairs_1": [
+      1,
+      1,
+      2
+    ],
+    "risk_pairs_2": [
+      1,
+      2,
+      2
+    ],
+    "risk_pairs_3": [
+      1,
+      3,
+      2
+    ],
+    "risk_mixture_centers": [
+      2,
+      1
+    ],
+    "risk_mixture_realizations": [
+      2,
+      2
+    ],
+    "probe_pairs": [
+      3,
+      1
+    ],
+    "lc2_mixture_centers": [
+      4,
+      1
+    ],
+    "lc2_mixture_realizations": [
+      4,
+      2
+    ],
+    "lc3_pairs": [
+      5,
+      1
+    ]
+  },
+  "streams": {
+    "risk_pairs_0": 6927349012449815881,
+    "risk_pairs_1": 16152524830903051838,
+    "risk_pairs_2": 4439493425169034496,
+    "risk_pairs_3": 18002804207248902440,
+    "risk_mixture_centers": 2385130507354809651,
+    "risk_mixture_realizations": 11241978701080148210,
+    "probe_pairs": 14253642465852112657,
+    "lc2_mixture_centers": 4965923638248156895,
+    "lc2_mixture_realizations": 2258920219402377078,
+    "lc3_pairs": 7664769797993232629
+  },
+  "stage_order": [
+    "risk",
+    "lc1",
+    "lc2",
+    "lc3",
+    "lc4"
+  ],
+  "prior_bounds": [
+    [
+      0.0,
+      20.0
+    ],
+    [
+      0.0,
+      20.0
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14.0,
+      -9.0
+    ],
+    [
+      -1.0,
+      3.0
+    ],
+    [
+      -13.0,
+      -10.0
+    ],
+    [
+      -3.0,
+      -0.5
+    ]
+  ],
+  "directions": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.20999999999999996,
+      0.29000000000000004,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.6,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -2.3499999999999996,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.3699999999999992,
+      -0.5
+    ],
+    [
+      20.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      20.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.40000000000000036,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.3200000000000003,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.5
+    ]
+  ],
+  "cost": {
+    "physical_pairs_max": 65540,
+    "development_wall_seconds": 5400,
+    "peak_rss_gib": 10
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "history": {
+    "item03_receipt": "results/research/route-b/v191-step03-extrapolation/decision.json",
+    "item03_payload_sha256": "af9ef897a8cf7e33cc2f809790b998e02efbea76539e6f0c30d9678d22ac6ca0",
+    "pressure_payload_sha256": "245b10757fcc55b3e8e868940f94739fd0765fa5db4ba949060949b566f6ca42",
+    "physical_paths": [
+      "results/research/route-b/v191-step028-risk-development-b/physical.npz",
+      "results/research/route-b/v191-step029-formal/physical.npz",
+      "results/research/route-b/v191-step0210-pressure-development/physical.npz"
+    ],
+    "legacy_observation_archives": [
+      "results/research/route-b/p66-tdcii-lc58-prep/pilot.npz",
+      "results/research/route-b/p66-tdcii-lc58-lc3/lc3/lc3-scores.npz"
+    ]
+  },
+  "target": {
+    "seeds": [
+      2612692931,
+      2612692932
+    ],
+    "source_count": 126308,
+    "normal_indices": [
+      [
+        3
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        3,
+        9,
+        10
+      ],
+      [],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        3
+      ],
+      [
+        10
+      ]
+    ],
+    "score_G": "E_G[g_B-g_D] = E_G[g_B] because E_G[g_D]=0.",
+    "score_P": "The paired law has E_P[yy^T]=C(theta). Therefore E_P[g_D]=0 by the Gaussian trace identity, so E_P[g_B-g_D]=E_P[g_B]. Latent teacher expectation is separately inspected.",
+    "law_and_packing": "Same 02.9 and independent 02.10 moments, fixed window, white chart, and catalogue. G/P share ACC, OMS, isotropic SGWB. P alone uses independent source phase and G independent proper complex source coefficients."
+  },
+  "anchors": {
+    "names": [
+      "truth",
+      "galactic_interior",
+      "acc_ast_interior",
+      "sw_interior"
+    ],
+    "theta": [
+      [
+        3.4,
+        7.7,
+        -15.19,
+        -5.47,
+        -6.11,
+        -5.99,
+        -11.65,
+        0.72,
+        -11.63,
+        -2.5
+      ],
+      [
+        3.4,
+        7.7,
+        -15.19,
+        -5.47,
+        -6.2675,
+        -5.7725,
+        -11.65,
+        0.72,
+        -11.63,
+        -2.5
+      ],
+      [
+        4.6,
+        7.7,
+        -15.19,
+        -5.47,
+        -6.11,
+        -5.99,
+        -13.4125,
+        0.72,
+        -11.63,
+        -2.5
+      ],
+      [
+        3.4,
+        7.7,
+        -15.19,
+        -5.47,
+        -6.11,
+        -5.99,
+        -11.65,
+        0.72,
+        -12.6575,
+        -2.875
+      ]
+    ],
+    "source": "results/research/route-b/p66-tdcii-lc58-prep/pilot.npz",
+    "policy": "Historical registered coordinates with fresh RNG per observation role."
+  },
+  "risk_strata": [
+    {
+      "name": "broad",
+      "centers": 512,
+      "physical_bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.625,
+          -0.875
+        ]
+      ],
+      "center_namespace": [
+        2612691905,
+        1,
+        0,
+        1
+      ],
+      "bootstrap_namespace": [
+        2612691905,
+        1,
+        0,
+        3
+      ],
+      "pair_namespace": 6927349012449815881
+    },
+    {
+      "name": "low_acc_only",
+      "physical_bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.625,
+          -0.875
+        ]
+      ],
+      "centers": 256,
+      "center_namespace": [
+        2612691905,
+        1,
+        1,
+        1
+      ],
+      "bootstrap_namespace": [
+        2612691905,
+        1,
+        1,
+        3
+      ],
+      "pair_namespace": 16152524830903051838
+    },
+    {
+      "name": "high_shallow_ast_only",
+      "physical_bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.625,
+          -0.875
+        ]
+      ],
+      "centers": 256,
+      "center_namespace": [
+        2612691905,
+        1,
+        2,
+        1
+      ],
+      "bootstrap_namespace": [
+        2612691905,
+        1,
+        2,
+        3
+      ],
+      "pair_namespace": 4439493425169034496
+    },
+    {
+      "name": "acc_ast_overlap",
+      "physical_bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.625,
+          -0.875
+        ]
+      ],
+      "centers": 256,
+      "center_namespace": [
+        2612691905,
+        1,
+        3,
+        1
+      ],
+      "bootstrap_namespace": [
+        2612691905,
+        1,
+        3,
+        3
+      ],
+      "pair_namespace": 18002804207248902440
+    }
+  ],
+  "risk": {
+    "pairs": 32,
+    "bootstrap_draws": 16000,
+    "alpha": 0.0020833333333333333,
+    "margins": [
+      0.25,
+      0.01,
+      0.01
+    ],
+    "allowance": [
+      1e-05,
+      1e-08,
+      1e-08
+    ],
+    "same_moment_cutoff": [
+      0.1,
+      0.7
+    ],
+    "rule": "Every broad/stress layer must pass all three pooled paired endpoints; per seed descriptive."
+  },
+  "lc2": {
+    "pair_offsets": [
+      -0.2,
+      -0.01,
+      0.01,
+      0.2
+    ],
+    "identity_limit": 1e-07,
+    "gaussian_absolute_max_nat": 0.5,
+    "gaussian_ratio_max": 0.5,
+    "zero_score_time": 0.01,
+    "zero_score_rmse_max": 0.05,
+    "replay_tolerance": 1e-09
+  },
+  "lc3": {
+    "pairs": 6144,
+    "chunk_size": 128,
+    "alpha": 0.05,
+    "family": 48,
+    "equivalence": 0.5,
+    "halfwidth": 0.25,
+    "power_min": 0.8,
+    "steps": [
+      0.0078125,
+      0.00390625
+    ],
+    "numerical_budget": 0.05,
+    "planning_receipt": "configs/research/route-b/tdcii-v191-step04-lc3-power.json",
+    "estimator": "Absolute candidate parameter score via fine fixed-y likelihood difference. D and B-D diagnose."
+  },
+  "grid": {
+    "probe_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "pair_index": 0,
+    "local_points": 41,
+    "local_half_prior_fraction": 0.05,
+    "wide_points": 25,
+    "plane_points": 17,
+    "planes": [
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "direction_step": 0.0078125,
+    "analytic_replay_abs": 1e-09,
+    "decomposition_abs": 1e-10,
+    "lc1_pair_range": 0.1,
+    "refine_terminal": 0.01,
+    "strict_rtol": 1e-09,
+    "strict_atol": 1e-11,
+    "tighter_rtol": 1e-11,
+    "tighter_atol": 1e-13,
+    "terminal_times": [
+      0.75,
+      1.0
+    ],
+    "beta_start": 0.1,
+    "beta_end": 20.0
+  },
+  "resources_note": "Apply inherited 65,536-pair budget to ensembles, plus four separately registered fixed probes; allow 65,540 overall, conserve 5,400 s and 10 GiB scientific budget.",
+  "rule": "A failure, missing receipt, mismatch, or insufficient precision stops the next stage. No weights are changed or selected from these data. Each terminal result needs independent replay.",
+  "pinned_sha256": {
+    "configs/research/route-b/tdcii-p6-matrix.json": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "configs/research/route-b/tdcii-p66-lc57.json": "5e9c3db4a51ba61250396c00a16bf107d02d17619bf1dac38f15d3286cf0e950",
+    "configs/research/route-b/tdcii-p66-lc58-prep.json": "cfbfa6e7d0d7c702522f10218c8f5e090894f857e671e6e6ad480745fd061cbb",
+    "configs/research/route-b/tdcii-v19-step01.json": "266a566ee4a738cdaea54069704563e62c15c19114c196b8209b4b0e5c002321",
+    "configs/research/route-b/tdcii-v19-step02.json": "f51bfa95fd0cb4ea15c5f7d39ad04fdb9977e8dcc7dc8a5c84617860afbc0cbe",
+    "configs/research/route-b/tdcii-v191-step0210-pressure-development.json": "252ff231421f4c06937b2e292276eda2c337a394fb3d54a35b1231c7127010b3",
+    "configs/research/route-b/tdcii-v191-step0210-pressure.json": "76c690c218f364d724d30db439bdbbd6a359990589acc52cb60ea8e0fb963e3b",
+    "configs/research/route-b/tdcii-v191-step026.json": "9655b43c346be1d87060ddcb8d4d9888b938aff7b712718167219f980674c437",
+    "configs/research/route-b/tdcii-v191-step027.json": "bf9ff92764f36faaff4644b9958ccd3a7c293fff59f8645d2b1fba32cb82e64c",
+    "configs/research/route-b/tdcii-v191-step028-redo.json": "a798e289c91762ed698f06c0bc8fb9faf0e88608314b1d5dc1fc58d848437657",
+    "configs/research/route-b/tdcii-v191-step028-risk-calibration.json": "fc33e519fce87a182f4f07dda072a8176c4f7cb5276e694390ee302ba0b23b22",
+    "configs/research/route-b/tdcii-v191-step028-risk-development-b.json": "e19b38cb195ecfe6623d7827efe2b5e00cecfc88d61cb671a9fa5946e22b1435",
+    "configs/research/route-b/tdcii-v191-step028.json": "c976f1b636e8da1d1d6498a275945ba75d18e2504004f300ebb1c53ac7de81a3",
+    "configs/research/route-b/tdcii-v191-step029-formal.json": "0dfddbccb3db0247813b1250d528ebc594a4a164179d4ceb0adcfc10b194e5d0",
+    "configs/research/route-b/tdcii-v191-step03-design-power.json": "e4ee3f4c26e88437429bbe2257b4336392e1dddacef027721c6669bb000b5292",
+    "configs/research/route-b/tdcii-v191-step03.json": "82051956de4bca9a5a3fd94b1378734f76d772878d815fd5b1b904e4ffc2658a",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "results/research/route-b/p4-tdcii-b2-handoff/p5-interface.json": "687553ae0e172c27cb3458e29e801e85c107b4976eaeeb858b5f0e70a64aa547",
+    "results/research/route-b/p66-tdcii-lc57-repair/screen/mixture.npz": "d284d5962b98c4f555a7df2bf8216bd420a961233d0632be9eeb9937c1434440",
+    "results/research/route-b/p66-tdcii-lc57-shrink/synthetic.npz": "e830fa39e7859f357c18c5c7efcd2aeb60c365037645663c9e3cfdee0adce5a9",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/p66-tdcii-lc57/synthetic/mixture.npz": "1797c926c02571355a5b300991544c96e5813a0105b7c0bbbe578a68a9c97a13",
+    "results/research/route-b/p66-tdcii-lc58-lc2/lc2/lc2-values.npz": "7129a08382bcd130f6280561d1da11c27503f18989f61634df98203ef8acadff",
+    "results/research/route-b/p66-tdcii-lc58-lc3/lc3/lc3-scores.npz": "10ef53ae387bdf676759906525aa51a565602c15ed26f7df7e51ae9cf5bfbaf1",
+    "results/research/route-b/p66-tdcii-lc58-prep/confirmation-plan.json": "01b7d8de08742ab4b490900ea9543230d6a393d4fe4ac9a1fd21684040a597ae",
+    "results/research/route-b/p66-tdcii-lc58-prep/pilot.npz": "d7e8850069ba7a7c487151c0b9b7b10d75739dbdc4cf1f0b5366717468dd5b0b",
+    "results/research/route-b/v19-step01/verification.json": "77ce02a73b52a8954508b120d9078b4de53323a6088b5ace98cd01bdc3ec80db",
+    "results/research/route-b/v19-step02/cumulants.npz": "ce0cf2faf4e842276e2e93884fc16f9bd13871c2130f3101b0e5fb305ea902e3",
+    "results/research/route-b/v191-step0210-handoff/formal-029-replay.json": "51a7753b1a5269e9eb5ebbbc49f87bfbacaddb0887cb22d0aec5535544c718a2",
+    "results/research/route-b/v191-step0210-handoff/handoff.json": "42bc12f7d996aaf8fd75345a606d737fc56f624da63a2a1a242e1b550bfb0d18",
+    "results/research/route-b/v191-step0210-pressure-development/independent-verification.json": "ebff57407c88652f44a4ddf60e35b1b1dacd7d440df3dfdd92277e6b233616a4",
+    "results/research/route-b/v191-step0210-pressure-development/physical-chunk-receipt.json": "d5ca9840ba0a120181ea69d102d8d8e1af43034f5744eaa4ef199c56778351f5",
+    "results/research/route-b/v191-step0210-pressure-development/physical-receipt.json": "fdc7f54419641dd6e76c2b0a007deda9f3e5db1fbde046fc7fd6e2270e2db2fc",
+    "results/research/route-b/v191-step0210-pressure-development/physical.npz": "012b3c95d74abe34996af93e1d922774d9008c352660e57369e4edb67d97fd0f",
+    "results/research/route-b/v191-step0210-pressure-development/planning-events.npz": "494ff513890a547303bd08a0747381d6a7f06793e717b10648dc9ad464d6ad95",
+    "results/research/route-b/v191-step0210-pressure-development/planning.json": "948cd56f1fee58b8dba96548218d4cfa42077ea0a0337b0f8902bd3de5a223af",
+    "results/research/route-b/v191-step0210-pressure-development/registration.json": "605dc0e8454e461c78dd5d8f57f4a624995c3de0bf9b6d9e4f60824a3db32940",
+    "results/research/route-b/v191-step0210-pressure-development/sample-size-lock.json": "8a9db03c60a9a88a979bd18aaf9668240f4a91bf7d9cf73ea1351072eeea3108",
+    "results/research/route-b/v191-step0210-pressure/decision.json": "c4603f63071ee0630856b2965af496d2bc75df6df15637ab60aca774460bcd33",
+    "results/research/route-b/v191-step0210-pressure/independent-verification.json": "009ae3bab64f40a8b6fc9f8f31ec690905a5ca519976ca77eb48d47e3b206d25",
+    "results/research/route-b/v191-step0210-pressure/physical-parts/physical-parts.json": "f75d612a11b79def3584bcd98bee502e55a7fd1af77c50f3ff137cecc3ad3435",
+    "results/research/route-b/v191-step0210-pressure/physical-receipt.json": "2eb333e42825e14705f9f8ff02af6200c1382cafd52c299f1cee07f914436d8c",
+    "results/research/route-b/v191-step0210-pressure/screening-statistics.npz": "61816efdc4b813f6c80eed9eaf6bbecbd98ad5b35ec379e5bd7a6359d2d23088",
+    "results/research/route-b/v191-step0210-pressure/screening.json": "2d5ebcac20dd29ae144f844d06f26568e65eda62410bc9542d91eea0f91ee3f9",
+    "results/research/route-b/v191-step024/pilot.npz": "05c214a0b0a349cf58a7fbee13d5f2ada758f063f5e0bb69ce19d76072d255cf",
+    "results/research/route-b/v191-step025/panel.npz": "ea015508b8b35320279bd50ece23185c3b3cb20db093c7cf30f966f151edd12f",
+    "results/research/route-b/v191-step026/panel.npz": "f7e6e053fa437be2cd95b930d0dcacfd845472e9bf9114e57def7251584db5d1",
+    "results/research/route-b/v191-step027/panel.npz": "b0e22b881c8c8b87ebb8c7d644f59766fb332a25219b0bc19d0ac40bac6885f5",
+    "results/research/route-b/v191-step027/verification.json": "0550f4c33b71e4bf8403b362fc004cd672f4c2d9fdb7ef59e47ec323a812815c",
+    "results/research/route-b/v191-step028-redo/decision.json": "8464523c50a473abdc0f97199c166e234fcf28aa6dd15a70d21f0ac67bcc09fc",
+    "results/research/route-b/v191-step028-redo/fit-scales.json": "083a5229d4e2ebf5473748ee6409014b29e2b6c576cb28e22d4d467705aceed0",
+    "results/research/route-b/v191-step028-redo/independent-verification.json": "59fbd15ef9248e930221d409f93c6e3e04ff73deef18bb289b95330c3ad9fae7",
+    "results/research/route-b/v191-step028-redo/mixture-predictions.npz": "252530b711cac3d2bbb525365cc0542abcdb5ddbe1c2baa1d6ac4f427910186b",
+    "results/research/route-b/v191-step028-redo/mixture.npz": "7000aa48aaca8573c447d4007610012b713396733a3aabc83e31fe3a3839a02f",
+    "results/research/route-b/v191-step028-redo/percentile-validation.json": "353ccdb0a517cec8403fadaaa6b819d8331e9c9835ff07a39f2346a51188dda8",
+    "results/research/route-b/v191-step028-redo/physical.npz": "e68bf5e487b8c8824d0bdbb8d460b09aa183e2ab771e9d98e1518fca3456cb26",
+    "results/research/route-b/v191-step028-redo/power-inputs.npz": "85b7044e18713db85592f47205fd832733c98dd85a50bc5250888691144e4c01",
+    "results/research/route-b/v191-step028-redo/predictions.npz": "0a916fb43f3af63992e323a310d0a95d2ca412afde604afeb909529c6e9e934a",
+    "results/research/route-b/v191-step028-redo/screen-data.npz": "e1e2afec21a57d90c1857dc4affd39249345517f199292010b99841953714ab3",
+    "results/research/route-b/v191-step028-redo/weights/mixture-B-2612692931.npz": "d9ec5a70b3a40815a8f809df95daa3408ea97c2941e83310748d5de8df853763",
+    "results/research/route-b/v191-step028-redo/weights/mixture-B-2612692932.npz": "ceb00f4f14e1be7160a9e22ea4d64a23f3e348f1a026bdd9c218f3e6071b0d8c",
+    "results/research/route-b/v191-step028-redo/weights/mixture-anchor.npz": "7251de2aba0d62098be05ee3b6e4fb9849a8ec24683f8c8f52316f658eb87178",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+    "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f",
+    "results/research/route-b/v191-step028-risk-calibration/decision.json": "5b27931ec7e7f14aaed5b3f9ef892f10a0ac3993b706f233b8e9f5aff0d392f0",
+    "results/research/route-b/v191-step028-risk-calibration/design.json": "1422768c0e61db2ed47c4187361edbd038e7338c58ecacded2d619cde0f405f5",
+    "results/research/route-b/v191-step028-risk-calibration/development-b-nomination.json": "8cb2ed4d4142d84c895d84682b9ad849db5a78d556fef5facc50ee7376469748",
+    "results/research/route-b/v191-step028-risk-calibration/independent-verification.json": "f1e1ec9ee35587c2a246815a9c3a65b51a5d1faacb1f3b873fbad5dc792334ee",
+    "results/research/route-b/v191-step028-risk-calibration/physical.npz": "dbb28e88588806654bd616546034b03d45790050faed0c68d4bde34974f38150",
+    "results/research/route-b/v191-step028-risk-calibration/registration.json": "50b3d495eeac7345c09a5973ed7b186324c74109a80df416dea416e443839cb8",
+    "results/research/route-b/v191-step028-risk-calibration/special-neighbors.npz": "c4c4e920eb86a70c35072eaffcfc9dbe9b611accaa707d5761ddc4126216e6f2",
+    "results/research/route-b/v191-step028-risk-calibration/special-target.npz": "7627a1bc876f7b049b8767b299931ad9e402336443830f174604d21dc1513ca0",
+    "results/research/route-b/v191-step028-risk-development-b/calibration-trials.npz": "e00f7de484c296bbe11eb33c7ae5da52c41ea8f7b12773b515aa2305d244226a",
+    "results/research/route-b/v191-step028-risk-development-b/calibration.json": "5541eca4c6c86ee1f0a3d823d1a9da254a7d142765bed0c14b4b15a96b8ec59a",
+    "results/research/route-b/v191-step028-risk-development-b/decision.json": "40d5f4c931d537d85864468ba4c85ff5e0acfca807b063b841e56d20514781a9",
+    "results/research/route-b/v191-step028-risk-development-b/formal-029-sample-lock.json": "9d8af021f172ad31bd369dde15a461894103ea9f8bc3c556a4e081c0c11b9fa7",
+    "results/research/route-b/v191-step028-risk-development-b/independent-verification.json": "20e5e1f336d9a710e5c830b4199d98889b2bf223598a1ca361c11bb8c57c1326",
+    "results/research/route-b/v191-step028-risk-development-b/mixture-receipt.json": "e05c4e4f6d4ea2406bf9e04597a4b9a5850a25b295a962984370b4c072b34262",
+    "results/research/route-b/v191-step028-risk-development-b/mixture.npz": "98c00b1ff87a1e3951b55703d949cb5995de9e9f989b3fa9e61a62308ae00294",
+    "results/research/route-b/v191-step028-risk-development-b/physical-receipt.json": "f83a377f3b6358dcf09d28429b1aba5f245501140ea6f93b999e7add159f45d1",
+    "results/research/route-b/v191-step028-risk-development-b/physical.npz": "188e554a9fb7b4fe52065dd503e3e5d31d0e8583628320b8ad3b2a03b8edd092",
+    "results/research/route-b/v191-step028-risk-development-b/registration.json": "6b015f19ae337a0f2aba5ff31b416fb8ad92b7c185475e9c65c6622f33af865e",
+    "results/research/route-b/v191-step028/decision.json": "ddc85ed01350b4b850afba3ba0d207448c27257627e0a1b1f97a087b8f8aeee0",
+    "results/research/route-b/v191-step028/independent-verification.json": "702940c77235d61d4cb03e66d98055a882016081c44ca512e3ab0ca64db0a7d5",
+    "results/research/route-b/v191-step028/mixture.npz": "3ec45625d61ea879e929e8b121dcf05e9980e6ecd562653db7e301aee1602440",
+    "results/research/route-b/v191-step028/physical.npz": "a314f30e5a8e90b9306ddaf010eafe1bb4769a82023aa48f1c7801b37c2a2c54",
+    "results/research/route-b/v191-step029-formal/decision.json": "9fd2814619b5313bbab265b2264fe1fdb29ce36605d7e3eb0dd0d5ec44e5aa35",
+    "results/research/route-b/v191-step029-formal/independent-verification.json": "a4aff1795dba4a149e60070e81f49f4903793418ff6575cefe92e5e6af17933e",
+    "results/research/route-b/v191-step029-formal/moment-tail-diagnostics.npz": "3c63298e44507488fa5ab90abe31984a9eed18cc5a3241e2527b9f9f2fdfbfdc",
+    "results/research/route-b/v191-step029-formal/physical-receipt.json": "ef7e1b74e9cc5c616be9a972a4d6d8ddd4f52042980d799e36e02ed1062d366c",
+    "results/research/route-b/v191-step029-formal/physical.npz": "9e6ce691dcd3901dfdb4cd230a5838b9b9525c218eb760463f1311abfbbce4c8",
+    "results/research/route-b/v191-step029-formal/registration.json": "6512634f7d9ee8d7d6139e962b70498bf4d483f1c1574f79d9e883103ad91372",
+    "results/research/route-b/v191-step03-extrapolation/decision.json": "0407a077e1d1d89a140903be2e8625c3f30c45be30949b80768ceea5142d493d",
+    "results/research/route-b/v191-step03-extrapolation/independent-verification.json": "e73ffacfed7a88d48afb79182e5d998f96aa64969c6d36e1e9a1533d5e03b0c4",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "scripts/research/route-b/restore-tdcii-pressure-0210.py": "3926ce9c1de43c9b0c75be1f2ec5b13fd8840ec5713ce46a0104bce700545ed2",
+    "scripts/research/route-b/run-tdcii-p6-pn.py": "ce05ac16c08f934c52a0aedab77a3f9a4aa48091c08c96073cedef77d284a511",
+    "scripts/research/route-b/run-tdcii-p66-lc57.py": "de739ba19f040cc028bc454d0adbd0ef6d926b9730827ca2832282c8e41e5902",
+    "scripts/research/route-b/run-tdcii-risk-b.py": "6fc56a661da57a210cd1da329d6b24bd1a03f70947fb99ce78ef4eaa5705ce23",
+    "scripts/research/route-b/run-tdcii-v191-step026.py": "6158960edbaa4b49bd11bf991adac1d37294eaa0c05a1b4324c3819fff9d5df3",
+    "scripts/research/route-b/run-tdcii-v191-step027.py": "25157c35e0b949ff71f02a2f7a0c5f3aac081692d153498f56e150fa63b74b97",
+    "scripts/research/route-b/tdcii_axis_diagnostics.py": "f18c3a16bc8d1d00391d750bb79676f25b6270dd37fb412ebfe22d3e1d693c40",
+    "scripts/research/route-b/tdcii_axis_tail.py": "ad44d6d2c8888ee7b6de67a8eb382de774ccb8115b0148bc93ea39b7f6cf0707",
+    "scripts/research/route-b/tdcii_budget_data.py": "03ea3a339f663dd3b295f50d950902f8c349f69f8d817a6a0e05564a4f082a56",
+    "scripts/research/route-b/tdcii_dictionary_basis.py": "a3313582ee3625484aa75c4afcb66ebe860563118a3d0461382ed3a58db9ce0f",
+    "scripts/research/route-b/tdcii_dictionary_fit.py": "575064b0cb82da7ff351223ecd8bf4eb62317b0855bc3264c64ea763b77e7257",
+    "scripts/research/route-b/tdcii_dictionary_inputs.py": "7bb7624513d5325373d1bca96009fafeaba8ff64676aed4251929bc132e92268",
+    "scripts/research/route-b/tdcii_dictionary_training.py": "c2a0c2532f6ae258a755df856ea9b608ca280a48228916f6b1006326b084f205",
+    "scripts/research/route-b/tdcii_domain_design.py": "98f9dfcc497a6249b4bbc04f1910dff1ed7cd6d99a028d56f77a83135069626e",
+    "scripts/research/route-b/tdcii_domain_pairs.py": "01af04a5b7cd84c7a9d3daff6ec2222dd29fe2dc3a63c7a33158d9d6b418d93c",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/tdcii_explicit_density.py": "880d256fd60eda3bd2ba73805de83d9fc236037e2484b30ee2b44150eadb85e2",
+    "scripts/research/route-b/tdcii_explicit_tensor.py": "56d8d764be13062257e3c9b26430ca37d0256da6d0a9a5f6e254b1127959812b",
+    "scripts/research/route-b/tdcii_formal_029_physical.py": "67a78654b84e9a028358094e5e2d15aa5e8b6c0553a770e09f2da32c870cb86b",
+    "scripts/research/route-b/tdcii_handoff_0210_statistics.py": "2ee0206f0e30768b5278047ca6b114ce2992e8b86678449636b43f05c5736f7e",
+    "scripts/research/route-b/tdcii_item03_physical.py": "e6308ca06cd04d462d637eadbd8af6bc75886260cee2d2e07e3d37f132495d9c",
+    "scripts/research/route-b/tdcii_pressure_0210_physical.py": "bea5006169b30fd3d51024efb5d7200cec0ebc1c44415cdca2587c9eb84664b3",
+    "scripts/research/route-b/tdcii_risk_b_physical.py": "6d09f48379671b3200b1ff81935561b3e850293bcdfeda7d985b90c7dc47fc7b",
+    "scripts/research/route-b/tdcii_risk_b_statistics.py": "7caa484161fc0fcb65a7f92976d8092f9f2612694a7b53ccee98cd110f3025bd",
+    "scripts/research/route-b/tdcii_risk_design.py": "534193519eacd64850e3e9cab9629a436fb1d468560280939cc11519a97dc8c4",
+    "scripts/research/route-b/tdcii_risk_physical.py": "d67ab6ee0f4d2ddf94565906174f2d2438fb96419bd5dee9b99660bd69953a4a",
+    "scripts/research/route-b/tdcii_step028_power.py": "161e889c9f5cdf7a42ce094dfc91513b909dfcb5f3a6f2a963ad352d04ec06b2",
+    "scripts/research/route-b/verify-item03-channel-blas.py": "655afbd42d08f97069d702fc8cbabea33d41357874c69cc4d6691f606b4283d4",
+    "scripts/research/route-b/verify-tdcii-formal-029.py": "5e58726d1a2b9f8024bb9831b29ba1156e1cef9d7806aef9543ca896bacb7448",
+    "scripts/research/route-b/verify-tdcii-handoff-0210.py": "7a1e9a97ca843c5f23db332f4dd1629d658d4cdf087c8484f62a780d9b077f56",
+    "scripts/research/route-b/verify-tdcii-item03.py": "97b9fd2c4c58f68b106ecc715c33cdea1a6e73915779bdd18cec0ea90c833548",
+    "scripts/research/route-b/verify-tdcii-pressure-0210.py": "c46ff9622a7916407a66765b0f4c15ba4c69f2561505ae6f77627e402eeae05f",
+    "scripts/research/route-b/verify-tdcii-risk-b.py": "60e8368fdb6cbefff966c35e54c1b3c07807fdea62f8bf3e61379f38defee4b4",
+    "scripts/research/route-b/verify-tdcii-risk-development.py": "da7e0bc4b00c6f6d6dc66248b2eb988566fbe0bb5d9bcc362c133c69d6d83f05",
+    "scripts/research/route-b/verify-tdcii-v19-step02.py": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+    "src/sgwb_diffusion/models/vp.py": "0ad3be9fbaa76e10d3fd11105ed0022b94f0e968742e5a255d9e26d3fb6d27ab",
+    "scripts/research/route-b/run-tdcii-item04.py": "77a42a69d685ff5b8033570673d1225a5014b155dc14c39b856ae43cf7bb114e",
+    "scripts/research/route-b/tdcii_item04_physical.py": "f43e57f0c82ee12b023fcc86c5d07d2d08b2d2f044f974ebbc463551ef559b73",
+    "scripts/research/route-b/tdcii_item04_grid.py": "0472b90fba7ed32594f669301ec57188fd80872166c01f52f9fcb427c51bb274",
+    "scripts/research/route-b/tdcii_item04_controls.py": "9830eb6f5caf68d001233b1c014ca82675cdfaa40ca76f7e807bdf83a9b3311a",
+    "scripts/research/route-b/tdcii_item04_verify_stats.py": "02e32dde7d62c7fd578adbae1767fb8acabc0334ca014b08f8c95363378a2ade",
+    "scripts/research/route-b/tdcii_item04_power.py": "f32d7dd9b65b1f1c7a94953283d27465d75259fc9f5b06c5ad4eca5bbf088a1b",
+    "configs/research/route-b/tdcii-v191-step04-lc3-power.json": "ce22745d559e8589250b61b6588e106ebba4547db374405873cc09b0a1e67d95"
+  }
+}
