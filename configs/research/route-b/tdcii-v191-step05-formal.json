@@ -1,0 +1,251 @@
+{
+  "observation_path": "results/research/route-b/v191-step04-confirmation/probe-physical.npz",
+  "observation_center": 0,
+  "observation_pair": 0,
+  "observation_sha256": {
+    "G": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+    "P": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6"
+  },
+  "prior_bounds": [
+    [
+      0,
+      20
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14,
+      -9
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      -13,
+      -10
+    ],
+    [
+      -3,
+      -0.5
+    ]
+  ],
+  "prior": "normalized uniform in ten original code coordinates; posterior Jacobian under prior logits",
+  "seed": 2612692931,
+  "parameter_order": [
+    "N_acc_amp",
+    "delta_x_amp",
+    "log_A1",
+    "alpha1",
+    "log_A2",
+    "alpha2",
+    "log_Omega_ast",
+    "alpha_ast",
+    "log_Omega_0",
+    "log_fp"
+  ],
+  "positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "proposals": {
+    "G": {
+      "path": "configs/research/route-b/tdcii-v191-step05-proposals/G/proposal.json",
+      "sha256": "8d99490d470249b25bb8bce8ba7be33c508286e75ded014a066d9e755dd72d47"
+    },
+    "P": {
+      "path": "configs/research/route-b/tdcii-v191-step05-proposals/P/proposal.json",
+      "sha256": "ae50248e475c3d17c435fb188131d23767e025c65992859524170ce434b8d501"
+    }
+  },
+  "proposal": {
+    "branch_probabilities": [
+      0.36,
+      0.18,
+      0.21,
+      0.09,
+      0.1,
+      0.06
+    ],
+    "conditional_axes": [
+      [
+        0,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "fp_region_edges": [
+      -3.0,
+      -2.95,
+      -2.8,
+      -2.5,
+      -0.5
+    ],
+    "fp_region_mass": [
+      0.08,
+      0.14,
+      0.22,
+      0.56
+    ],
+    "random_walk_scale": [
+      0.25,
+      0.25,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.3,
+      0.3,
+      0.34,
+      0.38
+    ]
+  },
+  "formal_gates": {
+    "chains": 4,
+    "discard": 256,
+    "ess_bulk_min": 400,
+    "ess_tail_min": 200,
+    "first_steps": 12288,
+    "limit_steps": 24576,
+    "region_crossings_per_chain": 8,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "rhat_rank_max": 1.01
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "schema": "v1.9.1 Item 05 frozen-target G/P formal first budget",
+  "item05_pilot_config": "configs/research/route-b/tdcii-v191-step05.json",
+  "short_root": "results/research/route-b/v191-step05-short",
+  "short_parent_path": "results/research/route-b/v191-step05-short/decision.json",
+  "short_independent_path": "results/research/route-b/v191-step05-short/independent-verification.json",
+  "streams": {
+    "production_master": 2612695100,
+    "confirmation_1_reserved": 2612695101,
+    "confirmation_2_reserved": 2612695102
+  },
+  "production_seeds": {
+    "G": [
+      8565461760202233767,
+      191968714674875048,
+      1093799063426344914,
+      15250971036932959527
+    ],
+    "P": [
+      17248281745871938201,
+      12494380489360037706,
+      16755015008095870539,
+      2371770193333870664
+    ]
+  },
+  "confirmation_streams_opened": false,
+  "formal_started": false,
+  "checkpoint_steps": [
+    1536,
+    3072,
+    4608,
+    6144,
+    7680,
+    9216,
+    10752,
+    12288
+  ],
+  "peak_frequency_cuts": [
+    -2.95,
+    -2.8,
+    -2.5
+  ],
+  "extension": {
+    "first_steps": 12288,
+    "last_steps": 24576,
+    "rhat_max": 1.05,
+    "bulk_ess_min": 150,
+    "tail_and_regional_ess_min": 100,
+    "crossings_min_all_cuts": 8,
+    "require_unchanged_target_and_proposal_and_verified_prefix": true
+  },
+  "registered_formal_pass": "Both laws must pass all six inherited gates.",
+  "runtime": {
+    "device": "CPU",
+    "threads_per_law": 1,
+    "planned_peak_rss_gib_per_law": 8,
+    "diagnostics": "ArviZ 0.21.0"
+  },
+  "permit_extend_this_run": false,
+  "phase": "first_budget_only",
+  "pinned_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.tex": "c6f16e249ca7feb9b98cefe8d11a28b0fb34f5e0e24d6fef6473b52b64e3338d",
+    "results/research/route-b/p66-tdcii-lc59/plan.json": "b51eb25a80026a91080887497b563b10f6e1415d13b16f55b867a28d619fd3f6",
+    "results/research/route-b/v191-step04-confirmation/independent-verification.json": "613b29a97b39675c0e4ebeebf4d3b2687f4722a1b0986a4518d3bac27efce68c",
+    "results/research/route-b/v191-step04-confirmation/decision.json": "bd51ac9a21154c307570cda99416b44e46bb49cdead7a3461d42e639c2988484",
+    "results/research/route-b/v191-step04-confirmation/lc1-receipt.json": "f070c160ae3b9dfd70c2a28c60887c057bbeed4ecc1400039cb73552aeb00104",
+    "results/research/route-b/v191-step04-confirmation/lc4-receipt.json": "0ff1e391dce59dab1c69098b939661f9d521b272135e49b0f1315e51973d9a4d",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz": "ee125d58e0a2450e55c186a8637a6fd86d83ac252708ed14e60ce97f80708854",
+    "configs/research/route-b/tdcii-v191-step04.json": "46b4ab3eeb835eb9d3d67a8f3f63b9a2f173ddab1ae0320eba60880440398034",
+    "configs/research/route-b/tdcii-v191-step028-redo.json": "a798e289c91762ed698f06c0bc8fb9faf0e88608314b1d5dc1fc58d848437657",
+    "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+    "results/research/route-b/v191-step028-redo/physical.npz": "e68bf5e487b8c8824d0bdbb8d460b09aa183e2ab771e9d98e1518fca3456cb26",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "scripts/research/route-b/sample-tdcii-p66.py": "facbbd8e00d84a3b297de9e1822eec1cde230be45508de76a55f7ceea8711564",
+    "scripts/research/route-b/tdcii_item03_physical.py": "e6308ca06cd04d462d637eadbd8af6bc75886260cee2d2e07e3d37f132495d9c",
+    "scripts/research/route-b/tdcii_item04_grid.py": "0472b90fba7ed32594f669301ec57188fd80872166c01f52f9fcb427c51bb274",
+    "scripts/research/route-b/tdcii_risk_physical.py": "d67ab6ee0f4d2ddf94565906174f2d2438fb96419bd5dee9b99660bd69953a4a",
+    "scripts/research/route-b/tdcii_dictionary_fit.py": "575064b0cb82da7ff351223ecd8bf4eb62317b0855bc3264c64ea763b77e7257",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "configs/research/route-b/tdcii-p6-matrix.json": "d6ee5ec9e06aebcc1ecdecae244622136c2073d246b5dd7f7ea565e0904f51ba",
+    "src/sgwb_diffusion/data/checkpoint.py": "2383df584b77ea11ac7c72b2a93ee4ef2139b705c64dba53c29d69128dfb05bd",
+    "src/sgwb_diffusion/inference/p6_diagnostics.py": "ee38753a4fc58046a8a8423e4db61e3ed9ffa97e6d0ce815cda1049c66748b9c",
+    "scripts/research/route-b/run-tdcii-item05.py": "37d7c48fb929fdbbd89ded3ddaa102a0bec8157bc2f676041cd999bc6045f7be",
+    "scripts/research/route-b/tdcii_item05_target.py": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+    "scripts/research/route-b/tdcii_item05_sampler.py": "f6b3d23ba8869175647a992565b244eb286d4b1093213d42399049138dff951a",
+    "scripts/research/route-b/tdcii_item05_proposal.py": "fe44978cfbb3093476c7a28efae13a795f7f256ecbe33fbdda6d3ae3596f6cca",
+    "scripts/research/route-b/fit-tdcii-item05-proposal.py": "422600112ee7323d2eb77f23c5dfaa16fd70f17e7d371278bdd915569eb85ef8",
+    "configs/research/route-b/tdcii-v191-step05.json": "181d7e5b84bd0e91e6c4ce0d61d5b2bbf9c135e0718240f780ebc00c0e3593fd",
+    "results/research/route-b/v191-step05-short/decision.json": "9a52b993aaa77caf3f238c8812962d536aa83567eb335983ae9d4479b78c6a26",
+    "results/research/route-b/v191-step05-short/independent-verification.json": "ee11665026b5f057e08415791add81da5b2b8696bb7d76d26c611bc3a725cc61",
+    "results/research/route-b/v191-step05-short/G/registration.json": "41265dbb5bfa5fa591d97e71b83960a94e6d7c68feba3e85d9d3bb45d3e59824",
+    "results/research/route-b/v191-step05-short/P/registration.json": "7c15639872aedfcd9fe60f13b5885989f64b1f24f64b5ada75f43a4d8622fec1",
+    "scripts/research/route-b/tdcii_item05_audit.py": "ae62a10c8cc5782288c83e3d6d0fcd20ebea21531f1ae550abaaf59ff50b540b",
+    "scripts/research/route-b/verify-tdcii-item03.py": "97b9fd2c4c58f68b106ecc715c33cdea1a6e73915779bdd18cec0ea90c833548",
+    "scripts/research/route-b/verify-item03-channel-blas.py": "655afbd42d08f97069d702fc8cbabea33d41357874c69cc4d6691f606b4283d4",
+    "scripts/research/route-b/run-tdcii-item05-formal.py": "373fdaae683ee8ffdb1a3d7fa8d3ee70cfb7ac478272fb7f6d8a902015a58b84"
+  }
+}
