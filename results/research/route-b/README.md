@@ -1,6 +1,8 @@
 # Route B evidence
 
-The [02.8 independent development B](v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. The formal cohorts remain sealed.
+The [formal 02.9 independent screen](v191-step029-formal/README.md) passed and is ready for the 02.10 handoff review. Item 03 remains sealed.
+
+The [02.8 independent development B](v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. At that handoff, the formal cohorts were still sealed.
 
 The [02.8 physical-risk calibration](v191-step028-risk-calibration/README.md) completed the independent pilot. Development A nominates 512 centers with 32 G/P pairs per center for independent development B. Formal 02.9 remains pending.
 

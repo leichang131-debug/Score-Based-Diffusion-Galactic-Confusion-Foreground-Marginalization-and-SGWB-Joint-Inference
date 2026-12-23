@@ -1,5 +1,7 @@
 # Route B configuration
 
+[Formal 02.9 freeze](tdcii-v191-step029-formal.json) binds the issued sample size, independent physical and mixture streams, frozen weights and paired percentile thresholds. [Results](../../../results/research/route-b/v191-step029-formal/README.md).
+
 [Frozen development B configuration](tdcii-v191-step028-risk-development-b.json) fixes the 512×32 physical cohort, 64×16 same-moment mixture, one percentile design and all validation gates. [Results](../../../results/research/route-b/v191-step028-risk-development-b/README.md).
 
 [02.8 risk calibration](tdcii-v191-step028-risk-calibration.json) registers independent development A/B and reserved 02.9 streams, with the center-count grid and interval-comparison gates. [Development A results](../../../results/research/route-b/v191-step028-risk-calibration/README.md).

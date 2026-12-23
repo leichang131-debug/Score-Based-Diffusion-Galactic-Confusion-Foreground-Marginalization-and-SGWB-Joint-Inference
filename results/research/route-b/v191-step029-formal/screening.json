@@ -1,0 +1,199 @@
+{
+  "stage": "formal_02_9",
+  "protocol_sha256": "0dfddbccb3db0247813b1250d528ebc594a4a164179d4ceb0adcfc10b194e5d0",
+  "cohort_sha256": {
+    "physical.npz": "9e6ce691dcd3901dfdb4cd230a5838b9b9525c218eb760463f1311abfbbce4c8",
+    "mixture.npz": "ef5388741b7f50ef0842f747eddc0813cb968287e7224cd42141f1e8c7589606",
+    "moment-tail-diagnostics.npz": "3c63298e44507488fa5ab90abe31984a9eed18cc5a3241e2527b9f9f2fdfbfdc"
+  },
+  "script_sha256": "ff03deb8f42afe2c97e517f730c4b78394cae1e430f2eba879f8c00bb9438da3",
+  "seeds": [
+    2612692931,
+    2612692932
+  ],
+  "gates": {
+    "fourth_original": true,
+    "fourth_expanded": true,
+    "physical_risk": true,
+    "mixture_two_seeds": true
+  },
+  "passed_statistical_screen": true,
+  "design": {
+    "n": 512,
+    "r": 32,
+    "method": "percentile",
+    "cost_pairs": 16384,
+    "mixture_centers": 64
+  },
+  "number_of_G_P_pairs": 16384,
+  "bootstrap_resamples": 16000,
+  "bootstrap_index_sha256": "adc54dfff256c45350ad819d2b0fb066258023f0379062da5983b13c32c5987f",
+  "quantile": "ordinary linear percentile",
+  "fourth_order": [
+    "diagonal",
+    "mixed",
+    "projection",
+    "complete_tensor"
+  ],
+  "risk_order": [
+    "P_ACC_AST",
+    "P_NLL_per_dim",
+    "G_NLL_per_dim"
+  ],
+  "fourth_original_means": [
+    [
+      -0.531063393654673,
+      -0.512146221153913
+    ],
+    [
+      -0.5308937895506507,
+      -0.5120031454537677
+    ]
+  ],
+  "fourth_expanded_means": [
+    [
+      -0.531063393654673,
+      -0.512146221153913,
+      -0.5005456169585741,
+      -0.5295863767951483
+    ],
+    [
+      -0.5308937895506507,
+      -0.5120031454537677,
+      -0.500525588393836,
+      -0.5293799500121807
+    ]
+  ],
+  "fourth_original_upper": [
+    [
+      -0.4504593418056518,
+      -0.433466485256554
+    ],
+    [
+      -0.45026379246383286,
+      -0.4333723884816471
+    ]
+  ],
+  "fourth_expanded_upper": [
+    [
+      -0.44215259926489187,
+      -0.42547459182834213,
+      -0.41133064319242174,
+      -0.44458881949077
+    ],
+    [
+      -0.44209136071135824,
+      -0.4253230102584323,
+      -0.4113129383398032,
+      -0.44441992366013183
+    ]
+  ],
+  "complete_tensor_positive_center_counts": [
+    7,
+    7
+  ],
+  "risk_mean_pooled": [
+    -0.0003806466835832343,
+    -7.896211098044594e-07,
+    6.47462229172164e-07
+  ],
+  "risk_mean_by_seed": [
+    [
+      -0.0003721497392263901,
+      -7.928803114146018e-07,
+      6.395385021807896e-07
+    ],
+    [
+      -0.00038914362794007515,
+      -7.863619081943203e-07,
+      6.553859561635409e-07
+    ]
+  ],
+  "risk_upper_pooled": [
+    0.002251290487780145,
+    2.1226431761943125e-06,
+    3.95421632108816e-06
+  ],
+  "risk_upper_by_seed": [
+    [
+      0.002281963034566635,
+      2.1287550495339037e-06,
+      3.946354063052796e-06
+    ],
+    [
+      0.0022268751082980937,
+      2.1175453410726963e-06,
+      3.96478572571464e-06
+    ]
+  ],
+  "per_seed_risk_upper_is_descriptive": true,
+  "risk_margins": [
+    0.25,
+    0.01,
+    0.01
+  ],
+  "fourth_numerical_allowance": [
+    1e-08,
+    1e-08,
+    1e-08,
+    1e-08
+  ],
+  "risk_numerical_allowance": [
+    1e-05,
+    1e-08,
+    1e-08
+  ],
+  "mixture": {
+    "centers": 64,
+    "repeats": 16,
+    "direction_count": 3,
+    "offsets": [
+      -0.2,
+      -0.01,
+      0.01,
+      0.2
+    ],
+    "rmse_by_seed": [
+      0.019055377672299027,
+      0.0191129307844509
+    ],
+    "zero_rmse": 0.0671678156688427,
+    "limit": 0.04701747096818988,
+    "near_rmse_by_seed": [
+      0.0010745096646676327,
+      0.0010786841189662788
+    ],
+    "far_rmse_by_seed": [
+      0.026926943113700082,
+      0.02700823368741303
+    ],
+    "passed_by_seed": [
+      true,
+      true
+    ],
+    "passed": true
+  },
+  "development_B_calibration": {
+    "sample_lock_sha256": "9d8af021f172ad31bd369dde15a461894103ea9f8bc3c556a4e081c0c11b9fa7",
+    "calibration_sha256": "5541eca4c6c86ee1f0a3d823d1a9da254a7d142765bed0c14b4b15a96b8ec59a",
+    "independent_verification_sha256": "20e5e1f336d9a710e5c830b4199d98889b2bf223598a1ca361c11bb8c57c1326",
+    "maximum_family_false_pass_upper": 0.01832591551791321,
+    "alternative_joint_power_lowers": [
+      0.9993123959803355,
+      0.9993123959803355
+    ],
+    "no_formal_recalibration": true
+  },
+  "artifact_sha256": {
+    "screening-statistics.npz": "56b6f4ba54be41b5448923a1770c1ebbb4764bb995d7a1374fa38c2dff0a2513",
+    "risk-and-tail-diagnostics.json": "cbed61ac063d031c1be7eff5a26377ec5e06c28f09330918b21043be97f47ba4"
+  },
+  "wall_seconds": 0.6996992919998775,
+  "peak_rss_gib": 0.335174560546875,
+  "item_02_10_started": false,
+  "item_03_opened": false,
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
