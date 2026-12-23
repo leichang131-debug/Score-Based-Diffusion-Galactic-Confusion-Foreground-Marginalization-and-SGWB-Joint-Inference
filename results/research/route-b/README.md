@@ -1,6 +1,6 @@
 # Route B evidence
 
-The [formal 02.9 independent screen](v191-step029-formal/README.md) passed. The [02.10 handoff audit](v191-step0210-handoff/README.md) reproduced all formal gates. The [pressure supplement](v191-step0210-pressure/README.md) passed. The [independent item 03 extrapolation check](v191-step03-extrapolation/README.md) passed. The [Item 04 independent confirmation](v191-step04-confirmation/README.md) passed. Item 05 is eligible and has not started.
+The [formal 02.9 independent screen](v191-step029-formal/README.md) passed. The [02.10 handoff audit](v191-step0210-handoff/README.md) reproduced all formal gates. The [pressure supplement](v191-step0210-pressure/README.md) passed. The [independent item 03 extrapolation check](v191-step03-extrapolation/README.md) passed. The [Item 04 independent confirmation](v191-step04-confirmation/README.md) passed. Item 05 pilot and formal evidence are indexed below.
 
 The [02.8 independent development B](v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. At that handoff, the formal cohorts were still sealed.
 
@@ -118,4 +118,4 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 - [P6.5 R5 two independent P seeds and full-chain convergence audit](p6-tdcii-sampler-r5/README.md)
 
-[Item 05 pilot and exact restart](v191-step05-short/README.md) is archived. New-target formal sampling is eligible for registration.
+[Item 05 pilot and exact restart](v191-step05-short/README.md) is archived. The [first formal budget](v191-step05-formal/README.md) is archived. Confirmation remains sealed.

@@ -28,7 +28,7 @@ The [02.8 nonorthogonal redo](results/research/route-b/v191-step028-redo/README.
 
 The [02.8 independent development B](results/research/route-b/v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. At that handoff, the formal cohorts were still sealed.
 
-The [formal 02.9 independent screen](results/research/route-b/v191-step029-formal/README.md) passed. The [02.10 handoff audit](results/research/route-b/v191-step0210-handoff/README.md) reproduced all formal gates. The [pressure supplement](results/research/route-b/v191-step0210-pressure/README.md) passed. The [independent item 03 extrapolation check](results/research/route-b/v191-step03-extrapolation/README.md) passed. The [Item 04 independent confirmation](results/research/route-b/v191-step04-confirmation/README.md) passed. Item 05 is eligible and has not started.
+The [formal 02.9 independent screen](results/research/route-b/v191-step029-formal/README.md) passed. The [02.10 handoff audit](results/research/route-b/v191-step0210-handoff/README.md) reproduced all formal gates. The [pressure supplement](results/research/route-b/v191-step0210-pressure/README.md) passed. The [independent item 03 extrapolation check](results/research/route-b/v191-step03-extrapolation/README.md) passed. The [Item 04 independent confirmation](results/research/route-b/v191-step04-confirmation/README.md) passed. Item 05 pilot and formal evidence are indexed below.
 
 **Two-day equal-arm study.** Both data layouts use the same ten parameters. The full input retains 395 bins per day (4,740 real coordinates). LC5.9 uses five bins per day (60 real coordinates). The [Gaussian (G) retry and original discrete-source (P) pilot](results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. Before formal sampling, check higher-order moments, parameter extrapolation and mixing in P chain 4. The [dense Gaussian reference](results/research/route-b/p66-tdcii-lc54/README.md) passed on both grids. Full-band transfer of the learned model and improvement over that reference remain open.
 
@@ -82,4 +82,4 @@ Project-owned material is distributed under the [MIT License](LICENSE). Referenc
 
 Maintained by [leichang131-debug](https://github.com/leichang131-debug). See [CONTRIBUTING.md](CONTRIBUTING.md) for collaboration and reporting conventions.
 
-[Item 05 pilot and exact restart](results/research/route-b/v191-step05-short/README.md) is archived. New-target formal sampling is eligible for registration.
+[Item 05 pilot and exact restart](results/research/route-b/v191-step05-short/README.md) is archived. The [first formal budget](results/research/route-b/v191-step05-formal/README.md) is archived. Confirmation remains sealed.
