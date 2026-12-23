@@ -1,5 +1,7 @@
 # Route B configuration
 
+[Item 05 tail-aware retry](protocol-05-retry.md) · [Frozen candidates](tdcii-v191-step05-retry-candidate.json).
+
 [Item 05 formal first budget](protocol-05-formal.md) · [Results](../../../results/research/route-b/v191-step05-formal/README.md).
 
 [Item 05 frozen pilot](protocol-05.md) · [Evidence](../../../results/research/route-b/v191-step05-short/README.md).
