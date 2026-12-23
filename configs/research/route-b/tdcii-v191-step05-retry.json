@@ -1,0 +1,123 @@
+{
+  "schema": "v1.9.1 Item 05 retry 1 proposal development and short restart",
+  "base_sha256": "181d7e5b84bd0e91e6c4ce0d61d5b2bbf9c135e0718240f780ebc00c0e3593fd",
+  "pinned_sha256": {
+    "configs/research/route-b/tdcii-v191-step05-formal.json": "f69e6bd56b947acc91744dbebaa6256dfbea39f8db1135d103f68a5d88f10bb9",
+    "results/research/route-b/v191-step05-formal/independent-verification.json": "3c062bfb0f4b6f752cbfe470b7bc08e79f12b6a5f582dc88bf59448877550d73",
+    "scripts/research/route-b/run-tdcii-item05-retry.py": "47a8d68a9b485237e7240383b1027bfae89ba403c7c21b8a74ba58e813dfc443",
+    "scripts/research/route-b/verify-tdcii-item05-retry.py": "aa9378f34139a12f3f390d1d4c4a2f18bd194db2b0244dd5f0fd935617849d30",
+    "scripts/research/route-b/tdcii_item05_audit.py": "ae62a10c8cc5782288c83e3d6d0fcd20ebea21531f1ae550abaaf59ff50b540b",
+    "scripts/research/route-b/tdcii_item05_retry_diagnostics.py": "97148e498b084b56f7335e32cffdb2be026ff435fa79be21fe094f5fb3ccc27a",
+    "scripts/research/route-b/tdcii_item05_retry_proposal.py": "c47b23a027ee5950ea3857665e4c33ec3e865ae90405ee05824a47ae00144192"
+  },
+  "fit_seeds": {
+    "G": 2612695200,
+    "P": 2612695201
+  },
+  "development": {
+    "steps": 2048,
+    "discard": 128,
+    "criteria": {
+      "ast_cuts": [
+        -13.9,
+        -13.5
+      ],
+      "ast_min_crossings_each_way": 4,
+      "ast_min_chains_visit": 2,
+      "weak_ast_global_min_crossings_each_way": 1,
+      "p1_global_max_gap": 256,
+      "p1_global_min_accepts_each_half": 1,
+      "alpha2_cut": -5.725,
+      "p4_alpha2_min_crossings_each_way": 4
+    },
+    "seeds": {
+      "G": [
+        2612695210,
+        2612695211,
+        2612695212,
+        2612695213
+      ],
+      "P": [
+        2612695220,
+        2612695221,
+        2612695222,
+        2612695223
+      ]
+    }
+  },
+  "pilot_seeds": {
+    "G": [
+      2612695230,
+      2612695231,
+      2612695232,
+      2612695233
+    ],
+    "P": [
+      2612695240,
+      2612695241,
+      2612695242,
+      2612695243
+    ]
+  },
+  "proposal": {
+    "branch_probabilities": [
+      0.36,
+      0.18,
+      0.21,
+      0.09,
+      0.1,
+      0.06
+    ],
+    "conditional_axes": [
+      [
+        0,
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "fp_region_edges": [
+      -3.0,
+      -2.95,
+      -2.8,
+      -2.5,
+      -0.5
+    ],
+    "fp_region_mass": [
+      0.08,
+      0.14,
+      0.22,
+      0.56
+    ],
+    "random_walk_scale": [
+      0.25,
+      0.25,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.3,
+      0.3,
+      0.34,
+      0.38
+    ]
+  },
+  "reserved_confirmation": {
+    "confirmation_1": 2612695101,
+    "confirmation_2": 2612695102
+  },
+  "formal_sampling_authorized": false,
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
