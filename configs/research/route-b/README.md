@@ -1,5 +1,7 @@
 # Route B configuration
 
+[02.10 pressure protocol](tdcii-v191-step0210-pressure.json) binds three disjoint strata, frozen likelihood seeds and the issued sample-size design. [Independent results](../../../results/research/route-b/v191-step0210-pressure/README.md).
+
 [Formal 02.9 freeze](tdcii-v191-step029-formal.json) binds the issued sample size, independent physical and mixture streams, frozen weights and paired percentile thresholds. [Results](../../../results/research/route-b/v191-step029-formal/README.md).
 
 [Frozen development B configuration](tdcii-v191-step028-risk-development-b.json) fixes the 512×32 physical cohort, 64×16 same-moment mixture, one percentile design and all validation gates. [Results](../../../results/research/route-b/v191-step028-risk-development-b/README.md).
