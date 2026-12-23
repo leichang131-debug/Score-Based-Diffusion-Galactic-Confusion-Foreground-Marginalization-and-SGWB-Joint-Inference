@@ -1,5 +1,7 @@
 # Route B configuration
 
+[Item 04 independent confirmation](protocol-04.md) · [Formal results](../../../results/research/route-b/v191-step04-confirmation/README.md).
+
 [Item 03 extrapolation](tdcii-v191-step03.json) freezes eight strata, active score directions, random stream isolation and evaluation bounds. [Power design](tdcii-v191-step03-design-power.json) · [Independent results](../../../results/research/route-b/v191-step03-extrapolation/README.md).
 
 [02.10 pressure protocol](tdcii-v191-step0210-pressure.json) binds three disjoint strata, frozen likelihood seeds and the issued sample-size design. [Independent results](../../../results/research/route-b/v191-step0210-pressure/README.md).

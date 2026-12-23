@@ -1,6 +1,6 @@
 # Route B evidence
 
-The [formal 02.9 independent screen](v191-step029-formal/README.md) passed. The [02.10 handoff audit](v191-step0210-handoff/README.md) reproduced all formal gates. The [pressure supplement](v191-step0210-pressure/README.md) passed. The [independent item 03 extrapolation check](v191-step03-extrapolation/README.md) passed. Item 04 is eligible and remains sealed.
+The [formal 02.9 independent screen](v191-step029-formal/README.md) passed. The [02.10 handoff audit](v191-step0210-handoff/README.md) reproduced all formal gates. The [pressure supplement](v191-step0210-pressure/README.md) passed. The [independent item 03 extrapolation check](v191-step03-extrapolation/README.md) passed. The [Item 04 independent confirmation](v191-step04-confirmation/README.md) passed. Item 05 is eligible and has not started.
 
 The [02.8 independent development B](v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. At that handoff, the formal cohorts were still sealed.
 
