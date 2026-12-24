@@ -1,0 +1,200 @@
+{
+  "schema": "v1.9.1 Item 05 ACC-aware ACC\u2013AST redevelopment",
+  "fit_seeds": {
+    "G": 2612695400,
+    "P": 2612695401
+  },
+  "development": {
+    "steps": 4096,
+    "discard": 128,
+    "replicas": {
+      "A": {
+        "G": [
+          2612695410,
+          2612695411,
+          2612695412,
+          2612695413
+        ],
+        "P": [
+          2612695420,
+          2612695421,
+          2612695422,
+          2612695423
+        ]
+      },
+      "B": {
+        "G": [
+          2612695430,
+          2612695431,
+          2612695432,
+          2612695433
+        ],
+        "P": [
+          2612695440,
+          2612695441,
+          2612695442,
+          2612695443
+        ]
+      }
+    },
+    "acceptance": {
+      "min_chains_both_sides": 2,
+      "per_run_min_crossings_each_way": 4,
+      "combined_round_trips": {
+        "acc_003": 4,
+        "low_acc_high_ast": 4
+      },
+      "max_boundary_dwell": 256,
+      "g_acc_05_ess_min": 250,
+      "acc_max_rhat": 1.02,
+      "p_acc_025_mcse_max": 0.35,
+      "p_acc_025_ess_min": 250,
+      "joint_block_min_each_way": 1
+    }
+  },
+  "short_seeds": {
+    "G": [
+      2612695450,
+      2612695451,
+      2612695452,
+      2612695453
+    ],
+    "P": [
+      2612695460,
+      2612695461,
+      2612695462,
+      2612695463
+    ]
+  },
+  "min_proposal_acc_below_003_mass": 0.005,
+  "proposal": {
+    "branch_probabilities": [
+      0.3,
+      0.2,
+      0.16,
+      0.09,
+      0.09,
+      0.04,
+      0.12
+    ],
+    "conditional_axes": [
+      [
+        0,
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "fp_region_edges": [
+      -3.0,
+      -2.95,
+      -2.8,
+      -2.5,
+      -0.5
+    ],
+    "fp_region_mass": [
+      0.08,
+      0.14,
+      0.22,
+      0.56
+    ],
+    "random_walk_scale": [
+      0.25,
+      0.25,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.3,
+      0.3,
+      0.34,
+      0.38
+    ],
+    "acc_region_edges": [
+      0,
+      0.03,
+      0.3,
+      1,
+      20
+    ],
+    "acc_region_mass": [
+      0.02,
+      0.13,
+      0.2,
+      0.65
+    ]
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "formal_sampling_authorized": false,
+  "confirmation_streams_opened": false,
+  "pinned_sha256": {
+    "configs/research/route-b/protocol-05-acc-retry.md": "c95722a87a6595afb628a85624252edee275c676a30ab778b0afbce763868c8e",
+    "configs/research/route-b/tdcii-v191-step05-confirmations.json": "a40a7fb38939e91cfa59e4fccf80597cb60025a006b2cbed3d0933f8d3cfacd6",
+    "configs/research/route-b/tdcii-v191-step05-formal-retry.json": "6ae60a53d5bca57a1b374dc669a5a28b567e245ddf54c716e0ddc444c1258d25",
+    "configs/research/route-b/tdcii-v191-step05-formal.json": "f69e6bd56b947acc91744dbebaa6256dfbea39f8db1135d103f68a5d88f10bb9",
+    "configs/research/route-b/tdcii-v191-step05.json": "181d7e5b84bd0e91e6c4ce0d61d5b2bbf9c135e0718240f780ebc00c0e3593fd",
+    "results/research/route-b/v191-step05-confirmations/decision.json": "a8c8f15d35a0762535350da63c0aff9d89e1bbb5fe54618a939e4a0d1c8ec36a",
+    "results/research/route-b/v191-step05-confirmations/independent-verification.json": "ce281ca9f0d2cf0bf5187ea308eac76d3690ddee1f9dcac6592dfbb63a3168be",
+    "scripts/research/route-b/run-tdcii-item05-acc-retry.py": "611419a6200c8593c60976a512e510f88f47195eabbfa9da2e36d87d9ed155cb",
+    "scripts/research/route-b/tdcii_item05_acc_proposal.py": "9290c3892324597fe37a02c72fc273796bf62579400c6d480db0097d488c0983",
+    "scripts/research/route-b/tdcii_item05_acc_replay.py": "b667faee7ccacd99b16f3cb67bebe085d644974efbc6f5a2ba31bdce6b0a3614",
+    "scripts/research/route-b/tdcii_item05_acc_sampler.py": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+    "scripts/research/route-b/tdcii_item05_acc_screen.py": "de2340a5337f5e31265c82ed35f3440c7c43b0f50a97291852b67208ce8f959b",
+    "scripts/research/route-b/tdcii_item05_retry_diagnostics.py": "97148e498b084b56f7335e32cffdb2be026ff435fa79be21fe094f5fb3ccc27a",
+    "scripts/research/route-b/tdcii_item05_retry_proposal.py": "c47b23a027ee5950ea3857665e4c33ec3e865ae90405ee05824a47ae00144192",
+    "scripts/research/route-b/verify-tdcii-item05-acc-retry.py": "9e107da3aacfe43b1ae3875f2426b2e88e75fa9c4c69a59baeeb6c0785d249b3"
+  },
+  "short": {
+    "steps": 1024,
+    "discard": 128,
+    "split": 137,
+    "cuts": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "min_crossings": 2,
+    "local_acceptance_min": 0.08,
+    "global_acceptance_min": 0.05,
+    "per_chain_each_half_global_accepts_min": 1,
+    "require_all_three_region_ess_mcse_finite": true,
+    "half_boundaries": [
+      128,
+      576,
+      1024
+    ]
+  },
+  "formal_gates": {
+    "chains": 4,
+    "discard": 256,
+    "ess_bulk_min": 400,
+    "ess_tail_min": 200,
+    "first_steps": 12288,
+    "limit_steps": 24576,
+    "region_crossings_per_chain": 8,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "rhat_rank_max": 1.01
+  },
+  "formal_extension": {
+    "first_steps": 12288,
+    "last_steps": 24576,
+    "rhat_max": 1.05,
+    "bulk_ess_min": 150,
+    "tail_and_regional_ess_min": 100,
+    "crossings_min_all_cuts": 8,
+    "require_unchanged_target_and_proposal_and_verified_prefix": true
+  }
+}
