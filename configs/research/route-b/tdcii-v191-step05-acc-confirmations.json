@@ -1,0 +1,313 @@
+{
+  "schema": "v1.9.1 Item 05 two fresh ACC-aware confirmation batches",
+  "reference_final_sha256": {
+    "G": "8135cbd35cc0db635754255ba9fb737b72ac079924e5d718cfc51ae0ebeb91d2",
+    "P": "563d3c96527dcd48c1e2921264c233ef033a4350f9778b0053c8642d1537e33c"
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "confirmation_streams_opened": false,
+  "formal_gates": {
+    "chains": 4,
+    "discard": 256,
+    "ess_bulk_min": 400,
+    "ess_tail_min": 200,
+    "first_steps": 12288,
+    "limit_steps": 24576,
+    "region_crossings_per_chain": 8,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "rhat_rank_max": 1.01
+  },
+  "extension": {
+    "first_steps": 12288,
+    "last_steps": 24576,
+    "rhat_max": 1.05,
+    "bulk_ess_min": 150,
+    "tail_and_regional_ess_min": 100,
+    "crossings_min_all_cuts": 8,
+    "require_unchanged_target_and_proposal_and_verified_prefix": true
+  },
+  "peak_frequency_cuts": [
+    -2.95,
+    -2.8,
+    -2.5
+  ],
+  "first_checkpoints": [
+    1536,
+    3072,
+    4608,
+    6144,
+    7680,
+    9216,
+    10752,
+    12288
+  ],
+  "extended_checkpoints": [
+    1536,
+    3072,
+    4608,
+    6144,
+    7680,
+    9216,
+    10752,
+    12288,
+    13824,
+    15360,
+    16896,
+    18432,
+    19968,
+    21504,
+    23040,
+    24576
+  ],
+  "batches": {
+    "confirmation_1": {
+      "root": 2612695600,
+      "production_seeds": {
+        "G": [
+          15076526037640375779,
+          16718132809551365511,
+          16943305879324980930,
+          13585158641789502114
+        ],
+        "P": [
+          1255820300033086815,
+          17528618830598768652,
+          323330458677050320,
+          3990976431424346290
+        ]
+      }
+    },
+    "confirmation_2": {
+      "root": 2612695601,
+      "production_seeds": {
+        "G": [
+          10801213155978745160,
+          3133149392762246932,
+          123581264489276399,
+          6307109801339246399
+        ],
+        "P": [
+          7720228255910140226,
+          17224065417691202215,
+          17878295521543724869,
+          7391332091806370718
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "parameter_order": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ],
+    "prior_bounds": [
+      [
+        0.0,
+        20.0
+      ],
+      [
+        0.0,
+        20.0
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14.0,
+        -9.0
+      ],
+      [
+        -1.0,
+        3.0
+      ],
+      [
+        -13.0,
+        -10.0
+      ],
+      [
+        -3.0,
+        -0.5
+      ]
+    ],
+    "quantiles": [
+      0.025,
+      0.5,
+      0.975
+    ],
+    "fp_cuts": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "joint_events": [
+      {
+        "name": "low_acc_low_fp",
+        "terms": [
+          {
+            "parameter": "N_acc_amp",
+            "op": "lt",
+            "cut": 1.0
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.5
+          }
+        ]
+      },
+      {
+        "name": "low_acc_high_ast",
+        "terms": [
+          {
+            "parameter": "N_acc_amp",
+            "op": "lt",
+            "cut": 3.0
+          },
+          {
+            "parameter": "log_Omega_ast",
+            "op": "ge",
+            "cut": -11.5
+          }
+        ]
+      },
+      {
+        "name": "weak_ast_low_fp",
+        "terms": [
+          {
+            "parameter": "log_Omega_ast",
+            "op": "lt",
+            "cut": -13.9
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.8
+          }
+        ]
+      },
+      {
+        "name": "high_alpha2_low_fp",
+        "terms": [
+          {
+            "parameter": "alpha2",
+            "op": "ge",
+            "cut": -5.725
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.5
+          }
+        ]
+      },
+      {
+        "name": "low_ast_slope_low_fp",
+        "terms": [
+          {
+            "parameter": "alpha_ast",
+            "op": "lt",
+            "cut": -0.9
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.8
+          }
+        ]
+      }
+    ],
+    "max_combined_mcse_multiple": 4.0,
+    "quantile_absolute_criteria": {
+      "N_acc_amp": {
+        "max_difference": 2.0,
+        "max_mcse_each": 0.4
+      },
+      "delta_x_amp": {
+        "max_difference": 2.0,
+        "max_mcse_each": 0.4
+      },
+      "log_A1": {
+        "max_difference": 0.040000000000000036,
+        "max_mcse_each": 0.008000000000000007
+      },
+      "alpha1": {
+        "max_difference": 0.05,
+        "max_mcse_each": 0.01
+      },
+      "log_A2": {
+        "max_difference": 0.03200000000000003,
+        "max_mcse_each": 0.0064000000000000055
+      },
+      "alpha2": {
+        "max_difference": 0.05,
+        "max_mcse_each": 0.01
+      },
+      "log_Omega_ast": {
+        "max_difference": 0.5,
+        "max_mcse_each": 0.1
+      },
+      "alpha_ast": {
+        "max_difference": 0.4,
+        "max_mcse_each": 0.08
+      },
+      "log_Omega_0": {
+        "max_difference": 0.30000000000000004,
+        "max_mcse_each": 0.06
+      },
+      "log_fp": {
+        "max_difference": 0.25,
+        "max_mcse_each": 0.05
+      }
+    },
+    "probability_absolute_criteria": {
+      "max_difference": 0.05,
+      "max_mcse_each": 0.0125
+    },
+    "absolute_precision_rule": "Each batch MCSE must be at most 2% of the registered prior width for a physical quantile or 0.0125 for a probability. Absolute differences must be at most 10% of the prior width or 0.05, respectively.",
+    "agreement_rule": "Each scalar difference must be at most four times the quadrature sum of the two independent MCSEs, and must satisfy the absolute criteria. A constant indicator, a constant parameter, and a nonfinite or zero MCSE are unresolved.",
+    "estimators": {
+      "quantile": "NumPy linear quantile; ArviZ quantile MCSE",
+      "probability": "Retained-chain indicator mean; ArviZ mean MCSE"
+    }
+  },
+  "pinned_sha256": {
+    "configs/research/route-b/tdcii-v191-step05-acc-formal.json": "d237c3a9da1c87a70b0c7f8c0c3cba1452153059ebd7be1778e9c8f49c44edc7",
+    "configs/research/route-b/tdcii-v191-step05-confirmations.json": "a40a7fb38939e91cfa59e4fccf80597cb60025a006b2cbed3d0933f8d3cfacd6",
+    "results/research/route-b/v191-step05-acc-formal/decision.json": "72d4a2174c0b12a7715545d575bf59a9b470e792f58a9f74f39c2d328609249c",
+    "results/research/route-b/v191-step05-acc-formal/independent-verification.json": "65330b567922f243bd6541bef18ad35fe0cc52f89cec8bcfcdad76c63ec365d9",
+    "results/research/route-b/v191-step05-confirmations/decision.json": "a8c8f15d35a0762535350da63c0aff9d89e1bbb5fe54618a939e4a0d1c8ec36a",
+    "results/research/route-b/v191-step05-confirmations/independent-verification.json": "ce281ca9f0d2cf0bf5187ea308eac76d3690ddee1f9dcac6592dfbb63a3168be",
+    "configs/research/route-b/protocol-05-acc-confirmations.md": "a60ea7e08d8aebb3035ad34f6813be79b6f0cf1ba994f7677383e89ed43828af",
+    "scripts/research/route-b/run-tdcii-item05-acc-confirmations.py": "10bdcceebcf849c9caa47ae45ced5e4a36f04d2a3223a7814a8c7195ad0825bb",
+    "scripts/research/route-b/verify-tdcii-item05-acc-confirmations.py": "92abe5ebe786ce70bf1e1e71d3f05521d357631cb5d3cf924f84ab79eb7ba6e9",
+    "scripts/research/route-b/tdcii_item05_confirm_stats.py": "354e08d5c9dcb33384c173ff68a2f80625d7c9efc2dc25366ff3aed5ccfc00f7",
+    "scripts/research/route-b/tdcii_item05_acc_replay.py": "b667faee7ccacd99b16f3cb67bebe085d644974efbc6f5a2ba31bdce6b0a3614",
+    "scripts/research/route-b/verify-tdcii-item05-acc-formal.py": "309f62c6ae51b44573c5dda9b305037cb5731e959724e8de8c367dd7f09e2857",
+    "scripts/research/route-b/verify-tdcii-item05-formal.py": "5d403effe09fc99d621700b4628e109f794b13599324b9d84cf0c78bb9e1efbe"
+  }
+}
