@@ -1,0 +1,235 @@
+{
+  "observation_path": "results/research/route-b/v191-step04-confirmation/probe-physical.npz",
+  "observation_center": 0,
+  "observation_pair": 0,
+  "observation_sha256": {
+    "G": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+    "P": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6"
+  },
+  "prior_bounds": [
+    [
+      0,
+      20
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14,
+      -9
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      -13,
+      -10
+    ],
+    [
+      -3,
+      -0.5
+    ]
+  ],
+  "prior": "normalized uniform in ten original code coordinates; posterior Jacobian under prior logits",
+  "seed": 2612692931,
+  "parameter_order": [
+    "N_acc_amp",
+    "delta_x_amp",
+    "log_A1",
+    "alpha1",
+    "log_A2",
+    "alpha2",
+    "log_Omega_ast",
+    "alpha_ast",
+    "log_Omega_0",
+    "log_fp"
+  ],
+  "positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "formal_gates": {
+    "chains": 4,
+    "discard": 256,
+    "ess_bulk_min": 400,
+    "ess_tail_min": 200,
+    "first_steps": 12288,
+    "limit_steps": 24576,
+    "region_crossings_per_chain": 8,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "rhat_rank_max": 1.01
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "schema": "v1.9.1 Item 05 ACC-aware first production budget",
+  "checkpoint_steps": [
+    1536,
+    3072,
+    4608,
+    6144,
+    7680,
+    9216,
+    10752,
+    12288
+  ],
+  "peak_frequency_cuts": [
+    -2.95,
+    -2.8,
+    -2.5
+  ],
+  "extension": {
+    "first_steps": 12288,
+    "last_steps": 24576,
+    "rhat_max": 1.05,
+    "bulk_ess_min": 150,
+    "tail_and_regional_ess_min": 100,
+    "crossings_min_all_cuts": 8,
+    "require_unchanged_target_and_proposal_and_verified_prefix": true
+  },
+  "proposal": {
+    "branch_probabilities": [
+      0.3,
+      0.2,
+      0.16,
+      0.09,
+      0.09,
+      0.04,
+      0.12
+    ],
+    "conditional_axes": [
+      [
+        0,
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "fp_region_edges": [
+      -3.0,
+      -2.95,
+      -2.8,
+      -2.5,
+      -0.5
+    ],
+    "fp_region_mass": [
+      0.08,
+      0.14,
+      0.22,
+      0.56
+    ],
+    "random_walk_scale": [
+      0.25,
+      0.25,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.3,
+      0.3,
+      0.34,
+      0.38
+    ],
+    "acc_region_edges": [
+      0,
+      0.03,
+      0.3,
+      1,
+      20
+    ],
+    "acc_region_mass": [
+      0.02,
+      0.13,
+      0.2,
+      0.65
+    ]
+  },
+  "proposals": {
+    "G": {
+      "path": "configs/research/route-b/tdcii-v191-step05-acc-retry-proposals/G.json",
+      "sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5"
+    },
+    "P": {
+      "path": "configs/research/route-b/tdcii-v191-step05-acc-retry-proposals/P.json",
+      "sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4"
+    }
+  },
+  "short_root": "results/research/route-b/v191-step05-acc-retry/short",
+  "production_master": 2612695500,
+  "production_seeds": {
+    "G": [
+      50015640550297235,
+      13569424429718289816,
+      6877542399511731478,
+      2308880874747748575
+    ],
+    "P": [
+      10921270614980725701,
+      2722058466836324817,
+      195004947009963660,
+      6526193934118181448
+    ]
+  },
+  "runtime": {
+    "device": "CPU",
+    "threads_per_law": 1,
+    "planned_peak_rss_gib_per_law": 8,
+    "diagnostics": "ArviZ 0.21.0"
+  },
+  "phase": "first_budget_only",
+  "permit_extend_this_run": false,
+  "new_confirmation_roots": null,
+  "confirmation_streams_opened": false,
+  "acc_focus": {
+    "g_lower_quantile": 0.05,
+    "p_quantile": 0.025,
+    "p_mcse_cap": 0.4
+  },
+  "pinned_sha256": {
+    "configs/research/route-b/tdcii-v191-step05-acc-retry.json": "9d28dd076f64df0714ec69f46b89d70aa1de11e1583b96d24d90b7cc4faeb99d",
+    "configs/research/route-b/tdcii-v191-step05-acc-retry-candidates.json": "e8084f5b6b7fcaae346bcd192873fc6a6a914b490c8a482959c1be2a24c583db",
+    "configs/research/route-b/tdcii-v191-step05-confirmations.json": "a40a7fb38939e91cfa59e4fccf80597cb60025a006b2cbed3d0933f8d3cfacd6",
+    "configs/research/route-b/tdcii-v191-step05-formal-retry.json": "6ae60a53d5bca57a1b374dc669a5a28b567e245ddf54c716e0ddc444c1258d25",
+    "results/research/route-b/v191-step05-acc-retry/decision.json": "98954a8e5e66a933ab3ff5843e4467e7cdba0f62b035c6f2535e0556e1ee712f",
+    "results/research/route-b/v191-step05-acc-retry/independent-verification.json": "c22ecb3c50502729801091ac3bbf0ceed34cd9cb4d9c42542e5d2d1358a65c7d",
+    "results/research/route-b/v191-step05-acc-retry/development-verification.json": "307d3d3b545b44af5ef545a9cca973bda7f1f4468b958e7142eccc189fe84974",
+    "results/research/route-b/v191-step05-confirmations/independent-verification.json": "ce281ca9f0d2cf0bf5187ea308eac76d3690ddee1f9dcac6592dfbb63a3168be",
+    "configs/research/route-b/protocol-05-acc-formal.md": "69f3f1c0279abdfac375c95217a6045ac52616590beb7b086b9c351056ef189d",
+    "scripts/research/route-b/run-tdcii-item05-acc-formal.py": "94e21d9686b0d891ba3321e11c261a01a21abd51c82b4b09d4c69bc60e93482e",
+    "scripts/research/route-b/verify-tdcii-item05-acc-formal.py": "309f62c6ae51b44573c5dda9b305037cb5731e959724e8de8c367dd7f09e2857",
+    "scripts/research/route-b/verify-tdcii-item05-formal.py": "5d403effe09fc99d621700b4628e109f794b13599324b9d84cf0c78bb9e1efbe",
+    "scripts/research/route-b/run-tdcii-item05-formal.py": "373fdaae683ee8ffdb1a3d7fa8d3ee70cfb7ac478272fb7f6d8a902015a58b84"
+  }
+}
