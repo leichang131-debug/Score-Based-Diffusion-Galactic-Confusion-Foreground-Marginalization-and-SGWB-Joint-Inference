@@ -1,5 +1,7 @@
 # Route B configuration
 
+[Item 05 two independent confirmations](protocol-05-confirmations.md) · [Results](../../../results/research/route-b/v191-step05-confirmations/README.md).
+
 [Item 05 G continuation](protocol-05-formal-retry-extension.md) · [Results](../../../results/research/route-b/v191-step05-formal-retry-extension/README.md).
 
 [Item 05 formal retry first budget](protocol-05-formal-retry.md) · [Results](../../../results/research/route-b/v191-step05-formal-retry/README.md).

@@ -89,3 +89,5 @@ Maintained by [leichang131-debug](https://github.com/leichang131-debug). See [CO
 [Item 05 formal retry](results/research/route-b/v191-step05-formal-retry/README.md) passed P. G is eligible for the original extension after missing the ACC tail ESS gate. Both confirmation streams remain sealed.
 
 [Item 05 G continuation](results/research/route-b/v191-step05-formal-retry-extension/README.md) passed the original gates and preserves the passing P result. The pair is eligible for confirmation registration.
+
+[Item 05 independent confirmations](results/research/route-b/v191-step05-confirmations/README.md) are complete. The second G batch missed the formal mixing gates and the second P batch missed the ACC lower-quantile precision cap. Item 06 remains closed.

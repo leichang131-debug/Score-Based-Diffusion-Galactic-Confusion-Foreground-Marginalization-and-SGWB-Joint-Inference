@@ -125,3 +125,5 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 [Item 05 formal retry](v191-step05-formal-retry/README.md) passed P. G is eligible for the original extension after missing the ACC tail ESS gate. Both confirmation streams remain sealed.
 
 [Item 05 G continuation](v191-step05-formal-retry-extension/README.md) passed the original gates and preserves the passing P result. The pair is eligible for confirmation registration.
+
+[Item 05 independent confirmations](v191-step05-confirmations/README.md) are complete. The second G batch missed the formal mixing gates and the second P batch missed the ACC lower-quantile precision cap. Item 06 remains closed.
