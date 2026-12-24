@@ -91,3 +91,5 @@ Maintained by [leichang131-debug](https://github.com/leichang131-debug). See [CO
 [Item 05 G continuation](results/research/route-b/v191-step05-formal-retry-extension/README.md) passed the original gates and preserves the passing P result. The pair is eligible for confirmation registration.
 
 [Item 05 independent confirmations](results/research/route-b/v191-step05-confirmations/README.md) are complete. The second G batch missed the formal mixing gates and the second P batch missed the ACC lower-quantile precision cap. Item 06 remains closed.
+
+[Item 05 ACC-aware proposal redevelopment](results/research/route-b/v191-step05-acc-retry/README.md) passed both independent development replicas per law, the original short gates and exact restart. A fresh formal run can be registered.
