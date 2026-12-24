@@ -87,3 +87,5 @@ Maintained by [leichang131-debug](https://github.com/leichang131-debug). See [CO
 [Item 05 tail-aware retry](results/research/route-b/v191-step05-retry/README.md) passed development, pilot and exact restart. The new formal budget can be registered with a fresh production stream.
 
 [Item 05 formal retry](results/research/route-b/v191-step05-formal-retry/README.md) passed P. G is eligible for the original extension after missing the ACC tail ESS gate. Both confirmation streams remain sealed.
+
+[Item 05 G continuation](results/research/route-b/v191-step05-formal-retry-extension/README.md) passed the original gates and preserves the passing P result. The pair is eligible for confirmation registration.
