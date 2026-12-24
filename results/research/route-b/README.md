@@ -129,3 +129,5 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 [Item 05 independent confirmations](v191-step05-confirmations/README.md) are complete. The second G batch missed the formal mixing gates and the second P batch missed the ACC lower-quantile precision cap. Item 06 remains closed.
 
 [Item 05 ACC-aware proposal redevelopment](v191-step05-acc-retry/README.md) passed both independent development replicas per law, the original short gates and exact restart. A fresh formal run can be registered.
+
+[Item 05 ACC-aware formal budget](v191-step05-acc-formal/README.md) passed both laws and the ACC diagnostics. Two fresh confirmations are eligible for registration.
