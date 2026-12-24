@@ -121,3 +121,5 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 [Item 05 pilot and exact restart](v191-step05-short/README.md) is archived. The [first formal budget](v191-step05-formal/README.md) is archived. Confirmation remains sealed.
 
 [Item 05 tail-aware retry](v191-step05-retry/README.md) passed development, pilot and exact restart. The new formal budget can be registered with a fresh production stream.
+
+[Item 05 formal retry](v191-step05-formal-retry/README.md) passed P. G is eligible for the original extension after missing the ACC tail ESS gate. Both confirmation streams remain sealed.
