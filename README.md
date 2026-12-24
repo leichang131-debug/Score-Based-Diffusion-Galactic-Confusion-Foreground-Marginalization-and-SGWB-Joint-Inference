@@ -95,3 +95,5 @@ Maintained by [leichang131-debug](https://github.com/leichang131-debug). See [CO
 [Item 05 ACC-aware proposal redevelopment](results/research/route-b/v191-step05-acc-retry/README.md) passed both independent development replicas per law, the original short gates and exact restart. A fresh formal run can be registered.
 
 [Item 05 ACC-aware formal budget](results/research/route-b/v191-step05-acc-formal/README.md) passed both laws and the ACC diagnostics. Two fresh confirmations are eligible for registration.
+
+[Item 05 ACC-aware independent confirmations](results/research/route-b/v191-step05-acc-confirmations/README.md) passed all four chain groups and all 76 batch comparisons. Item 06 is eligible for the first frequency expansion. The original confirmation results remain archived.

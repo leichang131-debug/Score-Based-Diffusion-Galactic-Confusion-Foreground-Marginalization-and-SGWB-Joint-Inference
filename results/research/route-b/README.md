@@ -131,3 +131,5 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 [Item 05 ACC-aware proposal redevelopment](v191-step05-acc-retry/README.md) passed both independent development replicas per law, the original short gates and exact restart. A fresh formal run can be registered.
 
 [Item 05 ACC-aware formal budget](v191-step05-acc-formal/README.md) passed both laws and the ACC diagnostics. Two fresh confirmations are eligible for registration.
+
+[Item 05 ACC-aware independent confirmations](v191-step05-acc-confirmations/README.md) passed all four chain groups and all 76 batch comparisons. Item 06 is eligible for the first frequency expansion. The original confirmation results remain archived.

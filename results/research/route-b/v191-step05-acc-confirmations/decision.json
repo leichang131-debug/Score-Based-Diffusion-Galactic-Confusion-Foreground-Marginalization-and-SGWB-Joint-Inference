@@ -1,0 +1,158 @@
+{
+  "stage": "v1.9.1 Item 05 two fresh ACC-aware confirmation batches",
+  "protocol_commit": "16aeba7a72d39724f57d19ddff5de9813f126d56",
+  "protocol_sha256": "3012e6d4fe45ed137c74ccc16af489907ca5c563330218189b70315df357c4e3",
+  "independent_receipt_sha256": "9073648a8012494e44dec9b36b47d259058c4c6c6f6fdab2339a7072d4098ba2",
+  "independent_replay_passed": true,
+  "both_confirmation_batches_completed": true,
+  "confirmation_streams_opened": true,
+  "confirmation_roots": {
+    "confirmation_1": 2612695600,
+    "confirmation_2": 2612695601
+  },
+  "distinct_confirmation_transition_streams": 16,
+  "gate_pass_by_batch_and_law": {
+    "confirmation_1": {
+      "G": true,
+      "P": true
+    },
+    "confirmation_2": {
+      "G": true,
+      "P": true
+    }
+  },
+  "failed_formal_gates_by_batch_and_law": {
+    "confirmation_1": {
+      "G": [],
+      "P": []
+    },
+    "confirmation_2": {
+      "G": [],
+      "P": []
+    }
+  },
+  "acc_precision_pass_by_batch": {
+    "confirmation_1": {
+      "G": true,
+      "P": true
+    },
+    "confirmation_2": {
+      "G": true,
+      "P": true
+    }
+  },
+  "comparison_pass_by_law": {
+    "G": true,
+    "P": true
+  },
+  "failed_comparison_metrics": {
+    "G": [],
+    "P": []
+  },
+  "failed_comparison_gates": {
+    "G": {},
+    "P": {}
+  },
+  "total_comparison_metrics": 76,
+  "passed_comparison_metrics": 76,
+  "comparison_summary": {
+    "G": {
+      "summary": {
+        "marginal_quantiles": {
+          "passed": 30,
+          "total": 30
+        },
+        "peak_probabilities": {
+          "passed": 3,
+          "total": 3
+        },
+        "joint_events": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "maximum_delta_per_combined_mcse": 1.9556740897833238,
+      "failed": {}
+    },
+    "P": {
+      "summary": {
+        "marginal_quantiles": {
+          "passed": 30,
+          "total": 30
+        },
+        "peak_probabilities": {
+          "passed": 3,
+          "total": 3
+        },
+        "joint_events": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "maximum_delta_per_combined_mcse": 3.140208565533078,
+      "failed": {}
+    }
+  },
+  "final_steps_by_batch_and_law": {
+    "confirmation_1": {
+      "G": 12288,
+      "P": 12288
+    },
+    "confirmation_2": {
+      "G": 12288,
+      "P": 12288
+    }
+  },
+  "final_checkpoint_sha256": {
+    "confirmation_1": {
+      "G": "6a6d68cf92308189c761485942cf77b9567aea4226832ecdc203ac113fdd48fb",
+      "P": "d0f52632297d7ec8e8774d8c21cdb5e9bc6de03fe879b55c0a8f5adf42967a89"
+    },
+    "confirmation_2": {
+      "G": "12344e169fadc78a6fa6b930606d68289110da90ab97bd1b7acfadb223240732",
+      "P": "4e26df003b01f70e63e8aaf6e9725700e6b4e0a317de1b58ca3cc219dc0cd7ee"
+    }
+  },
+  "terminal_chain_files": {
+    "confirmation_1": {
+      "G": "confirmation_1/G/checkpoint-12288.npz",
+      "P": "confirmation_1/P/checkpoint-12288.npz"
+    },
+    "confirmation_2": {
+      "G": "confirmation_2/G/checkpoint-12288.npz",
+      "P": "confirmation_2/P/checkpoint-12288.npz"
+    }
+  },
+  "previous_confirmation": {
+    "baseline_commit": "eb7ba881c19c1629165e03709c0e754ea00a1eca",
+    "unchanged": true,
+    "eligible_for_item_06": false,
+    "independent_receipt_sha256": "ce281ca9f0d2cf0bf5187ea308eac76d3690ddee1f9dcac6592dfbb63a3168be"
+  },
+  "eligible_for_item_06": true,
+  "item_06_started": false,
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "aggregate_likelihood_calls": 196623,
+  "sum_sampling_wall_seconds": 3118.805173375001,
+  "concurrent_registration_to_final_receipt_seconds": 1062.244291855,
+  "scope": {
+    "observation_span_days": 2,
+    "arm_geometry": "equal-arm",
+    "bins_per_day": 5,
+    "real_dimension": 60,
+    "inferred_parameters": 10,
+    "conclusion": "Sampling repeatability for the frozen same observations and target",
+    "cross_injection_calibration_tested": false,
+    "full_frequency_migration_tested": false,
+    "posterior_improvement_over_gaussian_tested": false
+  },
+  "terminal_crosscheck": {
+    "file": "terminal-crosscheck.json",
+    "sha256": "ca699539053a0c396124e03a93992e345093b975718098462b4d71a99f076281",
+    "source": "scripts/research/route-b/crosscheck-tdcii-item05-acc-confirmations.py",
+    "source_sha256": "4e1c47ae65da8de09dfe7bfcd18564dc374d827ffc36776ca8e24f5f43f8d8f8"
+  }
+}
