@@ -18,19 +18,17 @@ The three full fits supply the joint posteriors. Each matched null fit supplies 
 
 ## Active research program
 
-The [Route A/B implementation plan v1.9.1](docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.1.pdf) asks how much score learning adds after accounting for finite-window covariance. The controlled TDC II study compares methods on identical observations, priors and preprocessing. Each of the three planned detector configurations requires its own validation. See the [LaTeX source and plan history](docs/research-plan/route-ab/README.md), [evidence register](docs/research-plan/route-ab/v1.9.1-evidence.md) and [audit replay](docs/research-plan/route-ab/v1.9.1-audit/README.md).
+The [Route A/B implementation plan v1.9.2](docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.2.pdf) asks how much score learning adds after accounting for finite-window covariance. The controlled TDC II study compares methods on identical observations, priors and preprocessing. Each of the three planned detector configurations requires its own validation. See the [LaTeX source and plan history](docs/research-plan/route-ab/README.md), [evidence register](docs/research-plan/route-ab/v1.9.2-evidence.md) and [audit replay](docs/research-plan/route-ab/v1.9.2-audit/README.md).
 
-In the first item 02 audit, the physical source and covariance checks passed and both frozen learned models missed the fourth-cumulant criterion. Formal item 03, LC5.9 production sampling and the original P6.6.6 long chains remain on hold.
+**Current decision.** The [two independent sampling confirmations](results/research/route-b/v191-step05-acc-confirmations/decision.json) passed all four quartets and 76 comparisons for the same G/P pair at 60 real coordinates. Item 06 can start with a direct full-covariance Gaussian comparison on the same observations. The 4,740-coordinate model, independent posterior gains and 90-day sampling remain unverified. LC5.9 production and the original P6.6.6 long chains stay paused.
 
-The [02.8 nonorthogonal redo](results/research/route-b/v191-step028-redo/README.md) selected rank 64 and repaired the fourth-tensor gap in both seeds. The final gate withheld 02.9 admission. See the archived amplitude attribution, shared-budget DSM controls and paired power calibration.
-
-[02.8 physical-risk calibration](results/research/route-b/v191-step028-risk-calibration/README.md) completed the registered 256-center pilot. Development A nominates 512 centers with 32 G/P pairs per center for independent development B. Formal 02.9 awaits the required independent development acceptance.
+**Earlier screens.** The initial physical source and covariance checks passed, but both learned models missed the fourth-cumulant criterion. The [02.8 nonorthogonal redo](results/research/route-b/v191-step028-redo/README.md) repaired the full-tensor gap at rank 64. The [independent risk pilot](results/research/route-b/v191-step028-risk-calibration/README.md) then nominated the design for development B.
 
 The [02.8 independent development B](results/research/route-b/v191-step028-risk-development-b/README.md) completed the preregistered physical-risk calibration. It issued the 512×32 and 64×16 formal 02.9 sample-size lock. At that handoff, the formal cohorts were still sealed.
 
 The [formal 02.9 independent screen](results/research/route-b/v191-step029-formal/README.md) passed. The [02.10 handoff audit](results/research/route-b/v191-step0210-handoff/README.md) reproduced all formal gates. The [pressure supplement](results/research/route-b/v191-step0210-pressure/README.md) passed. The [independent item 03 extrapolation check](results/research/route-b/v191-step03-extrapolation/README.md) passed. The [Item 04 independent confirmation](results/research/route-b/v191-step04-confirmation/README.md) passed. Item 05 pilot and formal evidence are indexed below.
 
-**Two-day equal-arm study.** Both data layouts use the same ten parameters. The full input retains 395 bins per day (4,740 real coordinates). LC5.9 uses five bins per day (60 real coordinates). The [Gaussian (G) retry and original discrete-source (P) pilot](results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. Before formal sampling, check higher-order moments, parameter extrapolation and mixing in P chain 4. The [dense Gaussian reference](results/research/route-b/p66-tdcii-lc54/README.md) passed on both grids. Full-band transfer of the learned model and improvement over that reference remain open.
+**Two-day equal-arm study.** Both data layouts use the same ten parameters. The full input retains 395 bins per day (4,740 real coordinates). LC5.9 uses five bins per day (60 real coordinates). The [Gaussian (G) retry and original discrete-source (P) pilot](results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. Those legacy pilots have separate targets and receipts. The [dense Gaussian reference](results/research/route-b/p66-tdcii-lc54/README.md) passed on both grids. Full-band transfer of the learned model and improvement over that reference remain open.
 
 | Workstream | Scope | Configuration and evidence |
 | --- | --- | --- |
@@ -81,6 +79,10 @@ Track source revisions, inputs, effective settings, sampling seeds, run diagnost
 Project-owned material is distributed under the [MIT License](LICENSE). Referenced or later incorporated third-party code retains its original license and attribution; the root MIT license does not relicense it.
 
 Maintained by [leichang131-debug](https://github.com/leichang131-debug). See [CONTRIBUTING.md](CONTRIBUTING.md) for collaboration and reporting conventions.
+
+## Item 05 history in execution order
+
+The decisions below apply at each recorded checkpoint. The last entry gives the current decision.
 
 [Item 05 pilot and exact restart](results/research/route-b/v191-step05-short/README.md) is archived. The [first formal budget](results/research/route-b/v191-step05-formal/README.md) is archived. Confirmation remains sealed.
 
