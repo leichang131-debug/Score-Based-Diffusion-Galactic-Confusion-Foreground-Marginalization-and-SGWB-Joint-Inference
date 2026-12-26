@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "protocol_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+  "input_hash_manifest_sha256": "f06b44968e316d040618f95789a2b15f847b9f0082db9c5f9e4221f0d12fab10",
+  "pinned_inputs": 67,
+  "target_ids": [
+    "v193-0601-G-B1",
+    "v193-0601-G-B2",
+    "v193-0601-G-D",
+    "v193-0601-P-B1",
+    "v193-0601-P-B2",
+    "v193-0601-P-D"
+  ],
+  "observations": {
+    "G": {
+      "raw": "882946950f1c9f02743e094c2f5312df768babbd885af8d9da43d32ee51637cf",
+      "transformed": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898"
+    },
+    "P": {
+      "raw": "625214071baee07b6917f6116b37c19a5ec565d2977b15565af8804261905e45",
+      "transformed": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6"
+    }
+  },
+  "source_count": 126308,
+  "streams": {
+    "sampler_transition_keys": 160,
+    "sampler_roots": 10,
+    "held_physical_roots": 5,
+    "historical_keys": 141,
+    "overlap": 0,
+    "opened_held_roots": false,
+    "checked_open_stage_pcg64_state_pairs": 96
+  },
+  "rejected_mutations": [
+    {
+      "test": "swapped_frequency_pair",
+      "rejected": true,
+      "reason": "G raw or transformed observation fingerprint mismatch"
+    },
+    {
+      "test": "flipped_negative_imaginary",
+      "rejected": true,
+      "reason": "G raw or transformed observation fingerprint mismatch"
+    },
+    {
+      "test": "missing_day",
+      "rejected": true,
+      "reason": "G shape or nonfinite values"
+    },
+    {
+      "test": "duplicated_sampler_seed",
+      "rejected": true,
+      "reason": "Seed key changed for D/short/G/accept"
+    },
+    {
+      "test": "dropped_cross_band_source",
+      "rejected": true,
+      "reason": "Source omission, reordering or duplication"
+    },
+    {
+      "test": "changed_window",
+      "rejected": true,
+      "reason": "Changed observation contract window"
+    },
+    {
+      "test": "changed_B2_weight",
+      "rejected": true,
+      "reason": "Changed observation contract weight_sha256"
+    }
+  ],
+  "held_physical_observations_read": 0,
+  "production_targets_evaluated": 0
+}

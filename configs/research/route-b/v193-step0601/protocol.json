@@ -1,0 +1,930 @@
+{
+  "observation_path": "results/research/route-b/v191-step04-confirmation/probe-physical.npz",
+  "observation_center": 0,
+  "observation_pair": 0,
+  "observation_sha256": {
+    "G": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+    "P": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6"
+  },
+  "prior_bounds": [
+    [
+      0,
+      20
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14,
+      -9
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      -13,
+      -10
+    ],
+    [
+      -3,
+      -0.5
+    ]
+  ],
+  "prior": "normalized uniform in ten original code coordinates; posterior Jacobian under prior logits",
+  "seed": 2612692931,
+  "parameter_order": [
+    "N_acc_amp",
+    "delta_x_amp",
+    "log_A1",
+    "alpha1",
+    "log_A2",
+    "alpha2",
+    "log_Omega_ast",
+    "alpha_ast",
+    "log_Omega_0",
+    "log_fp"
+  ],
+  "positions": [
+    0,
+    1,
+    197,
+    198,
+    394
+  ],
+  "formal_gates": {
+    "chains": 4,
+    "discard": 256,
+    "ess_bulk_min": 400,
+    "ess_tail_min": 200,
+    "first_steps": 12288,
+    "limit_steps": 24576,
+    "region_crossings_per_chain": 8,
+    "region_ess_min": 200,
+    "region_mcse_max": 0.05,
+    "rhat_rank_max": 1.01
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "schema": "TDC II v1.9.3 06.0.1 projected direct Gaussian D and same-observation comparison",
+  "checkpoint_steps": [
+    1536,
+    3072,
+    4608,
+    6144,
+    7680,
+    9216,
+    10752,
+    12288
+  ],
+  "peak_frequency_cuts": [
+    -2.95,
+    -2.8,
+    -2.5
+  ],
+  "extension": {
+    "first_steps": 12288,
+    "last_steps": 24576,
+    "rhat_max": 1.05,
+    "bulk_ess_min": 150,
+    "tail_and_regional_ess_min": 100,
+    "crossings_min_all_cuts": 8,
+    "require_unchanged_target_and_proposal_and_verified_prefix": true
+  },
+  "proposal": {
+    "branch_probabilities": [
+      0.3,
+      0.2,
+      0.16,
+      0.09,
+      0.09,
+      0.04,
+      0.12
+    ],
+    "conditional_axes": [
+      [
+        0,
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "fp_region_edges": [
+      -3.0,
+      -2.95,
+      -2.8,
+      -2.5,
+      -0.5
+    ],
+    "fp_region_mass": [
+      0.08,
+      0.14,
+      0.22,
+      0.56
+    ],
+    "random_walk_scale": [
+      0.25,
+      0.25,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.3,
+      0.3,
+      0.34,
+      0.38
+    ],
+    "acc_region_edges": [
+      0,
+      0.03,
+      0.3,
+      1,
+      20
+    ],
+    "acc_region_mass": [
+      0.02,
+      0.13,
+      0.2,
+      0.65
+    ]
+  },
+  "proposals": {
+    "G": {
+      "path": "configs/research/route-b/tdcii-v191-step05-acc-retry-proposals/G.json",
+      "sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5"
+    },
+    "P": {
+      "path": "configs/research/route-b/tdcii-v191-step05-acc-retry-proposals/P.json",
+      "sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4"
+    }
+  },
+  "short_root": "results/research/route-b/v193-step0601",
+  "runtime": {
+    "device": "CPU",
+    "threads_per_law": 1,
+    "planned_peak_rss_gib_per_law": 8,
+    "diagnostics": "ArviZ 0.21.0"
+  },
+  "phase": "short_then_first_budget_then_if_qualified_one_extension_and_two_confirmations",
+  "permit_extend_this_run": true,
+  "confirmation_streams_opened": false,
+  "acc_focus": {
+    "g_lower_quantile": 0.05,
+    "p_quantile": 0.025,
+    "p_mcse_cap": 0.4
+  },
+  "pinned_sha256": {
+    "configs/research/route-b/protocol-05-acc-formal.md": "69f3f1c0279abdfac375c95217a6045ac52616590beb7b086b9c351056ef189d",
+    "configs/research/route-b/tdcii-p66-lc2.json": "0fbc5fd4dac4af0d40926e01098b6ca7be0f29705b01a8fe8577f9f42b63b52c",
+    "configs/research/route-b/tdcii-p66-lc5.json": "dd4f842276076d2eac90c607b90eb40ae0e5976d3cd1bbeca8ae776b8a21d884",
+    "configs/research/route-b/tdcii-p66-lc54.json": "74bebfeb4e642543cde72dd82b8e272c7cbac846d4923e6e1a37c4068ad38d76",
+    "configs/research/route-b/tdcii-v19-step01.json": "266a566ee4a738cdaea54069704563e62c15c19114c196b8209b4b0e5c002321",
+    "configs/research/route-b/tdcii-v191-step028-redo.json": "a798e289c91762ed698f06c0bc8fb9faf0e88608314b1d5dc1fc58d848437657",
+    "configs/research/route-b/tdcii-v191-step04.json": "46b4ab3eeb835eb9d3d67a8f3f63b9a2f173ddab1ae0320eba60880440398034",
+    "configs/research/route-b/tdcii-v191-step05-acc-confirmations.json": "3012e6d4fe45ed137c74ccc16af489907ca5c563330218189b70315df357c4e3",
+    "configs/research/route-b/tdcii-v191-step05-acc-formal.json": "d237c3a9da1c87a70b0c7f8c0c3cba1452153059ebd7be1778e9c8f49c44edc7",
+    "configs/research/route-b/tdcii-v191-step05-acc-retry-candidates.json": "e8084f5b6b7fcaae346bcd192873fc6a6a914b490c8a482959c1be2a24c583db",
+    "configs/research/route-b/tdcii-v191-step05-acc-retry-proposals/G.json": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+    "configs/research/route-b/tdcii-v191-step05-acc-retry-proposals/P.json": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+    "configs/research/route-b/tdcii-v191-step05-acc-retry.json": "9d28dd076f64df0714ec69f46b89d70aa1de11e1583b96d24d90b7cc4faeb99d",
+    "configs/research/route-b/tdcii-v191-step05-confirmations.json": "a40a7fb38939e91cfa59e4fccf80597cb60025a006b2cbed3d0933f8d3cfacd6",
+    "configs/research/route-b/tdcii-v191-step05-formal-retry.json": "6ae60a53d5bca57a1b374dc669a5a28b567e245ddf54c716e0ddc444c1258d25",
+    "configs/research/route-b/tdcii-v191-step05-formal.json": "f69e6bd56b947acc91744dbebaa6256dfbea39f8db1135d103f68a5d88f10bb9",
+    "configs/research/route-b/tdcii-v191-step05-retry.json": "c2abafd310a7400a97a2f0889a6d952e750f37e352b17bc25918d8e689571c3b",
+    "configs/research/route-b/tdcii-v191-step05.json": "181d7e5b84bd0e91e6c4ce0d61d5b2bbf9c135e0718240f780ebc00c0e3593fd",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.3.tex": "decd05c6f6af790ca69ce5558c1a2cd3bb9819d27a0f37337d23d54d0241b5ce",
+    "docs/research-plan/route-ab/v1.9.3-audit/replay.json": "b9ad3060a7ff70c12f7714f9f67ecd05feb32b97c9d0a1c51b6b8b813bb463da",
+    "docs/research-plan/route-ab/v1.9.3-evidence.md": "82cf4d838b1b00e4e9f763e78e9a5b4a138d11330c893447de62bce5ab84c66c",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc54/verification.json": "e5a41034d2c5e17addbfa4712d00709724af42dfe3ad9f5c54c509dbe17c4f7a",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.json": "558450905de39575a62818899b05e818f6ef7937e63933ecd9eaf1e364725984",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v19-step01/verification.json": "77ce02a73b52a8954508b120d9078b4de53323a6088b5ace98cd01bdc3ec80db",
+    "results/research/route-b/v191-step028-redo/physical.npz": "e68bf5e487b8c8824d0bdbb8d460b09aa183e2ab771e9d98e1518fca3456cb26",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+    "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f",
+    "results/research/route-b/v191-step04-confirmation/decision.json": "bd51ac9a21154c307570cda99416b44e46bb49cdead7a3461d42e639c2988484",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz": "ee125d58e0a2450e55c186a8637a6fd86d83ac252708ed14e60ce97f80708854",
+    "results/research/route-b/v191-step05-acc-confirmations/confirmation_1/G/checkpoint-12288.npz": "6a6d68cf92308189c761485942cf77b9567aea4226832ecdc203ac113fdd48fb",
+    "results/research/route-b/v191-step05-acc-confirmations/confirmation_1/P/checkpoint-12288.npz": "d0f52632297d7ec8e8774d8c21cdb5e9bc6de03fe879b55c0a8f5adf42967a89",
+    "results/research/route-b/v191-step05-acc-confirmations/confirmation_2/G/checkpoint-12288.npz": "12344e169fadc78a6fa6b930606d68289110da90ab97bd1b7acfadb223240732",
+    "results/research/route-b/v191-step05-acc-confirmations/confirmation_2/P/checkpoint-12288.npz": "4e26df003b01f70e63e8aaf6e9725700e6b4e0a317de1b58ca3cc219dc0cd7ee",
+    "results/research/route-b/v191-step05-acc-confirmations/decision.json": "5cada6a6a94c8cfa0bec0564cfecca40c04f98e467a40c82f70ff6ff05f69ea8",
+    "results/research/route-b/v191-step05-acc-confirmations/independent-verification.json": "9073648a8012494e44dec9b36b47d259058c4c6c6f6fdab2339a7072d4098ba2",
+    "results/research/route-b/v191-step05-acc-confirmations/terminal-crosscheck.json": "ca699539053a0c396124e03a93992e345093b975718098462b4d71a99f076281",
+    "results/research/route-b/v191-step05-acc-retry/decision.json": "98954a8e5e66a933ab3ff5843e4467e7cdba0f62b035c6f2535e0556e1ee712f",
+    "results/research/route-b/v191-step05-acc-retry/development-verification.json": "307d3d3b545b44af5ef545a9cca973bda7f1f4468b958e7142eccc189fe84974",
+    "results/research/route-b/v191-step05-acc-retry/independent-verification.json": "c22ecb3c50502729801091ac3bbf0ceed34cd9cb4d9c42542e5d2d1358a65c7d",
+    "results/research/route-b/v191-step05-confirmations/independent-verification.json": "ce281ca9f0d2cf0bf5187ea308eac76d3690ddee1f9dcac6592dfbb63a3168be",
+    "scripts/research/route-b/audit-tdcii-p66-lc5.py": "1e29cda28a30cd2e971a39b36d2edfbac61b536219f64bbfbfebc6e5d40af9a0",
+    "scripts/research/route-b/check-tdcii-v193-step0601-density.py": "1f8aa574c481d4f10c424ead932a4f906fc18441f6204ff3852da7e1050b3d28",
+    "scripts/research/route-b/run-tdcii-item05-acc-formal.py": "94e21d9686b0d891ba3321e11c261a01a21abd51c82b4b09d4c69bc60e93482e",
+    "scripts/research/route-b/run-tdcii-item05-formal.py": "373fdaae683ee8ffdb1a3d7fa8d3ee70cfb7ac478272fb7f6d8a902015a58b84",
+    "scripts/research/route-b/run-tdcii-v193-step0601-d.py": "094dda602a69b11d3da0dfe4560ed06420f1e4af03a8c189f4eb7278e3995279",
+    "scripts/research/route-b/tdcii_budget_data.py": "03ea3a339f663dd3b295f50d950902f8c349f69f8d817a6a0e05564a4f082a56",
+    "scripts/research/route-b/tdcii_dictionary_training.py": "c2a0c2532f6ae258a755df856ea9b608ca280a48228916f6b1006326b084f205",
+    "scripts/research/route-b/tdcii_explicit_covariance.py": "fb325e3d9630eece7f55df92819eb562eb9b6c0051cec4cefe72dd479429e437",
+    "scripts/research/route-b/tdcii_item03_physical.py": "e6308ca06cd04d462d637eadbd8af6bc75886260cee2d2e07e3d37f132495d9c",
+    "scripts/research/route-b/tdcii_item04_grid.py": "0472b90fba7ed32594f669301ec57188fd80872166c01f52f9fcb427c51bb274",
+    "scripts/research/route-b/tdcii_item05_acc_proposal.py": "9290c3892324597fe37a02c72fc273796bf62579400c6d480db0097d488c0983",
+    "scripts/research/route-b/tdcii_item05_acc_sampler.py": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+    "scripts/research/route-b/tdcii_item05_confirm_stats.py": "354e08d5c9dcb33384c173ff68a2f80625d7c9efc2dc25366ff3aed5ccfc00f7",
+    "scripts/research/route-b/tdcii_item05_sampler.py": "f6b3d23ba8869175647a992565b244eb286d4b1093213d42399049138dff951a",
+    "scripts/research/route-b/tdcii_item05_target.py": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+    "scripts/research/route-b/tdcii_risk_physical.py": "d67ab6ee0f4d2ddf94565906174f2d2438fb96419bd5dee9b99660bd69953a4a",
+    "scripts/research/route-b/tdcii_v193_step0601.py": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+    "scripts/research/route-b/validate-v193-step0601.py": "376dfb47a346000828afe39bf4432be033e19f4ae7672b15250d9bab725d07bc",
+    "scripts/research/route-b/verify-tdcii-item05-acc-formal.py": "309f62c6ae51b44573c5dda9b305037cb5731e959724e8de8c367dd7f09e2857",
+    "scripts/research/route-b/verify-tdcii-item05-formal.py": "5d403effe09fc99d621700b4628e109f794b13599324b9d84cf0c78bb9e1efbe",
+    "scripts/research/route-b/verify-tdcii-v193-step0601-d.py": "f1e16466db54a89dcbbbc91360f339252b1fa6d9e8ef6f8900f51f4a224e88f6",
+    "src/sgwb_diffusion/data/checkpoint.py": "2383df584b77ea11ac7c72b2a93ee4ef2139b705c64dba53c29d69128dfb05bd",
+    "src/sgwb_diffusion/data/tdcii_preprocessing.py": "fa9b7a9f76e8796daccebe80226d78efc35ef53fa5b9c64b9cbf1c9e5de71477",
+    "src/sgwb_diffusion/physics/tdcii_finite_window.py": "a4898c59f5a6d8d2bfea6db8ac8660dcc2af3d9cab3c0203cb1a481f96ec7de0"
+  },
+  "plan_base_commit": "a0f7fa9229f9d99a486abdd1a364668b5420fcb3",
+  "short": {
+    "steps": 1024,
+    "discard": 128,
+    "split": 137,
+    "cuts": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "min_crossings": 2,
+    "local_acceptance_min": 0.08,
+    "global_acceptance_min": 0.05,
+    "per_chain_each_half_global_accepts_min": 1,
+    "require_all_three_region_ess_mcse_finite": true,
+    "half_boundaries": [
+      128,
+      576,
+      1024
+    ]
+  },
+  "comparison": {
+    "parameter_order": [
+      "N_acc_amp",
+      "delta_x_amp",
+      "log_A1",
+      "alpha1",
+      "log_A2",
+      "alpha2",
+      "log_Omega_ast",
+      "alpha_ast",
+      "log_Omega_0",
+      "log_fp"
+    ],
+    "prior_bounds": [
+      [
+        0.0,
+        20.0
+      ],
+      [
+        0.0,
+        20.0
+      ],
+      [
+        -15.4,
+        -15.0
+      ],
+      [
+        -5.7,
+        -5.2
+      ],
+      [
+        -6.32,
+        -6.0
+      ],
+      [
+        -6.2,
+        -5.7
+      ],
+      [
+        -14.0,
+        -9.0
+      ],
+      [
+        -1.0,
+        3.0
+      ],
+      [
+        -13.0,
+        -10.0
+      ],
+      [
+        -3.0,
+        -0.5
+      ]
+    ],
+    "quantiles": [
+      0.025,
+      0.5,
+      0.975
+    ],
+    "fp_cuts": [
+      -2.95,
+      -2.8,
+      -2.5
+    ],
+    "joint_events": [
+      {
+        "name": "low_acc_low_fp",
+        "terms": [
+          {
+            "parameter": "N_acc_amp",
+            "op": "lt",
+            "cut": 1.0
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.5
+          }
+        ]
+      },
+      {
+        "name": "low_acc_high_ast",
+        "terms": [
+          {
+            "parameter": "N_acc_amp",
+            "op": "lt",
+            "cut": 3.0
+          },
+          {
+            "parameter": "log_Omega_ast",
+            "op": "ge",
+            "cut": -11.5
+          }
+        ]
+      },
+      {
+        "name": "weak_ast_low_fp",
+        "terms": [
+          {
+            "parameter": "log_Omega_ast",
+            "op": "lt",
+            "cut": -13.9
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.8
+          }
+        ]
+      },
+      {
+        "name": "high_alpha2_low_fp",
+        "terms": [
+          {
+            "parameter": "alpha2",
+            "op": "ge",
+            "cut": -5.725
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.5
+          }
+        ]
+      },
+      {
+        "name": "low_ast_slope_low_fp",
+        "terms": [
+          {
+            "parameter": "alpha_ast",
+            "op": "lt",
+            "cut": -0.9
+          },
+          {
+            "parameter": "log_fp",
+            "op": "lt",
+            "cut": -2.8
+          }
+        ]
+      }
+    ],
+    "max_combined_mcse_multiple": 4.0,
+    "quantile_absolute_criteria": {
+      "N_acc_amp": {
+        "max_difference": 2.0,
+        "max_mcse_each": 0.4
+      },
+      "delta_x_amp": {
+        "max_difference": 2.0,
+        "max_mcse_each": 0.4
+      },
+      "log_A1": {
+        "max_difference": 0.040000000000000036,
+        "max_mcse_each": 0.008000000000000007
+      },
+      "alpha1": {
+        "max_difference": 0.05,
+        "max_mcse_each": 0.01
+      },
+      "log_A2": {
+        "max_difference": 0.03200000000000003,
+        "max_mcse_each": 0.0064000000000000055
+      },
+      "alpha2": {
+        "max_difference": 0.05,
+        "max_mcse_each": 0.01
+      },
+      "log_Omega_ast": {
+        "max_difference": 0.5,
+        "max_mcse_each": 0.1
+      },
+      "alpha_ast": {
+        "max_difference": 0.4,
+        "max_mcse_each": 0.08
+      },
+      "log_Omega_0": {
+        "max_difference": 0.30000000000000004,
+        "max_mcse_each": 0.06
+      },
+      "log_fp": {
+        "max_difference": 0.25,
+        "max_mcse_each": 0.05
+      }
+    },
+    "probability_absolute_criteria": {
+      "max_difference": 0.05,
+      "max_mcse_each": 0.0125
+    },
+    "absolute_precision_rule": "Each batch MCSE must be at most 2% of the registered prior width for a physical quantile or 0.0125 for a probability. Absolute differences must be at most 10% of the prior width or 0.05, respectively.",
+    "agreement_rule": "Each scalar difference must be at most four times the quadrature sum of the two independent MCSEs, and must satisfy the absolute criteria. A constant indicator, a constant parameter, and a nonfinite or zero MCSE are unresolved.",
+    "estimators": {
+      "quantile": "NumPy linear quantile; ArviZ quantile MCSE",
+      "probability": "Retained-chain indicator mean; ArviZ mean MCSE"
+    }
+  },
+  "layout": {
+    "name": "TDC II two-day equal-arm TD / p2_two_day / XYZ2",
+    "tdi_generation": 2,
+    "cadence_s": 5,
+    "days": 2,
+    "raw_samples_per_day": 17280,
+    "fft_samples": 17214,
+    "crop_each_side": 33,
+    "raw_day_starts_tcb_s": [
+      180.0,
+      86580.0
+    ],
+    "processing": [
+      "crop",
+      "subtract_retained_mean",
+      "symmetric_Hann",
+      "unscaled_rFFT",
+      "frequency_selection"
+    ],
+    "full_fft_bin_inclusive": [
+      87,
+      481
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "projection_fft_bins": [
+      87,
+      88,
+      284,
+      285,
+      481
+    ],
+    "full_real_dimension": 4740,
+    "projection_real_dimension": 60,
+    "complex_channels": [
+      "X2",
+      "Y2",
+      "Z2"
+    ],
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "packing": "C-order [day, bin, Re(U@XYZ), -Im(U@XYZ)], each part has 3 channels",
+    "byte_encoding": "C-order little-endian float64 or int64; complex128 before packing",
+    "raw_and_scaled_hash_dtype": "<f8",
+    "inference_measure": "fixed stable U@XYZ FFT chart before diagonal scaling",
+    "item05_domain": "historical projected 60D; simultaneous 4740D inference is not included in this registration"
+  },
+  "sources": {
+    "phase_epoch_tcb_s": 0,
+    "canonical_ids": "Official full catalogue zero-based row IDs in recommended_guarded_row_ids order",
+    "canonical_count": 218547,
+    "radius_fft_bins": 28,
+    "projection_union_count": 126308,
+    "projection_counts": [
+      117198,
+      119161,
+      6325,
+      6241,
+      747
+    ],
+    "legacy_status": "Existing archived LC5.x realizations are retained as historical, never paired with new draws.",
+    "source_coverage_sha256": "321c5460a1c6444687adf368bd2c097dc22d0194119ee9b6211a19ee7501f26e",
+    "source_count": 126308
+  },
+  "law": {
+    "G": "proper complex Gaussian source coefficients with matched foreground moments",
+    "P": "same fixed source catalogue with independent uniform phases",
+    "shared_pair": "instrument and two isotropic background draws per original center, not resimulated"
+  },
+  "fixed_scale_sha256": "d4ff3be75acdbb83cdb43be229a350fde58fb9c8be5af25fb98f804bef73fa6d",
+  "raw_observation_sha256": {
+    "G": "882946950f1c9f02743e094c2f5312df768babbd885af8d9da43d32ee51637cf",
+    "P": "625214071baee07b6917f6116b37c19a5ec565d2977b15565af8804261905e45"
+  },
+  "historical_observation_draw_namespace": 14253642465852112657,
+  "registered_truth": [
+    3.4,
+    7.7,
+    -15.19,
+    -5.47,
+    -6.11,
+    -5.99,
+    -11.65,
+    0.72,
+    -11.63,
+    -2.5
+  ],
+  "numerical": {
+    "local_density_witness_max_nat": 1e-08,
+    "well_conditioned_absolute_and_difference_cap_nat": 1e-07,
+    "stationary_adjoint_matrix_action_and_projection_cap_relative": 1e-10,
+    "stable_relative_curvature_floor": 1.0,
+    "score_step_cap_nat_per_u": 0.001,
+    "pair_total_max_nat": 0.1,
+    "pointwise_strict_reference_pair_max_nat": 0.01,
+    "pair_rmse_max_rule": "min(0.5, 0.5*E0); E0 is M against complete D on the same chart and pair roster",
+    "direction_score_max_nat_per_u": 0.05,
+    "relative_curvature_max": 0.01,
+    "additive_pair_budget_nat": {
+      "reference": 0.01,
+      "structure": 0.05,
+      "covariance_apply_and_linear_solve": 0.015,
+      "log_determinant": 0.02,
+      "arithmetic_and_coordinates": 0.005
+    },
+    "additive_direction_score_budget_nat_per_u": {
+      "reference_and_difference_stencil": 0.002,
+      "structure": 0.025,
+      "linear_solve": 0.01,
+      "log_determinant": 0.01,
+      "arithmetic_and_coordinates": 0.003
+    },
+    "additive_curvature_budget_scaled": {
+      "reference_and_difference_stencil": 0.002,
+      "structure": 0.004,
+      "linear_solve": 0.0015,
+      "log_determinant": 0.002,
+      "arithmetic_and_coordinates": 0.0005
+    },
+    "aggregation": "All charges sum in worst-case units before testing the global gate. For likelihood pairs add two single-point bounds. For derivative and curvature propagate absolute finite-difference coefficients or supply an independent derivative bound.",
+    "invalid_input": "Outside prior support returns -inf. Nonfinite valid point, non-SPD factorization or fingerprint mismatch aborts stage and records failing input. No jitter or silent dropping.",
+    "history_measure_shift_nat": 35.8351893845611
+  },
+  "difference_panel": {
+    "path": "results/research/route-b/p66-tdcii-lc54/known-answer.npz",
+    "direction_names": [
+      "galactic_A2_alpha2",
+      "acc_ast",
+      "sound_wave"
+    ],
+    "steps": [
+      0.0078125,
+      0.00390625,
+      0.001953125
+    ],
+    "far_offsets": [
+      -0.3125,
+      0.5625
+    ],
+    "near_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "far_indices": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "near_pairs": 171,
+    "far_pairs": 154,
+    "all_pairs": 325,
+    "G_observations": 64,
+    "all_comparisons": 20800,
+    "probe_observations": 8,
+    "fit_observations": [
+      "center=0, pair=0, G",
+      "center=0, pair=0, P"
+    ],
+    "point_distance": "L-infinity distance after dividing coordinate differences by prior widths. Direction u preserves the published LC5.4 vectors.",
+    "near_rule": "Center and all 18 signed local stencil endpoints.",
+    "far_rule": "At least one endpoint from six distant points or interior edge stress point.",
+    "direction_boundary_rule": "Use registered inward second-order one-sided differences where central points leave support. Preserve order, distance and parameter bounds.",
+    "historical_replay_only": true
+  },
+  "domain_ladder": [
+    {
+      "days": 2,
+      "bins": 5,
+      "real_dimension": 60,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 2,
+      "bins": 16,
+      "real_dimension": 192,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 2,
+      "bins": 32,
+      "real_dimension": 384,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 2,
+      "bins": 64,
+      "real_dimension": 768,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 2,
+      "bins": 128,
+      "real_dimension": 1536,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 2,
+      "bins": 395,
+      "real_dimension": 4740,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 4,
+      "bins": 395,
+      "real_dimension": 9480,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 8,
+      "bins": 395,
+      "real_dimension": 18960,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 8,
+      "bins": 946,
+      "real_dimension": 45408,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 30,
+      "bins": 946,
+      "real_dimension": 170280,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 90,
+      "bins": 395,
+      "real_dimension": 213300,
+      "status": "frozen design; new physical run pending"
+    },
+    {
+      "days": 90,
+      "bins": 946,
+      "real_dimension": 510840,
+      "status": "frozen design; new physical run pending"
+    }
+  ],
+  "band_selection": {
+    "16": [
+      0,
+      190,
+      379
+    ],
+    "32": [
+      0,
+      182,
+      363
+    ],
+    "64": [
+      0,
+      166,
+      331
+    ],
+    "128": [
+      0,
+      134,
+      267
+    ],
+    "395": [
+      0
+    ]
+  },
+  "geometry_note": "Only equal-arm time-domain scope in 06.0.1. Static equal-arm FD and unequal-arm TD have distinct observation contracts.",
+  "future_hardware_and_budget": {
+    "hardware": "NVIDIA A800; runtime must record genuine model, visible memory and concurrent peak before admission",
+    "precision": "float64 reference, float64 target validation; synchronize GPU before and after measured section",
+    "leaf_width_frequency_max": 32,
+    "diagnostic_retained_ranks": [
+      24,
+      48,
+      96
+    ],
+    "warmup_each_stratum": 5,
+    "different_calls_each_stratum": 100,
+    "cold_start": "Separate",
+    "timing_strata": [
+      "center",
+      "tail",
+      "stress"
+    ],
+    "A800_midpoint_budget": {
+      "D_median_seconds": 1.0,
+      "B_median_seconds": 2.0,
+      "each_step_seconds_cap": 0.5,
+      "each_step_seconds_goal": 0.25,
+      "four_chain_peak_vram_gib": 64,
+      "first_budget_wall_hours": 12
+    },
+    "training": "zero new training in 06.0.1; 06.4 two seeds use matched inputs, update budget and model-selection budget, finalized before those streams open",
+    "scientific_confirmation": "sample-size selection using 07.3 independent development only, held physical queues unopened",
+    "status": "projected same-observation reference is CPU; A800 limits are a prospective enrollment budget, no A800 receipt"
+  },
+  "B1": {
+    "seed": 2612692931,
+    "confirmation_paths": {
+      "confirmation_1": {
+        "G": "results/research/route-b/v191-step05-acc-confirmations/confirmation_1/G/checkpoint-12288.npz",
+        "P": "results/research/route-b/v191-step05-acc-confirmations/confirmation_1/P/checkpoint-12288.npz"
+      },
+      "confirmation_2": {
+        "G": "results/research/route-b/v191-step05-acc-confirmations/confirmation_2/G/checkpoint-12288.npz",
+        "P": "results/research/route-b/v191-step05-acc-confirmations/confirmation_2/P/checkpoint-12288.npz"
+      }
+    },
+    "same_observation_reference_receipt": "results/research/route-b/v191-step05-acc-confirmations/decision.json"
+  },
+  "B2": {
+    "seed": 2612692932,
+    "weight_path": "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz",
+    "proposal_qualification": "Validate the fixed ACC-aware proposal separately on B2 under independent short/restart streams.",
+    "sampling_rule": "Same 06.6 gates and separate streams at each stage. Disclose unqualified and missing chains."
+  },
+  "production_preflight": {
+    "file": "results/research/route-b/v193-step0601/numerical-preflight.json",
+    "rule": "Before each method has its first pilot, require a numerical preflight receipt for D and B2 under the frozen chart."
+  },
+  "hold_policy": {
+    "sampling_confirmations": "two prespecified same-observation roots; permit only after both laws pass production and have independent replay",
+    "physical_confirmations": "domain-enrollment root registered but not used in 06.0.1"
+  },
+  "randomness": {
+    "generator": "numpy.random.PCG64",
+    "seed_derivation": "NumPy SeedSequence root and fixed integer namespace tuple, generate_state(1,uint64)",
+    "numpy_reference_version": "1.26.4",
+    "physical_seed_key": "(stage_root, geometry, parameter_center, paired_realization, component, source_id)",
+    "physical_component_codes": {
+      "acc": 1,
+      "oms": 2,
+      "ast": 3,
+      "sw": 4,
+      "discrete_phase": 5,
+      "gaussian_source": 6
+    },
+    "source_phase_key": "do not include day, time, thread or band",
+    "paired_noise_key": "omit G/P law for matching instrument and isotropic backgrounds; physical latent components use distinct codes",
+    "sampler_key": "(root, method, purpose, law, class, chain), one uint64 per independent proposal or accept generator",
+    "endpoints": "posterior diagnostic MCSE is kept separately from deterministic likelihood errors",
+    "existing_pause_keys_keep_true": true
+  },
+  "sampler_stream_roots": {
+    "D": {
+      "short": 2612930621,
+      "restart": 2612930602,
+      "formal": 2612930603,
+      "confirmation_1": 2612930604,
+      "confirmation_2": 2612930605
+    },
+    "B2": {
+      "short": 2612930611,
+      "restart": 2612930612,
+      "formal": 2612930613,
+      "confirmation_1": 2612930614,
+      "confirmation_2": 2612930615
+    }
+  },
+  "retired_development_roots": {
+    "D_short_initial_smoke": {
+      "root": 2612930601,
+      "law": "G",
+      "reason": "Up to 60 steps of runner smoke verification, withdrawn before registered qualification. No diagnostics used."
+    }
+  },
+  "physical_stream_roots_reserved_unopened": {
+    "operator_development": 2612930631,
+    "training_1": 2612930632,
+    "training_2": 2612930633,
+    "model_selection": 2612930634,
+    "independent_physical_confirmation": 2612930635
+  },
+  "registration_artifacts": [
+    "protocol.json",
+    "streams.json",
+    "targets.csv",
+    "inputs.sha256"
+  ],
+  "reject_mutations": [
+    "swapped_frequency_pair",
+    "flipped_negative_imaginary",
+    "missing_day",
+    "duplicated_sampler_seed",
+    "dropped_cross_band_source",
+    "changed_window",
+    "changed_B2_weight"
+  ],
+  "historical_files": [
+    "configs/research/route-b/tdcii-v191-step05-acc-formal.json",
+    "configs/research/route-b/tdcii-v191-step05-acc-confirmations.json",
+    "configs/research/route-b/tdcii-v191-step05.json",
+    "configs/research/route-b/tdcii-p66-lc54.json",
+    "configs/research/route-b/tdcii-v19-step01.json",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz",
+    "results/research/route-b/v191-step05-acc-confirmations/decision.json"
+  ],
+  "layout_binding_files": {
+    "streams.json": "b81eeed11b08f41f39270ed99050c4b1cfdf64f934326554d0adb9bef35ea912",
+    "targets.csv": "762c219c4ccbc1b09707246bbc4d5fb3ce8d6295d6fa1680ea34cc822e373261"
+  }
+}

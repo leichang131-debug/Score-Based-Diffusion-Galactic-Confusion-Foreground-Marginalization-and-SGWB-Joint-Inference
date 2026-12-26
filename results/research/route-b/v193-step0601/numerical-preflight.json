@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "protocol_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+  "gates": {
+    "absolute_density": true,
+    "near_and_far_pairs": true,
+    "relative_to_matched": true,
+    "direction_score": true,
+    "scaled_curvature": true,
+    "same_observation_targets": true
+  },
+  "scope": "Historical 60-coordinate validation; no blind observations.",
+  "inputs_sha256": {
+    "configs/research/route-b/tdcii-v191-step05-acc-formal.json": "d237c3a9da1c87a70b0c7f8c0c3cba1452153059ebd7be1778e9c8f49c44edc7",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "configs/research/route-b/tdcii-p66-lc54.json": "74bebfeb4e642543cde72dd82b8e272c7cbac846d4923e6e1a37c4068ad38d76",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz": "ee125d58e0a2450e55c186a8637a6fd86d83ac252708ed14e60ce97f80708854"
+  },
+  "projected_dense": {
+    "absolute_nat": 4.547473508864641e-13,
+    "worst_score_nat_per_u": 1.1641532182693481e-10,
+    "worst_scaled_curvature": 2.384185791015625e-07,
+    "near_pairs": 171,
+    "far_pairs": 154,
+    "observation_count": 64,
+    "max_near_nat": 4.547473508864641e-13,
+    "max_far_nat": 4.547473508864641e-13,
+    "rmse_nat": 2.261680220051196e-13,
+    "e0_historical_marginal_matched_nat": 0.7474424327419467,
+    "allowed_pair_rmse_nat": 0.37372121637097333
+  },
+  "historical_comparison": {
+    "removed_fixed_XYZ_jacobian_nat": 35.8351893845611,
+    "absolute_nat": 5.775291356258094e-11,
+    "near_pairs": 171,
+    "far_pairs": 154,
+    "observation_count": 64,
+    "max_near_nat": 9.094947017729282e-13,
+    "max_far_nat": 5.5933924159035087e-11,
+    "rmse_nat": 5.750613657291918e-12
+  },
+  "both_weights_fixed_observation": {
+    "observations": 8,
+    "parameter_nodes": 30,
+    "models": [
+      "D",
+      "B-2612692931",
+      "B-2612692932"
+    ],
+    "max_absolute_nat": [
+      4.547473508864641e-13,
+      4.547473508864641e-13,
+      4.547473508864641e-13
+    ],
+    "max_pair_nat": [
+      9.094947017729282e-13,
+      9.094947017729282e-13,
+      9.094947017729282e-13
+    ]
+  },
+  "ode_error": "Analytic normalized dictionary density. No ODE call."
+}
