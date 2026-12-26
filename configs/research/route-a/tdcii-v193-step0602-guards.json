@@ -1,0 +1,30 @@
+{
+  "schema": "v1.9.3 06.0.2 controlled two-day TDC II carrier and response-support registration",
+  "parent_0601_decision_sha256": "ab0e9a8bf290812d210c13713eb2e42a6c86f87d1e3bfe40e898cd7fa53fc679",
+  "development_stage": "v1.9.3 06.0.2 only",
+  "geometry": "equal_arm_td",
+  "preset": "p2_two_day",
+  "legacy_p2_calibration": "results/research/route-a/p2-tdcii-calibration/controlled.json",
+  "legacy_p2_convergence": "results/research/route-a/p2-tdcii-convergence/verification.json",
+  "carrier_guards_hz": [0.00005, 0.00010, 0.00015, 0.00030],
+  "response_radii_bins": [28, 36, 44, 56],
+  "parameter_points": ["figure_8_injection", "box_midpoint", "max_target_box_corner"],
+  "reference_samples_per_day": 16,
+  "half_period_harmonics": 3,
+  "response_batch_sources": 256,
+  "required_successive_expansions": 2,
+  "relative_spectrum_tolerance": 0.01,
+  "calibration_band_power_retention_floor": 0.995,
+  "source_selection_replay": {
+    "window_lengths_days": [1, 2],
+    "one_day_tcb_start_s": 180,
+    "same_full_catalogue_and_p2_band_weights": true,
+    "policy": "Keep P2.4 two-day IDs and weights fixed on one day versus reselect for one day at the same upper Galactic corner and iteratively recompute uncut per-band powers.",
+    "noise": "Frozen P2.4 equal-arm A2/E2 noise, Figure 8 instrument amplitudes.",
+    "same_screening_threshold_as_p2": true
+  },
+  "simulator_orbit_and_data_pins": "Reuse verified P1 data contract and P2.4 source/Orbit SHA-256 fingerprints. Verify P2.4 pool payload and P2.5 recommended cache before computation.",
+  "possible_expansion_after_failure": "Archive the result. Extend each nonconverged ladder separately under a new registration.",
+  "independent_physical_confirmation_opened": false,
+  "legacy_sampling_paused": true
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "TDC II v1.9.3 06.0.2 continuous-wave engineering registration",
+  "parent_commit": "a8eb32f08b9737adf5b1103eceee375554c99c82",
+  "triangle_revision": "ab796358e9a36c8987f6bb53a97230d603bfdfd5",
+  "geometry": "equal_arm_td, XYZ2, PN0, fractional-frequency TDC II",
+  "phase_epoch_tcb_s": 0,
+  "calendar_epoch_known": false,
+  "observational_layout": {
+    "cadence_s": 5,
+    "days": 2,
+    "raw_samples_per_day": 17280,
+    "fft_samples": 17214,
+    "crop_each_side": 33,
+    "raw_day_starts_tcb_s": [
+      180.0,
+      86580.0
+    ],
+    "processing": [
+      "crop",
+      "subtract_retained_mean",
+      "symmetric_Hann",
+      "unscaled_rFFT",
+      "frequency_selection"
+    ],
+    "full_fft_bin_inclusive": [
+      87,
+      481
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "projection_fft_bins": [
+      87,
+      88,
+      284,
+      285,
+      481
+    ],
+    "full_real_dimension": 4740,
+    "projection_real_dimension": 60,
+    "complex_channels": [
+      "X2",
+      "Y2",
+      "Z2"
+    ],
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "packing": "C-order [day, bin, Re(U@XYZ), -Im(U@XYZ)], each part has 3 channels",
+    "byte_encoding": "C-order little-endian float64 or int64; complex128 before packing"
+  },
+  "detector_contract": "configs/research/shared/tdcii-detector-contract.json",
+  "pinned_repository_sha256": {
+    "results/research/route-b/v193-step0601/decision.json": "ab0e9a8bf290812d210c13713eb2e42a6c86f87d1e3bfe40e898cd7fa53fc679",
+    "configs/research/route-b/v193-step0601/protocol.json": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.3.tex": "decd05c6f6af790ca69ce5558c1a2cd3bb9819d27a0f37337d23d54d0241b5ce",
+    "configs/research/route-b/tdcii-v19-step01.json": "266a566ee4a738cdaea54069704563e62c15c19114c196b8209b4b0e5c002321",
+    "results/research/route-a/p2-tdcii-convergence/verification.json": "acd16ae95b0864f29fb0f79b8a17e06914636e84754bf19e6103865f88563bb7",
+    "results/research/route-a/p2-tdcii-calibration/controlled.json": "78779dfc77eb377c9896ed315af0a27b17039c9819eba73687c8a7a67e7db856",
+    "configs/research/shared/tdcii-observation-windows.json": "1fe9fca92380152cef18dfa39a22630ea3615d70cba44e8866cb0c068f6c8bf3",
+    "configs/research/shared/tdcii-detector-contract.json": "f07c64520ea01ec8bbee1a6fd76730ae3a9d77453236b4258ca55699dc23af18",
+    "configs/research/route-a/tdcii-p2-controlled-calibration.json": "ed46163c5b29ba6c56d53d1137ed575e70850204e3562d5566fb980fc5a857b0",
+    "results/research/shared/p1-tdcii-acceptance/acceptance.json": "f9096edb186506364a0a7218cace21a89ec0d2348edb88d0eb53ee05a9dc48c0",
+    "external/triangle-simulator/Triangle/TDIFly.py": "57a08754774557db06841cf64532f474580ee97960de2e239847ab0aa493b5ae",
+    "external/triangle-simulator/Triangle/Orbit.py": "af2c4d83a2128cfa9837bcd9a85d7c626aefab4598380bf797ca7f233e94473e"
+  },
+  "preregistered_guard_subprotocol": {
+    "path": "configs/research/route-a/tdcii-v193-step0602-guards.json",
+    "sha256": "8b0f77c6e68c688fd1df1d01f6419f304dee1589f85123ba45bb5f8243b98614"
+  },
+  "local_input_sha256": {
+    "runs/route-a/tdcii-p2-convergence/spectral-levels.npz": "95859994bd0e346faf21265171a11515ad2a70acfd825d43aef36a66304aabe2",
+    "runs/route-a/tdcii-p2-calibration/controlled-pool.npz": "cf0b0708b4e1ceb7054168a2ec3e2a0403e7b6cd778b469993371d612d57430c",
+    "data/raw/tdcii-training/ComponentParameters/TDCII1.1/GB_Catalog_Alternative.npy": "7b0ee179a7aedb33047180bf1f12806523ef599560b24afa90a35c8ee7953474"
+  },
+  "canonical_guard_pool": {
+    "source_ids_sha256": "33b0815f307d86fd6e7d2bc547e2bc2c7a3224b2fb040aad45950c8a17094ca9",
+    "row_count": 218547,
+    "stable_zero_based_catalogue_ids": true
+  },
+  "direct_waveform_cases": {
+    "rule": "Nearest distinct f0 among the accepted guarded IDs, ties by original ID.",
+    "carrier_bin_candidates": [
+      86.67,
+      87.33,
+      180.67,
+      181.33,
+      283.67,
+      285.33,
+      480.67,
+      481.33
+    ],
+    "direct_reference": "Unmodified Triangle time-domain evaluated at every raw sample; phase 0 and pi/2. Compare at fixed native source amplitudes.",
+    "seams_tcb_s": [
+      86400,
+      86580
+    ],
+    "time_halo_samples": [
+      64,
+      128,
+      256
+    ],
+    "slow_envelope_intervals_per_day": [
+      16,
+      32,
+      64
+    ],
+    "controls": [
+      "single source",
+      "adjacent pair",
+      "civil midnight",
+      "raw day join",
+      "frequency cut and endpoints",
+      "complex conjugate carrier branch",
+      "wrong sign or phase reset negative control"
+    ],
+    "internal_probe_bin_boundary": 181
+  },
+  "physical_ladders": {
+    "source_power_policy": "P2.5 99.5% per calibration band before guard. Report actual analyzed response loss separately against wider carrier support.",
+    "spectral_points": [
+      "figure_8_injection",
+      "box_midpoint",
+      "max_target_box_corner"
+    ],
+    "band_checksum": "Keep global original source normalization on a fixed support; a reselected population recomputes the same Galactic four-parameter band map."
+  },
+  "randomness": {
+    "development_root": 2612930631,
+    "geometry_key": 1,
+    "parameter_center_key": 0,
+    "realization_keys": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "algorithm": "NumPy SeedSequence and PCG64, stable catalogue source ID, role 5 P phase or 6 G coefficient. No day, channel, block or worker in seed.",
+    "independent_physical_confirmation_opened": false
+  },
+  "acceptance": {
+    "full_rate_round_trip_max_relative": 1e-10,
+    "same_support_reorder_max_relative": 1e-10,
+    "consecutive_expansion_limit": 0.01,
+    "required_expansions": 2,
+    "calibration_band_power_retention_min": 0.995,
+    "identical_source_ids_phase_keys_and_core_write_counts": true,
+    "independently_recomputed_covariance_factor_actions": true,
+    "held_out_physical_data_required": false
+  },
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
