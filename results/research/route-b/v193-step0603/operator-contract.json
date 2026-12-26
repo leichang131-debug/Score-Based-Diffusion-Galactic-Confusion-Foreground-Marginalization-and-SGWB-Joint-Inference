@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "protocol_sha256": "232219beb12123d428859dd9b9024397445cc864850cf790e06e5592fa9e5585",
+  "spectral_tables_sha256": "8912e4b41015764240c8d88c8e8b66877939deb82f024c0dc9cca22e3fb63018",
+  "raw_observation_parity_relative": 0.0,
+  "existing_local_flat_psd_factor": 645.4874999999996,
+  "multiplied_by_local_flat_factor": false,
+  "physical_multiplier_endpoints_exact_zero": true,
+  "endpoint_known_answer": true,
+  "input_rejections": {
+    "nonhermitian": true,
+    "nonreal_endpoint": true,
+    "negative_spectral_eigenvalue": true,
+    "invalid_grid": true,
+    "nonfinite_spectrum": true,
+    "complex_time": true,
+    "nonfinite_coordinates": true,
+    "duplicate_fft_bin": true,
+    "nonsymmetric_zero_lag": true
+  },
+  "timings": {
+    "A_forward": {
+      "samples_s": [
+        0.001522792001196649,
+        0.0014231659988581669,
+        0.0014148329992167419,
+        0.0014462919989455258,
+        0.0014418749997275881,
+        0.0014397920003830222,
+        0.0014420829993468942,
+        0.0014344169994728873,
+        0.0014164169988362119
+      ],
+      "median_s": 0.0014397920003830222
+    },
+    "A_adjoint": {
+      "samples_s": [
+        0.0010809579998749541,
+        0.0011761249988921918,
+        0.0010565830016275868,
+        0.0010764580001705326,
+        0.0010742919985204935,
+        0.0010693750009522773,
+        0.0010753329988801852,
+        0.0010841660005098674,
+        0.0011470419995021075
+      ],
+      "median_s": 0.0010764580001705326
+    },
+    "global_Ft_S_F": {
+      "samples_s": [
+        0.0008282090002467157,
+        0.0008227500002249144,
+        0.0008232499985751929,
+        0.0008284169998660218,
+        0.0008432079994236119,
+        0.0008471250002912711,
+        0.0008499580017087283,
+        0.0008426659987890162,
+        0.0008492500001011649
+      ],
+      "median_s": 0.0008426659987890162
+    },
+    "projected_stationary_matvec": {
+      "samples_s": [
+        0.00336629199955496,
+        0.0033091250006691553,
+        0.0033370000001013977,
+        0.0033196670010511298,
+        0.003326250000100117,
+        0.003294375001132721,
+        0.0032709580009395722,
+        0.0032692090007913066,
+        0.0032912080005189637
+      ],
+      "median_s": 0.0033091250006691553
+    }
+  },
+  "timings_scope": "Prebuilt two-day periodic equal-arm stationary CPU operator; excludes spectral build, solve, determinant and inference",
+  "platform": [
+    "Darwin",
+    "arm64"
+  ],
+  "numpy": "1.26.4",
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "independent_physical_confirmation_opened": false
+}
