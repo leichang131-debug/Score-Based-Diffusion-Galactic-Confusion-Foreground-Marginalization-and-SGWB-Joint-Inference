@@ -1,0 +1,59 @@
+{
+  "note": "Only synthetic cyclic stationary XYZ covariance matvec. 1 FFT worker. One warm-up then 5 repeats. RSS process peak inclusive of previous runs. No DWD, determinants, solves, parameter rebuild or inference.",
+  "system": [
+    "Darwin",
+    "arm64"
+  ],
+  "python": "3.11.14",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "small_dense": {
+    "dimension": 126,
+    "adjoint_absolute_error": 1.1368683772161603e-13,
+    "covariance_relative_frobenius": 2.283121262244169e-15,
+    "symmetry_relative": 1.520757623374344e-16,
+    "min_eigenvalue": 0.8616771156715247
+  },
+  "benchmark": [
+    {
+      "days": 90,
+      "bins": [
+        87,
+        481
+      ],
+      "bins_per_day": 395,
+      "dimension": 213300,
+      "wall_seconds": [
+        0.14146620799874654,
+        0.142783833998692,
+        0.1401060000025609,
+        0.1403725839991239,
+        0.1403750419995049
+      ],
+      "median_s": 0.1403750419995049,
+      "bilinear_relative_error": 3.690628986854548e-17,
+      "one_rayleigh_quotient": 941.8502502866512,
+      "process_high_water_MiB": 252.71875
+    },
+    {
+      "days": 90,
+      "bins": [
+        87,
+        1032
+      ],
+      "bins_per_day": 946,
+      "dimension": 510840,
+      "wall_seconds": [
+        0.1415403340033663,
+        0.1427497080003377,
+        0.14251579199844855,
+        0.14141183299943805,
+        0.1410999580002681
+      ],
+      "median_s": 0.1415403340033663,
+      "bilinear_relative_error": 1.4417610648899133e-17,
+      "one_rayleigh_quotient": 646.6971040798898,
+      "process_high_water_MiB": 264.484375
+    }
+  ]
+}

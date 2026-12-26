@@ -1,0 +1,2406 @@
+\documentclass[UTF8,fontset=none,a4paper,11pt]{ctexart}
+\setCJKmainfont{Songti SC}\setCJKsansfont{Heiti SC}\setCJKmonofont{Songti SC}
+\usepackage[margin=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,longtable,tabularx,array,graphicx,xcolor,fancyhdr,enumitem}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,plotmarks}
+\usepackage{needspace}
+\usepackage{xurl}\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{deep}{HTML}{18445A}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{deep}路线 A/B\quad 十参数联合推断}\rhead{\color{deep}TDC II\quad 实施方案 v1.9.3}\cfoot{\thepage}
+\definecolor{aqua}{HTML}{00796F}
+\definecolor{rust}{HTML}{B44D27}
+\definecolor{shade}{HTML}{EAF3F4}
+\newcommand{\decision}[2]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{deep}\textbf{#1}\quad #2}}\endgroup\par\smallskip}
+\newcommand{\vhead}[1]{\par\medskip\noindent\textbf{\color{deep}#1}\quad}
+\newcommand{\pinlink}[2]{\href{https://github.com/leichang131-debug/Score-Based-Diffusion-Galactic-Confusion-Foreground-Marginalization-and-SGWB-Joint-Inference/blob/341803b3bc3fc70d6376d86588440780db092213/results/research/route-b/#1}{#2}}
+\newcommand{\nv}{\boldsymbol{\vartheta}}
+\newcommand{\gv}{G_\star}
+\newcommand{\RMS}{\operatorname{RMSE}}
+\raggedbottom
+\setlength{\parskip}{4pt}\setlength{\parindent}{2em}
+\setlist{nosep,leftmargin=2em}\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\dd}{\mathrm d}\newcommand{\GB}{\mathrm{DWD}}\newcommand{\AST}{\mathrm{ast}}\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\chapterpage}[1]{\section{#1}}
+\newcommand{\hist}[2]{\href{https://github.com/leichang131-debug/Score-Based-Diffusion-Galactic-Confusion-Foreground-Marginalization-and-SGWB-Joint-Inference/blob/97d3937ac1db86568243dd6589f2d989853724d/results/research/route-b/p66-tdcii-#1/README.md}{#2}}
+\hypersetup{pdftitle={路线 A 与路线 B 十参数联合推断研究实施与验收方案 v1.9.3},pdfauthor={SGWB Research},pdfsubject={TDC II 相干逐源前景、九十天联合似然计算与独立增益检验},bookmarksnumbered=true,bookmarksopen=false}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\noindent{\small\color{deep}TAIJI\quad / \quad SGWB INFERENCE \hfill TDC II\quad / \quad v1.9.3}\par
+\vspace*{17mm}
+{\noindent\Huge\color{deep}\bfseries 路线 A 与路线 B\par}
+\vspace{6mm}
+{\noindent\LARGE\bfseries 十参数联合推断研究实施与验收方案\par}
+\vspace{6mm}
+{\noindent\large\color{aqua}九十天相干观测、完整高斯求解与得分修正\par}
+\vspace{13mm}
+\noindent\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[fill=shade] (0,0) rectangle (16.45,4.65);
+\foreach \x/\n/\txt/\sub in {0/06/联合似然/先验算长窗算法,5.56/07/独立注入/检验得分增益,11.12/08/九十天观测/三配置正式采样}{
+\node[anchor=west,text=aqua,font=\Large\bfseries] at (\x+.35,3.59){\n};
+\node[anchor=west,text=deep,font=\large\bfseries] at (\x+.35,2.35){\txt};
+\node[anchor=west,text=deep] at (\x+.35,1.08){\sub};}
+\foreach \x in {4.37,9.93}{\draw[-{Stealth[length=2mm]},aqua,thick](\x,2.35)--++(.91,0);}
+\end{tikzpicture}
+\vspace{9mm}
+\begin{description}[leftmargin=22mm,labelwidth=19mm,itemsep=12pt]
+\item[物理问题] 有限观测窗和仪器响应形成的二阶相关解释了多少后验变化？离散银河双白矮星的高阶信息还能改善哪些背景参数？
+\item[路线 A] 同一观测上依次估计原高斯、分块匹配高斯和完整协方差高斯，量化修正二阶结构的贡献。
+\item[路线 B] 以完整高斯为参考，检验归一化得分修正。通过显式物理模型和去得分损失消融，分离模型结构与训练目标的作用。
+\end{description}
+\vfill\noindent{\color{deep}\rule{\linewidth}{.6pt}}\par
+\noindent 2026 年 12 月 26 日\hfill 仓库基线 \texttt{e7c9a19}\quad 版本 1.9.3
+
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\phantomsection\pdfbookmark[1]{v1.9.3 执行摘要}{v193-summary}
+{\noindent\LARGE\bfseries\color{deep}九十天计算从八项短窗验证开始\par}
+\decision{只开放第 06 项开发}{两天等臂、每天五个频点、60 实维的新版目标已通过两批独立采样确认。先登记 06.0.1，补同观测 $D$ 直接对照，验证相干逐源、固定窗预白化、分频求解和采样成本。旧 LC5.9 正式采样与原 P6.6.6 长链保持暂停。}
+\vhead{本版决策}优先验证固定窗变换后的频率层次分解。两天 4\,740 维复算支持选型。九十天仅测过合成平稳乘法，尚无完整似然、A800 工期或正式后验。第 06 项重建全带，第 07 项检验独立增益，第 08 项才决定长窗生产。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{27mm}Y r}\toprule
+操作入口 & 首先需要回答的问题 & 页码\\\midrule
+已有证据 & 通过了哪种目标，哪些结论仍待检验？ & \pageref{cur:state}\\
+风险复核 & 采样稳定、似然正确和科学改善如何区分？ & \pageref{cur:risk}\\
+06.0 登记 & 同观测参照与十参数先验如何锁定？ & \pageref{cur:freeze}\\
+06.0.1--06.0.8 & 八项的执行次序、门槛和交付清单在哪里？ & \pageref{cw:map}\\
+分块复算 & 单次分界与整棵树的误差为何不同？ & \pageref{cw:comparison}\\
+06.1--06.2 & 怎样从五个散点恢复两天全带并验证快速解？ & \pageref{cur:band}\\
+06.3--06.4 & 单方向混合的容量为何不足，如何重建模型？ & \pageref{cur:cap}\\
+06.5--06.6 & 哪些似然和采样检查需要逐级重做？ & \pageref{cur:cal}\\
+07 独立注入 & 怎样区分高阶增益、得分增益与非劣？ & \pageref{cur:gain}\\
+08 时间扩展 & 九十天的维度、源数与成本如何核实？ & \pageref{cur:time}\\
+08 正式采样 & 三配置各自如何排序、复验和归档？ & \pageref{cur:run}\\
+论文正文 & 两幅完整十参数图及其他图表各证明什么？ & \pageref{cur:fig}\\
+交接 & 哪些文件缺失会阻止下一步？ & \pageref{cur:handoff}\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{如何查阅}第 1--27 节保留物理与方法定义及历史试验，第 28--39 节保留 v1.9 的设计，第 40--51 节保留 v1.9.1 的物理修复协议。第 \ref{cur:state} 节起为 v1.9.3 的执行依据。新规则用于后续登记，历史收据保持原判。蓝绿色页码可直接跳转。
+
+\clearpage
+\setcounter{tocdepth}{1}
+\makeatletter
+\let\oldsectiontoc\l@section
+\renewcommand*{\l@section}[2]{\vspace{-.95pt}\oldsectiontoc{#1}{#2}}
+\makeatother
+{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.90}\selectfont\tableofcontents}\clearpage\lhead{\color{deep}路线 A/B\quad 物理模型与历次协议}
+\phantomsection\pdfbookmark[1]{历史案例　旧版似然为何需要重新校准}{decision-summary}
+{\Large\bfseries\color{deep}历史案例　旧版似然为何需要重新校准}\par
+\noindent{\large 在同一观测上，为什么两个模型偏好相反的银河前景幅度？}\par
+\medskip
+\noindent 固定两天等臂时域观测 \texttt{000001/P}，把其余九个参数设为该次注入值。横轴为第二银河谱幅度的对数坐标，纵轴为每个模型相对自身注入点的对数似然差。三个模型读入完全相同的 4\,740 个实坐标。
+\begin{center}
+\begin{tikzpicture}[x=.394cm,y=.046cm]
+\foreach \y in {-40,-20,0,20,40}{\draw[black!13] (0,\y)--(32,\y);
+\node[anchor=east,font=\footnotesize] at (0,\y){$\y$};}
+\foreach \x/\lab in {0/-6.32,8/-6.24,16/-6.16,24/-6.08,32/-6.00}{
+\draw[black!15] (\x,-46)--(\x,47);
+\node[anchor=north,font=\footnotesize] at (\x,-46) {$\lab$};}
+\draw[deep!60] (0,0)--(32,0);
+\draw[deep!65,densely dotted] (21,-46)--(21,47);
+\node[anchor=west,font=\footnotesize] at (21,36) {注入 $-6.11$};
+\draw[deep,line width=1.15pt] plot coordinates {(0.00000,-18.19463) (1.33333,-16.30658) (2.66667,-14.50172) (4.00000,-12.78341) (5.33333,-11.15505) (6.66667,-9.62013) (8.00000,-8.18216) (9.33333,-6.84472) (10.66667,-5.61144) (12.00000,-4.48599) (13.33333,-3.47210) (14.66667,-2.57356) (16.00000,-1.79421) (17.33333,-1.13792) (18.66667,-0.60864) (19.40000,-0.37311) (19.48000,-0.34984) (19.56000,-0.32705) (19.64000,-0.30475) (19.72000,-0.28292) (19.80000,-0.26158) (19.88000,-0.24072) (19.96000,-0.22035) (20.00000,-0.21034) (20.04000,-0.20046) (20.12000,-0.18106) (20.20000,-0.16214) (20.28000,-0.14372) (20.36000,-0.12578) (20.44000,-0.10833) (20.52000,-0.09138) (20.60000,-0.07491) (20.68000,-0.05894) (20.76000,-0.04346) (20.84000,-0.02848) (20.92000,-0.01399) (20.96000,-0.00693) (21.00000,0.00000) (21.04000,0.00681) (21.08000,0.01350) (21.16000,0.02649) (21.24000,0.03899) (21.32000,0.05099) (21.33333,0.05294) (21.40000,0.06249) (21.48000,0.07348) (21.56000,0.08398) (21.64000,0.09397) (21.72000,0.10346) (21.80000,0.11244) (21.88000,0.12091) (21.96000,0.12888) (22.04000,0.13634) (22.12000,0.14330) (22.20000,0.14974) (22.28000,0.15567) (22.36000,0.16110) (22.44000,0.16600) (22.52000,0.17040) (22.60000,0.17428) (22.66667,0.17713) (24.00000,0.15809) (25.33333,-0.00833) (26.66667,-0.32636) (28.00000,-0.80024) (29.33333,-1.43428) (30.66667,-2.23280) (32.00000,-3.20017)};
+\draw[rust,line width=1.15pt] plot coordinates {(0.00000,36.01509) (1.33333,34.87001) (2.66667,33.58566) (4.00000,32.15877) (5.33333,30.58605) (6.66667,28.86415) (8.00000,26.98968) (9.33333,24.95923) (10.66667,22.76935) (12.00000,20.41652) (13.33333,17.89724) (14.66667,15.20792) (16.00000,12.34496) (17.33333,9.30474) (18.66667,6.08358) (19.40000,4.23347) (19.48000,4.02824) (19.56000,3.82233) (19.64000,3.61575) (19.72000,3.40849) (19.80000,3.20056) (19.88000,2.99195) (19.96000,2.78267) (20.00000,2.67777) (20.04000,2.57271) (20.12000,2.36206) (20.20000,2.15074) (20.28000,1.93874) (20.36000,1.72606) (20.44000,1.51270) (20.52000,1.29865) (20.60000,1.08393) (20.68000,0.86851) (20.76000,0.65241) (20.84000,0.43563) (20.92000,0.21816) (20.96000,0.10917) (21.00000,0.00000) (21.04000,-0.10934) (21.08000,-0.21885) (21.16000,-0.43838) (21.24000,-0.65861) (21.32000,-0.87952) (21.33333,-0.91641) (21.40000,-1.10113) (21.48000,-1.32343) (21.56000,-1.54643) (21.64000,-1.77011) (21.72000,-1.99450) (21.80000,-2.21958) (21.88000,-2.44535) (21.96000,-2.67182) (22.04000,-2.89899) (22.12000,-3.12686) (22.20000,-3.35543) (22.28000,-3.58470) (22.36000,-3.81467) (22.44000,-4.04534) (22.52000,-4.27672) (22.60000,-4.50880) (22.66667,-4.70274) (24.00000,-8.68500) (25.33333,-12.86702) (26.66667,-17.25265) (28.00000,-21.84577) (29.33333,-26.65027) (30.66667,-31.67006) (32.00000,-36.90910)};
+\draw[aqua,line width=1.15pt,dashed] plot coordinates {(0.00000,42.08884) (1.33333,40.72279) (2.66667,39.19580) (4.00000,37.50440) (5.33333,35.64510) (6.66667,33.61439) (8.00000,31.40873) (9.33333,29.02458) (10.66667,26.45837) (12.00000,23.70653) (13.33333,20.76544) (14.66667,17.63151) (16.00000,14.30110) (17.33333,10.77058) (18.66667,7.03630) (19.40000,4.89427) (19.48000,4.65677) (19.56000,4.41852) (19.64000,4.17951) (19.72000,3.93974) (19.80000,3.69922) (19.88000,3.45794) (19.96000,3.21590) (20.00000,3.09460) (20.04000,2.97311) (20.12000,2.72955) (20.20000,2.48523) (20.28000,2.24015) (20.36000,1.99430) (20.44000,1.74770) (20.52000,1.50032) (20.60000,1.25219) (20.68000,1.00328) (20.76000,0.75362) (20.84000,0.50318) (20.92000,0.25197) (20.96000,0.12608) (21.00000,0.00000) (21.04000,-0.12628) (21.08000,-0.25274) (21.16000,-0.50626) (21.24000,-0.76054) (21.32000,-1.01560) (21.33333,-1.05819) (21.40000,-1.27143) (21.48000,-1.52804) (21.56000,-1.78542) (21.64000,-2.04357) (21.72000,-2.30250) (21.80000,-2.56221) (21.88000,-2.82270) (21.96000,-3.08396) (22.04000,-3.34601) (22.12000,-3.60883) (22.20000,-3.87243) (22.28000,-4.13682) (22.36000,-4.40199) (22.44000,-4.66794) (22.52000,-4.93468) (22.60000,-5.20220) (22.66667,-5.42574) (24.00000,-10.01173) (25.33333,-14.81986) (26.66667,-19.85382) (28.00000,-25.11731) (29.33333,-30.61403) (30.66667,-36.34767) (32.00000,-42.32193)};
+\fill[deep] (21,0) circle (1.6pt);
+\node[font=\small] at (16,-68){$\log_{10}A_2$};
+\node[rotate=90,font=\small] at (-3.5,0){$\Delta\ell$ (nat)};
+\draw[deep,line width=1.15pt](4,58)--(6,58);
+\node[anchor=west,font=\footnotesize] at (6.2,58){A-matched};
+\draw[rust,line width=1.15pt](15,58)--(17,58);
+\node[anchor=west,font=\footnotesize] at (17.2,58){$B_0$};
+\draw[aqua,dashed,line width=1.15pt](22,58)--(24,58);
+\node[anchor=west,font=\footnotesize] at (24.2,58){$B_1$};
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图中连接 68 个已评价的一维坐标。$B_0$ 和 $B_1$ 是 B-linear 的两个训练种子。注入点三条曲线归零是作图约定。边界上的高似然需检查先验敏感性，曲线高度没有边缘后验概率含义。\par}
+\vhead{已能确认}从注入点移至 $-6.32$ 时，A 的对数似然下降 18.19 nat，两个 B 分别上升 36.02、42.09 nat。另在 60 维投影的独立观测中，平均得分检验确认了可重复偏移。两项分析的维数、数据和统计问题不同，不能用斜率直接外推全维偏差。
+\vhead{当时的决定}保留旧版十参数与采样标准，先验证有限窗相关高斯。将注入真值用于密度、同观测似然差和参数得分监督，允许单次峰位受随机实现影响。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{32mm}Yl}\toprule
+阅读目的 & 关键问题 & 页码\\\midrule
+核对采样与偏差 & 哪些链已经通过，哪些结果仍待检验？ & \pageref{sec:v17-snapshot}\\
+复核统计证据 & 双种子偏移是否跨观测重现？ & \pageref{sec:findings}\\
+判断物理归因 & 哪类二阶相关最值得优先验证？ & \pageref{sec:explore}\\
+实施训练修复 & 如何构造不泄漏真值的联合得分标签？ & \pageref{sec:teacher}\\
+决定是否重启 & 满足哪些条件后才可以执行新目标的采样？ & \pageref{sec:steps}\\\bottomrule
+\end{tabularx}\end{center}
+\decision{后续进展}{原 B-linear 与新版收缩候选分开验收。投影上的独立确认及物理审查见第 \ref{v19:ledger} 节起，当前执行顺序见第 \ref{cur:state} 节。}
+\clearpage
+\chapterpage{研究问题与共同约定}
+\subsection{研究问题与可检验结论}
+在分段复高斯似然中，原论文完整保留 XYZ 通道的协方差。有限观测窗、轨道响应和逐源双星叠加还会引入频率、时段间的相关和高阶结构。需要分别计算它们对十参数推断的贡献。
+\par 路线 A 检验高斯近似的适用范围。路线 B 在同坐标、同观测下评估增量收益。主要科学指标是四个 SGWB 参数的偏差、区间宽度与覆盖，以及三类信号谱的恢复。单次注入更接近真值、区间收窄或训练评分上升，只提供局部诊断。
+\par\noindent
+\begin{tabularx}{\linewidth}{p{29mm}YY}\toprule
+约定 & 固定部分 & 可调整部分\\\midrule
+物理模型 & 受控主实验固定十参数，数据来源为 TDC II & 仪器扰动、目录规模、轨道复杂度\\
+公平比较 & 同一测试观测、先验、频带与预处理 & 工程测试的时长，但 A/B 同步改变\\
+统计目标 & B 使用归一化条件密度。正式链目标固定 & 代理形式、提议尺度、内层步数\\
+数据隔离 & 测试数据不参与训练、白化或模型选择 & 训练样本数及增量批次\\
+科学验证 & 独立注入、二阶匹配对照、计算成本 & 校准例数，须报告统计误差\\
+证据保存 & 配置、源码、种子、输入、权重、链、日志、绘图可追溯 & 存储格式、缓存组织\\\bottomrule
+\end{tabularx}
+\subsection{版本与变更规则}
+v1.9.3 延续十参数、TDC II 源表、Triangle 响应与三配置目标。历史记录保留原截止点。第 \ref{cur:state} 节起依据 \texttt{e7c9a19} 和本次开发复算更新执行次序及验收范围。
+\par 第 05 项新版目标通过，下一步为第 06 项的两天全带迁移。旧版验收仍为 5/10，核心为 3/4。旧长链暂停。
+\par 已看过的网格、旧链、LC2/LC3 观测均转为开发证据。新确认另设物理实现、参数中心和随机流。变更坐标、源群、响应、先验、权重或求解器时创建新目标并重新验收，旧版本结果保持原判。
+\subsection{总体链路}
+\begin{center}\begin{tikzpicture}[>=Latex,node distance=5mm,box/.style={draw=deep,rounded corners,align=center,text width=13.2cm,minimum height=9mm,font=\small}]
+\node[box](a){冻结 TDC II 官方产品、星表、轨道和数据约定};
+\node[box,below=of a](b){两类实验：官方发布数据基准，TDC II 十参数受控注入};
+\node[box,below=of b](c){一次预处理：保存复 FFT、互谱和独立验证摘要};
+\node[box,below=of c](d){同坐标高斯对照与残差学习，先验收密度、似然差和参数得分};
+\node[box,below=of d](e){冻结合格目标，核对短链和恢复，采样并重建联合后验与谱};
+\node[box,below=of e](f){固定真值重复与先验预测 SBC，评估成本后再扩窗和比较三配置};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f}{\draw[->](\x)--(\y);}
+\end{tikzpicture}\end{center}
+
+\chapterpage{TDC II 数据产品、注入与实验分支}
+\subsection{官方产品、已核验入口与后续范围}
+TDC II 官方训练集列出 \texttt{TDCII2.8.h5}、\texttt{TDCII2.8\_EQ.h5}、\texttt{TDCII2.9.h5}、\texttt{TDCII2.9\_EQ.h5}。分量和参数分别见 \path{ComponentData.zip} 与 \path{ComponentParameters.zip}。官方说明将银河双星参数文件 \path{GB_Catalog*.npy} 放在参数归档中。等臂 \texttt{2.8\_EQ} 已完成下载、哈希、结构和分量闭合核查。P1 的跨主机入口、目录字段、短窗响应及预处理也已有验收。后续新配置继续核查星表成员、前景筛选、轨道、时间轴与响应。目录收录的未分辨双星主要来自观测约束的种群模拟。已知天体的验证双星另用于核对单源波形与响应。
+\par 本地已核验不等臂 \texttt{TDCII2.8.h5}。该文件包含 \path{data/time}、\path{data/XYZ}、\path{data/noise}、\path{data/foreground}、\path{data/sgwb}。时间轴有 6\,311\,629 点，采样间隔为 5\,s。三通道总数据与噪声、银河前景和 SGWB 的和在全文件分块检查中闭合，最大残差约为总数据绝对峰值的 $1.79\times10^{-16}$。此数值属于非等臂文件的历史检查。等臂文件也有 6311629 个5秒采样，按官方相加次序分量闭合精确成立。详见 \path{results/research/shared/tdcii-training-inputs/README.md}。已发布 EQ 前景的精确筛选、相位历元及全时序逐源重建尚未被这些入口检查证明，与本文受控注入分开。
+\par 下载登记官方 DOI、发布版本、归档成员和读取规则。核查官方 MD5、本机 SHA-256、HDF5 字段和形状、单位、起止历元、通道顺序、有效样本、轨道延迟覆盖和数据生成许可。星表验收须给出源 ID、频率及其导数、幅度、天区位置、倾角、偏振角、初相位、参考历元和角度单位。区分可分辨源、保留在混淆前景中的源，以及用于验证的已知双星。
+
+\subsection{两类实验及十参数真值}
+\noindent\begin{tabularx}{\linewidth}{p{29mm}YY}\toprule
+实验 & 输入及模型 & 可以检验的命题\\\midrule
+官方数据基准 & 首选等臂 2.8\_EQ，已有 2.8 提供不等臂接口对照。分析原始 XYZ，保留官方前景。2.9 系列按官方相变谱另作核验。 & 天体物理背景恢复、官方噪声结构和前景处理对结果的影响。真值来自对应发布成分，采用与官方注入相容的参数化。\\
+十参数受控注入 & 在经验证的 TDC II 轨道、链路和 TDI 约定下，用配套官方星表逐源合成前景，生成共享两个全局噪声幅度的 ACC/OMS、AST 和原论文两参数声波背景。 & 同一十参数真值、观测和先验下的 A-original、A-matched 和 B 联合推断。\\\bottomrule
+\end{tabularx}
+\par 官方 2.8 的 SGWB 是天体物理幂律，2.9 的相变注入使用双折断幂律。正式十参数实验用本文声波模板独立生成相变分量。对官方链路噪声先查参数表和交叉谱。只有能一一对应到统一的 $N_{\rm acc}$ 与 $\delta x$ 时才报告两个幅度的真值恢复。若链路幅度不一致，则将该观测用于噪声失配评估。
+\par 替换前景时使用已确认的独立底板分量，并保持相同的时间轴、轨道、响应单位、TDI 代际和裁边。以 2.8 为例，可用已分离的噪声和 AST 加上新合成的前景做分量替换诊断。原始完整 XYZ 已含官方前景，逐源新注入只加入一次。十参数主实验中的 AST 和声波使用各自随机流，同一物理实现的配对对照使用同一组非银河分量。不同发布文件的成分拼接须先核验完整的响应合同。
+
+\chapterpage{物理模型：参数、先验与谱成分}
+\subsection{十参数合同}
+固定参数顺序为
+\begin{align}
+\theta=(&N_{\rm acc},\delta x,\log_{10}A_1,\alpha_1,
+\log_{10}A_2,\alpha_2,\nonumber\\
+&\log_{10}\Omega_{\AST},\varepsilon,\log_{10}\Omega_0,\log_{10}(f_p/\mathrm{Hz})).
+\end{align}
+\par\noindent
+\begin{tabularx}{\linewidth}{p{38mm}p{38mm}Y}\toprule
+参数 & 均匀先验 & 物理含义\\\midrule
+$N_{\rm acc}/10^{-15}$ & $[0,20]$ & 加速度幅度，单位 $10^{-15}\,\mathrm{m\,s^{-2}/\sqrt{Hz}}$\\
+$\delta x/10^{-12}$ & $[0,20]$ & 位移幅度，单位 $10^{-12}\,\mathrm{m/\sqrt{Hz}}$\\
+$\log_{10}A_1,\alpha_1$ & $[-18,-12],[-8,-2]$ & 银河谱分子幅度与指数\\
+$\log_{10}A_2,\alpha_2$ & $[-10,-2],[-8,-2]$ & 银河谱转折项幅度与指数\\
+$\log_{10}\Omega_{\AST}$ & $[-14,-9]$ & AST 在 $1\,\mathrm{mHz}$ 的能量密度\\
+$\varepsilon$ & $[-1,3]$ & AST 谱指数\\
+$\log_{10}\Omega_0$ & $[-13,-10]$ & 声波谱峰值幅度\\
+$\log_{10}(f_p/\mathrm{Hz})$ & $[-3,-0.5]$ & 声波峰值频率，$f_p$ 以 Hz 计\\\bottomrule
+\end{tabularx}
+\par 先验在表列缩放坐标上均匀。似然中的 $\log$ 使用自然对数。两个噪声幅度以平方进入功率。宽先验包含峰值在有效频带外、不同成分高度退化的情形。不要求所有注入的十参数都得到紧约束。局部先验工程试验必须另作标记，不能替代完整先验结果。
+\subsection{论文符号、代码坐标与网络坐标的转换}
+本版按原论文式 (2.24) 保留 $N_{\rm acc}$、$\delta x$、$\varepsilon$ 及 $\log_{10}(f_p/\mathrm{Hz})$，不再用 $a_{\rm acc}$、$a_{\rm oms}$ 替代。论文把 $N_{\rm acc}$、$\delta x$ 写作以 SI 单位计的谱幅度数值，单位在噪声 ASD 式中显式给出。表 1 展示其缩放坐标。为避免将物理量、单位数值及代码数组混为一谈，定义代码向量 $\vartheta$：
+\begin{align}
+\vartheta_1&=N_{\rm acc}/10^{-15},&\vartheta_2&=\delta x/10^{-12},\\
+\vartheta_{3:10}&=\theta_{3:10},&q_i&=2(\vartheta_i-l_i)/(u_i-l_i)-1.
+\end{align}
+其中 $l_i,u_i$ 是表中数值边界。模型和模拟器适配层只转换一次：$N_{\rm acc}=10^{-15}\vartheta_1$、$\delta x=10^{-12}\vartheta_2$。不要先转换成 SI 数值，再调用一个内部仍乘 $10^{-15}$ 或 $10^{-12}$ 的旧接口。
+\par\noindent
+\begin{tabularx}{\linewidth}{p{39mm}p{43mm}Y}\toprule
+论文符号或坐标 & 保留的上游代码字段 & 本文/绘图规则\\\midrule
+$N_{\rm acc}/10^{-15}$ & \texttt{N\_acc\_amp} & 图轴显示原论文缩放符号，原始数组存 3 而非 $3\times10^{-15}$\\
+$\delta x/10^{-12}$ & \texttt{delta\_x\_amp} & 图轴显示原论文缩放符号，原始数组存 8\\
+$\varepsilon$ & \texttt{alpha\_ast} & 数值不变，论文与图不写 $\alpha_{\rm ast}$\\
+$\log_{10}(f_p/\mathrm{Hz})$ & \texttt{log\_fp} & 先还原 $f_p=10^{\vartheta_{10}}\,\mathrm{Hz}$ 再计算谱\\\bottomrule
+\end{tabularx}
+\par 全文人工扩散噪声统一记为 $\xi\sim\mathcal N(0,I)$，与天体谱指数 $\varepsilon$ 区分。数值积分下限另记 $\epsilon_{\rm num}$。段索引 $j$ 对应论文 $\kappa$。$\Gamma^{\rm iso}$ 对应论文响应 $\mathcal R^\kappa$，新增源级银河协方差不能被误认为原各向同性响应。新增 $R_{\rm corr}$ 专指密度比，避免与 $\mathcal R^\kappa$ 混淆。
+\par 论文式 (2.13)--(2.15) 的写法为
+\begin{align}
+\sqrt{S_{\rm acc}(f)}&=N_{\rm acc}\sqrt{1+(0.4\,\mathrm{mHz}/f)^2}\sqrt{1+(f/8\,\mathrm{mHz})^4}\;\frac{\mathrm m}{\mathrm{s^2\sqrt{Hz}}},\\
+\sqrt{S_{\rm OMS}(f)}&=\delta x\sqrt{1+(2\,\mathrm{mHz}/f)^4}\;\frac{\mathrm m}{\sqrt{\mathrm{Hz}}},\\
+N^\kappa_{IJ}(f)&=N_{\rm acc}^{2}\mathcal N^{\rm acc,\kappa}_{IJ}(f)+(\delta x)^2\mathcal N^{\rm OMS,\kappa}_{IJ}(f).
+\end{align}
+先验在 $\vartheta$ 上均匀。由于 $\theta\leftrightarrow\vartheta\leftrightarrow q$ 是固定仿射变换，盒内 Jacobian 是常数。绝对证据或密度报告仍须声明所用坐标。新增接口不改动上游字段名，以保证已有链可读取。
+\subsection{源端能量密度谱}
+定义 $\Omega(f)=\rho_c^{-1}\dd\rho_{\rm GW}/\dd\ln f$，并保留原式
+\begin{align}
+\Omega_{\GB}(f)&=\frac{A_1(f/f_0)^{\alpha_1}}{1+A_2(f/f_0)^{\alpha_2}},\quad f_0=0.016\,\mathrm{Hz},\\
+\Omega_{\mathrm{GW,ast}}(f)&=\Omega_{\AST}\left(\frac{f}{10^{-3}\,\mathrm{Hz}}\right)^{\varepsilon},\\
+\Omega_{\SW}(f)&=\Omega_0 x^3\left(\frac{7}{4+3x^2}\right)^{7/2},\quad x=f/f_p.
+\end{align}
+总引力波源谱为三项之和。仪器噪声不是源端 $\Omega$ 的一个物理背景，须经自己的传递函数进入数据协方差。
+\par 声波谱在低频按 $f^3$ 上升、高频按 $f^{-4}$ 下降。峰值位于 $f_p$。这两个参数是有效谱参数，并非对相变温度、持续时间和强度等微观参数的唯一测量。银河谱的渐近斜率取决于分母中哪项占主导，不能在所有先验点机械称 $\alpha_1$ 为低频斜率。
+\subsection{用于复核的原始注入点}
+原代码：$N_{\rm acc}=3\times10^{-15}$，$\delta x=8\times10^{-12}$，$A_1=3.98\times10^{-16}$，$\alpha_1=-5.7$，$A_2=4.79\times10^{-7}$，$\alpha_2=-6.2$。$\log_{10}\Omega_{\AST}=\log_{10}\Omega_0=-11.5$，$\varepsilon=2/3$，$\log_{10}(f_p/\mathrm{Hz})=-2.25$。先用此点做配对验证，再覆盖先验。不能只在此点训练或校准。
+\chapterpage{从双星波形到四参数银河前景}
+\subsection{物理波形与随机变量}
+近圆双星的示意波形为
+\begin{align}
+h_{+,k}(t)&=\mathcal A_k(1+\cos^2\iota_k)\cos\Phi_k(t),\\
+h_{\times,k}(t)&=-2\mathcal A_k\cos\iota_k\sin\Phi_k(t),\\
+\Phi_k(t)&=\phi_k+2\pi\left(f_k t+\tfrac12\dot f_k t^2+\cdots\right).
+\end{align}
+幅度约定与实际波形库保持一致。上述式子不取代库内响应。传播、轨道多普勒和 TDI 延迟通过线性响应算子 $\mathcal D_I^A$ 施加：
+\begin{equation}
+h_I^{\GB}(t;\theta_{\GB},\eta)=\sum_{k=1}^{N_{\rm src}}w_k(\theta_{\GB})\sum_{A=+,\times}\mathcal D_I^A[h_{A,k}](t).
+\end{equation}
+使用 TDC II 官方配套星表固定频率、演化、位置和取向。官方重放保留发布相位。受控独立实现可按预登记规则随机化源初相位，整段观测连续演化。源池包含护栏频带，护栏根据 Doppler、频率漂移、窗泄漏和延迟处理确定，并通过扩大护栏的收敛实验选择。
+\par 规模按小源数、频带完整性、90 日与更大源群逐级推进。天空方向和响应调制来自逐源合成，本版暂不增加天空图参数。冻结官方未分辨源筛选或明确记录研究筛选、可分辨源处理、SNR 准则及残差模型。
+\subsection{谱包络到源权重的构造}
+四参数必须是生成真值，而非对任意固定目录事后拟合得到的伪真值。采用受控源功率重加权：在源端参考时刻，将频率划成比原生 FFT bin 更宽的校准带 $b$。用统一极化和 PSD 约定定义基准带功率 $P_b^{\rm cat}$ 与目标带功率
+\begin{equation}
+P_b^{\rm tar}(\theta_{\GB})=\int_b K(f)\Omega_{\GB}(f;\theta_{\GB})\,\dd f,
+\qquad K(f)=\frac{3H_0^2}{4\pi^2f^3}.
+\end{equation}
+若 $P_b^{\rm cat}$ 按相同定义归一，初版可取
+\begin{equation}
+w_k^2=P_b^{\rm tar}/P_b^{\rm cat},\qquad k\in b.
+\end{equation}
+权重作用于波形振幅的平方根关系必须保留。必要时使用正的平滑基函数权重，重新解带功率约束。平滑后不能默认仍满足原约束。源端谱包络的定义固定在参考历元，后续时变由源演化与响应产生。
+\par 不能依据某次观测的随机谱归一。这会人为压制本来希望学习的随机波动。不能把有效高斯银河背景与这批源再次相加。空带不除零，先扩充目录或调整声明的支持范围。
+\subsection{物理意义与验收}
+本方案是带有真实波形结构的\textbf{受控重加权种群}，不保证任意先验点均对应自洽银河演化历史。记录权重范围及极端值。不能静默裁剪权重，因为裁剪改变参数定义。广先验生成失效须公开修订科学配置。
+\par 对至少三个前景谱点、多个独立相位，实现源端带功率、响应后平均自谱/复互谱与预期的一致性检查。最初可用不少于 32 个实现估计 Monte Carlo 误差。不足以区分系统误差时继续增加。报告误差条、频率相关与护栏收敛。单次实现不必逐点等于目标谱。另留未重加权或扰动目录用于外推测试。
+\chapterpage{共同模拟器、探测器响应与仪器扰动}
+\subsection{数据分量与边缘化对象}
+\begin{equation}
+d_I=h_I^{\GB}+h_I^{\AST}+h_I^{\SW}+n_I^{\rm acc}+n_I^{\rm oms}.
+\end{equation}
+AST 与 SW 首轮均为各向同性、无偏振高斯背景，各物理成分独立。源相位、随机波场、仪器实现等记为 $\eta$，目标条件分布是
+\begin{equation}
+p_{\rm sim}(d\mid\theta)=\int p(d\mid\theta,\eta)\pi(\eta\mid\theta)\,\dd\eta.
+\end{equation}
+B 学习对潜变量边缘化后的密度。训练标签由隔离的模拟器生成，源相位仅用于计算监督目标，绝不输入网络或推断接口。固定目录的泛化范围限定于该目录及重加权家族。
+\subsection{响应、谱与通道协方差}
+原代码采用 $H_0=2.18429\times10^{-18}\,\mathrm{s^{-1}}$ 和上节 $K(f)$。$K$、偏振求和、单/双边谱和响应归一必须成套继承。各向同性项预测
+\begin{equation}
+S^{\rm iso}_{IJ}(f,t)=K(f)[\Omega_{\mathrm{GW,ast}}(f)+\Omega_{\SW}(f)]\Gamma^{\rm iso}_{IJ}(f,t).
+\end{equation}
+离散银河项的二阶结构应从源响应计算或独立实现估计，不默认等于同一个 $\Gamma^{\rm iso}$ 乘银河标量谱。若均匀独立相位消除不同源的集合平均交叉项，则可对逐源二阶响应求和，避免每个参数点做大量完整模拟。验证有限窗和演化后该表仍准确。
+\par ACC 与 OMS 基础谱形分别包含 $\sqrt{1+(0.4\,\mathrm{mHz}/f)^2}\sqrt{1+(f/8\,\mathrm{mHz})^4}$ 与 $\sqrt{1+(2\,\mathrm{mHz}/f)^4}$ 的幅度因子。原传递表含所需频率转换时，不再次乘同一因子。
+\begin{equation}
+S_{IJ}^{n}= N_{\rm acc}^{2}\mathcal N^{\rm acc}_{IJ}
++(\delta x)^2\mathcal N^{\rm OMS}_{IJ}.
+\end{equation}
+\subsection{三层实验复杂度}
+\par\noindent
+\begin{tabularx}{\linewidth}{p{16mm}YY}\toprule
+层级 & 银河前景 & 仪器噪声\\\midrule
+G & 与模型匹配的高斯控制 & 原 ACC/OMS\\
+P & 离散源叠加 & 原 ACC/OMS\\
+PN & 与 P 相同 & 首先只增加慢变幅度。瞬态作为可选扩展\\\bottomrule
+\end{tabularx}
+\par 慢变噪声可在原始链路级定义 $n(t)=a(t)n_0(t)$，$a(t)=\exp[u(t)-s_u^2]$，其中 $u$ 为零均值、方差 $s_u^2$ 的高斯过程，则 $\E[a^2]=1$。固定并登记相关时间、幅度分布和链路间相关结构。乘法调制改变频谱相关性，即使平均方差归一，平均 PSD 也未必不变。A-matched 应重新校准。
+\par 随机扰动超参数首轮作为预先指定场景而非新增待估参数，因此仍是十参数。其取值是否已知是模型假设。训练外强度用于失配测试。不开启全部九类噪声，以便归因。
+\chapterpage{观测配置、预处理与数据合同}
+\subsection{分阶段数据配置}
+两天等臂时域保留 395 个频点/日。LC5.9 另取五个频点/日做诊断（第 \ref{v19:domain} 节）。增加日段不能直接扩大频带，也不保证声波下降段可见。
+\par 按选定的 TDC II 产品、实际采样率、段长、裁边、响应零点和分析频带重新生成频率掩码。固定声波注入点时记录峰值与下降段的覆盖。宽先验下峰值可达 $0.316\,\mathrm{Hz}$，在部分配置中超出 Nyquist 或有效分析频带。保留这类弱约束案例并单独报告。
+\subsection{单一预处理实现}
+分段、裁边和窗随新数据合同固定。原论文复现使用的点数和 FFT 因子属于对应的采样配置。TDC II 验收应从实际时间轴和窗重新计算点数、频率分辨率、PSD/FFT 因子与频率索引。操作次序固定：裁边、去均值、对称 Hann 窗、FFT、频率筛选。保留复数 $\tilde d_{jf}\in\mathbb C^3$，再生成互谱。不能仅从互谱重建 B 输入。
+\par 若 DFT 为 $D_k=\sum_n w_n d_n e^{-2\pi i nk/N}$，对白噪声内部正频率，单边 PSD 对应因子为 $q_w=(f_s/2)\sum_n w_n^2$。实际有色谱应通过窗卷积计算期望。$q_w S(f)$ 只是缓变谱近似。若使用窗能量归一或不同 DFT，重新推导对应因子。不能混用原程序的 $Tf_s^2/2$ 与未经归一的窗。
+\subsection{共轭与数据维数}
+数学推导可写 $C=\E[DD^\dagger]$。仓库采用左共轭外积，令 $u=\overline{D}$，代码协方差为 $C_*=\E[uu^\dagger]$。计算二次型、实化和散度时使用同一坐标。Hermitian 正定矩阵用 Cholesky 检查。正行列式不足以证明正定。单次外积秩一不应被要求正定。
+\par P3.8 打包的通道顺序为
+\[
+(\Re X,\Re Y,\Re Z,-\Im X,-\Im Y,-\Im Z),\qquad D=6N_{\rm day}N_f.
+\]
+保持 XYZ，不在 A/B 中使用不同信息压缩。若改 AET，须用同一可逆变换转换数据和协方差。
+\par\noindent
+\begin{tabularx}{\linewidth}{p{44mm}Y}\toprule
+字段 & 合同\\\midrule
+\texttt{theta, parameter\_names} & 顺序、单位、先验及真值标签\\
+\texttt{fft\_xyz, frequency, time} & complex128，形状与精确频率/时间向量\\
+\texttt{obs\_csd\_star} & 从同一 FFT 生成。共轭约定写入属性\\
+\texttt{config, seeds, hashes} & 目录/轨道/源码哈希、窗、FFT 标度、随机流\\
+\texttt{diagnostic\_components} & 仅供独立验证。训练与推断均不可读取。LC5 训练标签由独立训练流按第 \ref{sec:teacher} 节生成\\\bottomrule
+\end{tabularx}
+\chapterpage{路线 A 的三级高斯对照与误差归因}
+\subsection{复高斯似然}
+令 $C_{jf}$ 为包含 FFT 标度后的复协方差，零均值 proper complex Gaussian 近似给出
+\begin{equation}
+\ell_G(\theta)=-\sum_{j,f}\left[D_{jf}^{\dagger}C_{jf}^{-1}D_{jf}+\ln\det C_{jf}+3\ln\pi\right].
+\end{equation}
+若存在不可忽略均值，应建模均值。若 $\E[DD^T]$ 非零，则 proper 假设本身需检验，可在更强对照中使用实六维协方差。原框架“全协方差”保留 XYZ 的复互谱，不表示包含所有时间、频率坐标的联合协方差。
+\subsection{A-original 与 A-matched}
+\textbf{A-original：}保留原各向同性响应与高斯谱似然，分析新的源叠加数据，回答原方法的实际表现。\par
+\textbf{A-matched：}保持同一十参数与分段高斯框架，但将逐段逐频二阶统计校准到新生成模型，包括银河空间响应与窗效应的可计算部分，回答仅修正二阶结构能够改善多少。
+\par 校准只使用独立模拟或解析源求和，不从测试观测的真实分量反推协方差。缓存采用正定保真的参数化或逐源正权重叠加。盲目逐元素插值可能破坏正定。静态充分统计求和只有在协方差确实与段无关时可使用。
+\par\textbf{A-correlated}\quad 在登记的实坐标上保留有限窗、跨频、跨日及复伪协方差。以 $\gv$ 表示同坐标精确 G 参考。两个维度的稠密参考均已验收，近似适用范围见第 \ref{v19:band} 节。
+\subsection{执行次序与图形诊断}
+先 G：检查原似然与控制生成器匹配。再 P：固定同一注入及配对随机种子，运行 A-original 和 A-matched。最后 PN：逐项打开仪器扰动。所有链先短测和恢复，再正式运行。若沿用 dynesty，记录证据误差、终止状态、有效后验权重及独立重复，不把 MCMC 的 $\widehat R$ 直接套在嵌套采样点上。
+\par 诊断至少包括白化 QQ/尾部、跨频与跨日相关、逐日功率、参数联合退化及成分谱。高斯控制同样经过真实窗与预处理。否则会把窗诱导相关误认为前景非高斯。长时调制、随机尖峰和不匹配协方差需要分别归因。
+\subsection{停止或调整条件}
+若 A-matched 在给定场景已校准且信息充分，记录其适用范围，不强行制造偏差。若三种推断全部失准，先检查共同模拟和单位。若只有某次注入偏离，增加独立实现再判断。若 A-original 差而 A-matched 与 B 相当，结论主要是二阶模型修正，不能宣称高阶结构优势。
+\chapterpage{路线 B：条件残差得分训练}
+\subsection{固定输入缩放与参考分布}
+本节及第 9 节说明已冻结权重的固定缩放路径。第 \ref{sec:repair} 节给出 LC5 新候选的参数相关白化路径。两种表示使用各自的参考得分和密度变换，旧权重不得换坐标复用。\par
+用训练集拟合固定仿射变换 $x_{jf}=W_{jf}(y_{jf}-\mu_{jf})$。共享、逐频和逐段逐频三种接口可复用，正式选择依据独立验证的条件数及似然误差。$W$ 和 $\mu$ 与候选 $\theta$ 无关。登记并保存 $\sum_{jf}\ln|\det W_{jf}|$。同一观测的不同窗口属于同一底板分组，按完整底板实现划分训练、验证与锁定测试。
+\par 令 $C_*$ 表示与左共轭坐标一致、尚未乘 FFT 标度的 proper 复协方差，$F$ 为新数据合同的 FFT 因子，对应实协方差为
+\begin{equation}
+\Sigma_y=\frac{F}{2}\begin{pmatrix}\Re C_*&-\Im C_*\\\Im C_*&\Re C_*\end{pmatrix}.
+\end{equation}
+若输入协方差已在 FFT 坐标，实化时仅乘 $1/2$。参考模型取 A-matched 的块对角实协方差 $\Sigma_G(\theta)=W\Sigma_y(\theta)W^T$。B 通过残差学习剩余结构。不显式分配 $D\times D$ 稠密矩阵。
+\subsection{扩散日程与目标}
+VP 扩散满足
+\begin{align}
+\dd x&=-\tfrac12\beta(t)x\dd t+\sqrt{\beta(t)}\dd B_t,\\
+x_t&=\alpha_t x_0+\sigma_t\xi,\quad \xi\sim\mathcal N(0,I),\\
+\alpha_t&=\exp[-\tfrac12\int_0^t\beta(u)\dd u],\quad \sigma_t^2=1-\alpha_t^2.
+\end{align}
+可从 $\beta(t)=0.1+99.9t$ 起步，日程最终由端点和数值测试决定。参考噪声时协方差及 score 为
+\begin{equation}
+\Sigma_{G,t}=\alpha_t^2\Sigma_G+\sigma_t^2I,\qquad s_{G,t}=-\Sigma_{G,t}^{-1}(x_t-\alpha_tm_G).
+\end{equation}
+固定中心不为零时，零均值原始参考在变换坐标的均值为 $m_G=-W\mu$。学习 $s_\phi=s_{G,t}+\Delta s_\phi(x_t,\theta,t)$，损失
+\begin{equation}
+\mathcal L=\E\left[\frac{\sigma_t^2}{D}\left\|s_{G,t}+\Delta s_\phi+\frac{\xi}{\sigma_t}\right\|^2\right].
+\end{equation}
+总体最优解对应 $\nabla_{x_t}\ln p_t(x_t\mid\theta)$，并不是 $\nabla_\theta\ln p(\theta\mid d)$。人工扩散噪声不同于仪器噪声。$x_0$ 本身包含全部物理成分。
+\subsection{网络与训练起始配置}
+早期 \texttt{ConditionalResidual} 登记为 B-small，作为历史结构对照保留。P5.5 已完成 B-small 与结构化仿射训练对照，并将 B-affine-VP 和非线性混合模型交给 P5.6。同基底 B-linear 与 Hybrid 已有物理验证队列比较，当前较高留出评分尚不能证明物理后验校准或高阶优势。各版本共用十参数条件、VP 日程和解析散度接口。
+\par 工程阶段 batch size 1、AdamW、学习率 $10^{-3}$、20,000 次更新作为起始设置，保存 EMA 与原权重并预先指定模型选择规则。若不使用 EMA，也须固定规则。独立物理样本按 64/16、256/64、1024 起逐级增加训练/验证规模。20,000 次加噪更新不等于 20,000 个物理实现。学习曲线同时看 DSM、条件敏感性、解析似然控制和后验稳定性。
+\chapterpage{概率流密度、修正因子与数值正确性}
+\subsection{归一化密度定义}
+使用概率流 ODE 与散度积分
+\begin{align}
+\dot x_t&=v_\phi(x_t,\theta,t)=-\frac{\beta(t)}2[x_t+s_\phi(x_t,\theta,t)],\\
+\dot J_t&=\nabla_x\cdot v_\phi(x_t,\theta,t),\quad J_0=0.
+\end{align}
+从观测积分到高斯终端，模型定义
+\begin{equation}
+\ell_\phi(d\mid\theta)=-\tfrac12\|x_1\|^2-\tfrac D2\ln(2\pi)+J_1+\ln|\det W|.
+\end{equation}
+在流可逆、密度变换有效的条件下，指定终端密度得到归一化流模型。它接近真实模拟器的程度由训练和校准决定。最终修正严格定义为
+\begin{equation}
+\ln R_{\rm corr}(d,\theta)=\ell_\phi(d\mid\theta)-\ell_G(d\mid\theta),\qquad p_B=p_G R_{\rm corr}.
+\end{equation}
+相对于标准高斯的 ODE 积分项不是 $\ln R_{\rm corr}$ 本身。不能在完整 $\ell_\phi$ 上再加一次 $\ell_G$。若另学任意能量修正 $r$，则需处理 $Z(\theta)=\int p_G(d\mid\theta)e^{r(d,\theta)}\dd d$。数据 score 不能识别依赖参数的归一化常数。
+\subsection{端点与散度处理}
+训练覆盖实际积分使用的噪声范围。采用连续、有有限低噪声极限的 score 参数化，在 $(0,1]$ 训练并增加低噪声采样。数值下限 $\epsilon_{\rm num}$ 的影响通过逐次减小验证。若积分从 $\epsilon_{\rm num}$ 起，得到的是相应平滑模型，必须处理与原数据密度的差别。禁止未经检验在未训练端点区间外推。
+\par 高噪声端检查条件均值和协方差残差，确认高斯终端近似不会导致显著参数相关误差。小维度高斯控制可使用精确终端协方差，再与标准高斯近似对比。加严 ODE 容差不能替代端点物理检查。
+\par 解析散度首选。若使用 Hutchinson 随机迹，固定探针仅形成可重复近似，仍需检验偏差。每次随机重抽对数似然并不自动构成正确 pseudo-marginal MCMC。无偏对数似然不等于无偏似然。
+\subsection{数值验证集}
+固定代表性参数对：原注入、先验内部、边界附近、退化方向与尾部。对比直接端点公式与积分恒等式
+\begin{equation}
+\ell_\phi=\ln\mathcal N(x_0;0,I)+\int_0^1[-x_t^Tv_\phi+\nabla\cdot v_\phi]\dd t+\ln|\det W|.
+\end{equation}
+逐级加严容差，检查 $\Delta\ell$ 而非仅绝对巨量对数密度。首轮工程目标 $|\Delta\ell_{\rm fast}-\Delta\ell_{\rm ref}|<0.1$。这是需验证的精度目标，不是后验正确性定理。最终要求后验区间和均值在 Monte Carlo 误差内稳定。
+\chapterpage{路线 B 的推断加速与正式采样}
+\subsection{固定目标，代理只负责提议}
+定义 $\ell(\theta)=\ell_\phi(d\mid\theta)+\ln\pi(\theta)$。用预热期完整评价拟合便宜代理
+\begin{equation}
+g(\theta)=\ell_G(d\mid\theta)+\widehat{\ln R}(d,\theta)+\ln\pi(\theta).
+\end{equation}
+将参数线性映射到先验盒 $[-1,1]^{10}$，先用正则化二次代理，明显多峰时再扩展。预热可用原高斯后验初始化，但同时加入分散初值，避免漏掉修正后的区域。保留样本阶段冻结代理及超参数。
+\par 从当前点用对 $e^g$ 可逆的核走 $K$ 步，终点 $\theta'$ 只计算一次完整似然，接受率
+\begin{equation}
+\alpha=\min\{1,\exp[\ell(\theta')-\ell(\theta)-g(\theta')+g(\theta)]\}.
+\end{equation}
+可用随机扫描 Gibbs 或正/逆序对称混合保证需要的可逆性，必须在已知分布上测试。中间便宜状态不是后验样本。拒绝保留重复状态。缓存当前位置完整似然。$K=1,4,16$ 按最差参数 ESS/小时择优。
+\subsection{延迟接受对照}
+一般提议 $q$ 可先按
+\begin{align}
+\alpha_1&=\min\{1,e^{g(\theta')-g(\theta)}q(\theta\mid\theta')/q(\theta'\mid\theta)\},\\
+\alpha_2&=\min\{1,e^{\ell(\theta')-\ell(\theta)-g(\theta')+g(\theta)}\}
+\end{align}
+筛选与校正。代理必须覆盖目标支持。代理过差会导致低效率。任意交替高斯与扩散接受率没有上述保证。直接重加权仅在重叠充分时使用并报告权重 ESS。
+\subsection{系统优化和可恢复运行}
+观测、缩放、网络和响应表常驻选定计算后端。按实际 CPU/GPU 端到端测时选择，不假定 A800 显卡必然加速当前自适应积分。避免每次文件读取和大数组传输。记录 NFE、前向和散度成本，GPU 计时显式同步。测试独立链小批量并行，不对同一 MH 链的依赖步骤作错误并行。float64 作为参考，降精度必须经似然比和后验检验。
+\par 每次运行先检查服务器 RAM、GPU 显存、磁盘及其他任务。工作路径使用授权磁盘下独立项目目录，不在报告和仓库写凭据。后台运行通过已有会话管理器或任务系统，不依赖 SSH 终端存活。检查点以临时文件加原子重命名写入，保存模型/代理版本、链状态、当前完整似然、RNG、预热状态、计数与累计墙钟。
+\par 必须实际停止进程、重新启动并恢复。比较固定随机流的短段结果，或在后端不确定运算下核对状态一致性与声明的数值容差。只有看到首个完整检查点和恢复记录才启动长任务。
+\chapterpage{算法实施细则 I：从目录到路线 A 的可执行流程}
+本章给出拟实现的模块边界、循环、缓存和数值算法。下列名称是研究适配接口，不声称上游已有同名函数。以固定上游的 \texttt{infer.py}、\texttt{py\_code/model.py}、\texttt{py\_code/parameters.py} 为参照，所有新增实现放独立模块。原文件只读保存。
+\subsection{参数合同与输入输出}
+定义三个不同的数据对象：\texttt{theta\_paper} 用论文符号和 SI 数值。\texttt{theta\_code} 保存 $\vartheta$，与原采样链一致。\texttt{theta\_net} 保存 $q\in[-1,1]^{10}$。实现互逆转换并测试边界、中点与原注入点。禁止用猜测单位的自动转换。模型接口只接收一种明确对象。
+\begin{enumerate}
+\item \texttt{validate\_config}：检查十参数顺序、TDI 代数、轨道、观测起点、采样率、裁边、窗、频率掩码和单位约定。输出配置哈希。
+\item \texttt{build\_source\_weights(theta\_code, catalogue)}：返回正权重、带功率误差、空带及极端权重诊断。
+\item \texttt{simulate\_observation}：返回 XYZ 时序或分块时序及随机流清单。模拟接口不负责选择网络训练集。
+\item \texttt{preprocess}：返回复 FFT、互谱和准确的窗归一化。源端标签与观测数组分组保存。
+\item \texttt{build\_covariance(theta\_code, mode)}：返回与 FFT 同单位的 $C_{jf}$，明确 mode 为 original 或 matched。
+\item \texttt{evaluate\_loglike}：返回标量、有效性、失败原因和计时。非法参数返回 $-\infty$，真实编程错误不能被吞掉。
+\end{enumerate}
+验收包括 $q\to\vartheta\to q$ 误差在浮点容差内，原注入转换后为 $N_{\rm acc}=3\times10^{-15}$、$\delta x=8\times10^{-12}$，以及单噪声幅度乘二后功率乘四。
+\subsection{算法 A1：流式源叠加与随机实现}
+百万源不能缓存为“源数乘整个观测维数”的稠密数组。首版按时间块与源块双重循环，输出聚合流。块大小由内存实测决定。
+\begin{enumerate}
+\item 读取冻结目录，计算频带护栏，固定源 ID 排序。由主种子和成分标签派生相互独立的随机流。每颗源的初相位由源 ID 决定，使改变块大小不改变物理实现。
+\item 在参考历元按目标四参数计算源振幅权重。源块只加载当前需要的频率、演化、方向、取向及权重。
+\item 以全局时间计算源相位和响应，累加到 XYZ 或原链路时序。时间块保留足够延迟/插值边缘，完成 TDI 后只取有效中间区。不能每块把时间和相位重新置零。
+\item AST/SW 使用独立随机波场，分别按目标谱生成并通过响应。跨块使用连续底层实现或经过验证的相关分块法，不按每天独立重抽来模拟长期相关过程。
+\item ACC/OMS 按原链路生成并经过 TDI。PN 的慢变系数在链路层施加。其随机流独立，链路间是否共享扰动必须配置化。
+\item 合成各项后执行唯一预处理。若采用“各成分分别 FFT 后相加”，必须验证全部操作线性且窗、边界和单位完全相同。
+\end{enumerate}
+优化顺序是先小源数直接时域参考，再验证缓存/频域波形计算和分块聚合。加速方法不能只匹配 PSD 而丢失跨日相位。记录总源数和每频带有效源占比，解释百万源与非高斯性之间并非一一对应。
+\subsection{算法 A2：A-matched 协方差表的构造}
+对初相位均匀的第 $k$ 个源，用零相位与四分之一周期相位定义复 FFT 向量 $c_{jf,k}$ 和 $s_{jf,k}$，使
+\begin{equation}
+D_{jf,k}(\phi_k)=c_{jf,k}\cos\phi_k+s_{jf,k}\sin\phi_k.
+\end{equation}
+线性响应成立且相位独立时，
+\begin{equation}
+C^{\rm DWD}_{jf}(\theta)=\frac12\sum_k w_k^2(\theta)
+[c_{jf,k}c_{jf,k}^{\dagger}+s_{jf,k}s_{jf,k}^{\dagger}].
+\end{equation}
+这个计算保留有限窗与频率演化产生的单 bin 二阶结构，不表示已保留所有跨 bin 协方差。分块累加每个校准带的矩阵 $Q_{b,jf}$。若带内权重相同，则每次调用只计算 $\sum_b w_b^2Q_{b,jf}$。如使用平滑权重，则应为选定基函数建立对应表或使用已验证插值。不能继续假设带内常数。
+\par 缓存总量约为 $N_bN_jN_f\times9$ 个复数。先计算字节预算再选择分块/磁盘映射。源级两相位波形不必全部保留。若某生成环节对初相位非线性，上式不能直接使用，改为独立模拟估计并报告 Monte Carlo 误差。
+\par 仪器及各向同性 AST/SW 表单独缓存。每次候选组合各项后作 Hermitian 对称化消除舍入误差。真正的非 Hermitian 或负特征值问题必须追查来源，不能依赖大 jitter 修补。完整 PN 场景的 matched 表须重新验证。
+\subsection{算法 A3：稳定计算高斯似然}
+对每个 $j,f$，取正标度 $s=\max_I C_{II}$，令 $\bar C=C/s$，Cholesky 分解 $\bar C=LL^\dagger$。计算
+\begin{equation}
+Q=\|L^{-1}D\|^2/s,\qquad
+\ln\det C=3\ln s+2\sum_{I=1}^3\ln L_{II}.
+\end{equation}
+累加 $-[Q+\ln\det C+3\ln\pi]$。不显式求逆。批量运算仅跨保留频点和分段，内存不足时分块求和。用 float64/complex128 作为参考，改变分块顺序时记录舍入误差。
+\par 对同一输入验证：复 FFT 二次型与互谱 trace 公式一致，XYZ 与可逆 AET 变换后的对数密度差符合 Jacobian，物理幅度转换仅执行一次。原 \texttt{infer.py} 的静态段求和优化只在协方差与段无关时开启。
+\subsection{A 的正式运行与证据导出}
+先测试有限性和短采样，再执行真实退出/恢复。原论文对照使用 Bilby/dynesty 的原设置。用于与 B 比较后验时可另运行相同 MCMC 核，但必须标注采样器不同。每次保存完整采样产物、总似然调用数、累计时间、数据和配置哈希。A1--A5 绘图从这些产物生成，不直接读取作者归档 posterior 作为新实验结果。
+\chapterpage{算法实施细则 II：结构化残差 score 与训练循环}
+\subsection{数据管道与固定缩放}
+观测复数组形状为 $[N_j,N_f,3]$，模型实坐标为 $[N_j,N_f,6]$。网络若采用通道优先格式，则在输入输出间显式转置至 $[6,N_j,N_f]$ 再转回，核对索引与往返误差。旧路径先按完整实现划分数据，仅用训练集估计固定缩放。各位置的六维二阶矩可取
+\begin{equation}
+M_\lambda=(1-\lambda)\widehat M+\lambda\,\tr(\widehat M)I/6,
+\quad M_\lambda=LL^T,\quad W=L^{-1}.
+\end{equation}
+$\lambda=0.05$ 可作为起点，并记录最小特征值和条件数。若存在实质均值，先在训练集估计固定均值 $\mu$，使用 $x=W(y-\mu)$，并把参考高斯均值同步变换。本文零均值公式对应 $\mu=0$。缩放不能用测试集重新估计。
+\par 构建参考块 $\Sigma_G(\theta)$ 后，对每块特征分解一次：$\Sigma_G=V\Lambda V^T$。同一候选沿 ODE 的各时间点复用 $V,\Lambda$，仅更新 $\alpha_t^2\Lambda+\sigma_t^2$，避免每次网络调用重复分解。块大小为 6，不分配全维稠密矩阵。
+\subsection{现有网络 B-small 与审核结果}
+模型坐标为 $[\text{日},\text{频率},6]$。六通道依次为 $\Re X,\Re Y,\Re Z,-\Im X,-\Im Y,-\Im Z$。两天工程输入为 $2\times395\times6=4740$ 个实坐标。条件头接收十维网络坐标 $q$ 及 $(t,\sin\pi t,1)$，经过宽度 32 的单层 \texttt{tanh} 隐层，输出 $4+2r$ 个系数。默认全局秩 $r=8$，参数总数为 $13(32)+(32+1)(4+2r)=1076$。
+\par 将状态展平为 $x$。令 $V_a$ 的每行表示轴 $a$ 上一对相邻元素的归一化差分 $(x_{\rm right}-x_{\rm left})/\sqrt{2}$，轴为日、频率或六分量。$U$ 的列为固定归一化余弦模式。B-small 的结构为
+\begin{align}
+\Delta s_{\rm small}(x,q,t)
+={}&c_0\tanh x+\sum_a c_a V_a^T\tanh(V_a x) \nonumber\\
+ &+U\bigl[a\odot\tanh(U^Tx+o)\bigr].
+\end{align}
+$c_a$ 在各自轴内共享。同一轴的不同频率、观测日或通道对需要独立调节时，这种共享会限制表达能力。六分量的相邻索引也未必对应有物理含义的通道对。固定 $(q,t)$ 后三个状态分支均有界，只能在有限区间近似斜率非零的精度修正。全局秩 8 约束余弦分支，局部项的雅可比仍可具有更高秩。
+\par 由于各差分行和全局方向均归一化，B-small 的解析散度可逐项求和
+\begin{equation}
+\operatorname{div}\Delta s_{\rm small}
+=c_0\sum_i\operatorname{sech}^2 x_i
++\sum_a c_a\sum_e\operatorname{sech}^2((V_ax)_e)
++\sum_r a_r\operatorname{sech}^2((U^Tx+o)_r).
+\end{equation}
+\par 对同坐标、同一扩散时刻的高斯目标 $P$ 与参考 $G$，记 $K_{i,t}=\Sigma_{i,t}^{-1}$、$m_{i,t}=\alpha_t m_i$。解析答案是
+\begin{equation}
+\Delta s_{\rm exact}=-(K_{P,t}-K_{G,t})x
+                   +K_{P,t}m_{P,t}-K_{G,t}m_{G,t}.
+\end{equation}
+若两精度矩阵有差异，该残差在至少一个方向上随 $x$ 线性增长。P4 的解析或确定性残差场验证了散度和概率流计算。B-small 通过训练恢复这些答案的能力由 P5 测量。
+
+\subsection{对称仿射项、位置条件与解析散度}
+沿用负号约定，定义
+\begin{align}
+\Delta s_\phi(x,q,t) &= -M_\phi x+b_\phi
+ +\sum_k a_k v_k\tanh(v_k^T x+c_k),\\
+M_\phi &= M_{\rm loc}+U D_\phi U^T, \qquad M_{\rm loc}=M_{\rm loc}^T .
+\end{align}
+仿射模型只启用 $-M_\phi x+b_\phi$。已知高斯答案中 $M=K_{P,t}-K_{G,t}$，$b=K_{P,t}m_{P,t}-K_{G,t}m_{G,t}$，总精度为 $K_{G,t}+M$。使用对角项与稀疏成对耦合实现 $M_{\rm loc}$，配对系数共享以保持对称。全局项用矩阵向量乘法，$D_\phi$ 为对角系数。偏置、局部边及非线性系数可使用连续频率、观测日或通道对类型的共享编码。现有物理候选允许逐坐标系数。以平滑频带共享代替逐 bin 自由度作为新增消融，须独立比较密度与后验，不能视为当前已实施约束。
+\par 所有系数与基底在给定 $(q,t)$ 和固定位置后均与 $x$ 无关。该场是势函数梯度，势为
+\begin{equation}
+\Phi_\phi=-\tfrac12 x^T M_\phi x+b_\phi^T x
+          +\sum_k a_k\log\cosh(v_k^T x+c_k).
+\end{equation}
+对应解析散度为
+\begin{equation}
+\nabla_x\!\cdot\Delta s_\phi=
+  -\tr M_\phi+\sum_k a_k\|v_k\|^2\operatorname{sech}^2(v_k^T x+c_k).
+\end{equation}
+其中 $\tr M_\phi=\tr M_{\rm loc}+\sum_r(D_\phi)_{rr}\|u_r\|^2$。纯偏置对散度无贡献。单位向量、归一化差分和全局投影皆可作为 $v_k$。位置编码、相邻关系及边界规则与数据合同同版本保存。新增任何数据依赖门控须重新推导散度。以接近零的残差初始化，在高斯控制的参数和时间网格上检查 $K_{G,t}+M_\phi$ 的正定裕量，并记录低噪声端与终端的得分、误差和求解开销。
+
+\subsection{最小模型对照与全局秩决策}
+先保留 B-small，与纯仿射模型做等数据、等训练预算和多种子对照。随后比较共享系数与位置条件，先拟合局部结构，再用剩余精度差谱与留出似然比较无全局项及秩 4、8、16。若固定余弦表现不足，比较在训练数据上构建并冻结的基。局部加低秩的表示能力须在条件网格和独立数据上测量。
+\par 冻结的 60 维高斯探针中，固定前 8 个余弦方向的对角权重解释完整精度差平方 Frobenius 范数的 15.2\%。最优秩 8 近似解释 36.8\%。四个标签共用同一对协方差，此计算尚未扣除局部项。正式秩由消融及 A800 成本决定。最终在 A-matched、仿射模型、仿射加非线性模型之间比较校准，并保留 A-original 作原论文近似对照。
+\subsection{算法 B1：一次训练更新}
+\begin{enumerate}
+\item 抽取训练实现 $(y,\vartheta)$，转换网络条件 $q$。旧模型用冻结的 $W$，LC5 新模型按第 \ref{sec:repair} 节计算 $x_0$。模型输入均不含初相位、真值分量或标签。
+\item 抽人工时间 $t$ 与标准正态 $\xi$。默认先采用均匀时间。如增加低噪声分层抽样，记录目标时间权重。若声称保持原均匀积分目标，应乘相应重要性权重。
+\item 计算 $\alpha_t,\sigma_t$ 和 $x_t=\alpha_t x_0+\sigma_t\xi$。评估参考 score 与残差。
+\item 用数值稳定形式 $D^{-1}\|\sigma_t(s_{G,t}+\Delta s_\phi)+\xi\|^2$ 计算损失。LC5 可在单独的监督批次加入同观测似然差或联合得分项。
+\item 反向传播、检查有限梯度、优化器更新。可做全局梯度范数裁剪但记录阈值与触发比例。按预设衰减更新 EMA，不从测试后验挑选 EMA 或原权重。
+\item 日志记录训练实现 ID、时间区间、损失、梯度范数、学习率、步耗时和峰值显存。定期保存完整可恢复状态。
+\end{enumerate}
+验证时固定独立实现、噪声种子和若干时间层，报告按频段/噪声层分解的误差。使用参数打乱负控检查条件是否被利用。模型选择规则在正式测试前冻结。低噪声的最小训练时间及 ODE 起点须作为联合配置检查，不能隐藏外推区间。
+\subsection{训练恢复与小规模到正式规模}
+检查点包含网络、EMA、优化器、学习率调度器、所有 RNG、数据划分/缩放哈希和更新数。先连续运行若干步，再用同种子停机恢复，对比下一批样本、损失与权重。GPU 非确定算子导致差异时声明原因并测试容差。64 份训练只验工程。256、1024 及更多实现的扩大由独立泛化和后验变化决定，不以单一训练 loss 宣布收敛。
+\chapterpage{算法实施细则 III：概率流评价、加速采样与批量校准}
+\subsection{算法 B2：一次完整似然调用}
+输入固定的原始观测坐标 $y$、候选 $\vartheta$、冻结模型与数值配置，输出 $\ell_\phi$、NFE、耗时及状态。旧路径可复用固定的 $x_0$。LC5 参数相关白化须对每个候选重算 $x_0$。
+\begin{enumerate}
+\item 检查参数支持。盒外直接返回 $-\infty$。构建参考协方差和块特征分解，缓存本候选的条件嵌入。观测和网络常驻经实测选定的 CPU/GPU 后端。
+\item 返回 $v=-\beta(x+s)/2$ 及 $\operatorname{div}v=-\beta[D+\operatorname{div}s]/2$。两种路径的参考散度分别是 $-\tr\Sigma_{G,t}^{-1}$ 与 $-D$。残差使用已验证的散度公式。
+\item 用自适应嵌入 Runge--Kutta 作为参考求解器，状态为 $(x,J)$。向量与标量累积量单独设绝对误差标度。不能让高维向量误差平均掩盖 $J$ 的误差。记录拒绝步数、NFE 和终止原因。
+\item 若需要正的数值起点，明确所定义的平滑分布或端点连接方法。用降低起点和已知高斯控制验证。未解决时不输出“已验证的原始观测似然”。
+\item 合并终端密度、$J$ 与一次坐标变换项。固定缩放加 $\ln|\det W|$，参数相关白化减 $\ln|\det L_\vartheta|$。分别做端点与积分恒等式测试。
+\end{enumerate}
+求解器失败不能按“物理先验为零”悄悄拒绝：先以参考容差重试并保存失败点，持续失败则暂停正式链定位问题，否则可能把数值失败区域切出目标后验。参考计算使用 float64，尝试混合精度前先检查退化方向上的 $\Delta\ell$。
+\subsection{算法 B3：预热、代理拟合与冻结}
+先在原高斯高概率区域及分散先验点进行完整评价。重用已有合格评价，不只从单一高斯最优点开始。将这些数据分成代理拟合与留出检查点，拟合 $g(q)=c+b^Tq-\tfrac12q^THq$ 或“高斯基线加标量残差代理”。二次系数正则化，使用尺度良好的 $q$，报告拟合残差随位置变化。
+\par 对二次代理，若 $H_{ii}>0$，盒内条件分布是截断正态，均值为 $(b_i-\sum_{j\ne i}H_{ij}q_j)/H_{ii}$、方差 $1/H_{ii}$。若不满足该条件，可用盒内一维 MH 替代，不能强行调用无效正态。随机扫描坐标形成可逆内核。固定次数 $K$ 的同一可逆内核复合仍可逆。固定正序扫描通常不能直接当作可逆核，须使用与逆序配对的对称混合。
+\par 预热可更新代理、尺度和步数，正式保留阶段全部冻结。每条链分别标记预热结束状态。若发现新模态需要重拟合，应启动新的预热阶段并清晰划分，而不是在旧正式样本中混入不断改变的近似目标。
+\subsection{算法 B4：外层精确校正循环}
+\begin{enumerate}
+\item 载入当前 $(q,\ell,g)$ 与 RNG。内层运行 $K$ 步，生成 $q'$。全过程在先验盒内处理边界，不用截断后不校正的随机游走。
+\item 对新点计算完整 $\ell'$，计算 $g'$。若候选与当前位置完全相同，可复用评价。
+\item 计算 $\log\alpha=\min(0,\ell'-\ell-g'+g)$，抽 $\log U$ 并决定是否接受。
+\item 无论接受与否都保存一条外层状态。缓存当前位置完整似然。记录内层步数、外层接受、NFE 和累计耗时。
+\item 定期原子写入检查点。恢复后不能丢弃拒绝重复点，也不能重复计算已记入的墙钟。
+\end{enumerate}
+如果混合一个宽支持提议，应为该分量使用其正确 MH 比值。不能将多种提议的接受率混用。校正对冻结数值目标有效。它不能修正扩散密度相对于物理模拟器的偏差。
+\subsection{性能实验与正式评估循环}
+先对相同目标比较：调好尺度的完整 MH、多步导引 $K=1,4,16$、两阶段延迟接受。至少使用分散初值和独立重复，报告最差参数 bulk/tail ESS 每小时及 MCSE。再测试独立链 GPU 小批量，区分单次延迟和总吞吐。不能将同一链连续依赖的提议当作独立 GPU 批次。
+\par 校准驱动对预登记测试列表逐例执行：读取独立数据，盲化真值给推断接口，运行诊断，保存成功/失败状态，最后才读取真值计算覆盖、秩和谱误差。对于同一注入，A/B 共用观测、先验和频带。推断随机种子分别记录。锁定图脚本从联合后验计算分位带和关键二维面板。
+\par 端到端证据包含三个可运行的验收入口：\path{test_conventions} 检查单位、参数、共轭和 FFT。\path{test_density} 检查 score、散度、ODE 和 Jacobian。\path{test_sampler} 检查已知答案、冻结代理、拒绝状态与恢复。这些是计划中的命令/模块名，开发完成后在 README 记录真实调用方法和产物路径。
+
+\chapterpage{验收矩阵与统计评价}
+\begin{longtable}{p{21mm}p{64mm}p{60mm}}\toprule
+关口 & 检查内容 & 通过标准与行动\\\midrule\endhead
+P1 合同 & 参数、先验、源池、预处理、目标一致 & 自动检查 names/units/shapes/hashes。不一致不得混合比较\\
+P2 模拟 & 独立分量、功率归一、护栏、相位连续 & 无 NaN/Inf。控制谱在模拟误差内一致。扩大护栏结果稳定\\
+A 高斯 & 协方差 Hermitian/正定、共轭、单位 & Cholesky 有效。解析控制通过。不以额外 jitter 掩盖模型错误\\
+B 得分 & 解析高斯、条件输入、数据隔离 & 参考残差及 score 误差随训练改善。打乱条件对照检验条件有效性\\
+B 密度 & 散度、Jacobian、端点、ODE 容差 & 解析密度/比值一致。工程 $\Delta\ell$ 误差目标 0.1，再验证后验稳定\\
+B 采样 & 分散四链、多模态、恢复 & rank-normalized $\widehat R\le1.01$，bulk ESS$\ge400$，tail ESS$\ge200$，并检查轨迹/MCSE\\
+科学校准 & 独立注入偏差、覆盖与宽度 & 不预设一定改善。报告不确定性、失败率及不可辨识参数\\
+效率 & 单次成本、ESS/小时、训练成本 & 同目标、同硬件条件比较。加速不改变可信后验\\\bottomrule
+\end{longtable}
+原验收门槛保持有效。新增实验的误差界、功效与样本量在确认前冻结。嵌套采样另报终止、权重 ESS、证据误差及重复运行稳定性。
+\subsection{多注入指标}
+对第 $r$ 个注入，记录偏差 $b_{ri}=\widehat\theta_{ri}-\theta_{ri}^{\rm true}$、区间宽度、覆盖标记及计算状态。标准化偏差可除以后验标准差，但偏斜/多峰时须同时展示原单位偏差，不能只用一个 z-score。
+\begin{equation}
+\widehat c_{i,\gamma}=\frac1N\sum_r\mathbf1\{\theta_{ri}^{\rm true}\in I_{ri,\gamma}\},\qquad
+\operatorname{SE}(\widehat c)\simeq\sqrt{c(1-c)/N}.
+\end{equation}
+先验预测抽样的边缘贝叶斯区间在模型正确时有名义平均覆盖。固定单一真值的频率学覆盖不必精确等于名义值。两类试验分开标注。$N=200$、$c=0.95$ 时近似标准误约 1.5 个百分点，20 例 pilot 不能精确确认 95\% 覆盖。正式报告使用二项区间。
+\par SBC 从先验抽参数与观测，使用近独立后验样本计算秩。链未混合时不能把秩偏离全部归因于学习模型。单参数边缘校准不等于十维联合校准，补充关键二维关系和后验预测。失败例进入总任务分母并单列，不静默剔除。成功例覆盖和全流程成功率分别报告。
+\subsection{图谱恢复与无声波情形}
+对每个联合后验样本计算三类 $\Omega(f)$，形成逐频点分位带。保留参数相关，不把独立边缘样本随意拼接。逐点带不是整条曲线同时可信带。无声波真值不在有限 $\log\Omega_0$ 先验支持内。检出研究须另设无声波八参数模型或明确的包含零模型，本版主结论不要求 Bayes factor。
+\chapterpage{结果图计划：路线 A 的证据}
+每张图由固定脚本读取版本化结果，不手工选取更有利的实例。图样统一 LaTeX 数学字体、单位、颜色和置信水平。真实值用同一标识。以下是必需图组，可组合为投稿正文图与附录。
+\begin{longtable}{p{12mm}p{58mm}p{75mm}}\toprule
+编号 & 内容与坐标 & 数据、比较和支持结论\\\midrule\endhead
+A1 & 各成分谱：$f$--$\Omega$ 或通道 PSD。下栏比例残差 & 目标谱、独立源实现均值、实现间波动及 Monte Carlo 误差。区分两种误差带。验证四参数与模拟器对应\\
+A2 & 日--频功率图、白化 QQ、尾部与跨 bin/跨日相关 & G/P/PN 共用窗。按频段展示。定位调制、非高斯性与相关，不能只以视觉尖峰判断\\
+A3 & 十参数 corner 与二维关键退化 & 呈现三配置 A-original 与注入真值，A-matched 另图展示。各图使用一致的显示坐标\\
+A4 & 参数偏差与 68\%/95\% 覆盖。横轴场景或参数 & 独立注入集合、二项误差条、失败率。区分固定真值与先验预测试验。验证可重复性\\
+A5 & GB/AST/SW 后验谱带及声波峰附近放大 & 同一注入谱与 A 两版本。分位带从联合样本计算。揭示成分间误分配\\\bottomrule
+\end{longtable}
+\subsection{图形实现细则}
+A1 前景源端功率和响应后通道 PSD 分开，不把 PSD 直接标作 $\Omega$。A2 的基准白化使用独立校准协方差。窗效应与前景效应通过 G 控制分离。A3 展示代表性固定例，不仅展示最大偏差例。全体结果进入 A4。A4 不把“误差条与名义覆盖有重叠”作为唯一自动通过规则，还需检查系统模式与统计功效。
+\par A5 对银河重加权模型画的是参数化的集合谱包络。单次离散谱线作为另一个对象绘制，不能要求所有线都落在平滑后验带内。对于峰值在带外的 SW 注入，展示先验与后验并说明不可辨识性。
+\subsection{必要辅助产物}
+每图配套：图源数据或摘要表、绘图配置、输入链哈希、代码版本、真值、有效样本数、图注草稿。完整大数组存数据目录。Git 保存脚本、摘要和路径/哈希清单。图的结论标签在实验结束后填写，不提前标注“无偏”或“已改进”。
+\clearpage\chapterpage{结果图计划：路线 B 与论文主图组织}
+\begin{longtable}{p{12mm}p{58mm}p{75mm}}\toprule
+编号 & 内容与坐标 & 必需对照和用途\\\midrule\endhead
+B1 & 物理模拟--残差 score--ODE--采样架构 & 标注数据空间/参数空间、冻结权重、端点密度。澄清学习对象\\
+B2 & 已知高斯 $\Delta\ell$、散度误差、端点与容差曲线 & 解析/数值实现对照。小维度及生产维度。验证密度计算而非生成观感\\
+B3 & 样本规模、已知答案训练和网络消融 & B-small、仿射、位置条件及非线性分支。登记种子、秩、留出似然误差与成本\\
+B4 & B 的三配置十参数 corner 与同配置 A/B 配对图 & 完全相同观测和先验，标出真值。声波二维面板正文突出，完整图放正文\\
+B5 & 配对偏差、覆盖、区间宽度及失败率 & 多独立注入、失败率和误差条。关键科学证据，防止只追求窄区间\\
+B6 & 成分谱恢复与相对误差 & 同 A5 设置，含注入、点态 68\%/95\% 带。强调 AST/SW/GB 分离\\
+B7 & ESS--墙钟、ESS--完整调用、链轨迹 & 完整 MH、多步导引、延迟接受，同目标。含预热/代理成本与独立重复\\
+B8 & 外推场景--偏差/覆盖/计算失败 & 新种群扰动、训练外噪声强度、代表性不等臂。定义适用边界\\\bottomrule
+\end{longtable}
+\subsection{正文建议与论证顺序}
+正文固定两张三配置完整十参数图，同观测强对照与独立集合另图说明。全部链诊断和细分场景放附录。最终图表分工见第 \ref{cur:fig} 节。
+\par 主论证依次回答：生成模型正确吗？原高斯近似遗漏了什么？学习密度实现正确吗？后验是否改善且校准？改善是否超过二阶修正？代价与局限是什么？若主要优势来自二阶响应修正，应据实收敛论点，而不强称高阶非高斯优势。
+\subsection{预先限定论文声明}
+本版主论文讨论参数估计，不以十参数后验直接声称探测到相变。若新增检出结论，另计算同输入无声波模型、无信号注入、误报与检出率，并验证学习密度归一及模型间可比较性。修改观测频带、先验和源种群后，不将新结果当作原论文图 8 的简单重绘。
+\chapterpage{代码接口、目录与证据链}
+\subsection{固定上游与新增实现分离}
+保留原始 \path{external/taiji-sgwb-time-domain/} 与许可证。下表列出研究适配层的职责。LC1--LC4 已有分项记录，P6.6.6 已接入独立收据和分离随机流。LC5 新参考、训练标签与损失接口有待实现。
+\par\noindent
+\begin{tabularx}{\linewidth}{p{48mm}Y}\toprule
+模块/接口 & 职责与输出\\\midrule
+\texttt{parameter\_contract} & 十参数顺序、单位、先验、序列化和配置检查\\
+\texttt{population\_foreground} & 目录、源权重、护栏与逐源响应。返回源级或聚合结果\\
+\texttt{simulate(theta, seed, config)} & 返回含 raw FFT 的数据 bundle 与 provenance\\
+\texttt{preprocess(raw, config)} & 唯一 FFT/互谱实现。可复用测试固定输入\\
+\texttt{gaussian\_likelihood} & 原始、分块及有限窗对照，登记协方差和坐标约定\\
+\texttt{score\_model} & 条件 score、参考项、解析散度及训练状态\\
+\texttt{loglik(theta, observation)} & 返回 value、NFE、耗时、容差、有限性状态\\
+\texttt{posterior\_sampling} & 代理、MH 校正、多链、恢复、诊断\\
+\texttt{calibration / paper\_figures} & 测试列表、成功/失败、指标与正式图\\\bottomrule
+\end{tabularx}
+\subsection{运行清单}
+每次任务生成 \texttt{run\_manifest.json}，包含：run ID、源码提交、脏补丁哈希、环境锁定、参数/数据配置、种子及 RNG 算法、硬件、输入/模型哈希、开始/结束时间、累计墙钟、恢复次数、输出清单与状态。避免重启后重复计时。编译/加载、训练/采样、后处理分别计时。
+\par 原始数据、检查点、大链不必直接进入普通 Git。仓库保存索引、哈希、轻量摘要、图和脚本。服务器保留受管理大文件并验证备份。禁止把登录凭据、内部访问令牌或非公开个人信息写入结果清单。
+\subsection{三个运行级别}
+\textbf{smoke：}维度小、计算短，检查 finite、输入输出、恢复。不能报告科学结论。\par
+\textbf{pilot：}完整参数和代表性规模，选择容差、网络与采样参数。可调配置，不进入最终锁定测试。\par
+\textbf{science：}冻结模型与配置、独立数据、多种子与完整诊断，用于正文。不同级别输出目录和图注显式区分。
+\par 本版 LaTeX、PDF 和变更说明进入研究主仓库。数据迁移的生成脚本、配置、运行清单和验收证据另按阶段提交。
+\chapterpage{阶段状态与下一轮验收}
+\begin{longtable}{p{16mm}p{62mm}p{67mm}}\toprule
+阶段 & 截至 \texttt{2ae542b7} 的证据 & 后续工作\\\midrule
+P1--P3 & 两天等臂 G/P、基线与工程图已验收。严格相关高斯对照使用 60 实坐标。 & 新窗口、频带、源群、轨道和 PN 分别验证。同坐标强高斯参考。\\
+P4 & 4740 维两天解析概率流已验证。四/八天包含解析或合成规模控制。 & 实际学习权重与新布局重验积分误差和资源。\\
+P5 & 64/16/16 划分、白化、训练后数值和测时已有证据。同基底两训练种子对照已归档。 & 通用架构控制失败、物理后验与集合校准仍需处理。64物理实现不是20000独立实现。\\
+P6.2--6.5 & PN 工程链路、R5 同观测采样确认及 R6 效率对照已归档。 & PN 独立后验校准。新目标重新验收，不直接继承旧效率结论。\\
+P6.6 & 首对短链及恢复 10 项通过，正式 5 通过、5 失败，核心 3/4。 & 暂停原长链。优先检查连续频带及学习偏移。新版本单列，旧失败保留。\\
+LC5 & 两天稠密 G 与投影确认已有记录，G/P 短链获原协议准入。 & 补查物理四阶量和外推，再验收 P 提议及新目标。\\
+P7 & 已有正式图和场景规划。 & 扩域/扩窗、三配置、独立集合、失败率和成本，形成有依据的论文结论。\\\bottomrule
+\end{longtable}
+
+\subsection{P5.6：两天 G/P 学习似然的原验收条目与交接}
+本节记录 v1.4 的原验收设计。实际结果与遗留科学问题见下文新版验收表及仓库 P5.6 收尾记录。
+\begin{enumerate}
+\item \textbf{校准参数间似然差。} 固定同一观测向量 $d$，在注入附近、后验相关区域和预先登记的尾部参数点比较，包含噪声、银河前景和四个 SGWB 参数的条件扰动。将 60 维控制扩展至多个物理条件，在相同坐标上计算精确相关高斯似然。分别记录绝对误差和相对于锚点的误差。零残差控制也登记参数间似然差门槛，并记录已有约 2--3 nat 的单条件绝对误差及其适用范围。
+\item \textbf{分解积分与学习误差。} 令 $\Delta_{ij}\ell=\ell(d\mid\theta_i)-\ell(d\mid\theta_j)$。精确控制报告 $\Delta_{ij}(\ell_{\phi,\mathrm{strict}}-\ell_\star)$，固定权重后的数值误差报告 $\Delta_{ij}(\ell_{\phi,\mathrm{fast}}-\ell_{\phi,\mathrm{strict}})$。严格参考须检查容差收敛、积分下限和终点近似。原 $0.1$ nat 门槛只用于登记点集上的最大数值误差，学习误差门槛由解析控制及后验敏感性单独登记。对实际物理权重抽查结构化方向导数与解析散度。
+\item \textbf{隔离高阶表达能力。} 增加与参考标准高斯同均值、同协方差的条件混合分布。沿一个固定投影取等权 $\mathcal N(\pm\mu(\theta),1-\mu(\theta)^2)$，正交方向保留标准高斯。VP 扩散后的分量均值为 $\pm\alpha_t\mu$，方差为 $1-\alpha_t^2\mu^2$，精确 score 为分量 score 的责任度加权和。报告多条件的归一化密度恢复及参数间似然差。以共享全局基底 $v_k$ 的线性项 $a_k v_k(v_k^{\mathsf T}x)$ 对照非线性项 $a_k v_k\tanh(v_k^{\mathsf T}x)$，匹配数据、预算、位置与条件输入。60 维严格参考只在同一表示上参与比较，更宽频带可采用经数值核验的结构化相关高斯。
+\item \textbf{冻结候选并测时。} 首轮以 B-affine-VP 为主候选，混合模型与全局线性对照参加消融。增加至少两个独立训练随机流，比较 1000、5000、20000 更新的检查点。以验证集的归一化留出对数评分、同观测参数扫描及推断代价选择模型，按实现做配对区间。A800 分开记录编译与稳定时间，记录完整调用耗时、NFE、峰值显存和失败率。记录两候选在 G/P 上的配对收益及其差值。现有得分目标的收益差区间包含零，高阶收益仍待验证。当前 16 组锁定实现保持封存，按冻结的权重、求解器和分析协议一次性评价。后续调参使用新的测试队列。
+\end{enumerate}
+
+\subsection{P6：落实 PN 噪声并验证 A/B 后验}
+现有 G/P 共用平稳高斯仪器噪声。P 已有逐源银河前景，PN 已完成六条 OMS 链路 TDI 前注入、配对生成、匹配参考、训练及登记范围内数值验收，独立物理后验校准待完成。以下保留其生成和验收合同。
+\begin{enumerate}
+\item \textbf{固定调制曲线。} 在链路层、TDI 传播前，用已知时变曲线缩放高斯噪声。固定曲线下仍为高斯，非恒定调制产生时变协方差。生成时保存调制参数和组件闭合证据，验收其对应的有限窗均值、协方差及跨日和跨频结构。
+\item \textbf{随机调制并边缘化。} 令 $n_\ell(t)=a_\ell(t)n_{\ell,0}(t)$，$a_\ell=\exp(u_\ell-s_\ell^2)$，其中 $u_\ell$ 为边缘方差 $s_\ell^2$ 的零均值高斯过程，且与基噪声独立。于是 $\E[a_\ell^2]=1$。随机调制边缘化后形成高斯混合。冻结强度、相关时间、跨链路相关、轨道和随机流。对平稳基噪声，其时域协方差按 $\E[a_\ell(t)a_m(t')]$ 调制，再传播至 TDI 和有限窗坐标。检验实际分段功率、互谱、白化协方差与尾部统计，重建该场景的匹配高斯参考。
+\item \textbf{固定密度目标。} 两噪声幅度仍为十参数的一部分，额外扰动 $\eta_n$ 从固定超参数 $\lambda_n$ 下的分布独立抽取。网络学习 $p(d\mid\theta,\lambda_n)=\int p(d\mid\theta,\eta_n)p(\eta_n\mid\lambda_n)\,\dd\eta_n$。记录哪些噪声统计量是已知条件。不同强度若混合训练，须明确定义混合目标或将强度作为已知条件输入。另设训练外强度做迁移检查。瞬态单独登记事件率和幅度，由数据诊断或明确模拟假设约束。
+\item \textbf{验收配对后验。} G、P、PN 的每一行使用同一观测和先验，比较 A-original、各场景 A-matched、适用同坐标的 A-correlated、仿射与非线性模型。保留注入、配置、采样链、恢复点、谱及耗时。先用代表性案例比对直接学习似然与代理导引采样。延迟接受以同一冻结学习密度完成校正，分开记录两级接受率、完整似然调用和最差参数 ESS/小时。首轮独立四链要求秩归一化 $\widehat R\le1.01$，每参数 bulk ESS 至少 400、tail ESS 至少 200。嵌套采样单列终止、有效权重和重复结果。
+\end{enumerate}
+
+\subsection{P7：规模外推、集合校准和论文证据}
+两天通过后按四天、八天、目标长窗推进，并登记有效源数、分辨源筛选、裁边、低频收敛、跨日相位和真实响应覆盖。90 日为候选主配置，先测端到端耗时和目标频段内的可识别性。先以等臂时域建立主证据，静态等臂频域建立高斯控制及逐源生成，不等臂时域检验迁移。三配置 P 类完整后验纳入正式交付，先分别通过下节的响应和统计验收。官方发布品的噪声与注入按其实际合同分析，和受控十参数实验分别报告。
+
+约 20 例开发先导只估算成本。正式样本量取决于配对风险的功效和覆盖区间精度。固定注入、先验预测 SBC 和无声波误报分开验证。图表按第 \ref{v19:deliver} 节交付，保留 B 无明显收益的场景。
+
+\clearpage
+\chapterpage{正式实验矩阵与论文验收}
+\subsection{科学假设及当前依据}
+在相同观测和先验下，通过独立注入检验条件得分似然能否降低 SGWB 参数的系统偏差、改善不确定性校准及成分谱恢复。优先报告天体背景与声波背景的四个参数及其退化，完整报告仪器噪声、银河前景和 SGWB 十参数。将 A 偏离真值、B 恢复真值作为可检验的正向情形。效果须在独立实现上重现。区间变宽且覆盖恢复、收益集中于二阶修正、以及两法在可辨识性弱的参数上均无收益，分别登记。
+\par P5.6 首对 G/P 的最终 EMA 检查覆盖 4740 个实数坐标，分段起点最大误差为 $2.33\times10^{-10}$ nat，终点敏感性最大参数对误差为 $6.42\times10^{-10}$ nat。两种子同基底线性对照在 P 验证集比 Hybrid 的平均条件对数评分高约 102 和 104 nat，G 同样有改善，P 减 G 的收益差区间均含零。通用模型的扩展 60 维相关高斯和 12 维矩匹配混合学习门槛仍有失败，专门结构控制另行标注。两天试验的物理后验校准尚未完成，16 对锁定数据仍封存。收尾数据见\href{https://github.com/leichang131-debug/Score-Based-Diffusion-Galactic-Confusion-Foreground-Marginalization-and-SGWB-Joint-Inference/tree/5957a56/results/research/route-b/p5-tdcii-closeout}{P5.6 验收归档}。
+\par 对同一 $d$，定义 $r(\theta)=\log R_{\rm corr}(d,\theta)$。固定先验时，$\log p_B(\theta\mid d)=\log p_A(\theta\mid d)+r(\theta)+\mathrm{const}$，其中 A 指所选归一化参考。后验由 $r$ 的参数依赖决定。若参考后验在内部峰值 $\widehat\theta_A$ 附近近似二次、曲率 $H_A=-\nabla_\theta^2\log p_A$ 正定且修正是小扰动，则峰值移动一阶近似为 $H_A^{-1}\nabla_\theta r(\widehat\theta_A)$。多峰或边界例应逐模态核查似然差与后验质量。
+\par 归因按同一实数坐标比较 A-original、A-matched、A-correlated、B-affine-VP、同基底线性与 Hybrid。A-correlated 首先限制在已严格核验的坐标，扩展结构化近似另验误差。令 $q_C$ 为具有目标分布 $p$ 完整一、二阶矩的高斯，$q_M$ 为块高斯参考。在矩与相应 KL 有限时，
+\[
+D_{\rm KL}(p\Vert q_M)=D_{\rm KL}(p\Vert q_C)+D_{\rm KL}(q_C\Vert q_M).
+\]
+该恒等式来自两高斯的对数比是二次式。配对检验报告 P 与 G 的方法收益差及置信区间，并结合矩匹配控制与同基底线性消融。若收益已被二阶或线性对照解释，则论文主张限定在相应范围。
+
+\subsection{三种响应配置与数据场景}
+\noindent
+\begin{tabularx}{\linewidth}{p{27mm}YY}\toprule
+配置 & 实验用途 & 正式采样前验收\\\midrule
+静态等臂 FD & 合成分块零残差控制检验零修正。物理 G 另检验有限窗相关。用静态频域响应、相干逐源前景及一致的有限窗投影构造 P。 & 验证复系数相位、窗泄漏、跨段一致性及与静态时域小例的响应约定。仅完成 G 时标为高斯控制，P 栏列为待完成。\\
+等臂 TD & 等臂逐源 G/P 是主实验，PN 在此首先实施。 & 两天验证后按四天、八天和候选 90 天推进。以有效频带、峰值和下降段覆盖及端到端预算决定窗口。\\
+不等臂 TD & 验证不等臂响应下的结论与迁移。 & 核对轨道覆盖、保护区、延迟次序和 TDI 代际。重建逐源响应、场景协方差及白化，独立训练或微调后重新验收。\\\bottomrule
+\end{tabularx}
+\par 每配置 P 类在同一代表性注入上交付 $O,M,D,B$ 各一套，共十二个核心拟合。次权重、独立集合、G、PN 与消融另计。跨配置共享可对齐的真值、源目录、历元和基础随机流，各自生成观测。同配置同数据律内绑定同一复数观测、频带、窗、先验及预处理。按注入聚类，分配置报告。
+\par 等臂 G/P/PN 组成主归因矩阵。其他配置至少执行 G 的高斯控制及 P 的配对后验。PN 跨配置视资源与科学价值扩展，报告覆盖范围。原论文 \texttt{fit\_079}、\texttt{fit\_081}、\texttt{fit\_083} 为图 8 的独立复现，新 TDC II P 的 A/B 采样在各自新观测上执行。正式矩阵逐行记录数据合同、响应、生成分布、参考密度、模型权重、先验、输入哈希和输出状态。
+\par 每个新域重新验证条件目标、训练集白化、留出参数间似然差、散度和 ODE。采用独立权重或经独立数据验收的迁移权重。模型选择在开发数据上完成，以预登记密度和采样指标比较仿射、同基底线性及 Hybrid，保存各候选与不同种子结果。正式集合开始前冻结图例所用方法及测试协议。
+
+\subsection{P6 子任务及验收}
+\begin{longtable}{p{13mm}p{39mm}p{100mm}}\toprule
+任务 & 内容 & 验收和归档\\\midrule\endhead
+P6.1 & 冻结短窗矩阵 & 固定两天等臂十参数、预处理及 G/P/PN 的数据合同。登记零调制、固定调制、随机调制与留出强度，隔离训练、开发和锁定测试。\\
+P6.2 & 链路注入与固定曲线 & 在 TDI 前注入可重放的 ACC/OMS 链路流。幅度恒一在同一链路生成器内恢复基噪结果，原 XYZ 生成器作集合协方差对照。验收单位、裁边、分量闭合、有限窗协方差。\\
+P6.3 & 随机 PN 与匹配参考 & 登记并重放调制强度、相关时间与跨链路结构。验证 $\E[a_\ell^2]=1$、跨频跨段协方差、尾部与正定性。对慢变但边缘平稳的调制，明确报告条件非平稳性。\\
+P6.4 & 训练与学习似然 & 冻结各场景的条件目标及训练白化，预先隔离噪声路径与真实分量。独立检查参数对似然差、学习误差和 ODE 数值误差。数值门槛以登记点最大参数对差 $0.1$ nat 为准，扩展尺度重新认证。\\
+P6.5 & 直接与代理采样 & 用已知后验和同一冻结物理密度验证延迟接受和恢复。检查拒绝保留、随机状态、峰频多峰、两级接受率、完整调用与最差参数 ESS/小时。\\
+P6.6 & 独立 G/P 后验 & 同观测十参数比较 A/B 及线性消融。登记四链 $\widehat R\le1.01$，每参数 bulk ESS 至少 400、tail ESS 至少 200。嵌套采样报告有效权重、停止与独立重跑。\\
+P6.7 & PN 后验与 P7 交接 & PN 以匹配参考重做同观测推断。归档链、恢复点、时长、失败与有效样本。在 P7 启动前根据实测预算、有效频带及覆盖率精度冻结正式注入队列。\\\bottomrule
+\end{longtable}
+\par P6.5 已完成历史冻结目标的检查。当前执行优先级见第 \ref{cur:state} 节。PN 需单独校准。P7 记录数据生成、训练、预热、采样与绘图成本，并在相同目标下比较完整调用数、墙钟时间与 ESS/小时。
+
+\subsection{PRD 图表与主张对应关系}
+\begin{longtable}{p{24mm}p{51mm}p{77mm}}\toprule
+证据 & 正文安排 & 图表验收\\\midrule\endhead
+B1、A1/A2 & 数据和推断流程，成分谱与统计失配 & 给出响应、有效源数、时变功率、有限窗相关、G/P 四阶差及配对误差区间。PN 分开显示固定和随机调制。\\
+B2、B3 & 数值与消融证据 & 已知答案似然差、严格与快速解误差、同基底线性及 Hybrid 对比，区分工程检查和实际泛化。\\
+A3、B4 & 三配置完整十参数图及同配置直接配对 & A、B 各一张三配置叠加图。正文三面板突出四个 SGWB 参数。固定代表性注入、坐标、参数顺序、颜色及 68/95\% 概率质量，检验平滑、支持域及多峰。完整角图放正文，强对照另列。\\
+A4、B5 & 独立注入集统计 & 每参数报告带符号偏差、RMSE、区间宽度和 68/95\% 覆盖。按注入计算配对区间，明确样本数、失败数及分母。先验预测 SBC 与固定真值重复覆盖分别绘制。\\
+A5、B6 & 三成分谱恢复 & 用联合加权样本传播 GB、AST 和 SW 谱，标出注入、有效频带、点态可信带及相对误差。以相同频带报告带内谱误差。\\
+B7、B8 & 效率、迁移和失败 & 给出采样代价、模态质量、训练外强度及不等臂结果。报告无改善案例和可支持的范围。\\\bottomrule
+\end{longtable}
+\par 正式集合先冻结主要 SGWB 指标、区间计算、科学上有意义的差异和集合精度。约 20 例预算先导用于估算方差及耗时，覆盖率结论按二项区间精度决定例数。参数偏差用固定坐标上的后验中位数减注入值，并报告同单位 RMSE。多峰参数同时给模态质量。偏差、区间宽度和覆盖联合解读。只有在相同输入上的集合差异有统计支持时，才报告某方法的性能优势。检出相变如单独立项，须增加无声波模型、无信号注入、误报及检出率。
+
+\chapterpage{沿用的补充实验与论文定位}
+\subsection{前景扣除、条件边缘化与固定目标}
+Zhang、Wang 与 Du 在 MBHB 和仪器噪声联合推断中，用卷积网络预测聚合银河前景的复数频谱。自适应阶段周期性更新共享预测，冻结后保留正式样本。所得后验条件于该预测，并对谱样条系数积分。其群体扰动与独立覆盖试验为本项目的验证设计提供参照。论文第三节给出了冻结调度，不能用早期讨论中的持续交替似然替代这一公开算法描述。
+\par 本项目沿用 SGWB 十参数合同，学习所选观测表示 $y=T(d)$ 的近似条件密度。模拟边缘化范围由源目录、权重家族以及相位、随机场和噪声路径的生成律决定。固定目录上的相位重复支持目录条件下的边缘化。目录外迁移需要单独评价。白化属于可逆坐标变换时计入 Jacobian。若只保留投影坐标，声明以投影观测为条件。若对全坐标使用低秩修正并结合解析补空间，明确写出联合分解和采用的条件独立或参考条件密度假设，保持 A/B 坐标一致。
+\par 若高斯核和学习核分别保持 $\pi_A$ 和 $\pi_B$，则 $\pi_B K_AK_B=\pi_B$ 一般没有保证。正式采样中的局部和全局分支各自以相同冻结的完整目标作接受校正，固定权重混合保持该目标。代理只筛选或生成候选，正式输出只记录完成完整校正的外层状态。区分三层证据：严格与快速 ODE 对比核查密度求值。直接 MH 与代理校正对比核查采样。独立注入核查学习密度和物理后验校准。
+\subsection{P6.5 收尾与 P6.6 参数方向诊断}
+\textbf{R5 当前证据。} 两个新采样随机流，每流各运行直接 MH 和延迟接受，每组四链、每链 12288 步。四组通过原收敛门槛，18 项尾部概率成对检查通过三倍联合 MCSE 门槛。该证据绑定同一两天等臂 P 开发观测和冻结 B-linear 数值目标。训练随机种子复验、独立物理注入和三配置生产分别登记。
+\par\textbf{R6 效率。} 历史冻结目标的隔离对照已归档，直接 MH 被选为历史目标的生产方案。以下为持续沿用的公平性合同。直接 MH 与两阶段延迟接受使用同一完整目标、提议、分散初值、精度、预算和隔离硬件负载。记录拟合、编译、预热、保留采样、检查点和诊断用时与总墙钟，分别报告完整与代理调用、最弱参数的 bulk/tail ESS 每小时、低峰频区域 ESS 和 MCSE。多步可逆代理 $K=1,4,16$ 保留为预算允许的次级比较，须先通过已知目标校正与恢复验证。生产选用通过诊断且单位成本有效样本表现合适的方法。R5 并发用时只作运行记录。
+\par\textbf{参数敏感性。} 冻结参数坐标和步长、方向、观测编号、模型版本与数值误差预算。对相同观测计算
+\[
+ D_v(\delta)=\ell(y\mid\theta+\delta v)-\ell(y\mid\theta),
+ \qquad D_v^B-D_v^{A_{\rm matched}} .
+\]
+覆盖声波振幅与峰频、天体背景幅度与谱指数、银河与背景、ACC/OMS 与前景的补偿方向。主轴和联合方向以开发数据确定，保留局部扫描及低峰频尾部。边界使用域内单侧差分并标记。合成分块零残差控制验收零修正。物理 G 用同坐标相关高斯核查有限窗结构，不预设零修正。P 上比较独立实现、训练种子与不同模型，同步报告方向上的后验质量和成分谱。数值差用对应严格解核验，沿用登记探针的 0.1 nat 参数对误差门槛，规模改变重新认证。物理 P 的参考高斯是对照，真实模拟器似然未知。
+\par 参数方向的似然差与网络训练的数据得分 $\nabla_y\log p_t(y\mid\theta)$ 分开报告。按本版 LC3 协议，在内部参数点用独立模拟估计 $\E_{y\sim p_{\rm sim}}[\nabla_\theta\log p_B(y\mid\theta)]$，连同模拟标准误检查系统偏移。此项为必要诊断而非充分校准。固定真值条件覆盖与先验预测 SBC 分别实施，导数数值预算另行登记。P6.6 归档解析对照、逐点似然差、数值误差和模型间差异，并按既有四链门槛验收同观测后验。
+\subsection{P6.7 与 P7 的场景和归因}
+\begin{enumerate}
+\item P6.7 对固定 OMS 包络与随机 OMS 调制分别使用自身匹配参考和训练权重，完成同观测后验。留出调制强度使用冻结模型作外推试验。记录注入路径策略、二阶统计、校准、采样失败与有效样本。已通过的短窗训练评分用于筛选，物理后验仍独立检验。
+\item P7 先用等臂时域做资源先导。模型内队列抽取未见的十参数及独立潜变量。模型外压力测试优先做一组近似匹配谱和跨通道协方差、但改变有效源数或亮源占比的配对前景，再做一组留出噪声强度或相关时间。以独立开发模拟预先登记频带、二阶匹配容差、协方差偏差及不通过时的分类规则。二阶失配超过容差的场景单列，归因覆盖其剩余协方差差异。频率导数扰动和新种群目录按资源增加，记录实际测试范围。
+\item 在各场景记录银河四参数的真值定义。若生成映射维持四参数合同，报告全部十参数。若群体变化使原谱族缺少对应真值，报告 SGWB 和仪器噪声恢复及前景后验预测，银河四参数用有效拟合参数标识。配对共用条件与可对齐的基础随机流，统计区间按独立物理注入计算。模型选择、任何区间校准和最终确认使用不同集合。
+\item A-original、A-matched 和适用同坐标的 A-correlated 给出逐级高斯对照。对 B-linear 与 Hybrid 用相同表示、数据和预算进行消融。数据变量上的仿射得分与高斯终端产生条件高斯密度。高阶优势须有 Hybrid 相对匹配高斯及同基底 Linear 的独立配对证据，并结合偏差、覆盖和成分谱共同判断。三配置代表性十参数配对后验按前节实施，长窗和不等臂域各自认证。
+\end{enumerate}
+\subsection{PRD 正文与图表安排}
+引言先提出 SGWB 与银河混淆前景的统计退化，再用 Full-Covariance 定义谱推断基线，以 Zhang 等说明学习式前景处理和跨群体校准的经验。方法依次说明模拟边缘化对象、有限窗高斯参考、条件得分密度及固定目标采样。结果按数据失配、数值与混合诊断、后验恢复、独立校准及压力测试组织。
+\par A1/A2 增加谱匹配的源数扰动及统计误差。B2 补参数方向似然差，B3 对照 Linear 和 Hybrid。A3/B4 正文用三个响应配置分面，在每个面板显示同配置、同观测的 A/B 主 SGWB 参数及联合退化。正文另列 A、B 各一张三配置完整十参数叠加图。B5 展示独立注入的偏差与覆盖率及不确定度，分列模型内与留出场景。B7 只比较通过诊断的同目标采样效率，训练成本单列。若使用无银河前景控制，其银河四参数不具备相同的物理真值含义。
+\par 固定注入的后验图用于展示机制，集合结论同时报告偏差、区间宽度、覆盖与失败比例。结论按实际可辨识范围写明统计收益、响应域限制和成本。局部响应诊断、尾部混合与群体泛化分别引用对应证据。
+
+\clearpage
+\chapterpage{采样进展与单次注入偏差}\label{sec:v17-snapshot}
+\subsection{P6.6.6 首对观测的最终记录}
+本节以提交 \texttt{341803b3bc3f} 为统计基准。v1.7 在 12 月 8 日记录了五个运行中的重试。12 月 9 日的\pinlink{p66-tdcii-first-fit/retry-20261208/final-20261209/README.md}{最终审计}表明，它们均已达到四链各 12\,288 步的首预算，均未通过，也均不具备延长资格。五项共调用完整似然 245\,780 次，累计 66\,542.620 作业秒。各作业并行，合计值不表示自然经过时间。
+\par 原 P6.6 物理后验使用\textbf{两天等臂时域}观测，采样间隔 5 s，每天 395 个频点、三个复通道，共 $2\times395\times3\times2=4740$ 个实坐标。有效频带约为 1.010805--5.588474 mHz，护栏内目录含 218547 个源。银河四参数使用已登记的局部参数域。90 天、宽银河先验、全频带、三配置及更大源群仍是后续分别验收的研究范围。延长总观测主要增加时段与统计信息。频率分辨率由 FFT 段长决定，Nyquist 频率由采样率决定，不自动扩大已选分析频带或覆盖声波谱下降段。
+\par 观测 \texttt{000001} 的原始十项短链及断点恢复均已通过。正式结果见下表，后续提议各自单独验收。
+\begin{center}\begin{tabular}{lll}\toprule
+方法 & G：匹配高斯前景 & P：离散源前景\\\midrule
+A-original & 已通过 & 已通过\\
+A-matched & 已通过 & 已通过\\
+B-linear & 未通过 & 已通过\\
+B-affine-VP & 未通过 & 未通过\\
+Hybrid & 未通过 & 未通过\\\bottomrule
+\end{tabular}\end{center}
+\par 首对编号为 \texttt{000001}。核心 G/P 的 A-matched/B-linear 对照完成 3/4。\texttt{000002}、\texttt{000003} 尚无通过拟合，\texttt{000000} 单列为历史开发观测。登记的 40 个拟合槽为 5 通过、5 失败、30 待做。这些槽不是 40 个独立物理实现。三个新观测点主要改变声波峰频，其余九参数相同，不能据此声称已验证十维参数域覆盖。
+\par \pinlink{p66-tdcii-joint-retry/README.md}{G B-linear 的联合提议}中，v1、v3、v4 未过短链，v2 通过短链与恢复后正式失败，$\alpha_2$ 和 $\varepsilon$ 的问题侧尾部 ESS 分别为 20.87 和 27.29。新随机流独立确认仍待执行。本节的“通过”仅指原采样标准。
+\subsection{首对 P 观测的参数补偿与区间收缩}
+在 \texttt{000001/P} 上，A-matched 和 B-linear 已分别通过原采样诊断，使用同一观测、先验和注入。表中误差为后验中位数减真值的绝对值，均使用原论文缩放/对数参数坐标。
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+参数 & A 绝对误差 & B 绝对误差 & A 的95\%含真值 & B 的95\%含真值\\\midrule
+$\log_{10}\Omega_{\AST}$ & 0.571405 & 2.078536 & 是 & 否\\
+$\varepsilon$ & 0.406774 & 1.593909 & 是 & 否\\
+$\log_{10}\Omega_0$ & 0.132864 & 1.258237 & 是 & 否\\
+$\log_{10}(f_p/\mathrm{Hz})$ & 0.696481 & 0.064892 & 是 & 是\\\bottomrule
+\end{tabular}\end{center}
+\par 声波幅度的 95\% 区间宽度从 2.742187 缩至 0.589972，绝对误差却增大。B-linear 的缩放 ACC 幅度区间约为 $[4.513916,5.113458]$，真值为 3.4。$\log_{10}A_2$ 区间约为 $[-6.319327,-6.245711]$，真值为 $-6.11$。
+\par \pinlink{p66-tdcii-lc1-lc4/README.md}{LC4 联合归因}从 A 的中位数向量移到 B 的中位数向量。 $\Delta\ell_A=-20.326$、$\Delta\ln R_{\rm corr}=+168.726$，合计 $\Delta\ell_B=+148.400$ nat。这是同一观测两个联合参数点的比较。四个相关参数未构成四次独立覆盖试验。
+\subsection{数值、采样与物理误差分别记账}
+\begin{longtable}{p{26mm}p{58mm}p{65mm}}\toprule
+层次 & 已有证据 & 该阶段的新增或保留任务\\\midrule\endhead
+密度数值实现 & LC1 在 G/P 登记的后验支持区及压力点上通过。 & 新白化或权重需重测网格、端点、参数对及方向导数。\\
+采样目标 & 直接 MH 或经验证的延迟接受均以完整冻结目标校正。 & 混合不良仍记失败。独立验证收据已接入，最终新流确认另列。\\
+物理学习校准 & LC2 的两组物理权重未过 G 门槛，LC3 确认重复偏移。 & LC5 先重建强高斯对照，再测试联合得分训练与独立覆盖。\\\bottomrule
+\end{longtable}
+\par 两训练种子的同基底 Linear 在 P 验证队列的平均对数评分比 Hybrid 高约 102、104 nat，在 G 也改善。P 减 G 的收益差区间含零。目前没有由此建立高阶非高斯修正优势。通用模型在 60 维相关高斯、12 维矩匹配混合的学习门槛仍有失败。控制专用模型的通过只能证明相应算法能够工作，不能替代物理候选架构的训练验收。
+\par 物理 G 包含有限窗跨频相关，而当前 A-matched 是 790 个 $6\times6$ 实协方差块的乘积。因此\textbf{物理 G 不普遍满足 $R_{\rm corr}=1$}。零修正只适用于直接从同一参考分块密度生成的合成零残差控制。60 实坐标 A-correlated 属于投影后的另一统计问题，不能直接当作 4740 维完整密度。只有证明与同一全维生成律或密度的投影一致性，才可称其精确边缘。投影验收不代表完整密度已验收。
+
+\clearpage
+\chapterpage{似然校准的诊断、修复与确认协议}\label{sec:calibration-v17}
+\subsection{误差定义与通过条件的层级}
+令 $p_\star(y\mid\theta)$ 表示冻结物理模拟器在所选坐标的条件分布，$p_B$ 表示学习密度。理想精确密度未知时仍可定义
+\begin{align}
+\delta(y,\theta)&=\ell_B(y\mid\theta)-\ell_\star(y\mid\theta),\\
+\pi_B(\theta\mid y)&=\frac{\pi_\star(\theta\mid y)\exp\delta(y,\theta)}{\E_{\theta\sim\pi_\star(\cdot\mid y)}[\exp\delta(y,\theta)]},\\
+\ell_{B,\rm fast}-\ell_\star&=(\ell_{B,\rm fast}-\ell_{B,\rm strict})+(\ell_{B,\rm strict}-\ell_\star).
+\end{align}
+最后一行区分求解误差与学习失配。有限链误差和模拟器对真实数据的域偏移另外登记。与参数无关的似然偏移不改变同观测后验，参数依赖偏移会改变后验。数值验收不能给出未知物理学习误差的上界。
+\par 以下保留 LC1--LC6 的判据。LC1 在旧权重登记点通过，LC2 和 LC3 已执行并检出学习失配，LC4 已有 P 组归因及 G/P 网格，G 组完整后验仍缺合格 B 链。LC5 的进度见第 \ref{v19:ledger} 节，LC6 待执行。各项区分通过、失败、证据不足与未执行。
+\subsection{LC1：将严格数值检查扩到后验支持区}
+\begin{enumerate}
+\item 固定数据、权重、白化、坐标、VP 日程、端点和生产求解器。基于已冻结开发链登记探针 ID：中央高概率区、低质量尾部、先验边界邻域、模态之间及成分退化方向分层抽取。保存选择算法与随机种子，不只在注入附近评价。
+\item 对每个探针做更严格容差及端点敏感性检查，记录 $e_i=\ell_{\rm fast}(\theta_i)-\ell_{\rm strict}(\theta_i)$。原参数对数值门槛为 $\max_{i,j}|e_i-e_j|\le0.1$ nat，等价于同一探针集上 $\max e_i-\min e_i\le0.1$。还需报告 NFE、失败率和关键后验方向的误差。
+\item 数值失败时保存旧正式链结果和失败记录。调整求解器、精度或终点后建立新目标版本，重做密度、采样与恢复验收。不能在旧链中途切换数值密度。参数导数使用 LC3 的独立误差预算，不能把 0.1 nat 当作任意小步长导数的充分精度。
+\end{enumerate}
+\subsection{LC2：用已知答案分离二阶修正与高阶学习}
+\begin{enumerate}
+\item \textbf{分块零残差控制：}直接从参考高斯生成，保持相同变换和 Jacobian，要求零残差的解析结果及学习结果分别满足登记的数值、学习门槛。
+\item \textbf{相关高斯控制：}在完全相同实坐标上比较 A-matched、A-correlated、Linear 和 Hybrid。小维使用精确稠密协方差。生产维先用可精确求逆与求行列式的结构化正定参考，例如 $C=D+UU^{\mathsf T}$，$D\succ0$。这仅是待验证候选。若物理相关具有更复杂形式，应扩大基底或改用经验证的稀疏/分带结构。不能用任意可能非正定的协方差差直接构造密度。
+\item \textbf{同矩非高斯控制：}使用已有矩匹配混合答案，训练实际候选架构与同预算 Linear。报告归一化密度、参数对似然差及未知条件的泛化。控制专用模型与实际网络分别列结果。
+\item 同坐标参考优先处理有限窗相关。投影实验须对 A、B 同时投影并定义各自投影密度。完整联合密度的数值不能直接代替投影边缘密度。门槛和后验敏感性在看留出结果前登记，候选失败不能由更换任务名称消除。
+\end{enumerate}
+\subsection{LC3：平均参数 score 检验与数值预算}
+在内部参数、参数无关支持及可交换积分微分的条件下，正确条件密度满足
+\begin{equation}
+\E_{y\sim p_\star(\cdot\mid\theta)}[\nabla_\theta\log p_\star(y\mid\theta)]=0.
+\end{equation}
+对学习密度检验
+\begin{equation}
+b(\theta)=\E_{y\sim p_{\rm sim}(\cdot\mid\theta)}[\nabla_\theta\ell_B(y\mid\theta)],\qquad
+\widehat b=\frac1M\sum_{m=1}^{M}\nabla_\theta\ell_B(y_m\mid\theta).
+\end{equation}
+这里使用\textbf{独立物理模拟}，而非模型自己生成的数据。后者可因自身归一化而天然给出零均值。此参数 score 与训练的数据 score $\nabla_y\log p_t$ 不同。所有梯度注明是 $\vartheta$、标准化 $q$ 还是物理 SI 坐标。参数 Jacobian 和先验梯度不得误混入似然 score。
+\par LC3 原实验先用每个条件 32 对独立观测估计方差与成本，再冻结确认样本量。新确认也须在抽样前登记可检测偏移、区间精度及预算上限，使用独立物理随机流。扩散训练中的加噪次数不计为物理重复。
+\par 用中心差分检查方向 $v$：
+\begin{equation}
+\widehat s_v(y;h)=\frac{\ell_B(y\mid\theta+hv)-\ell_B(y\mid\theta-hv)}{2h}.
+\end{equation}
+若分子数值误差上界为 $e_{\rm pair}$，导数误差最多为 $e_{\rm pair}/(2h)$。比较 $h$ 与 $h/2$，单侧边界差分单列。原 LC3 的步长与求解器预算各为 $0.05$ nat/$u$，不能只检查原采样的 $0.1$ nat 误差界。
+\par 通过规则须给出科学上可忽略的等价区间、多方向同时检验方法与足够检验功效，不能仅以“误差条包含零”作为通过。$b\simeq0$ 只是必要诊断：忽略观测、始终输出近似先验的模型也可能通过，必须结合 LC4、LC6 的信息量和谱恢复。
+\subsection{LC4：联合退化方向与同观测归因}
+已在 \texttt{000001/P} 的合格链上检查四个 SGWB 参数、噪声及银河四参数的联合补偿，归档成分谱与边界质量。新目标按同样流程先扫描登记的十维路径，再用合格的联合样本画边缘后验和谱，区分固定其余参数的条件切片与边缘后验。
+\par G 的 B-linear 通过后进行相同检查。若 G/P 都受影响，优先检查坐标、有限窗二阶结构、训练覆盖及共同退化。若主要出现在 P，进一步检查高阶结构和源实现泛化。若 A、B 同时偏移，检查模拟器、物理定义与可辨识性。归因由对照决定，不由哪条曲线更接近真值决定。三个峰频点的排序不能替代十维新参数抽样。
+\Needspace{9\baselineskip}
+\subsection{LC5：按原因修复，保留旧目标与失败证据}
+\begin{longtable}{p{30mm}p{65mm}p{54mm}}\toprule
+诊断原因 & 首选修复 & 新版本验收\\\midrule\endhead
+数值似然不稳定 & 改积分容差、端点、精度或稳定实现 & LC1 与恢复重验。旧链不拼接新目标\\
+跨频二阶结构遗漏 & 建立同坐标更完整高斯参考。训练剩余残差 & 相关高斯精确控制、P/G 配对消融\\
+条件域训练不足 & 增加独立物理实现与条件点，按退化方向布点 & 新条件留出、两训练随机流。不复用锁定测试调参\\
+均值或方差伪结构 & 核查物理相位对称性及其在联合表示下是否成立。做零偏置/对称性消融 & 仅在生成律支持时施加约束，比较完整密度和后验\\
+高阶表达不足 & 扩展非线性基底、频率/时间位置条件和训练覆盖 & 同矩混合与物理配对均检验。与同基底 Linear 公平比较\\\bottomrule
+\end{longtable}
+\par 64 个 P 物理训练实现与 20000 次人工加噪更新分别计数。增加训练步数不能替代新增物理覆盖。当前 B-linear 的高评分不证明其物理后验校准，Hybrid 也不能仅因表达能力更强被默认选中。以开发数据选择后冻结最终权重、求解器和验证协议，再使用未参与选择的数据确认。
+\par 若额外引入密度校准函数，应明确
+\begin{equation}
+p_{\rm cal}(y\mid\theta)=\frac{p_B(y\mid\theta)\exp c(y,\theta)}{Z(\theta)},\qquad
+Z(\theta)=\int p_B(y\mid\theta)\exp c(y,\theta)\,\dd y.
+\end{equation}
+只依赖 $\theta$ 的偏移在条件归一化后会抵消。直接在似然中减去一个凭真值调出的参数函数会改变后验，不能据此宣称得到校准的观测密度。温度缩放、损失重权或新网络都按新模型重新验证，保存原版本和失败样本。
+\subsection{LC6：独立确认、SBC 与科学验收}
+固定真值重复与先验预测 SBC 分开：前者估计条件偏差、区间宽度和条件覆盖，不要求正确 Bayesian 可信区间在每个固定参数点都精确达到名义覆盖。先验边界、弱识别和先验收缩尤其需要解释。SBC 按冻结先验抽 $\theta$，再抽独立观测，检查近独立后验样本的秩及先验预测平均覆盖。
+\par 后验自相关、并列秩、多参数/多方向检验和失败分母必须处理。两个方法共享观测时使用配对统计，共享物理随机流的三配置按注入聚类。不能把同一注入的多个参数、方法或配置当独立样本。先以约 20 个独立例估算成本。例如 200 个独立例在真实覆盖约 0.95 时的二项标准误约为 0.0154，这只是精度规划，不是默认充分门槛。
+\par 正式统计协议在确认前冻结：主要四个 SGWB 指标、等价或非劣界、希望检出的改进量、样本量/区间精度、多重检验及失败处理。报告十参数结果和谱恢复。全部通过需同时具备数值准确、冻结目标的链诊断、足够精度的独立校准，以及有信息的参数/谱推断。不能靠异常宽区间或输出先验取得表面覆盖。若收益仅来自二阶修正，论文按该结论表述。
+\begin{longtable}{p{13mm}p{63mm}p{73mm}}\toprule
+任务 & 必交产物 & 验收与推进条件\\\midrule\endhead
+LC1 & 探针表、严格/生产似然与误差预算 & 登记点参数对数值门槛通过。导数另验\\
+LC2 & 同坐标控制、实际候选和消融结果 & 学习与数值误差分开。失败归档，不由专用控制替代\\
+LC3 & 独立模拟清单、方向 score 与同时区间 & 完成独立确认，同时区间落入预注册等价域，数值预算与功效达标。偏移转LC5，不确定记证据不足\\
+LC4 & 同观测联合扫描、后验与三成分谱 & 完整揭示偏移和退化。诊断可发现失败，不要求 B 胜出\\
+LC5 & 修复原因、新目标版本、重新训练和数值记录 & 新数据确认前冻结。不改旧链目标和历史标签\\
+LC6 & 新注入集合、SBC、配对效果与失败率 & 精度满足预注册要求，证据与论文主张一致\\\bottomrule
+\end{longtable}
+\begin{center}\begin{tikzpicture}[>=Latex,node distance=4mm,box/.style={draw=deep,rounded corners,text width=13cm,align=center,font=\small,minimum height=8mm}]
+\node[box](a){冻结已有目标与原验收结果};
+\node[box,below=of a](b){LC1 数值复核 + LC2 已知答案与强高斯对照};
+\node[box,below=of b](c){LC3 平均参数 score + LC4 同观测联合归因};
+\node[box,below=of c](d){LC5 复核相关高斯、物理四阶结构和外推，再验收采样};
+\node[box,below=of d](e){LC6 新独立集合确认，再决定长窗、三配置及论文主张};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[->](\x)--(\y);}
+\end{tikzpicture}\end{center}
+\clearpage
+\chapterpage{历史诊断与旧版跨观测检验}\label{sec:findings}
+\decision{历史记录}{以下保留旧 LC3 修正适配器之前的原图与均值。修正后的归因见第 \ref{sec:explore} 节。旧 B-linear 的平均得分偏移与新版 LC5.8 的确认结果属于不同模型。}
+\subsection{同一份观测的三种比较}
+本节令 $y$ 为实虚展开的观测，$\ell_m(y;\vartheta)=\ln p_m(y\mid\vartheta)$，不含先验。对开发对 \texttt{000001}，按第 3 节代码坐标登记注入值
+\[
+\vartheta_0=(3.4,7.7,-15.19,-5.47,-6.11,-5.99,-11.65,0.72,-11.63,-2.50).
+\]
+这组数值属于受控模拟。原论文注入另列。G 组按源抽取复高斯系数，P 组固定源振幅、均匀抽取初相位。两组共用目录和非银河分量，同一源系数贯穿所有日、频点和通道。两个在 P 上训练的 B-linear 权重分别为 2605683、2605681，以下按此顺序记为 $B_0,B_1$。
+\vhead{条件切片}固定其余九维于注入点，改变一维，比较同观测的 $\Delta\ell_m=\ell_m(y;\vartheta)-\ell_m(y;\vartheta_0)$。在 P 组将 $\log_{10} A_2$ 移到下界 $-6.32$，两套权重均大幅改变了高斯基线的参数偏好。
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+全维切片，单位 nat & $\Delta\ell_A$ & $\Delta\ln R_{\rm corr}$ & $\Delta\ell_B$\\\midrule
+$B_0$ 对 A-matched & $-18.195$ & $+54.210$ & $+36.015$\\
+$B_1$ 对 A-matched & $-18.195$ & $+60.283$ & $+42.089$\\\bottomrule
+\end{tabular}
+\end{center}
+\vhead{边缘后验}\pinlink{p66-tdcii-truth-grid/dual-axis-20bin/comparison.pdf}{20-bin 双轴图}的左轴是条件切片，右轴对其余九维按联合后验积分。两者峰位受不同因素支配。按相同对数坐标画图，先归一化全部后验样本，再设显示范围。二维切片固定其余八维，同样不能替代边缘后验。
+\vhead{LC1 和 LC2}LC1 的 G/P 各 251 个探针对应 216/217 个不同坐标。生产与严格求解的最大参数对误差分别为 $3.88\times10^{-8}$ 和 $3.20\times10^{-8}$ nat。LC2 从两天各取频点索引 $0,1,197,198,394$，含 XYZ 实虚共 60 维。$\gv$ 是 G 在该投影上的精确高斯边缘。对仿射 B，投影完整流的均值与协方差得到同坐标的归一化边缘。
+\par 在同一 G 观测的 25 个参数点上计算 300 个无序点对相对 $\gv$ 的似然差 RMSE。A 为 0.372，$B_0,B_1$ 为 1.461、1.562 nat，两套 B 均未达到本次对 B 的 0.186 nat 界限。两套 B 的生产与严格计算间最大差仅 $2.22\times10^{-9}$ nat。300 个点对只代表一次物理观测。
+\par\smallskip{\small\pinlink{p66-tdcii-truth-grid/README.md}{全维网格及数值归档}\quad
+\pinlink{p66-tdcii-lc1-lc4/README.md}{LC1 与 LC4}\quad
+\pinlink{p66-tdcii-lc2/README.md}{LC2 边缘密度和控制实验}}
+
+\clearpage
+\subsection{LC3 的平均参数得分与同时区间}
+令 $\vartheta(u)=\vartheta_c+u v$。三个有符号位移分别为银河 $(\log_{10}A_2,\alpha_2)$ 上的 $(-0.21,+0.29)$，ACC--AST $(\vartheta_1,\log_{10}\Omega_{\AST})$ 上的 $(+1.6,-2.35)$，声波 $(\log_{10}\Omega_0,\log_{10}(f_p/\mathrm{Hz}))$ 上的 $(-1.37,-0.50)$。其余坐标位移为零。$u$ 为无量纲路径坐标。
+\par 对 $\vartheta_0$ 和沿三个方向各移动 $0.75$ 个位移的内部中心，各取 32 对先导观测与 1\,024 对独立确认观测。每个中心都测三个方向。下图仅展示注入点处的旧版平均方向得分（适配器修正前）。统计单位是一整对模拟观测，所有方向均固定 $y$ 求导。
+\begin{center}
+\begin{tikzpicture}[x=1.32cm,y=.81cm]
+\fill[fill=shade] (-.5,.08) rectangle (.5,6.12);
+\foreach \i in {-4,-3,-2,-1,0,1,2,3,4}{
+ \draw[black!14] (\i,.08)--(\i,6.12);
+ \node[below,font=\small] at (\i,.08) {$\i$};}
+\draw[deep!65] (0,.08)--(0,6.12);
+\foreach \i in {-0.5,0.5}{\draw[aqua,dashed] (\i,.08)--(\i,6.12);}
+\foreach \i in {2.1,4.1}{\draw[deep!25] (-4.5,\i)--(4.5,\i);}
+\node[anchor=east,font=\small] at (-4.7,5.60) {银河 / G};
+\draw[deep,line width=.85pt] (-0.22008,5.88)--(0.35861,5.88);
+\fill[deep] (0.06927,5.88) circle (1.7pt);
+\draw[rust,line width=.85pt] (2.76335,5.60)--(3.57530,5.60);
+\fill[rust] (3.16933,5.60) circle (1.7pt);
+\draw[aqua,line width=.85pt] (3.01691,5.32)--(3.86129,5.32);
+\fill[aqua] (3.43910,5.32) circle (1.7pt);
+\node[anchor=east,font=\small] at (-4.7,4.60) {银河 / P};
+\draw[deep,line width=.85pt] (-0.12858,4.88)--(0.46733,4.88);
+\fill[deep] (0.16937,4.88) circle (1.7pt);
+\draw[rust,line width=.85pt] (2.82192,4.60)--(3.61628,4.60);
+\fill[rust] (3.21910,4.60) circle (1.7pt);
+\draw[aqua,line width=.85pt] (3.06972,4.32)--(3.89194,4.32);
+\fill[aqua] (3.48083,4.32) circle (1.7pt);
+\node[anchor=east,font=\small] at (-4.7,3.60) {ACC--AST / G};
+\draw[deep,line width=.85pt] (-0.14928,3.88)--(0.69124,3.88);
+\fill[deep] (0.27098,3.88) circle (1.7pt);
+\draw[rust,line width=.85pt] (-3.90075,3.60)--(-2.86600,3.60);
+\fill[rust] (-3.38337,3.60) circle (1.7pt);
+\draw[aqua,line width=.85pt] (-3.50562,3.32)--(-2.49060,3.32);
+\fill[aqua] (-2.99811,3.32) circle (1.7pt);
+\node[anchor=east,font=\small] at (-4.7,2.60) {ACC--AST / P};
+\draw[deep,line width=.85pt] (-0.22341,2.88)--(0.66263,2.88);
+\fill[deep] (0.21961,2.88) circle (1.7pt);
+\draw[rust,line width=.85pt] (-3.91538,2.60)--(-2.82797,2.60);
+\fill[rust] (-3.37167,2.60) circle (1.7pt);
+\draw[aqua,line width=.85pt] (-3.52645,2.32)--(-2.45430,2.32);
+\fill[aqua] (-2.99037,2.32) circle (1.7pt);
+\node[anchor=east,font=\small] at (-4.7,1.60) {声波 / G};
+\draw[deep,line width=.85pt] (-0.05242,1.88)--(0.22062,1.88);
+\fill[deep] (0.08410,1.88) circle (1.7pt);
+\draw[rust,line width=.85pt] (-1.79614,1.60)--(-1.44190,1.60);
+\fill[rust] (-1.61902,1.60) circle (1.7pt);
+\draw[aqua,line width=.85pt] (-1.60838,1.32)--(-1.26503,1.32);
+\fill[aqua] (-1.43671,1.32) circle (1.7pt);
+\node[anchor=east,font=\small] at (-4.7,0.60) {声波 / P};
+\draw[deep,line width=.85pt] (-0.09611,0.88)--(0.19587,0.88);
+\fill[deep] (0.04988,0.88) circle (1.7pt);
+\draw[rust,line width=.85pt] (-1.80132,0.60)--(-1.43679,0.60);
+\fill[rust] (-1.61905,0.60) circle (1.7pt);
+\draw[aqua,line width=.85pt] (-1.60501,0.32)--(-1.25257,0.32);
+\fill[aqua] (-1.42879,0.32) circle (1.7pt);
+
+\foreach \x/\col/\nam in {-4/deep/{A-matched},-1.25/rust/{$B_0$},0.1/aqua/{$B_1$}}{
+\fill[\col] (\x,6.65) circle (2pt);
+\node[anchor=west,font=\small] at (\x+.08,6.65){\nam};}
+\fill[fill=shade] (1.4,6.48) rectangle (1.75,6.82);
+\node[anchor=west,font=\small] at (1.78,6.65){等价区间 $[-0.5,0.5]$};
+\node at (0,-.83) {\small 平均方向得分与 95\% 同时置信区间（nat/$u$）};
+\end{tikzpicture}
+\end{center}
+\noindent{\small 各横线为 168 项 Bonferroni 校正后计入数值误差的区间。点表示样本均值。原始 $B$ 检验与相对 $\gv$ 的配对检验分开计数。}
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+方向 & 观测 & $\gv$ & A-matched & $B_0$ & $B_1$\\\midrule
+银河 & G & $+0.083$ & $+0.069$ & $+3.169$ & $+3.439$\\
+ & P & $+0.089$ & $+0.169$ & $+3.219$ & $+3.481$\\
+ACC--AST & G & $+0.172$ & $+0.271$ & $-3.383$ & $-2.998$\\
+ & P & $+0.166$ & $+0.220$ & $-3.372$ & $-2.990$\\
+声波 & G & $+0.046$ & $+0.084$ & $-1.619$ & $-1.437$\\
+ & P & $+0.034$ & $+0.050$ & $-1.619$ & $-1.429$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent 四中心共 $4\times3\times2\times2=48$ 项原始 B 检验。46 项偏移，余下两项均为 $B_1$ 在声波内部中心的声波方向，证据不足。A 与 $\gv$ 的 24 个配对差通过等价检验。直接均值中 A 有 13 项、$\gv$ 有 9 项证据不足。$B_0$ 在 G 的 ACC--AST 方向从注入点的 $-3.383$ 变到对应内部点的 $+1.503$。用单点常数斜率修正会有反向风险。详见\pinlink{p66-tdcii-lc3/README.md}{完整 LC3 记录}。
+
+\clearpage
+\chapterpage{误差归因与优先级}\label{sec:explore}
+\decision{坐标修正后的复算}{本节使用已知模拟矩阵与修正后的实虚部约定。对照 v1.8 的原始表时须同时标注版本。该复算未重新训练网络。}
+\subsection{密度拟合改善时，参数方向仍可能变差}
+在 4 个中心与 3 个方向上，取 $u=\pm1/256$ 的 24 个参数点，计算 $D_{\rm KL}(\gv\Vert q)$ 中位数。另在每个中心固定坐标变换，对同观测中心差分减去精确 G 的中心差分。令 $Z\sim\mathcal N(0,I)$ 为经中心协方差白化的 G 观测，若差为 $\delta=a+b^TZ+Z^TMZ$，取 $M$ 对称，则
+\[
+\E\delta=a+\tr M,\quad \operatorname{Var}(\delta)=b^Tb+2\tr(M^2),\quad
+\RMS=\sqrt{\tfrac1{12}\sum_{c,v}\E[\delta_{cv}^2]} .
+\]
+\noindent KL 的单位为 nat，后两列为方向得分 RMSE（nat/$u$）。最后一列是反事实替换。
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+模型 & KL 中位数 & 原模型 & 中心均值与协方差换为精确值\\\midrule
+A-matched & 7.07925 & 1.26489 & 2.61363\\
+$B_0$ & 4.55878 & 3.10097 & 0.81670\\
+$B_1$ & 4.69278 & 3.01209 & 0.81952\\\bottomrule
+\end{tabular}
+\end{center}
+两套 B 在全部 24 个节点上的 KL 都低于 A，方向误差却更大。最后一列在局部使用 $\mathcal N(u\mu'_q,C_\star+uC'_q)$，导数由差分估计，保留各模型的一阶变化。该操作改善了 B，却使 A 变差。修复需同时约束条件分布及其沿参数的变化。中心替换依赖真值，只用来定位问题。
+\subsection{有限窗怎样改变局部参数判断}
+从每个参数点的 $\gv$ 精确矩阵出发，删除指定块之间的协方差，重新计算逆矩阵作用和对数行列式。最后一列复用 LC2 同一 G 观测。这里的矩阵消融与原网络的重训分开。
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+精确块内矩的保留方式 & KL（nat） & 得分 RMSE（nat/$u$） & 点对 RMSE（nat）\\\midrule
+逐日逐频点独立 & 7.079 & 1.265 & 0.372\\
+同频点保留跨日相关 & 7.047 & 1.251 & 0.196\\
+同日保留相邻频点组 & 0.035 & 0.152 & 0.180\\\bottomrule
+\end{tabular}
+\end{center}
+最后一行只有 $(0,1)$、$(197,198)$ 和 $394$ 三组。结果支持优先检查 Hann 窗邻频相关。$0.180$ 接近原观测上 $0.186$ 的门槛。连续 395 个频点还会跨越人为分块边界，必须用新连续频带验证。LC3 的 $\pm0.5$ 针对总体均值，不能套用到表中的 RMSE。
+\par\smallskip{\small 更正后的归因见 \path{v1.9-audit/kl.json}。分块消融见 \path{v1.8-exploratory/}。}
+
+\clearpage
+\chapterpage{LC5 修复方案与训练目标}\label{sec:repair}
+\subsection{真值约束应施加在哪里}
+\decision{方法选择}{有已知答案时，将注入处的归一化密度、相邻点的对数似然差和局部导数分开监督。在 P 模拟中，将训练真值用于评价生成参数下的密度和构造联合得分标签。测试时只提供观测与待评价的候选参数。}
+对固定真值 $\vartheta_0$，令 $p_0=p(\cdot\mid\vartheta_0)$，$p_\vartheta=p(\cdot\mid\vartheta)$。在共同支撑、内部参数及积分微分可交换时，
+\begin{align}
+\E_{p_0}[\ell_p(y;\vartheta_0)-\ell_p(y;\vartheta)]
+ &=D_{\rm KL}(p_0\Vert p_\vartheta)\ge 0,\\
+\E_{p_0}\!\left[\left.\nabla_\vartheta\ell_p(y;\vartheta)\right|_{\vartheta_0}\right]&=0.
+\end{align}
+真值最大化重复观测的期望对数似然。若 $y\sim\mathcal N(\vartheta_0,\sigma^2)$，单次观测的峰在 $y$，真值处导数 $(y-\vartheta_0)/\sigma^2$ 随观测而变。逐样本把该导数压到零会抹去信息。对先验边界、弱识别和多模态区域，还须分别报告先验影响。
+\vhead{常数校正的局限}对归一化条件密度乘 $\exp c(\vartheta)$ 再按 $y$ 归一化，因子会抵消。直接保留该因子则等价于改变先验权重。若只让每条曲线在真值处减到零，峰位和差分完全不变。若 $c$ 同时依赖观测，需计算第 \ref{sec:calibration-v17} 节的条件归一化常数。
+\subsection{区分二阶失配与非高斯信息}
+在同一参数处，令 $P$ 为逐源观测分布，$\gv$ 为与其均值、协方差一致的高斯。对任意非退化高斯 $Q$，在散度有限时，
+\begin{equation}
+D_{\rm KL}(P\Vert Q)
+= D_{\rm KL}(P\Vert\gv)+D_{\rm KL}(\gv\Vert Q).
+\end{equation}
+因为 $\ln(\gv/Q)$ 是观测的二次函数，在 P 和 $\gv$ 下期望相同。第一项衡量二阶匹配后剩余的信息，第二项可由高斯控制直接检验。两项都可能随参数改变，单个 KL 值不能保证似然比正确。
+\par B-linear 对固定物理参数的概率流是仿射映射，终端为高斯，诱导的条件密度仍为高斯。因此当前高斯候选在 G/P 上的总体平均参数得分相同。两组均发生偏移，首先指向共享的均值、协方差或参数响应。高阶收益必须用非线性候选另行检验。
+\vhead{可证伪的目标}若 A-correlated 足以恢复主要参数和谱，论文报告二阶修正的贡献。若非线性模型控制住高斯误差后，在独立 P 队列上进一步改善校准并保留信息量，再量化高阶收益。
+
+\clearpage
+\subsection{第一步，构造可验证的有限窗高斯参考}
+用线性算子 $\mathcal T$ 表示登记的裁边、去均值、Hann 窗、FFT、频点选择与实虚展开。$K_k$ 表示原时域分量的协方差，实化后按 $\mathcal T K_k\mathcal T^{\mathsf T}$ 传播。对银河源可直接在观测坐标计算正交初相位响应 $c_k,s_k$，同一个列向量包含两天的相应频点及 XYZ 通道。
+\begin{align}
+C_{\GB}&=\tfrac12\sum_k w_k^2(c_kc_k^{\mathsf T}+s_ks_k^{\mathsf T}),\\
+C_n&=C_{\rm acc}+C_{\rm OMS}+C_{\AST}+C_{\SW},\qquad C_{\rm ref}=C_n+C_{\GB},\\
+\ell_{\rm ref}&=-\tfrac12\left[y^{\mathsf T}C_{\rm ref}^{-1}y+
+                      \ln\det C_{\rm ref}+D\ln(2\pi)\right].
+\end{align}
+此处为零均值受控模拟，$D$ 为实际保留实维数。以 $6$ 维通道块组织频率与日索引，先做稠密精确答案，再比较保留块带宽、跨日项和伪协方差的消融。用正定分解求解线性系统并计算对数行列式。截带后逐点验证正定性，失败时扩大带宽或改用保持正定的分解，保留失败记录。不得用任意截断或事后对角扰动掩盖失配。
+\vhead{投影的定义}设 $S$ 为坐标选择矩阵，边缘协方差为 $SC S^{\mathsf T}$。用精度矩阵的子块或给遗漏坐标补零会得到不同问题。非线性全维流若不能计算精确边缘，单独训练投影模型或先验证边缘化算法，明确使用的推断对象。
+\subsection{第二步，将协方差修正与学习残差分开}
+记 $\ell_A$ 为 A-matched。修复版将密度变化分解为
+\begin{equation}
+\ell_B=\ell_A+\underbrace{(\ell_{\rm ref}-\ell_A)}_{\text{Gaussian correction}}
++\underbrace{(\ell_\phi-\ell_{\rm ref})}_{r_\phi}.
+\end{equation}
+若精确参考可直接计算，保留为独立方法。新候选按 $C_{\rm ref}=L_\vartheta L_\vartheta^T$ 计算 $x_0=L_\vartheta^{-1}y$。VP 扩散对标准正态保持不变，故设
+\begin{align}
+x_t&=\alpha_t x_0+\sigma_t\xi,\qquad s_\phi=-x_t+\Delta s_\phi(x_t,q,t),\\
+v_\phi&=-\tfrac12\beta(t)(x_t+s_\phi),\\
+\ell_\phi&=\ln p_T(x_T)+\int_0^T\nabla_x\!\cdot v_\phi\,\dd t-\ln|\det L_\vartheta|.
+\end{align}
+本式 $T=1$ 为扩散终点，$q$ 为十维网络条件。白化包含全部物理协方差时，零残差和标准高斯终端应精确复现 $\ell_{\rm ref}$。旧权重继续使用固定 $W$ 与 $+\ln|\det W|$。两条路径互斥，参数差分中始终固定 $y$，重算候选白化与雅可比。
+
+\clearpage
+\subsection{第三步，在 G 上验证密度、似然比与参数响应}
+设 $\ell_\star$ 为同坐标精确高斯答案，$\Delta_{ij}\ell=\ell(y;\vartheta_i)-\ell(y;\vartheta_j)$，
+$S_{m,v}=\left.\partial_u\ell_m(y;\vartheta_c+uv)\right|_{u=0}$。用下列三项分别评价真值处尺度、同观测相对排序及局部响应。可直接求解时把它们用作检验指标，只有近似或学习候选才引入相应损失。
+\begin{align}
+\mathcal L_{\rm value}
+ &=\E_{\,\vartheta_0,y}\big[(\ell_\phi(y;\vartheta_0)-\ell_\star(y;\vartheta_0))^2\big],\\
+\mathcal L_{\rm ratio}
+ &=\E_{\,y,i,j}\big[(\Delta_{ij}\ell_\phi-\Delta_{ij}\ell_\star)^2\big],\\
+\mathcal L_{\rm dir}
+ &=\E_{\,\vartheta_c,y}\sum_v w_v(S_{\phi,v}-S_{\star,v})^2.
+\end{align}
+对零均值高斯，令 $C=C_\star(\vartheta_c)$，$\dot C_v=\partial_v C$，$a=C^{-1}y$。方向标签可直接计算，
+\begin{equation}
+S_{\star,v}=\tfrac12\left(a^{\mathsf T}\dot C_v a-\tr(C^{-1}\dot C_v)\right).
+\end{equation}
+这两个量的抵消解释了为什么只校准二次型会留下参数偏差。对零均值候选协方差 $Q$，在真协方差为 $C$ 时有
+\begin{equation}
+\E_{\gv}S_{Q,v}=\tfrac12\tr\!\left[Q^{-1}\dot Q_v Q^{-1}(C-Q)\right].
+\end{equation}
+即使 $Q=C$ 使平均方向得分为零，$\dot Q_v$ 仍可能错误。因此还要检查逐样本似然差、导数及曲率。只在一个参数点对齐数值无法约束整个退化方向。
+\vhead{参数对如何抽取}每批覆盖局部双侧邻点、银河与背景的联合退化、跨峰频区间及安全的先验内边界。近邻和远端分开报告，双侧样本共享原始观测。对各方向抽查
+\[
+H_v(h)=\frac{\ell(y;\vartheta_c+hv)-2\ell(y;\vartheta_c)+\ell(y;\vartheta_c-hv)}{h^2}.
+\]
+二阶差分单独比较 $h$、$h/2$ 和严格解，不套用一阶导数预算。权重按训练尺度选定，留出中心只用于预先约定的评估。
+\vhead{零修正控制}直接从参考密度生成时检查 $r_\phi=0$ 的解析恒等式和训练误差。对物理 G，只有在该坐标上精确匹配联合高斯时才有此要求。两个已冻结模型均在 P 上训练，若新训 G 专用模型，单独报告训练分布和适用域。
+
+\clearpage
+\subsection{第四步，用模拟相位构造逐源 P 的联合得分标签}\label{sec:teacher}
+\decision{训练时可见的量}{保留训练模拟的相位或可重放随机键，用来构造联合得分。模型输入只有加噪观测、扩散时间与候选物理条件。推断端既不读取相位，也不读取注入真值。}
+在当前 P 实验中令 $z$ 为逐源初相位，给定 $z$ 后观测可写为
+\begin{align}
+y &= g_\vartheta(z)+n,\quad n\sim\mathcal N(0,C_n(\vartheta)),\\
+g_\vartheta(z)&=\sum_b w_b(\vartheta)g_b(z),\qquad
+w_b=\sqrt{P_b^{\rm tar}/P_b^{\rm cat}} .
+\end{align}
+$g_b$ 是固定目录第 $b$ 带的未重加权响应。仅对有源的合法频带计算振幅。物理白化使用总协方差 $C_{\rm ref}$，但给定相位后条件密度只用 $C_n$，避免重复加入银河前景。对固定带划分和正带功率，$\partial_i w_b=(w_b/2)\partial_i\ln P_b^{\rm tar}$。
+\par 令 $e=y-g_\vartheta(z)$，$a=C_n^{-1}e$，$\partial_i=\partial/\partial\vartheta_i$。固定 $y,z$ 对联合高斯条件项求导，得到完整数据的得分
+\begin{align}
+t_i(y,z;\vartheta)&=\partial_i\ln p(y,z\mid\vartheta)\nonumber\\
+&=(\partial_i g_\vartheta)^Ta+\tfrac12 a^T(\partial_i C_n)a
+-\tfrac12\tr(C_n^{-1}\partial_i C_n)+\partial_i\ln p(z\mid\vartheta).
+\end{align}
+均匀初相位独立于参数时末项为零。银河四参数走振幅导数，另外六个量走 $C_n$ 导数。若改源表筛选或先验，重新检验可微性和支持。
+\vhead{为什么标签可用}对 $p_P(y\mid\vartheta)=\int p(y,z\mid\vartheta)\dd z$ 求导并除以边缘密度，得到 Fisher 恒等式与平方损失分解。令 $T_v=v^Tt$，则
+\begin{align}
+S_{P,v}&=\E[T_v\mid y,\vartheta],\\
+\E[(S_{\phi,v}-T_v)^2\mid y,\vartheta]
+ &=(S_{\phi,v}-S_{P,v})^2+\operatorname{Var}(T_v\mid y,\vartheta).
+\end{align}
+条件方差与模型参数无关，回归可瞄准边缘得分。每个标签仍有波动，不能当作精确 P 边缘对数密度。以训练流单独生成标签并停止梯度，不对生成出的 $y$ 求路径导数。不得将测试分量或诊断目录用于训练。
+\vhead{量级先导}在注入点用既有矩阵估算，三个方向的联合标签标准差约为 4.075、4.175、1.244 nat/$u$。这些是完整数据的信息尺度，未测出 P 的条件标签噪声。先验证小规模混合分布的解析答案，再测 P 标签方差与计算成本。
+
+\clearpage
+\subsection{第五步，训练一个归一化密度并做公平消融}
+\par 对 P 的边缘对数似然没有逐样本精确值。每次训练从已知生成条件 $\vartheta_0$ 抽取物理观测，最小化各条件下的平均负对数似然等价于最小化条件 KL，差值仅为生成分布的条件熵。用同一概率流标量产生所有参数方向，保持不同方向对应同一个密度。
+\begin{align}
+\mathcal L_{\rm DSM}
+ &=\E\big[D^{-1}\|\sigma_t s_\phi(x_t,q,t)+\xi\|^2\big],\\
+\mathcal L_{\rm joint}
+ &=\E\sum_v w_v(S_{\phi,v}-v^Tt)^2,\\
+\mathcal L_{P}
+ &=\mathcal L_{\rm DSM}+\lambda_{\rm NLL}\E[-\ell_\phi(y;\vartheta_0)]
+                         +\lambda_{\rm J}\mathcal L_{\rm joint}.
+\end{align}
+数据得分 $\nabla_{x_t}\ln p_t$ 决定流的速度，参数得分 $\nabla_\vartheta\ell_\phi$ 描述物理量改变后的响应。对数值积分、散度和白化求导开销较大，可先对少量训练批次做方向监督。若使用两次流评价估计差分，必须记录截断误差与反向传播成本。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{27mm}YY}\toprule
+对照 & 唯一主要变化 & 需要观察的变化\\\midrule
+参考组 & A-matched 与 A-correlated & 有限窗二阶修正的收益\\
+线性组 & 同基底线性场，固定训练预算 & 学习二阶结构的代价和误差\\
+非线性组 & 加非线性项，仅用 DSM & 相对线性组的高阶增益\\
+密度组 & 加入归一化负对数似然 & 密度尺度、似然比和泛化\\
+方向组 & 再加联合得分，另跑仅加得分 & 哪一项改变方向偏差、谱恢复及成本\\\bottomrule
+\end{tabularx}
+\end{center}
+同一模型比较保持训练数据、条件编码、参考协方差、基底、开发预算和两套以上训练种子可比。同时报告等更新数与等墙钟下的结果。64 个独立 P 实现和 20\,000 次加噪更新分开计数。方向权重与损失系数只用训练和开发数据选择。
+\vhead{备选方法}若标签方差或参数求导成本无法满足预登记预算，等概率选 $\vartheta_i$ 或 $\vartheta_j$ 生成 $y$。以 $b=1$ 表示来源为 $i$，交换候选顺序以消除位置线索。令 $a=\Delta_{ij}\ell_\phi$，最小化
+\[
+\mathcal L_{\rm pair}=\E[\ln(1+e^a)-ba],\quad
+a^\star=\ln p_P(y\mid\vartheta_i)-\ln p_P(y\mid\vartheta_j).
+\]
+用稳定的 softplus 实现。在新参数对上检验概率校准、反向一致性及排序。分类器只作辅助时仍以同一归一化流为采样目标。PN 要重推带调制潜变量的条件分布，不能照搬 P 的标签。
+
+\clearpage
+\chapterpage{LC5 实验登记、验收与退出条件}\label{sec:steps}
+\decision{LC5 的设计与进度}{本节保留 v1.8 的原协议与先后关系。原始失败、独立复验、最新准入与追加的物理要求见第 \ref{v19:ledger} 节至第 \ref{sec:order19} 节。}
+\subsection{九个子任务与最小交付物}
+\noindent 以下为原登记计划。每次记录配置、随机流、输入输出哈希、机器环境、时间和明确结论。已有的诊断和探索性复算不直接计作新验证。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{13mm}p{55mm}Y}\toprule
+编号 & 任务 & 检查与交付\\\midrule
+5.1 & 冻结矩阵、分组、独立确认样本与预算。 & 记录参数中心、频段、方向、目录、带宽、求解器、失败规则和主要指标。按物理实现分组，查重并隔离锁定集。\\
+5.2 & 分离均值、协方差及其参数导数。 & 两个种子各给二次型、行列式、均值置零、替换中心矩与替换导数的对照。先重放旧结果，再测新条件。\\
+5.3 & 从 60 维控制扩到连续 16、32、64、128、395 个频点。 & 对比稠密、分带、跨日和伪协方差。查带边、正定性、似然差、方向、内存与时间。每级重新确认参考精度。\\
+5.4 & G 上验证参考、零残差和近似候选。 & 同坐标对照密度、近邻与远端似然差、方向和曲率。对比精确答案及原 A，单列物理 P 权重在 G 上的迁移。\\
+5.5 & 验证联合标签和损失梯度。 & 在已知混合分布上核对条件期望、解析导数和差分。再测 P 的方差、单位、时间、显存及相位隔离。\\
+5.6 & 扩展参数中心和物理实现。 & 沿三条退化方向及邻域布点，逐步覆盖十维。固定未见参数、相位与仪器实现，画物理样本数学习曲线。\\
+5.7 & 执行同预算消融及模型选择。 & 用同矩混合和物理 G/P 分别比较第 \ref{sec:repair} 节各组。预先指定主终点、非劣界与成本上限。负结果同样入表。\\
+5.8 & 冻结候选，使用未参与选择的数据。 & 复验 LC1--LC3、LC4 一维与二维网格部分。数值、学习、证据不足分项登记。失败后不得在同一确认集反复选择。\\
+5.9 & 前置检查合格后另立采样目标。 & 短链、精确恢复、正式诊断和新流确认。补齐 LC4 的联合后验和谱，冻结 LC6 验证清单。\\\bottomrule
+\end{tabularx}
+\end{center}
+\par 大维度若缺可靠精确参考，报告已验证子域和近似差异，推迟该域的精确性声明。控制专用模型与候选网络分别验收。新门槛必须在独立确认前写入配置，不能根据已观测的偏移选取。
+
+\clearpage
+\subsection{数值与学习门槛怎样分别使用}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{24mm}YY}\toprule
+项目 & 沿用判据 & 实测与适用范围\\\midrule
+LC1 似然差 & $\max e_i-\min e_i\le0.1$ nat。严格设置差和终端敏感性分别 $<0.01$ nat。 & 旧权重通过登记探针。改白化、参数域或求解器后重新核验。\\
+LC2 零残差 & 解析恒等式单验。训练控制的低噪声得分 RMSE $\le0.05$。 & 原三套仿射控制 0.0112--0.0120。\\
+LC2 相关高斯 & 参数对 RMSE $E\le\min(0.5\,\mathrm{nat},0.5E_0)$。 & 旧通用候选 0/9，结构化专用控制 6/6。物理 G 上两个 B 均未过。\\
+LC2 同矩混合 & $E\le\min(0.1\,\mathrm{nat},0.7E_0)$。 & 旧通用候选 0/9，专用控制 6/6。后者不改变前者结论。\\
+LC3 数值 & $h=1/128$ 与 $h/2$ 比较，后者为主。步长、ODE 各 $\le0.05$ nat/$u$。 & 最大差分别为 0.002736 和 $1.16\times10^{-8}$ nat/$u$，通过数值检查。\\
+LC3 统计 & 同时区间完整位于 $\pm0.5$ nat/$u$，含缓冲半宽 $\le0.25$，功效 $\ge0.8$。 & 原始 B 的两套权重均未通过。区间完全在带外一侧为偏移，其余未达到通过条件者记证据不足。\\\bottomrule
+\end{tabularx}
+\end{center}
+$E_0$ 是预先指定的零修正基准。原物理 G 用 A-matched，不能将这次 $0.186$ nat 界限推广到所有新问题。精确参考即答案时直接核对数值恒等式，不使用分母为零的相对改进率。
+\par LC3 原 168 项含四中心、三方向、两生成律、四个原始得分与三个相对 $\gv$ 的配对差，按双侧 Bonferroni 校正的 Student $t$ 区间加数值缓冲。新候选增加方向或模型须先登记新的检验族。对非线性 P 候选，以 P 模拟评价平均得分，G 输入变化另列迁移检验。$\gv$ 只给出 P 的同矩高斯对照，P 的真实边缘似然未知。
+\subsection{从局部诊断到最终偏差判断}
+\noindent 预先选定 $\log_{10}\Omega_{\AST},\varepsilon,\log_{10}\Omega_0,\log_{10}(f_p/\mathrm{Hz})$ 为主要物理终点。对同一注入 $r$ 同时保存两方法的中位数和可信区间。令 $b^m_{ri}$ 为有符号误差，$w^m_{ri}$ 为同级区间宽度，登记
+\[
+\Delta_i^{\rm err}=\frac1N\sum_r(|b^B_{ri}|-|b^{A_{\rm corr}}_{ri}|),\qquad
+\Delta_i^{\rm width}=\frac1N\sum_r(w^B_{ri}-w^{A_{\rm corr}}_{ri}).
+\]
+对两者及覆盖差给出按注入配对的区间，比较同基底线性模型时更换对照。列出计划数、有效对数和单侧失败。若仅见区间收缩却有偏差或漏覆恶化，不支持改善主张。LC6 分开报告固定注入与先验预测 SBC，检验谱恢复、后验秩和信息量。
+\clearpage
+\chapterpage{采样确认、证据入账与后续执行顺序}\label{sec:execution-v17}
+\subsection{平稳分布：固定目标与有效混合分别验收}
+对固定数值目标 $\widetilde\pi(\theta)\propto p_{B,\rm num}(y\mid\theta)p(\theta)$，MH 接受概率为
+\begin{equation}
+\alpha(\theta,\theta')=\min\left[1,\frac{\widetilde\pi(\theta')q(\theta\mid\theta')}{\widetilde\pi(\theta)q(\theta'\mid\theta)}\right].
+\end{equation}
+参数采用 logit 等非线性变换时计入相应 Jacobian。混合提议使用实际 proposal 概率，不能省略独立提议的密度比。若每个固定局部/全局核都保持同一 $\widetilde\pi$，固定概率混合亦保持它。用高斯近似生成候选必须由完整目标校正，不能周期性保存另一目标的未校正样本。
+\par 当前直接 MH 的固定目标实现及已有延迟接受验证解决的是“采哪一个数值分布”的算法问题。有限链能否遍历、数值分布是否准确、学习分布是否符合物理模拟器仍需分别验收。R6 已在历史同观测目标上完成效率比较，直接 MH 被选为当前生产方案。不能据此宣称任意新数据/提议下的所有加速方案都已通过。
+\subsection{P6.6.6 原门槛继续有效}
+\begin{longtable}{p{24mm}p{125mm}}\toprule
+项目 & 冻结的要求\\\midrule\endhead
+短链与恢复 & 每链 1024 步，丢弃 128 步。恢复分割点 137。连续与中断恢复运行的全部检查点字段逐项精确一致，仅累计墙钟字段 \texttt{wall\_seconds} 除外。局部接受率至少 0.08，全局至少 0.05。最低峰频切分 $-2.95$ 每链至少跨越 2 次。\\
+正式链 & 四链，首预算每链 12288 步、上限 24576 步，丢弃 256 步。十参数秩归一化 $\widehat R\le1.01$，bulk ESS 至少 400、tail ESS 至少 200。\\
+区域检查 & 峰频切分为 $-2.95,-2.8,-2.5$，各链每切分至少跨越 8 次。相应区域指标 ESS 至少 200、MCSE 不超过 0.05。\\
+原延长准入 & 目标与提议均不改变。首预算已经满足全部跨越条件，$\widehat R\le1.05$、bulk ESS 至少 150、tail/区域 ESS 至少 100，且数值检查无异常。延长前独立复核首预算与原始检查点前缀。\\\bottomrule
+\end{longtable}
+\par 以仓库冻结配置与验证器的具体定义为准。未通过的槽保留失败和尝试历史，新提议先短链/恢复后正式采样。重新构造提议属于新尝试，不能将旧提议链与新链直接拼接后宣称完成同一冻结正式运行。
+\subsection{最终提议的新随机流确认}
+部分重试提议使用旧正式链拟合，而各槽曾复用固定生产随机种子。固定提议后的 MH 公式仍然正确，但旧运行已参与提议选择，不能再把它当作不受选择影响的最终独立确认。
+\begin{enumerate}
+\item 记录训练提议所用链、筛选轨迹、提议版本和哈希。开发、短链、生产、确认的 RNG 命名空间分离。
+\item 最终提议冻结后派生至少两组新的、未参与拟合与筛选的独立主随机种子，每组登记四条分散初值链及预算，继续沿用原混合门槛。不按是否靠近注入真值筛选种子。
+\item 已为 G B-linear 登记边缘分位数、三个峰频概率和五个联合事件的独立流比较，界限为四倍联合 MCSE。MCSE 不可定义时记证据不足。新目标在运行前另行固定比较指标和精度。
+\item 多个候选通过时沿用已登记的 \path{selected-proposal-order.json} 优先次序。新策略在确认前冻结。历史原协议通过标签不撤换。新增确认作为单独证据列。最终用于科学结论的结果须同时标明原验收与新确认状态。
+\end{enumerate}
+\subsection{稀有尾部：先核实概率质量，再制定下一版协议}
+B-affine-VP 稀有峰频诊断给出 $P(\log_{10}f_p>-2.5)$ 约为 G 的 $1.10\times10^{-5}$、P 的 $2.13\times10^{-5}$，重要抽样的稀有侧 ESS 仅约 6.88、8.93（不同于正式 MCMC 的区域 ESS）。这些估计精度很低，只能提示现有门槛的成本问题。即使四链均达上限，保留样本总数为 $4(24576-256)=97280$，在保留段达到平稳分布的条件下，按点估计期望只有约 1.07、2.07 个稀有区样本。而每链 8 次跨越至少需要全体约 16 个稀有区样本，二者存在明显预算张力。
+\par 原五项重试均未通过，保留 $-2.5$ 切分。若原协议在预算上限内重复未满足，且独立尾部质量和精度评估表明固定跨越数与预算不匹配，应如实登记失败，并为\textbf{下一版独立采样协议}增加目标尾部的提议支持、经独立验证的稀有概率估计与置信上界，按科学相关的绝对精度登记区域标准。常规 $\widehat R$/ESS 门槛保留。零命中不能解释为概率为零。低 ESS 的点估计也不能用来判定“该尾部无需检查”。任何新规则都保存与原门槛的并列结果。
+\subsection{独立验证收据与结果账本绑定}
+提交 \texttt{695eb97} 已接入独立收据、随机流分离及延长前缀核验。五项旧失败和五项旧通过已复核。新候选须走同一验收路径，禁止由单个 \texttt{passed} 标记覆盖缺失的独立记录。
+\par 每份收据绑定完整链、审计、数据、参数域、目标代码、权重、白化、求解器、提议、采样协议、RNG/初始化、累计墙钟及验证器代码版本的哈希。汇总与配对脚本在缺收据、哈希不一致或独立复算失败时拒绝标记正式通过。恢复/延长预算也由原检查点重算。历史自动延长作业另做独立复核。未来运行入口在允许延长前强制检查首预算收据，不能仅依赖 \texttt{extend\_eligible} 标签。保存完整链或可检索的大文件对象及内容校验，不能只交付分位数或一张 corner 图。
+\par 时间分开记录候选拟合、编译/预热、正式采样、恢复、检查点和独立诊断。重复重试的总项目成本与选定链的效率分别报告。服务器取回后验证完整文件哈希，传输中断不能以截断产物作正式链证据。
+\Needspace{9\baselineskip}
+\subsection{执行顺序与两套目标的交接}
+\begin{longtable}{p{22mm}p{67mm}p{60mm}}\toprule
+顺序 & 具体工作 & 准入与完成口径\\\midrule\endhead
+当前 & 新版第 05 项已通过，开放全带开发。 & 旧长链暂停。见第 \ref{cur:state} 节。\\
+P6.6.6 & 原首对十项保留原判，旧目标若恢复，仍须从未通过项分别验收。 & 新模型单列矩阵，不回填旧槽，不拼接链，不替代原有失败。\\
+P6.6.7 & 核心四项通过后，依次处理 \texttt{000002}、\texttt{000003}，先每对核心方法，再扩展消融。 & 核心四项指同观测 G/P 的 A-matched/B-linear。其通过是下一步准入，不等于首对十项全部完成。\\
+新版确认 & 新版先验收网格、短链与恢复，再核查联合后验。LC6 另用独立集合。 & 在确认前固定候选、配对分母和主要指标。不得使用旧开发观测作为独立确认。\\
+P6.6.8 & 冻结配对分母、全链、失败、时间、校准状态与交接。 & 工程交接和科学校准分列。未完成槽及校准缺口可交接记录，不能据此称 P6.6 全面通过。\\
+P6.7 & PN 使用自身生成律、参考与权重完成独立后验。固定/随机调制分列。 & PN 的生成、训练及数值验收已有证据，物理后验校准仍需独立完成。\\
+P7 & 逐级扩至四天、八天及候选90天。扩参数域、频带和响应配置。正式集合与论文图。 & 每个新域重验数据、密度、学习与采样。先科学校准及成本先导，再冻结正式队列。\\\bottomrule
+\end{longtable}
+\par 两套任务独立准入。原 P6.6.7 尚未满足四项准入。旧 LC5.9 与新版第 05 项的观测布局相同，权重与采样记录分别保留。
+\par PN 已有六条 OMS 链路 TDI 前注入、固定包络、随机调制和相应匹配参考。固定非恒定包络条件下可为高斯但非平稳。平稳初始化的 OU 调制在边缘上可平稳，边缘化随机尺度后形成非高斯混合。论文分别报告这两类性质，不能把所有随机调制统一称作边缘非平稳，也不把训练工程验收当作 PN 后验校准。
+\Needspace{9\baselineskip}
+\clearpage\subsection{三配置与论文图的交付范围}
+三配置的代表性 P 分别比较原高斯、分块匹配、完整高斯和得分修正。正文并列 A、B 各一张完整角图，另用同配置强对照、独立校准与谱恢复支持科学论证。
+\begin{longtable}{p{21mm}p{74mm}p{54mm}}\toprule
+原图编号 & v1.8 增补的实证内容 & 支持的判断\\\midrule\endhead
+B2 & 生产与严格 ODE 误差、三方向同时区间、分布 KL 与参数得分 RMSE & 区分积分误差、密度拟合和方向偏移\\
+B3 & 连续频带与相关带宽，联合标签、同预算线性和非线性消融 & 确认收益是否超出二阶修正\\
+A3/B4 & 同观测修复前后后验、先验边界、联合退化。完整三配置十参数图 & 单实现机制展示，不代替覆盖率\\
+A4/B5 & 固定真值条件覆盖与先验预测 SBC 分面。失败分母和配对区间 & 集合校准、统计功效与信息量\\
+A5/B6 & 联合样本传播三成分谱，并列噪声功率补偿 & 参数偏差对应的物理成分误分配\\
+B7/B8 & 新随机流、稀有区域质量与误差、同目标 ESS/墙钟、外推失败 & 采样效率与可信适用范围\\\bottomrule
+\end{longtable}
+\par 正文依次报告生成模型、二阶及高阶结构、似然校准、冻结目标采样、独立后验校准和成本。若增益主要来自有限窗二阶结构，结论就归于协方差。声称非线性扩散改善推断，需要相对强高斯和同基底线性的独立证据。
+
+\clearpage\chapterpage{从旧版失效到投影确认}\label{v19:ledger}
+\decision{v1.9 的证据起点}{下列结果截至 \texttt{2ae542b7}。G 是匹配二阶矩的高斯观测，P 是独立随机相位的逐源观测。$\gv$ 是 G 的精确高斯密度，用于 P 时只匹配二阶矩。此处未使用官方盲数据作训练标签。}
+\vhead{先修正坐标，再比较模型}LC5.1--3 查明旧 LC3 的实矩适配器对虚部做了两次符号处理。对已按观测约定堆叠的实、虚部，通道变换应为 $\operatorname{diag}(U,U)$。物理 FFT 与生成协方差保持不变。原适配器与直接计算的对数密度最多相差 1.091 nat。修正后平均方向得分最多变化 0.1124 nat/$u$，旧 B 的 46 项偏移和 2 项证据不足仍成立。随后在完整两天频带上建立独立稠密参考。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{24mm}Y}\toprule
+原始记录 & 通过范围及限制\\\midrule
+\hist{lc54}{LC5.4} & 64 条新 G、26 个参数点。稠密参考在两个维度通过。全带快速近似的远点比较仍有失败。\\
+\hist{lc55}{LC5.5}、\hist{lc56}{5.6} & 混合分布联合标签与 P 随机相位标签分开验证。扩展训练中心和未见实现。权重只覆盖登记的投影。\\
+\hist{lc57}{LC5.7} & 首轮八组均未过 ACC--AST 主界，\hist{lc57-repair}{条件响应修复}后仍为 0/3。保留失败分母。新队列另验密度收缩，不合并试验。\\
+\hist{lc57-shrink}{收缩筛选} & $\lambda=0.50$ 的 P 组 ACC--AST 平方得分风险差约 $+0.0649$，多重调整上界 $0.1304<0.25$。$\lambda=0.75$ 的上界 $0.2729$ 超限。主候选通过非劣验收，点估计仍偏向参考。\\
+\hist{lc58-lc1}{LC5.8 LC1} & 8 条 G/P 探针上双种子似然差数值误差最大约 $4.55\times10^{-9}$ nat。积分精度不能代表物理准确性。\\
+\hist{lc58-lc2}{LC2} & 4 条 G 共 312 个对比，误差 $0.0132/0.0223$，上限 $0.0836$ nat。704 条独立同矩混合用专用权重，误差 $0.0375/0.0381$，上限 $0.0394$ nat。\\
+\hist{lc58-lc3}{LC3} & 8\,448 G 加 10\,752 P，46/48 通过。声波内部点 G 的 ACC--AST 两项半宽约 0.257。\hist{lc58-lc3-precision}{独立复验}另用 3\,200 G，半宽约 0.220，2/2 通过。原批次不追加。\\
+\hist{lc58-lc4}{LC4} & 两份 LC3 收据共同准入。8 条探针、160 条一维及 32 张二维切片，14\,770 个节点。P 上协方差与学习项各自最大变化约 42.53 与 0.65 nat。相比稠密基线，两个种子在 P 上分别新增 2、3 个边界极大值。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent{\small 表内链接固定到原始提交。LC5.9 单独见第 \ref{v19:pilot} 节。下文标为复算的数值只用于提出假设，标为新要求的检验尚待登记实施。}
+
+\clearpage\chapterpage{两天观测为何有两个维度}\label{v19:domain}
+\vhead{同一采样率和窗长}每个通道每日采样 $17\,280$ 次，间隔 5 s。两端各去掉 33 点，余 $17\,214$ 点去均值并加 Hann 窗。FFT 频率间隔约 $11.61845\,\mu{\rm Hz}$。两种表示均逐日保留三个复通道，实数维度为 $2\times D\times F\times3$，其中 $D$ 为天数，$F$ 为每日保留频点数。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrrrr}\toprule
+两天等臂时域 & 频点/日 & 复观测 & 实观测 & 参数\\\midrule
+原工程输入及完整稠密参考 & 395 & 2\,370 & 4\,740 & 10\\
+LC5.9 登记的诊断投影 & 5 & 30 & 60 & 10\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 分析带内从 0 起计的索引为 $0,1,197,198,394$，FFT 索引为 $87,88,284,285,481$。对应频率依次为 $1.010805,1.022424,3.299640,3.311258,5.588474$ mHz。该布局沿用 P2.7 的探针设计。P3.6 的 E1--E4 与 E5--E6 已区分两种布局。LC5.4 同时验收两者，后续学习及 LC5.9 使用小投影。
+\vhead{统计目标改变在哪里}令 $S$ 选取 60 个实坐标，$y_R$ 为其余坐标。对 G，
+\[
+p(Sy\mid\theta)=\mathcal N(0,SC_\theta S^\mathsf T),\qquad
+\ell(y\mid\theta)=\ell(Sy\mid\theta)+\log p(y_R\mid Sy,\theta).
+\]
+\noindent 边缘精度为 $(SC_\theta S^\mathsf T)^{-1}$。从完整精度矩阵直接截块得到条件精度。右端最后一项随参数变化，故不能将投影后验解释为完整后验，也不能把 60 维修正乘 79 来补齐。
+\vhead{复算有多少信息留在探针上}用 LC5.4 的同一批 64 条 G，在联合内部点 $\log_{10}(f_p/{\rm Hz})=-2.6875$ 核对方向导数 $s_v=\partial_u\ell(y\mid\theta+uv)|_0$。每条观测保留两个维度的配对，重采样 10\,000 次。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrrrr}\toprule
+方向 & 完整方差 & 投影方差 & 比值 & 95\% 描述区间\\\midrule
+银河幅度与斜率 & 183.549 & 3.230 & 1.76\% & 1.17--2.70\%\\
+ACC--AST & 62.824 & 1.225 & 1.95\% & 1.21--3.08\%\\
+声波幅度与峰频 & 7.804 & 0.156 & 2.00\% & 1.24--3.12\%\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 坐标保留率是 $1/79$。表中为一个 G 中心的局部样本方差比，不能解释为全局后验信息比例。LC5.9 的注入峰为 $3.162$ mHz，历史图 8 的 $5.623$ mHz 峰已高于本带上沿。必须单独检查峰两侧的可辨识性。
+\vhead{远点复核}沿相同方向前进 $u=0.5625$，G 平均对数似然变化依次从 $-26.073,-22.218,-0.270$ 变为 $-0.623,-0.195,-0.019$ nat。投影削弱了对这些远点的排斥。以各参数先验宽度缩放后，LC5.9 注入点的投影 G 协方差 Fisher 矩阵条件数约 $2.26\times10^8$，最弱方向主要涉及银河谱。应复核后验对先验边界的敏感性。
+
+\clearpage\chapterpage{源数、相位和逐源观测的配对}\label{v19:sources}
+\decision{百万级目标仍需单独完成}{TDC II 提供模拟的双白矮星源参数。母表行数、受控源池、频率护栏内源数和实际参与计算的唯一源数含义不同。论文逐项给出，并标明亮源与残余前景的处理。}
+\begin{center}\small\begin{tabularx}{\linewidth}{p{37mm}rY}\toprule
+数据层级 & 数量 & 解释\\\midrule
+发布模拟目录 & 45\,798\,127 & 亮源表列出其中 18\,984 项。\\
+受控源池 & 1\,569\,591 & 与亮源交集 18\,416。保留源 ID、去重和掩码规则。\\
+两天频率护栏 & 218\,547 & $0.95$--$5.65$ mHz。两侧各 50 $\mu$Hz 护栏，分带功率目标 99.5\%。\\
+五点响应并集 & 126\,308 & 当前 $\pm28$ 个 FFT 格邻域内按唯一源计。三组各有 119\,161、6\,400、747 个。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{跨维度的共同随机数}先冻结目录排序、源 ID、历元、相位和噪声实现。每个物理实现只生成一次完整观测，保存完整 $y$ 的摘要，再由索引表得到 $Sy$。直接生成窄带时按源 ID 取相位，复核与投影路径的一致性。若先筛选再依次抽相位，即使初始随机种子相同也可能给同一源不同的相位。
+\begin{enumerate}
+\item G/P 在每一对内共享登记的仪器与背景实现。G 用匹配协方差的高斯前景，P 用逐源随机相位。A/B 读取各自同一条观测的同一字节序列。每个模型都只接收候选参数与可观测量。
+\item 同一源跨通道、日段及频点复用相位。记录频漂、轨道、TDI、裁边、窗归一化和响应半径。复算的源和协方差相对误差上限约 $1.27\times10^{-14}$，仅适用于登记的响应与频率投影。
+\item 扩源先比较当前筛选、放宽功率阈值、加宽邻域和未删减参考。报告每带功率、交叉谱、四阶量、条件似然差与尾部接受率。物理近似预算在开发阶段单列，误差超过预留量时加宽或回退到直接求和。
+\end{enumerate}
+\vhead{源数如何影响非高斯性}对白化方向 $i$，记单源方差为 $v_{si}$，$\rho_i=\sum_s v_{si}$。若总方差为 1，则
+\[
+N_{{\rm eff},i}=\frac{(\sum_s v_{si})^2}{\sum_s v_{si}^2},\qquad
+\kappa_{iiii}=-\frac{3\rho_i^2}{2N_{{\rm eff},i}} .
+\]
+\noindent 两天 A/E 筛选和官方一年的亮源扣除对应不同总体。少量强源会降低有效源数。只有实际非零贡献的去重源数达到 $10^6$ 时才报告百万源实验。源数扩大后若高阶信号减弱，应报告可检测上限和失去增益的频带。
+
+\clearpage\chapterpage{物理四阶统计与模型的差距}\label{v19:k4}
+\vhead{在相同坐标比较}将两天 60 维观测按稠密参考 $C_\theta=L_\theta L_\theta^\mathsf T$ 白化，用冻结的正交余弦基 $V$ 得到 $z=V^\mathsf T L_\theta^{-1}y$。一颗双白矮星在方向 $i$ 上的响应为 $x_{si}=a_{si}\cos\phi_s+b_{si}\sin\phi_s$。相位对各源独立均匀，同一源的所有方向共享相位。定义
+\[
+ v_{si}=\tfrac12(a_{si}^2+b_{si}^2),\qquad
+ c_{sij}=\tfrac12(a_{si}a_{sj}+b_{si}b_{sj}).
+\]
+\noindent 利用 $\E\cos^4\phi=3/8$ 和 $\E(\cos^2\phi\sin^2\phi)=1/8$，有 $\E[x_{si}^2x_{sj}^2]=(v_{si}v_{sj}+2c_{sij}^2)/2$。减去所有二阶配对并对源求和，独立高斯成分不贡献四阶累积量。于是
+\[
+ K^P_{ij}\equiv\operatorname{cum}(z_i,z_i,z_j,z_j)
+ =-\tfrac12\sum_s(v_{si}v_{sj}+2c_{sij}^2),\qquad K^P_{ii}=-\tfrac32\sum_s v_{si}^2 .
+\]
+\vhead{现有模型能表述什么}以 $\varphi_d$ 表示 $d$ 维标准正态密度。现有模型在前八轴用 $\delta_i=0.97\,\mathrm{sigmoid}(h_i(\theta))$ 控制对称双峰，定义
+\[
+ b_i(x)=\tfrac12\sum_{a=\pm1}\mathcal N(x;a\delta_i,1-\delta_i^2),\quad
+ q_\lambda(z)=(1-\lambda)\varphi_{60}(z)+\lambda\varphi_{52}(z_{9:60})\prod_{i=1}^8 b_i(z_i).
+\]
+\noindent 两个分量都保持零均值和单位协方差。固定 $\lambda=0.50$ 时，$K^B_{ii}=-2\lambda\delta_i^4$（前八轴），其余对角量和所有 $i\ne j$ 的 $K^B_{ij}$ 为零。精确的归一化与二阶矩仍允许错误的四阶结构。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrrr}\toprule
+固定前八轴的对角误差范数 & $\gv$ & B 主种子 571 & B 复核种子 572\\\midrule
+注入中心 & 0.000773 & 0.110318 & 0.058752\\
+银河内部 & 0.000860 & 0.245110 & 0.329408\\
+ACC--AST 内部 & 0.000630 & 0.209353 & 0.284933\\
+声波内部 & 0.000809 & 0.107830 & 0.048804\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 表中为 $\|{\rm diag}_{1:8}(K^M-K^P)\|_2$。注入中心第一轴 P 为 $-0.000269$，B 为 $-0.103722/-0.056302$。四个中心最强边缘量均在第 13 轴。注入中心 $K^P_{10,13}\simeq-0.001265$。这些量来自逐源解析复算，不能据此断言后验偏差的大小。
+
+\clearpage\subsection{哪些方向被放大，哪些方向被遗漏}
+\noindent 固定注入中心、白化矩阵和余弦基。下图按预先定义的轴序展示前 16 个方向。纵坐标是四阶累积量\textbf{绝对值}的常用对数，物理值均为负。八轴以外模型给出零，故不在对数刻度上画点。只展示前八轴会漏掉第 13 轴。
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=1.02cm]
+\fill[fill=shade] (8.5,-6.5) rectangle (16.5,-.35);
+\foreach \i in {1,...,16}{\draw[black!12] (\i,-6.5)--(\i,-.35);
+\node[below,font=\small] at (\i,-6.5){\i};}
+\foreach \i in {1,...,6}{\draw[black!16] (.5,-\i)--(16.5,-\i);
+\node[left,font=\small] at (.5,-\i){$10^{-\i}$};}
+\draw[deep] (.5,-.35)--(.5,-6.5)--(16.5,-6.5);
+\node[anchor=west,deep,font=\small] at (.38,.08){$|\kappa_{iiii}|$};
+\node[anchor=east,font=\small,deep] at (16.28,-.67){B 在这些轴上的四阶量均为零};
+\node[below,font=\small] at (8.5,-6.98){固定余弦基的方向编号};
+\fill[deep] (1,-3.5702312) circle (2.1pt);
+\fill[rust] (0.82,-0.9841308) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (1.18,-1.2494760) circle (2.2pt);
+\fill[deep] (2,-4.0813299) circle (2.1pt);
+\fill[rust] (1.82,-3.6921558) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (2.18,-3.5659504) circle (2.2pt);
+\fill[deep] (3,-3.8661515) circle (2.1pt);
+\fill[rust] (2.82,-5.8205015) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (3.18,-6.0536825) circle (2.2pt);
+\fill[deep] (4,-3.8191399) circle (2.1pt);
+\fill[rust] (3.82,-3.0975598) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (4.18,-2.1876375) circle (2.2pt);
+\fill[deep] (5,-3.3764699) circle (2.1pt);
+\fill[rust] (4.82,-2.3532366) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (5.18,-3.5399468) circle (2.2pt);
+\fill[deep] (6,-3.4046814) circle (2.1pt);
+\fill[rust] (5.82,-1.4147139) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (6.18,-1.7726755) circle (2.2pt);
+\fill[deep] (7,-3.6868009) circle (2.1pt);
+\fill[rust] (6.82,-3.6551925) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (7.18,-5.2581812) circle (2.2pt);
+\fill[deep] (8,-3.4937281) circle (2.1pt);
+\fill[rust] (7.82,-4.0997819) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\draw[aqua,line width=.9pt] (8.18,-4.6290112) circle (2.2pt);
+\fill[deep] (9,-2.8036391) circle (2.1pt);
+\fill[deep] (10,-2.9624531) circle (2.1pt);
+\fill[deep] (11,-3.6225458) circle (2.1pt);
+\fill[deep] (12,-3.3614544) circle (2.1pt);
+\fill[deep] (13,-2.6834543) circle (2.1pt);
+\fill[deep] (14,-3.1217368) circle (2.1pt);
+\fill[deep] (15,-3.8337953) circle (2.1pt);
+\fill[deep] (16,-3.7008578) circle (2.1pt);
+\draw[deep,-{Stealth[length=2mm]}] (13.84,-1.65)--(13.07,-2.5);
+\node[deep,anchor=west,font=\small] at (12.55,-1.44){物理峰值};
+\fill[deep] (4.05,.08) circle (2.1pt);
+\node[anchor=west,font=\small] at (4.15,.08){物理 P};
+\fill[rust] (7.45,.08) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[anchor=west,font=\small] at (7.55,.08){B 主种子};
+\draw[aqua,line width=.9pt] (11.7,.08) circle (2.2pt);
+\node[anchor=west,font=\small] at (11.8,.08){B 复核种子};
+\end{tikzpicture}
+\end{center}
+\vhead{物理含义}主种子在第 1 轴上的绝对值约为物理值的 386 倍，而第 3 轴的修正明显过弱。第 9、10、13 轴已有较强的物理信号，两个种子都没有相应自由度。仅调一个全局收缩系数能缩小过强的修正，却不能在新方向上生成结构。
+\vhead{训练中需要区分的两种得分}数据得分为 $\nabla_z\log q_t(z\mid\theta)$，参数得分为 $S_v=\partial_u\log p(y\mid\theta+uv)|_{u=0}$。后者固定原始观测 $y$，对白化、旋转和雅可比同时求导。若联合标签 $T_v(y,\phi)$ 满足 $\E[T_v\mid y,\theta]=S_v^{\rm phys}$，则
+\[
+ \E[(S_v^B-T_v)^2-(S_v^D-T_v)^2]
+ =\E[(S_v^B-S_v^{\rm phys})^2-(S_v^D-S_v^{\rm phys})^2].
+\]
+\noindent 对同一物理实现使用同一标签可以消去期望中的条件方差，有限样本误差仍要计算。标签中包含的相位只供训练及验证。对物理 G 另用解析得分，不能把 P 的相位标签当作可观测特征。
+\vhead{训练与收缩分开}原模型以 DSM、负对数密度和联合标签共同训练，$\lambda$ 在训练结束后作用在归一化密度上。设混合中学习分量的后验责任为 $r=\lambda q_{\rm MH}/q_\lambda$，则 $\nabla\log q_\lambda=(1-r)\nabla\log\varphi+r\nabla\log q_{\rm MH}$。直接把对数似然差乘 $\lambda$ 一般会漏掉依赖参数的归一化因子。
+\vhead{反证检验}固定背景与目标带功率，改变强源占比和有效源数。逐源重建协方差并核对二阶差异，分开报告匹配和失配的场景。若修正只在二阶失配时有效，或在近高斯对照上仍放大四阶量，应退回检查白化与训练损失。
+
+\clearpage\chapterpage{怎样修复并验收高阶响应}\label{v19:fix}
+\vhead{先测量可学习的信号}前八轴只占固定基底上边缘四阶量平方和的 4.31\%--4.61\%。这一比值依赖基底，未计入混合项。首轮先在固定 60 轴、全部 1\,770 个轴对及独立固定投影上复核。另按频带、相位与亮源策略划分压力场景。PN 含额外仪器高阶项，须另建参考。
+\vhead{第一个对照只改振幅}用开发模拟的 $K^P_{ii}$ 初始化 $\delta_{i,0}=(-K^P_{ii}/2\lambda)^{1/4}$，并将范围约束在 $[0,0.97)$。注入中心第一轴的参考尺度约为 0.128。为小量设置由复算精度决定的绝对误差下限，禁止按接近零的真值直接做相对加权。若超出允许范围应报告不可表述的目标量。
+\vhead{第二个对照再改方向}只在训练集选择低秩正交方向 $U$，在相同的验证轴上比较。使用多个正交基时取归一化的密度混合，权重 $\pi_m\ge0$、$\sum_m\pi_m=1$，各分量的前两阶矩相同。因此
+\[
+K^B_{ij}=-2\lambda\sum_m\pi_m\sum_k \delta_{mk}^4 U_{m,ik}^2 U_{m,jk}^2.
+\]
+\noindent 这个结构能产生混合项，但未保证任意四阶张量均可表达。对随机单位方向 $w$ 另验 $\kappa(w^\mathsf Tz)$，检查只匹配 $iijj$ 切片遗漏的结构。若使用参数相关旋转或权重，参数得分需包含其导数。
+\vhead{训练与审核分开}在前文联合得分损失上增加两项约束。基准损失沿用 DSM、负对数似然和联合方向监督
+\[
+ D_j^2(M)=\frac{1}{|I_j|}\sum_{(i,k)\in I_j}
+ \left(\frac{K^M_{ik}-K^P_{ik}}{s_{ik}}\right)^2,\qquad
+ \mathcal L=\mathcal L_{\rm base}+\eta_dD_d^2+\eta_cD_c^2 .
+\]
+\noindent $I_d$ 为对角，$I_c$ 为严格上三角。$s_{ik}$、正则权重、旋转秩和训练预算仅用开发流冻结。物理标签由模拟器在训练参数生成，推断时只用候选参数和观测。零修正、振幅约束、旋转模型按同预算逐项比较。
+\decision{新增的物理准入标准}{新中心上按参数中心整组重采样。两种子的 $D_d^2(B)-D_d^2(\gv)$ 和 $D_c^2(B)-D_c^2(\gv)$ 同时单侧 95\% 上界均须不大于零。至少一类严格小于零才报告四阶改善。另保留 LC5.7 的 ACC--AST 风险上界 0.25、G/P 每维 NLL 差上界 0.01 nat 和已知混合门槛。证据不足时保留强高斯对照，禁止用同批确认样本调参。}
+
+\clearpage\chapterpage{参数外推与 P 组第 4 链}\label{v19:pilot}
+\vhead{固定的采样目标}LC5.9 用两天五频点的注入中心 G、P 各一条观测。主权重 261267571，复核权重 261267572。正式目标使用主权重的归一化解析端点。精确断点恢复检验的是实现一致性，短链检查的是提议能否移动。
+\begin{center}
+\begin{tikzpicture}[x=.0133cm,y=.85cm]
+\fill[fill=shade] (0,-.293863) rectangle (1024,2.261884);
+\foreach \y in {-1,0,1,2,3}{\draw[black!14] (0,\y)--(1024,\y);\node[left,font=\small] at (0,\y){$\y$};}
+\draw[deep,thin] plot coordinates {(1,2.078168) (2,2.446839) (3,2.446839) (4,-0.601336) (5,-0.601336) (6,-0.738324) (9,-0.738324) (10,2.531372) (11,2.111484) (12,1.779438) (13,1.743058) (14,1.690132) (15,1.964833) (16,1.964833) (17,2.196383) (18,2.196383) (19,1.440954) (20,1.783260) (21,1.930665) (26,1.930665) (27,1.734230) (28,0.796684) (29,-0.057642) (31,-0.057642) (32,-0.135146) (33,-0.060177) (34,-0.330792) (35,-0.330792) (36,-0.123324) (37,-0.123324) (38,1.018063) (41,1.018063) (42,1.261985) (46,1.261985) (47,1.725654) (48,1.725654) (49,0.263264) (50,0.263264) (51,-0.388931) (52,-0.239702) (53,-0.239702) (54,1.802793) (55,-0.166140) (56,-0.495435) (57,-0.495435) (58,-0.637197) (59,2.990869) (60,1.830250) (61,1.626835) (62,1.626835) (63,-0.341620) (64,-0.213843) (65,-0.371276) (66,2.668964) (67,2.903745) (68,2.903745) (69,2.805252) (70,-0.768030) (78,-0.768030) (79,-0.496569) (80,-0.496569) (81,0.058854) (82,-0.395327) (85,-0.395327) (86,0.156639) (87,-0.475760) (88,1.155217) (89,1.155217) (90,1.143725) (91,1.143725) (92,0.851920) (93,-0.579305) (94,0.067982) (97,0.067982) (98,0.371633) (99,0.261206) (100,-0.102498) (101,0.105840) (102,0.105840) (103,-0.212591) (104,-0.061356) (105,0.767184) (106,1.719554) (107,1.649057) (108,1.649057) (109,0.344494) (110,1.014413) (111,1.014413) (112,0.699380) (113,1.262675) (114,-0.594375) (115,-0.594375) (116,-0.403973) (117,-0.252157) (118,1.176342) (119,1.176342) (120,1.596664) (122,1.596664) (123,-0.160242) (127,-0.160242) (128,0.170716) (129,0.420940) (130,0.420940) (131,0.538024) (136,0.538024) (137,1.222403) (138,0.697803) (139,0.697803) (140,-0.480225) (142,-0.480225) (143,-0.195264) (144,-0.195264) (145,1.183888) (146,1.183888) (147,1.610169) (148,-0.169336) (149,-0.169336) (150,0.587874) (151,-0.261035) (152,-0.261035) (153,1.378998) (154,1.589117) (155,1.301146) (156,1.064062) (157,1.064062) (158,-0.498447) (159,-0.373949) (160,-0.358964) (165,-0.358964) (166,-0.405434) (167,-0.120244) (168,-0.304582) (169,-0.366841) (170,1.705549) (171,-0.205327) (172,-0.205327) (173,-0.191463) (175,-0.191463) (176,0.213169) (177,0.276213) (178,1.260202) (179,0.164973) (180,0.364614) (181,0.530702) (182,0.198022) (183,0.198022) (184,0.317021) (192,0.317021) (193,0.841762) (198,0.841762) (199,0.606550) (200,0.503435) (201,0.410667) (202,0.446154) (204,0.446154) (205,0.562400) (206,1.739051) (207,1.739051) (208,1.554234) (209,1.554234) (210,1.993144) (212,1.993144) (213,1.523642) (214,1.523642) (215,0.866083) (217,0.866083) (218,0.746851) (219,0.746851) (220,-0.967919) (221,-0.973517) (222,-0.973517) (223,-0.943700) (224,-0.946056) (225,-0.946056) (226,-0.949380) (234,-0.949380) (235,-0.938228) (242,-0.938228) (243,-0.933770) (244,-0.933770) (245,-0.930297) (247,-0.930297) (248,-0.969603) (249,-0.963735) (250,-0.978639) (251,-0.935245) (254,-0.935245) (255,-0.879417) (256,-0.879417) (257,-0.908119) (262,-0.908119) (263,-0.884780) (269,-0.884780) (270,-0.913619) (273,-0.913619) (274,-0.898706) (275,-0.951843) (276,-0.974773) (277,-0.976345) (279,-0.976345) (280,-0.991613) (281,-0.993759) (282,-0.988605) (283,-0.988605) (284,-0.993746) (286,-0.993746) (287,-0.994002) (288,-0.994002) (289,-0.991787) (290,-0.991776) (291,-0.991776) (292,-0.974353) (294,-0.974353) (295,0.726377) (296,0.865875) (297,0.865875) (298,0.190273) (300,0.190273) (301,-0.438873) (303,-0.438873) (304,-0.811916) (305,-0.738257) (306,-0.738257) (307,-0.722234) (308,-0.386451) (309,1.348497) (310,1.348497) (311,0.681012) (320,0.681012) (321,0.860588) (323,0.860588) (324,1.766138) (325,2.472684) (326,2.472684) (327,2.101539) (328,2.101539) (329,0.873993) (330,1.345889) (331,0.037627) (333,0.037627) (334,0.224834) (335,0.552497) (336,0.680153) (337,1.829424) (338,1.200517) (339,-0.240299) (340,-0.075618) (341,-0.314572) (346,-0.314572) (347,-0.314466) (348,1.278853) (349,0.882967) (350,-0.197248) (354,-0.197248) (355,-0.681647) (356,-0.832674) (357,-0.832674) (358,-0.758489) (359,-0.758489) (360,-0.662216) (361,-0.662216) (362,-0.109239) (364,-0.109239) (365,0.214148) (368,0.214148) (369,0.753873) (370,0.164030) (372,0.164030) (373,-0.106616) (374,-0.106616) (375,-0.430749) (378,-0.430749) (379,-0.418274) (381,-0.418274) (382,-0.335365) (385,-0.335365) (386,-0.572559) (389,-0.572559) (390,-0.119090) (391,0.219188) (395,0.219188) (396,0.384656) (397,0.131257) (398,0.637969) (399,0.637969) (400,0.881670) (402,0.881670) (403,0.115659) (404,0.115659) (405,-0.269748) (406,-0.796342) (407,-0.796342) (408,1.095761) (409,1.166403) (411,1.166403) (412,0.272974) (413,-0.668841) (414,-0.748013) (418,-0.748013) (419,-0.312112) (420,-0.250374) (421,-0.250374) (422,0.966484) (423,0.966484) (424,1.926655) (425,2.708207) (426,2.848627) (427,2.920502) (428,2.920502) (429,2.848618) (432,2.848618) (433,2.808328) (434,2.808328) (435,2.826896) (436,2.826896) (437,-0.742326) (438,-0.742326) (439,1.724604) (442,1.724604) (443,-0.562057) (444,-0.850921) (452,-0.850921) (453,-0.860202) (454,-0.860202) (455,-0.909224) (456,-0.914834) (464,-0.914834) (465,-0.948375) (470,-0.948375) (471,-0.982825) (493,-0.982825) (494,-0.989627) (500,-0.989627) (501,-0.991030) (510,-0.991030) (511,-0.993671) (512,-0.997151) (524,-0.997151) (525,-0.997685) (530,-0.997685) (531,-0.997409) (534,-0.997409) (535,-0.997733) (556,-0.997733) (557,-0.996934) (558,-0.996935) (566,-0.996935) (567,-0.998257) (569,-0.998257) (570,-0.999034) (580,-0.999034) (581,-0.998525) (589,-0.998525) (590,-0.997927) (603,-0.997927) (604,-0.998251) (605,-0.997808) (611,-0.997808) (612,-0.998385) (617,-0.998385) (618,-0.997727) (626,-0.997727) (627,-0.998675) (629,-0.998675) (630,-0.998670) (632,-0.998670) (633,-0.998472) (637,-0.998472) (638,-0.998206) (641,-0.998206) (642,-0.998654) (643,-0.998654) (644,-0.999010) (651,-0.999010) (652,-0.998892) (653,-0.998892) (654,-0.999117) (655,-0.998338) (657,-0.998338) (658,-0.997521) (671,-0.997521) (672,-0.998102) (673,-0.998102) (674,-0.998420) (675,-0.998600) (682,-0.998600) (683,-0.998288) (691,-0.998288) (692,-0.996189) (697,-0.996189) (698,-0.996376) (699,-0.996376) (700,-0.996975) (701,-0.996975) (702,-0.994740) (703,-0.994740) (704,-0.993531) (714,-0.993531) (715,-0.979600) (718,-0.979600) (719,-0.985092) (722,-0.985092) (723,-0.978745) (727,-0.978745) (728,-0.988498) (731,-0.988498) (732,-0.981009) (734,-0.981009) (735,-0.987389) (736,-0.990219) (737,-0.990219) (738,-0.992903) (739,-0.986321) (752,-0.986321) (753,-0.989217) (756,-0.989217) (757,-0.987878) (764,-0.987878) (765,-0.989717) (772,-0.989717) (773,-0.983410) (774,-0.983410) (775,-0.982534) (777,-0.982534) (778,-0.971824) (779,-0.967950) (781,-0.967950) (782,-0.972581) (785,-0.972581) (786,-0.976544) (787,-0.976544) (788,-0.971897) (793,-0.971897) (794,-0.981358) (796,-0.981358) (797,-0.991500) (805,-0.991500) (806,-0.994703) (807,-0.994703) (808,-0.989649) (816,-0.989649) (817,-0.990523) (818,-0.987765) (819,-0.990878) (831,-0.990878) (832,-0.987503) (837,-0.987503) (838,-0.987049) (839,-0.986558) (847,-0.986558) (848,-0.980735) (851,-0.980735) (852,-0.975359) (856,-0.975359) (857,-0.972895) (858,-0.972895) (859,-0.972109) (862,-0.972109) (863,-0.941987) (866,-0.941987) (867,-0.918442) (868,-0.911422) (872,-0.911422) (873,-0.872293) (874,-0.865510) (880,-0.865510) (881,-0.927426) (882,-0.937655) (884,-0.937655) (885,-0.911288) (896,-0.911288) (897,-0.889235) (900,-0.889235) (901,-0.901076) (903,-0.901076) (904,-0.896094) (909,-0.896094) (910,-0.717086) (911,-0.717086) (912,-0.662483) (913,-0.662483) (914,-0.479128) (916,-0.479128) (917,-0.651679) (919,-0.651679) (920,-0.668402) (921,-0.675730) (924,-0.675730) (925,-0.866009) (926,-0.866009) (927,-0.897333) (932,-0.897333) (933,-0.868743) (942,-0.868743) (943,-0.798962) (946,-0.798962) (947,-0.891602) (948,-0.876512) (949,-0.876512) (950,-0.833788) (967,-0.833788) (968,-0.808134) (969,-0.682088) (972,-0.682088) (973,-0.470846) (975,-0.470846) (976,-0.594641) (978,-0.594641) (979,-0.612858) (980,-0.507372) (985,-0.507372) (986,-0.604714) (999,-0.604714) (1000,-0.165593) (1008,-0.165593) (1009,0.314866) (1010,0.159121) (1024,0.159121)};
+\draw[very thin,black!60] (0,3)--(0,-1)--(1024,-1);
+\draw[rust,densely dashed] (443,-1)--(443,3);
+\node[anchor=west,rust,font=\small] at (450,2.67){最后一次全局接受};
+\foreach \x in {1,256,443,768,1024}{\node[below,font=\small] at (\x,-1){$\x$};}
+\node[font=\small] at (-68,1){$\varepsilon$};
+\node[font=\small] at (512,-1.95){P 组第 4 链步号（含预热）};
+\end{tikzpicture}\par
+{\small 蓝线为归档轨迹，浅色带为训练中心 $\varepsilon$ 的最小至最大范围。}
+\end{center}
+\noindent 逐步回放吻合 1\,024 次转移与最终随机状态。第 443 步后 581 步中，全局接受 0/289，局部接受 109/292。末段 $N_{\rm acc}/10^{-15}$、$\log_{10}\Omega_{\AST}$、$\varepsilon$ 的中位数分别为 1.482、$-10.186$、$-0.987$。原全局提议落在 $N_{\rm acc}/10^{-15}<2$ 与 $\varepsilon<-0.98$ 的边缘概率分别仅约 0.159\% 和 0.193\%。
+\vhead{如何区分两个问题}固定原状态、提议和接受随机数，单步换为稠密高斯或第二种子仍为 0/289。这支持先修正提议覆盖。反事实回放没有递推新状态，不能证明三条完整轨迹会相同，也不能排除学习项在外推区产生偏差。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{30mm}YY}\toprule
+训练域检查 & 现象 & 下一步\\\midrule
+40 个训练中心 & $N_{\rm acc}/10^{-15}$ 为 3.404--16.269，$\varepsilon$ 为 $-0.294$--2.262，$\log_{10}(f_p/{\rm Hz})$ 为 $-2.869$--$-0.957$。 & 在十维先验宽度归一坐标中检查最近邻和方向覆盖，分开记录单轴越界与联合稀疏。\\
+十维包围盒 & 盒体积约占均匀先验 1.94\%。保留步至少一轴越界的比例，P 为 95.65\%，重试 G 约 98.19\%。 & 盒外率受维度放大。盒内也可能稀疏。逐轴、联合距离分层评估模型误差。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent P 第 4 链末段 ACC 全部越界，$\varepsilon$ 约 95.7\% 越界。上述比例描述试跑轨迹，不能当作已收敛的后验质量。
+\vhead{实际先验}LC5.9 其余六个参数沿用前文宽先验，银河四参数按 $(\log_{10}A_1,\alpha_1,\log_{10}A_2,\alpha_2)$ 顺序用局部均匀区间 $[-15.4,-15.0]$、$[-5.7,-5.2]$、$[-6.32,-6.0]$、$[-6.2,-5.7]$。训练包围盒由 1\,024 个训练样本的 40 个不同参数中心给出。
+
+\clearpage\chapterpage{外推检查与投影正式链准入}\label{v19:sample}
+\vhead{旧 LC5.9 判定}在 $-2.95$ 分界，\hist{lc59}{原 G} 四链跨越 $6,6,8,0$ 次，\hist{lc59-g-retry}{独立重试 G} 为 $18,27,28,16$ 次，保留的 P 为 $16,12,14,2$ 次。后两者短链及恢复通过。P 的最大 $\widehat R$ 约 1.35，最小 bulk/tail ESS 仅约 9.6/15.1。这些数值提示长时混合风险，短链协议未将其作为正式判定。
+\vhead{先检查外推误差}把每个参数换成先验分位坐标 $x$。以训练中心 $x_c$ 定义距离 $d=\min_c\|x-x_c\|_2$。按开发流上的距离分位数、越界轴和联合薄弱区预先划分层次。保留均匀先验的完整支持，不在推断时裁去困难区域。
+\begin{enumerate}
+\item 取 ACC 低幅、AST 小斜率与高幅联合区、声波低频尾及相邻内点。加入训练域内部和先验边界对照，用新中心、新相位和独立仪器实现。边界用二阶单边差分，内点用中心差分，同一观测固定不动。
+\item 分层核对 G 的精确似然差、P 的联合标签和平均参数得分。沿三条已登记方向及越界法向重验 LC1--3 和四阶量。得分同时区间需落入 $\pm0.5$ nat/$u$，含数值缓冲半宽 $\le0.25$，设计功效 $\ge0.8$。失败则扩展训练中心，冻结新权重后重做独立确认。
+\item 合格后用独立开发流构造 P 的全维 Student-$t$ 混合、ACC--AST 与声波条件块、独立峰频分层更新。混合权重预先固定，保留覆盖全域的分量。设 $\eta=\operatorname{logit}x$，以
+\[
+\log a=\min\left\{0,\Delta\left[\ell_B+\log p(\theta)+
+\log\left|\frac{\partial\theta}{\partial\eta}\right|\right]
++\log\frac{q(\eta\mid\eta')}{q(\eta'\mid\eta)}\right\}
+\]
+逐分支验算。条件块使用归一化条件提议。所有分支指向同一密度。
+\end{enumerate}
+\decision{旧 LC5.9 试跑检查}{每组四链各 1\,024 步，弃 128，步 137 恢复，除墙钟外逐字段一致。局部/全局接受率至少 0.08/0.05，两个端点 $-2.95,-2.5$ 各链至少跨 2 次，两侧有占用且区域 ESS、MCSE 有限。另要求每链保留段前后半段均有全局接受，逐链报告最长滞留与薄弱区往返。}
+\noindent 新 P 提议独立编号。只改 P 提议可沿用原 G 验收。变更目标或白化则两组重验。正式链沿用前文四链门槛及两批独立流确认。
+
+\clearpage\chapterpage{完整频带的迁移顺序}\label{v19:band}
+\vhead{先辨明失败项}LC5.3 的稠密检查覆盖 13 种频带，LC5.4 已验证 4\,740 维精确 G。稳定计算后零流绝对误差 $5.82\times10^{-11}$ nat。全带测试中，下列较快算法均至少错过一项门槛。表内为原始归档的结果，尚未测试新版收缩模型的完整频带迁移。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrrrr}\toprule
+完整两天表示 & 点对 RMSE & 远点最大差 & 方向 RMSE & 缩放曲率\\\midrule
+A-original & 112.734 & 633.77 & 142.74 & 18.305\\
+A-matched & 10.293 & 84.98 & 12.227 & 3.061\\
+逐日内部稠密 & 1.771 & 16.39 & 1.331 & 0.382\\
+忽略复伪协方差 & 0.0146 & 0.1560 & 0.0075 & 0.0075\\
+跨日半径 64 & 0.0647 & 0.3766 & 0.0374 & 0.0092\\
+跨日半径 128 & 0.0089 & \textcolor{rust}{0.1223} & 0.0026 & 0.0039\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 前两列为 nat，方向为 nat/$u$。以同一子集的 A-matched 误差 $E_0$ 为准，点对 RMSE $\le\min(0.5,0.5E_0)$，近、远最坏误差各 $\le0.1$ nat，方向 $\le0.05$，曲率 $\le0.01$。半径 128 在远点超限。不能凭平均精度将它当作采样真值。
+\vhead{按频带扩展，时间保持不变}先冻结低、中、高三个频段的起止索引，逐段扩展。保留原五点作交叉校验。若分段拼合，必须保留段间协方差，不能将分别通过的密度直接相乘。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{30mm}p{30mm}Y}\toprule
+每日频点 & 两天实维 & 各级退出条件\\\midrule
+16、32 & 192、384 & 直接模拟与嵌套投影配对，复核窗、坐标、解析导数及每段边缘，定位丢失的混合项。\\
+64、128 & 768、1\,536 & 比较更宽带状近似、正定渐消核及低秩余项，单列行列式、条件数、内存与远点误差。\\
+395 & 4\,740 & 稠密参考复核，独立训练同域模型，G/P 重新执行 LC1--4、物理外推和采样验收。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{计算回退}每级先验收密度、再测每个有效样本成本。快速近似失败时保留稠密参考。若只用近似作延迟接受第一步，第二步须以完整冻结目标校正。若预算仍不支持，就报告该层的可行范围。已验证的稠密 G 不以快速算法成功为前提。
+
+\clearpage\subsection{全带联合密度的两个实现}
+\noindent 先验证可归一化的低秩校正，再决定是否需要让所有白化坐标都经过神经网络。设 $y\in\R^d$，$z=L_\theta^{-1}y$，$W_\theta^\mathsf TW_\theta=I_r$，$u=W_\theta^\mathsf Tz$。规定 $q_\phi(u\mid\theta)$ 是归一化的 $r$ 维密度。候选模型为
+\[
+ p_B(y\mid\theta)=p_D(y\mid\theta)
+ \frac{q_\phi(W_\theta^\mathsf T L_\theta^{-1}y\mid\theta)}
+      {\varphi_r(W_\theta^\mathsf T L_\theta^{-1}y)} .
+\]
+\noindent 在 $z$ 空间补齐正交基后，$u$ 的基准边缘是 $\varphi_r$，正交补的积分为 1，故上式对任一固定参数都归一。若 $q_\phi$ 匹配前两阶矩，联合密度保留原有限窗协方差。前提是正交补可继续采用独立高斯近似，这需要物理检验。
+\vhead{实现一，检验五频点之外的遗漏}令 $M_\theta M_\theta^\mathsf T=SC_\theta S^\mathsf T$，取
+\[
+ W_\theta^\mathsf T=M_\theta^{-1}SL_\theta,\qquad
+ p_B(y\mid\theta)=q_{S,\phi}(Sy\mid\theta)\,p_D(y_R\mid Sy,\theta).
+\]
+\noindent $q_{S,\phi}$ 此处指还原到物理坐标的五点密度。该构造用完整高斯条件分布保留其余频带信息。仅当选频索引、白化、源群和响应均匹配时才可复用旧模型作迁移对照。检验剩余坐标的条件方差、尾部和与所选方向的混合四阶量。若遗漏显著，只能作为对照。
+\vhead{实现二，加入新的物理方向}在独立开发中心上，用源响应四阶量与 SGWB 得分方向选择候选子空间。按固定的秩阶梯增加方向，冻结正交化、符号与排列。若 $W_\theta$ 随参数变化，核对推断路径的连续性以及 $\partial_\theta W_\theta$。若由数据自适应选方向，必须重新推导归一化，不能将其当作固定基。
+\[
+ \nabla_z\log p_B(z\mid\theta)
+ =-z+W_\theta\left[\nabla_u\log q_\phi(u\mid\theta)+u\right].
+\]
+\noindent 在白化空间做各向同性 VP 扩散时，可在低秩空间计算残差和散度。完整高斯的二次型与行列式仍须计算。每个参数点都要计入分解、投影、网络和回传成本。
+\decision{迁移验收}{检验 $W^\mathsf TW=I$、$q=\varphi$ 时全带绝对误差 $\le10^{-7}$ nat，以及已知答案的似然差、方向和曲率。用独立 P 检验正交补和交叉方向。新秩没有达到物理或校准目标时，报告未解释的结构，不把低秩近似写成全带精确解。}
+
+\clearpage\chapterpage{得分学习究竟贡献了多少}\label{v19:gain}
+\vhead{先把总变化拆开}只在同一个 $y$、同一候选参数、同一坐标测度下，记 $O$ 为 A-original，$M$ 为 A-matched，$D$ 为稠密 $\gv$，$B$ 为收缩模型。
+\[
+\ell_B-\ell_O=
+\underbrace{\ell_M-\ell_O}_{\text{分块匹配}}+
+\underbrace{\ell_D-\ell_M}_{\text{有限窗二阶结构}}+
+\underbrace{\ell_B-\ell_D}_{\text{学习模型相对强高斯}} .
+\]
+\noindent 用 LC5.8 原 LC3 的 19\,200 条观测，在各自生成参数处复算，四个已知中心等权。独立补测数据不合并。下表为每条 60 维观测的平均对数密度差，单位 nat，正值表示左侧方法给生成数据更高的平均对数评分。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrr}\toprule
+同观测差值 & G & P\\\midrule
+A-matched 减 A-original & $+0.057448$ & $+0.059248$\\
+稠密高斯减 A-matched & $+7.05914$ & $+7.08590$\\
+B 主种子减稠密高斯 & $-0.001423$ & $-0.001028$\\
+B 复核种子减稠密高斯 & $-0.002114$ & $-0.002286$\\\midrule
+B 主种子减 A-original & $+7.11517$ & $+7.14412$\\\bottomrule
+\end{tabularx}\end{center}
+\noindent P 上两个学习增量的条件标准误约 0.000552、0.000769 nat。它们不包含新中心或重新训练的不确定性。这批数据上总增量来自二阶结构。仅用 B 对 A-original 的比较，会把协方差修复归给学习算法。
+\vhead{今后同预算对照的最低配置}
+\begin{enumerate}
+\item $O,M,D$ 分别量化历史基线、分块匹配及完整有限窗相关性。只有同域通过全部数值门槛的近似，才可作为经验证的替代实现。
+\item 固定白化、基底、训练条件、开发样本和计算上限，加入纯线性控制 $L$、显式同矩非高斯模型及带得分训练的候选 $B$。训练模拟、初始化、更新预算与选模机会各自登记。
+\item 同一结构分别使用含与不含去噪得分匹配（DSM）的目标。去掉 DSM 后保持其余损失、归一化与调参预算可比。$B-D$ 衡量非高斯模型增量，$B-L$ 衡量相对线性增量，去除 DSM 的配对才直接检验得分训练贡献。
+\end{enumerate}
+\decision{区分模型和求解器}{现有 B 在采样中直接计算归一化解析端点。概率流与解析端点一致支持数值正确性。若两者定义同一密度，它们之间只比较数值误差和成本。采样加速也不能证明推断更准确。}
+
+\clearpage\chapterpage{独立确认的统计设计}\label{v19:confirm}
+\vhead{主问题与主终点}以未见 P 实现的四个 SGWB 坐标 $J=(\log_{10}\Omega_{\AST},\varepsilon,\log_{10}\Omega_0,\log_{10}(f_p/{\rm Hz}))$ 构造一个复合主终点。对模型 $M$ 和第 $i$ 条观测，设 $m_{ij}^M$ 为边缘后验中位数，$w_j$ 是登记的先验宽度，定义
+\[
+ R_i(M)=\frac1{4}\sum_{j\in J}\frac{|m_{ij}^M-\theta_{ij}^{\rm inj}|}{w_j},
+ \qquad d_i(C)=R_i(B)-R_i(C).
+\]
+\noindent 每中心先取配对均值，再对中心等权。另报十参数逐项有符号偏差、绝对误差、联合退化方向、成分谱风险及区间宽度。先验若改变须整组重验。不能用少数单次后验贴近真值替代总体检验。
+\vhead{冻结样本量与差异界}以下为新研究设计，须在独立开发先导后写入机器可读协议。对每个比较提前给出有科学意义的最小改善 $\delta_C>0$、期望真实改善 $b_C>\delta_C$、允许的覆盖损失与宽度膨胀、失败率和成本上限。用开发中心间配对标准差 $\hat\sigma_C$ 初估
+\[
+ n_C=\left\lceil
+ \frac{(z_{1-\alpha/K}+z_{0.8})^2\hat\sigma_C^2}{(b_C-\delta_C)^2}
+ \right\rceil .
+\]
+\noindent 这里 $n_C$ 是独立中心数，$K$ 包含主要对照、种子和声明的场景。取 $\alpha=0.05$。用中心和中心内物理实现两级重采样核验同时覆盖及功效，按最严格终点取预算。若估计不足则缩小声明范围或先增加开发实现。不能把节点数、链步数、种子或同一相位的多个窗口当作独立观测。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{27mm}Y}\toprule
+结论 & 新确认队列的必要条件\\\midrule
+独立改善 & 两种子分别对 $D$ 和 $L$ 的同时单侧上界 $U_C<-\delta_C$。G 上满足预先登记的非劣与覆盖限制。若只胜过 $O$，仅报告相对原基线的结果。\\
+得分贡献 & 含 DSM 的候选相对同结构去掉 DSM 的对照达到改善界，训练预算与调参机会配平。若显式密度同样好，应如实给出差异界限。\\
+校准与风险 & 固定中心报告条件覆盖和区间宽度。独立先验预测做 SBC，含参数秩、联合函数与观测相关统计量。68\%/95\% 覆盖、宽度与失败率均须通过预登记界限。\\
+无法判定 & 原登记分母包含不收敛和数值失败。报告成对成功子集及缺失敏感性，用 $R\in[0,1]$ 给缺失项作最坏界。结论依赖删失或区间太宽时记为证据不足。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent P 的真实边缘密度未知。预测评分、方向得分、后验风险和计算效率各自单列，避免相互替代。
+
+\clearpage\chapterpage{八项任务的总体设计与原判}\label{sec:order19}
+\decision{八项任务的对应关系}{下表保留 v1.9 任务定义。第 01--05 项的后续通过范围见第 \ref{cur:state} 节。第 06--08 项和投稿图号按 v1.9.3 细则执行。}
+\begin{center}\small\begin{tabularx}{\linewidth}{p{32mm}YY}\toprule
+任务 & 必交产物与通过条件 & 未通过时的处理\\\midrule
+01\quad 冻结对照 & 登记源 ID、坐标、观测哈希、完整与投影索引及随机流。两对跨维度观测已通过。 & 查实虚符号、窗和相位索引。避免同名场景混用样本。\\
+02\quad 高阶物理 & 独立验证源和、前两阶矩、全部边缘和混合四阶量。依第 \ref{new:order} 节的十个子任务验收新候选。 & 两套原权重均失败。后续新候选经独立队列复核通过。\\
+03\quad 参数外推 & 冻结新中心、边界方向与预算，重验方向得分、已知答案和四阶约束。 & 扩训练域并重新选择候选，不缩先验。旧确认集只可作开发证据。\\
+04\quad 重新确认 & 另用独立流复筛 LC5.7，依次执行 LC1、LC2、LC3、LC4。 & 缺收据、标签泄漏、失败或精度不足均停止。新增复验须另行登记。\\
+05\quad 采样与恢复 & P 补充提议，目标改变时 G 同步重验。短链后另行登记正式链、两批独立流及同观测强对照。 & 只改提议则重做短链与恢复。只有符合原延长准入才可延长。\\
+06\quad 两天全带 & 按第 \ref{v19:band} 节逐带扩展，每一级重验参考、模型、外推与混合，交付准确度及耗时表。 & 快速解失败保留稠密参考。新层失败只报告上一级范围。\\
+07\quad LC6 独立集合 & 先冻结第 \ref{v19:confirm} 节的效应量、功效及控制界。新中心、新相位、新仪器上验证覆盖和独立增益。 & 非劣或无显著增益均可报告。超出预算时标明未验证范围。\\
+08\quad P7 扩展与论文 & 分开验收四天、八天及候选 90 天。三配置分别采样再叠图。随机 PN、官方数据和百万源另列。 & 更换响应、源群或窗口则重做同域验收。证据不足的场景不进入主结论。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent LC5.9 正式采样和原 P6.6.6 长链均暂停。旧提议和旧权重只作诊断。原 P6.6.6 仍为 5/10，核心 3/4。只有旧核心四项齐全才恢复原 P6.6.7。P6.6.8 单列原失败与新版交接记录。
+
+\clearpage\chapterpage{正式链的证据与论文图表}\label{v19:deliver}
+\vhead{第 05 项的独立验收}冻结似然实现、参数域、先验、白化、提议和随机流。正式四链各 12\,288 步，丢弃 256 步。所有链的三个峰频分界 $-2.95,-2.8,-2.5$ 均需至少跨越 8 次。十参数 $\widehat R\le1.01$，bulk ESS $\ge400$，tail ESS $\ge200$，区域 ESS $\ge200$ 且 MCSE $\le0.05$。首预算必须满足前文延长条件并验证前缀才可续到 24\,576。失败不拼链。
+\par 最终提议另用两组独立四链确认。登记边缘分位数、峰频区域概率和联合尾部事件。两批差值需在四倍联合 MCSE 内，同时满足预设精度上限。每组归档原始链、检查点哈希、调用数、总墙钟、峰值内存与显存、恢复记录、独立验收收据及失败尝试。按最慢有效参数报告 ESS/小时。
+\vhead{避免把扩时当作扩带}四天若沿用 395 点则为 9\,480 维。若改用约 1--12 mHz、每天 946 点，八天与 90 天分别为 45\,408 和 510\,840 维。后两项为候选布局的算术规模，须重新生成掩码并清点响应零点、护栏、源数和可用日段。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{31mm}Y}\toprule
+证据与图表 & 作图要求和允许的解释\\\midrule
+A1、A2 & 逐带画源数、$N_{\rm eff}$、前景功率占比、有限窗交叉谱和 $K^P$。将频带与源群影响分开。PN/GN 单列仪器调制与瞬态。\\
+B1、B2 & 画固定坐标、参量条件、白化与归一化密度流程。展示零残差、精确混合、积分和远点误差。每种维度另列。\\
+B3 及诊断附图 & 学习曲线与等预算消融。切片同时画稠密参考和两种子，标明越界及真值。另给 $K^P,K^B$ 对角与混合误差、链轨迹和采样成本。\\
+A3、B4 & 静态等臂频域、等臂时域、不等臂时域各跑 $O,M,D,B$，至少十二套核心拟合。正文分别展示 $O$ 与 $B$ 的三配置十参数图，强对照和消融另列。\\
+A4、B5 & 展示全体登记数、失败数、校准区间、SBC 和按中心配对的风险差。固定注入、先验预测和域外压力测试分面。\\
+A5、B6 & 比较银河、AST、声波各谱及区间宽度，标出实测频带。无声波单独做误报或上限控制。无同输入八参数模型证据时不列贝叶斯因子。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 论文主线按可复核的贡献组织。若只有二阶结构有收益，报告其大小、高阶信号上限和计算代价。若得分模型只在某类稀疏源群获益，结论限定在实测的源群与频带。
+
+\clearpage\chapterpage{第 02 项的任务、顺序与后续收据}\label{new:order}
+\decision{历史判定与新候选}{第 01 项沿用原验收。02.1 和 02.2 通过。02.3 两套旧权重均未通过。下表更新至 \texttt{06c49ec}，后续各页保留开发与前瞻性协议的原始背景。}
+\vhead{怎样使用这张表}02.1--02.3 对应原协议的三个环节。02.4--02.10 为修复与独立重验。表中“开发”指能反复检查的既有数据或新开发模拟，“独立”指锁定候选之后才可打开的未见队列。每项都要保存输入和程序版本、随机流、输出摘要、失败记录及复核命令。
+\begin{center}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.34}
+\begin{tabularx}{\linewidth}{p{13mm}p{31mm}Yp{20mm}}\toprule
+编号 & 任务 & 必交产物与最低通过条件 & 当前状态\\\midrule
+02.1 & 冻结高阶协议 & 固定观测、12 个开发及 64 个独立中心、24 条方向、尺度、两权重和检验族。先登记再评估。 & 已通过\\
+02.2 & 逐源与低阶闭合 & P 求和、协方差、白化、相位积分均通过第 \ref{new:baseline} 节数值标准。 & 已通过\\
+02.3 & 双种子原始检验 & 四个同时上界均不大于零。任一失败，原候选仅作对照。 & \textcolor{rust}{均未通过}\\\midrule
+02.4 & 估计物理效应量 & 给出逐中心高斯得分方差、步长复核、分层不确定度、最小可检测效应与成本。 & 已完成\\
+02.5 & 建显式非高斯对照 & 从小维代数扩展到 60 维，验证密度、矩、导数及截断误差，记录逐次耗时。 & 已验证\\
+02.6 & 比较方向与振幅 & 固定轴、重选轴、旋转和物理振幅逐级比较。检查自选轴、完整张量与六阶尾部。 & 已完成\\
+02.7 & 扩展开发参数域 & 在新开发流补足低 ACC 等薄弱区。分层查重与覆盖，保留第 03 项外推流。 & 已完成\\
+02.8 & 同预算训练与选模 & 配平模拟、计算和选模机会。冻结唯一模型族、两种子、成本、审计方向和样本量。 & 补做通过\\
+02.9 & 新队列独立筛选 & 原四项、新物理要求和风险保护逐项通过。禁止用已见中心调整再验。 & 已通过\\
+02.10 & 汇总并交接 & 独立复算与签收一致才可进入 03。未通过时列出失败项、预算与回退位置。 & 补测通过\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 02.4--02.8 为开发工作，独立筛选与压力层交接分别保留。第 03--05 项的收据及适用域见第 \ref{cur:state} 节。
+
+\clearpage\chapterpage{02.1--02.3　 冻结记录和失败复核}\label{new:baseline}
+\vhead{观测合同}两天等臂时域，XYZ2 三通道。每日从 395 点中取五个零基位置 $(0,1,197,198,394)$，对应 FFT 格 $(87,88,284,285,481)$。规范实坐标按日、频点和 $(\Re U\!X,-\Im U\!X)$ 排列，$X$ 在此表示三通道列向量。$2\times395\times3\times2=4\,740$，投影后 $2\times5\times3\times2=60$。保持十个推断参数及原先验。
+\par 目录摘要与原始行号共同标识源。护栏内有 218\,547 个唯一 ID，五点响应涉及 126\,308 个不同源。每个源在日、通道和频率间共享初相位。第 01 项两对观测验证跨维度截取，收据记录逐元素相等，反转虚部符号或频点顺序时均拒绝。此处没有百万颗独立双星的实测结果。
+\vhead{登记顺序}原协议 \texttt{6474270} 登记十维先验分位内域 $[0.15,0.85]^{10}$ 的独立均匀中心。开发流和验证流分别为 2612691902、2612691903。与历史 7\,529 个不同参数点查重。提交 \texttt{5e369ba} 冻结开发集两类 RMS 尺度。表中数值来自原验收收据。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrr}\toprule
+02.2 数值量 & 最坏误差 & 上限\\\midrule
+P 逐源求和、分带协方差（相对峰值） & $2.288\,10^{-12}$、$1.266\,10^{-14}$ & $10^{-10}$\\
+白化协方差、逐源方差和（绝对） & $2.764\,10^{-14}$、$8.327\,10^{-16}$ & $10^{-7}$\\
+四阶对角恒等式（绝对） & $1.735\,10^{-18}$ & $10^{-14}$\\
+八相位均值与四阶量（绝对） & $5.08\,10^{-21}$、$7.70\,10^{-33}$ & $10^{-12}$\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{02.3 原裁决}对 64 个中心整组配对重采样 16\,000 次。每个权重各有对角与混合两项。单侧尾概率 $0.05/4$。$U$ 为按开发尺度归一的均方误差差上界，无量纲。24 条预设投影仅作诊断。下表误差比为候选 RMSE 除以稠密高斯 $D$ 的 RMSE。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrrrrr}\toprule
+EMA 种子 & 对角比 & 对角 $U$ & 混合比 & 混合 $U$ & 投影比\\\midrule
+261267571 & 217.84 & $+72\,406.40$ & 1.00 & 0 & 5.00\\
+261267572 & 214.11 & $+72\,284.59$ & 1.00 & 0 & 4.40\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 两个权重各有 64/64 个中心的对角误差超过 $D$。固定前八轴结构使混合量恒为零，与 $D$ 持平。正上界说明未通过非劣标准。原 LC5.7 非劣和 LC5.9 短链通过记录仍保留，它们检验的是其他性质。
+
+\clearpage\chapterpage{02.4　 高阶信号对参数得分方差的影响}\label{new:signal}
+\vhead{建立物理尺度}固定观测 $y$，在参数中心按第 \ref{v19:k4} 节白化，取 $z=V^\mathsf T L^{-1}y$。独立相位源 $s$ 在该坐标的协方差 $S_s=(a_sa_s^\mathsf T+b_sb_s^\mathsf T)/2$。设 $v$ 是参数空间方向，协方差沿该方向的导数为 $C_{,v}$。高斯参考的参数得分为
+\[
+ A_v=V^\mathsf T L^{-1}C_{,v}L^{-\mathsf T}V,\qquad
+ S_v^D=\tfrac12(z^\mathsf T A_vz-\tr A_v),\quad V_D=\tfrac12\tr(A_v^2).
+\]
+\noindent 若 $P$ 与 $D$ 同均值、同协方差，$\E_P S_v^D=0$。这使平均得分对部分高阶失配不敏感。将物理四阶累积张量与 $A_v\otimes A_v$ 收缩，得到
+\[
+ \Delta V_v=\operatorname{Var}_P S_v^D-V_D
+ =-\tfrac18\sum_s\left[(\tr A_v S_s)^2+2\tr(A_v S_s A_v S_s)\right].
+\]
+\noindent 这里仅逐源前景非高斯。每项的第二个迹等于 $\|S_s^{1/2}A_v S_s^{1/2}\|_F^2$。若另加非平稳仪器扰动，需要单独推导其四阶贡献。
+\vhead{12 个开发中心的复算}下表为各中心 $-100\Delta V_v/V_D$ 的中位数，单位为百分数。前三行沿已登记联合方向。后四行按先验宽度取单参数方向。右列将 $A_v$ 按 Frobenius 内积投影到两仪器和四银河切向的正交补，保留其他背景参数。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrr}\toprule
+参数方向 & 原方向（\%） & 去除六个干扰方向后（\%）\\\midrule
+银河 $\log_{10}A_2$ 与 $\alpha_2$ & 0.28075 & ---\\
+ACC 与天体物理背景 & 0.00882 & ---\\
+声波幅度与峰频 & 0.00277 & ---\\\midrule
+$\log_{10}\Omega_{\AST}$ & 0.00421 & 0.06052\\
+$\varepsilon$ & 0.00242 & 0.03770\\
+$\log_{10}\Omega_0$ & 0.00278 & 0.04545\\
+$\log_{10}(f_p/{\rm Hz})$ & 0.00322 & 0.03538\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 以 $10^{-5}$ 和半步作中心差分，最小二乘截断比 $10^{-12}$。导数矩阵的最大相对变化为 $3.25\times10^{-6}$ 以内。分别保存$V_D$ 和绝对方差差。若 $V_D$ 接近数值分辨率，只报绝对差及误差界。指标衡量同一个高斯统计量的波动，无法直接换算为真实 Fisher 信息增益或后验风险上限。
+\decision{02.4 尚需完成}{用新开发流按源强、有效源数与前景功率占比分层，给出中心间区间和配对成本。按第 \ref{v19:confirm} 节反推最小可检测效应，功效不足时报告可检测界或另登记更有辨识力的观测域。}
+
+\clearpage\chapterpage{02.4　 从固定切片扩展到完整四阶张量}\label{new:tensor}
+\vhead{为什么要换一个误差量}在 60 维中，对称四阶张量包含 $\binom{63}{4}=595\,665$ 个独立元素。$K_{ij}=T_{iijj}$ 仅覆盖 60 个对角项和 1\,770 个混合项。完整平方范数中，$iijj$ 在 $i\ne j$ 时有六种排列，此外还有 $iiij,iijk,ijkl$ 等项。仅在切片矩阵中，非对角项按两次计数。
+\par 历史 64 个中心的切片矩阵平方范数中，混合项占 80.45\%。固定前八轴只覆盖对角平方和的 4.11\%。即使这八项完全正确，对角 RMSE 最多下降 $1-\sqrt{1-0.04112}\simeq2.08\%$。仅按 12 个开发中心重选八轴，历史覆盖率为 80.12\%。第 13 轴在 64 个中心均最强。此处已经看过历史数据，今后选轴必须重新隔离验证集。
+\vhead{无须存储稠密四阶数组}令 $u_k$ 为单位方向，$a_k\ge0$ 为四阶强度，此处与逐源向量 $a_s$ 区分。设 $v_s(u)=u^\mathsf T S_su$。对可分解结构，
+\[
+ T_B=-\sum_k a_k u_k^{\otimes4},\quad b_k=-T_P[u_k^{\otimes4}]
+ =\tfrac32\sum_s v_s(u_k)^2,\quad Q_{kl}=(u_k^\mathsf Tu_l)^4 .
+\]
+\[
+ \boxed{\ \Delta_T=\|T_B-T_P\|_F^2-\|T_P\|_F^2
+       =a^\mathsf TQa-2a^\mathsf Tb\ }.
+\]
+\noindent $\Delta_T$ 是模型相对 $D$ 的平方误差差，负数有利。它对共同的正交坐标变换不变。固定方向时，梯度为 $2(Qa-b)$。若方向可训练，$Q,b$ 对方向的依赖也要参与求导。一般多基模型核对总投影 $\sum_l Q_{kl}a_l$，不能把每个分量当作整体。
+\vhead{自选轴与总体量的关系}对单个秩 $r$ 的正交基有 $Q=I_r$，所以 $\Delta_T=\sum_k[(a_k-b_k)^2-b_k^2]$。自选轴均方误差差等于 $\Delta_T/r$，二者不可重复计作独立发现。仍须保存逐轴误差、最大误差和强源贡献，防止均值遮盖局部失配。
+\vhead{尺度和验证}历史两套权重的 $\Delta_T$ 均值为 $+0.13290$、$+0.12838$，各有 64/64 个中心为正。另取 $H=-\sum_{ij}K^P_{ij}$，则 $\operatorname{Var}_P\|z\|^2=120-H$。历史 $H$ 范围为 $0.00636$ 至 $0.39071$，均值 $0.09514$，能量方差平均仅降低 $0.0793\%$。这个例子说明总能量与特定方向要分开评估。
+\par 小维显式张量检验覆盖正交和非正交两个例子。今后改变白化后须在新坐标重建两侧参考。对无法给出可核验张量分解的新模型，先建立带数值误差预算的独立估计器，再登记同一标准。
+
+\clearpage\chapterpage{02.5　 显式、归一化的非高斯对照}\label{new:explicit}
+\vhead{为什么要增加模型 $E$}若物理先验本身就能校正四阶量，需要测量得分训练在这一基线上还能增加多少信息。以高斯白化坐标为起点，先做解析参照，再测压缩近似的误差与实际推断成本。该构造依赖候选参数、固定目录和响应，不能使用待推断观测的隐含相位。
+\vhead{从源响应到权重}对第 $s$ 个源令 $\phi_j=j\pi/4$，$0\le j<8$，定义
+\[
+ c_{sj}=a_s\cos\phi_j+b_s\sin\phi_j,\qquad
+ w_{sj}=\|c_{sj}\|^4/8,\quad u_{sj}=c_{sj}/\|c_{sj}\| .
+\]
+\noindent 零向量略去。八点梯形求积精确覆盖四阶三角多项式。独立均匀相位的单源四阶累积张量等于负的单源四阶原点矩，故
+\[
+ T_P=-\sum_{sj} w_{sj} u_{sj}^{\otimes4},\quad
+ H=\sum_{sj}w_{sj},\quad \pi_{sj}=w_{sj}/H,\quad
+ \delta=(H/(2\lambda))^{1/4}.
+\]
+\noindent 对 $0<\lambda\le1$，令 $b_\delta$ 为第 \ref{v19:k4} 节的对称双高斯，$\varphi_d$ 为标准高斯。每个分量仅改变一个投影，其正交补保持标准正态。密度为
+\[
+ q_E(z)=\varphi_{60}(z)\left[1-\lambda+
+ \lambda\sum_{sj}\pi_{sj}\frac{b_\delta(u_{sj}^{\mathsf T}z)}
+ {\varphi_1(u_{sj}^{\mathsf T}z)}\right].
+\]
+\noindent 每个分量均归一且同均值、同协方差，因而 $T_E=T_P$。$H=0$ 直接用 $D$。当 $\lambda=0.50$ 时，历史 64 个中心对应 $\delta=0.2824$--$0.7906$。若达到 0.97 的结构上限，标为不可表达，禁止静默截断。改变结构或 $\lambda$ 需另登记。
+\vhead{实现与验收要求}
+\begin{enumerate}[itemsep=3pt]
+\item 五维七源显式张量例的最大误差 $8.67\times10^{-19}$。下一步在 60 维按源分块，用 log-sum-exp 计算密度，合并正负等价方向。$126\,308\times8=1\,010\,464$ 是求积项上限，独立源数不变。
+\item 每中心检查权重和误差 $\le10^{-12}$，均值及协方差绝对误差 $\le10^{-7}$。逐源与独立求积对固定切片、自选轴抽查及预设投影的四阶差 $\le10^{-12}$。用 $H$ 和分块恒等式复核张量，不分配百万阶 Gram 矩阵。
+\item 观测密度加上 $-\log|\det L|$。固定 $y$ 对 $\theta$ 求导，覆盖白化、方向、权重、幅度和雅可比。按 LC1--LC3 面板验证数值误差。低秩版单列 $\Delta_T$、似然差、得分偏差及 p50/p95 成本，超预算时保留原型比较，限制效率声明。
+\end{enumerate}
+\noindent 完整 $E$ 的四阶恒等式不能推出六阶相同或物理似然精确。60 维全混合密度尚待实现。
+
+\clearpage\chapterpage{02.6　 如何选择方向和振幅}\label{new:axes}
+\vhead{在同一折内比较}依次留出 12 个开发中心之一，其余 11 个决定误差尺度、方向和振幅。固定前八轴作下限对照。重选八轴按训练折对角平方均值排序。旋转八轴取训练折 $-\overline K$ 的前八个特征向量。冻结 $U$ 后分别求解
+\[
+ \widehat a_{\rm slice}=\arg\min_{a\ge0}(D_d^2+D_c^2),\qquad
+ \widehat a_{{\rm source},k}=\tfrac1{11}\sum_{i\in\text{训练折}} b_{ik}.
+\]
+\noindent 前者为固定坐标切片上的非负最小二乘（NNLS），后者在正交基下最小化平均 $\Delta_T$。原第 02 项收据在全部 12 个开发中心上使用逐源均值。本版补做逐一留出，并加入 NNLS 对照。以下比值先按中心等权平均平方误差，再开方相除。
+\begin{center}\small
+\begin{tikzpicture}[x=1.54cm,y=1cm]
+\fill[fill=shade] (-1,-.48) rectangle (0,3.45);
+\foreach \x/\s in {-1/0.5,0/1,1/2,2/4,3/8,4/16,5/32}{
+\draw[deep!18] (\x,-.48)--(\x,3.45);
+\node[font=\small,deep] at (\x,-.75){$\s$};}
+\draw[dashed,deep] (0,-.48)--(0,3.45);
+\foreach \y/\nm/\aa/\bb in {3/固定轴对角/0.709/0.971,2/异轴混合/0.789/0.984,1/独立投影/0.923/0.995,0/自选旋转轴/26.85/0.688}{
+\node[anchor=east,deep] at (-1.15,\y){\nm};
+\fill[rust] ({ln(\aa)/ln(2)},\y+.175) circle (2.5pt) node[anchor=west,fill=white,inner sep=1pt,xshift=4pt]{$\aa$};
+\node[draw=aqua,fill=aqua,inner sep=2pt] at ({ln(\bb)/ln(2)},\y-.175){};
+\node[anchor=west,text=aqua,fill=white,inner sep=1pt,xshift=5pt] at ({ln(\bb)/ln(2)},\y-.175){$\bb$};}
+\node[anchor=west,text=rust] at (-1,3.92){$\bullet$ 拟合固定切片};
+\node[anchor=west,text=aqua] at (1.7,3.92){$\blacksquare$ 拟合旋转轴逐源矩};
+\node[deep] at (1.55,-1.29){四阶 RMSE 与稠密高斯之比（对数轴，低于 1 有利）};
+\end{tikzpicture}
+\begin{tabularx}{\linewidth}{Yrrr}\toprule
+模型 & 对角比 & 平均 $\Delta_T$ & $\Delta_T>0$ 折数\\\midrule
+固定前八轴 & 0.990 & $-4.800\times10^{-8}$ & 5/12\\
+按开发折重选八轴 & 0.738 & $-1.120\times10^{-6}$ & 5/12\\
+旋转八轴，拟合固定切片 & 0.709 & $+8.247\times10^{-4}$ & 12/12\\
+旋转八轴，拟合逐源矩 & 0.971 & $-6.034\times10^{-7}$ & 5/12\\\bottomrule
+\end{tabularx}\end{center}
+\noindent NNLS 的 96 个折内轴中，12 个振幅为零，另 84 个在该轴上都比 $D$ 误差更大。逐源拟合缓解此问题，但重选八轴的平均 $\Delta_T$ 更低。各折共享训练中心，不可按 96 个独立样本计算置信度。
+\decision{选模规则}{保留简单重选轴对照。开发阶段先验证与物理投影的收缩关系，再增加旋转自由度。训练前固定秩、选择规则与最大预算。不得仅按固定切片改善选定结构。}
+
+\clearpage\chapterpage{02.6　 四阶匹配之后的六阶与尾部}\label{new:six}
+\vhead{结构限制}取单位方向 $u$，单源投影方差为 $v_s=v_s(u)$。均匀相位使二、四、六阶原点矩依次为 $v_s,3v_s^2/2,5v_s^3/2$。减去低阶配对，利用源间独立性得到
+\[
+ \kappa_4^P(u)=-\tfrac32\sum_s v_s^2,\qquad
+ \kappa_6^P(u)=10\sum_s v_s^3 .
+\]
+\noindent 单正交基的一个自选轴上，对称双峰加高斯收缩给出
+\[
+ \kappa_4^B=-2\lambda\delta^4,\qquad \kappa_6^B=16\lambda\delta^6 .
+\]
+\noindent 这来自对称符号变量的四阶和六阶累积量 $-2$ 与 $16$，加性高斯只改变二阶量。混合分量均值、方差相同且三阶均为零。令四阶精确匹配且 $\sum v_s^3>0$，代入 $\delta$ 可得
+\[
+ \frac{\kappa_6^B}{\kappa_6^P}
+ =\frac{3\sqrt3}{5\sqrt{\lambda}}\,
+   \frac{(\sum_s v_s^2)^{3/2}}{\sum_s v_s^3}
+ \ \ge\ \frac{3\sqrt3}{5\sqrt{\lambda}} .
+\]
+\noindent $\lambda=0.50$ 时下限约 1.470。在 12 折共 96 个旋转轴上，假设恰好匹配各轴四阶量，比值最小 2.12、中位 3.49、最大 7.72。这是反事实结构诊断。它与实际 NNLS 的六阶预测分开保存，不能套用到任意多基密度。
+\vhead{多基和可替代结构}若第 $m$ 个分量在正交基 $U_m$ 中独立扰动，沿任意单位方向 $w$ 的高阶量为
+\[
+ \kappa_j^B(w)=c_j\lambda\sum_m\pi_m\sum_k
+ \delta_{mk}^{\,j}(w^\mathsf Tu_{mk})^j,\qquad c_4=-2,\quad c_6=16 .
+\]
+\noindent 先验证总投影，再考虑增加每轴分布的自由度。比较对称多点混合与双峰时，仍须解析或数值证明归一、单位方差及稳定求导。仅更换旋转方向不能消除单轴结构约束。
+\vhead{要保存的证据}对固定轴、自选轴和独立投影同时报 $\kappa_4,\kappa_6$ 的真值、预测、绝对差和分母尺度。按预定投影的 $|w^\mathsf Tz|$ 报 95\%、99\% 分位和超过 $3$ 的概率，给出中心间区间和尾部有效计数。分母低于开发误差底或事件不足时，保留绝对界。六阶比仅作诊断，未登记的阈值不作否决依据。
+\decision{交叉计算}{重建 126\,308 个源，对每个开发中心作八相位求积。归档的四、六阶最大绝对差分别为 $1.98\times10^{-15}$、$4.47\times10^{-16}$ 以内，三条联合方向的方差改变量最大相对差低于 $6.1\times10^{-14}$。两种实现共享目录及响应约定。}
+
+\clearpage\chapterpage{02.7　 扩展开发参数域，保留独立外推检验}\label{new:support}
+\vhead{先确定哪里没测到}02.1 取分位区域 $[0.15,0.85]^{10}$，占独立均匀先验体积的 $0.7^{10}\simeq2.825\%$。第 \ref{v19:pilot} 节的 1.94\% 来自旧 40 个训练中心的实际包围盒。两者都不能解释为后验概率。
+\begin{center}\small\begin{tabularx}{\linewidth}{Yrr}\toprule
+参数（仓库坐标）& 64 个验证中心的范围 & P 第 4 链末段中位数\\\midrule
+$N_{\rm acc}/10^{-15}$ & $[3.078,16.950]$ & $1.482$\\
+$\log_{10}\Omega_{\AST}$ & $[-13.220,-9.788]$ & $-10.186$\\
+$\varepsilon$ & $[-0.396,2.377]$ & $-0.987$\\
+$\log_{10}(f_p/{\rm Hz})$ & $[-2.585,-0.879]$ & $-1.589$\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 第 443 步后全局接受 0/289，局部接受 109/292。保留段前、后半的全局接受数为 43 和 0。低 ACC 和低斜率确实越界。AST 幅度和峰频两项的中位数分别在表内，但不能由此推断联合邻域覆盖充分。低峰频 $-2.95$、$-2.8$ 的跨越能力要另测。
+\par 64 个历史中心中，前五个贡献最大的中心分别占对角、混合平方总量的 43.94\%、44.70\%。两类平方量取对数后与 ACC 的样本相关系数都约为 $-0.903$。这是分层设计的依据，尚不能将链滞留归因于某个噪声参数。
+\vhead{新开发流的采集顺序}
+\begin{enumerate}[itemsep=3pt]
+\item 冻结原先验与十维分位映射，留出内域复制层。分别取低 ACC 层、AST 高幅低斜率层及两者交叉层。沿峰频三个分界两侧取邻点，加入银河谱退化方向和先验端点。记录每层范围、样本量、最近训练距离、重叠层归属及汇总权重。
+\item 每中心按源 ID 配对 G/P，另留独立相位和仪器实现。按中心划分训练、调参与开发留出。对照共用 $y$，分区之间查参数、相位、仪器和观测摘要重合。若压力层过采样，按目标设计权重汇总，另报各层最坏值。
+\item 对固定 $y$ 做中心差分，边界使用二阶单边差分。逐层检查有限值、梯度、物理四阶和得分风险，对 $D$ 与新密度分别检查同一批滞留邻域。出现失配回到 02.5 或 02.6，禁止按轨迹截断先验。
+\end{enumerate}
+\decision{交付条件}{所有登记层均有独立开发留出，查重通过，导数误差和覆盖报告齐全。开发数据不签发正式外推结论。保留流 2612691904 用于第 03 项，2612691905 留给后续确认，二者均不得用于本轮选模。}
+
+\clearpage\chapterpage{02.8　 同预算训练与得分贡献的识别}\label{new:train}
+\vhead{研究设计}固定十参数、白化、坐标、相位律和观测。对每个训练预算使用相同中心、批次索引和配对噪声，随机初始化与物理实现分别编号。共同记录训练与搜索预算、更新步数、硬件、预处理、峰值内存与显存、独立评估成本。对无需训练的解析参照，计入预计算和逐次调用费用。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{29mm}YY}\toprule
+比较 & 控制变量 & 可回答的问题\\\midrule
+$M-O$，$D-M$ & 源群、频带、先验相同，完整有限窗协方差逐步加入 & 历史模型误差中有多少来自二阶结构？\\
+$E-D$ & 同一参数化响应与白化。显式多方向密度单列算力 & 四阶物理约束本身能带来多少变化？\\
+$B-D$，$B-L$ & $L$ 为同基底的纯线性对照。固定数据、分辨率和条件输入 & 学习修正相对高斯与线性控制各有多少增量？\\
+$B-E$ & 同一观测、同一物理标签可用范围。报告全量与压缩 $E$ & 学习法能否超过显式密度，或仅节约成本？\\
+$B-B_{\neg{\rm DSM}}$ & 同结构删去去噪得分匹配（DSM），其余损失和调参机会配平 & 哪些增益可以归因于得分训练？\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{损失与独立检验分开}复用前文 VP 路径，数据得分为 $\nabla_z\log q_t$，参数得分为 $g_v^B=\partial_v\log p_B(y\mid\theta)$，后者在固定观测下求导。令 $t_v$ 为逐源联合标签。候选训练目标可写为
+\[
+\begin{aligned}
+\mathcal L_{\rm fit}&=w_s\mathcal L_{\rm DSM}+w_n\mathcal L_{\rm NLL}
+ +w_g\E\sum_v(g_v^B-t_v)^2,\\
+\mathcal L_{\rm phys}&=\eta_d D_d^2+\eta_c D_c^2+\eta_p D_{\rm proj}^2
+ +\eta_T\,\Delta_T/s_T^2,\qquad
+\mathcal L=\mathcal L_{\rm fit}+\mathcal L_{\rm phys}.
+\end{aligned}
+\]
+\noindent $\Delta_T$ 减去的物理常数不依赖网络参数。$s_T>0$、各尺度、权重、方向池、秩、早停、EMA 和成本上限只用开发队列确定。训练投影与独立审计投影隔离。正交基上自选轴与张量等价时只加一次。禁止把单观测真值设为强制峰值。
+\decision{02.8 交付}{先报告所有失败消融。按登记顺序选择唯一候选族，锁定两套独立权重、数据与推断代码哈希、重复计算容差、风险门槛和样本量。超过预算或两种子不稳定时暂不打开独立队列。}
+
+\clearpage\chapterpage{02.9　 双种子的独立物理筛选}\label{new:gate}
+\vhead{先封存，再生成}本页保留当时的登记规则。后续收据见第 \ref{cur:state} 节。对新内域中心取原分位分布。全新中心、物理实现、审计投影、权重及种子表逐一留痕。旧 12 与 64 个中心仅供开发和回顾。以中心为单位同时重采样两种子的同一批损失。解析总体矩在每中心只贡献一行。
+\vhead{每个中心怎样计分}记 $F_d,F_c$ 为固定对角与严格上三角集合，$F_p$ 为训练未用的 24 个冻结单位方向，$K_{p,j}=T[w_j^{\otimes4}]$。误差先在同一中心配对，后按中心等权。
+\[
+ d_{i,f}=\frac{\sum_{j\in F_f}\big[(K^B_{ij}-K^P_{ij})^2-(K^D_{ij}-K^P_{ij})^2\big]}
+ {|F_f|s_f^2},\qquad d_{i,T}=\Delta_{T,i}/s_T^2 .
+\]
+\noindent $s_f$ 为独立开发集该族物理目标的 RMS。原对角、混合尺度为 $2.02431449\times10^{-4}$ 和 $5.29825431\times10^{-5}$。新任务先登记所用正尺度和分母下限。零目标按绝对误差核对。$K^D=0$。上界 $U_f$ 取不少于 16\,000 次整中心重采样均值的预登记单侧分位，另加经核验的数值误差上界。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{30mm}Y}\toprule
+裁决层次 & 必须同时满足的条件\\\midrule
+原四项 & 两个种子分别验对角与混合，按原 $0.05/4$ 记录四个上界。全部 $U\le0$ 才通过原门。至少一项 $U<0$ 才称该族有改善。\\
+本版新增 & 对新候选另将两种子各四项 $d,c,p,T$ 组成同一八项族，每项用 $0.05/8$。全部 $U\le0$，并要求每个种子的 $U_T<0$ 才推荐学习候选进 03。使用同一组重抽索引。\\
+自选轴与六阶 & 上报逐方向明细、最强轴及尾部结果。正交情形以张量项作一次判定。非正交情形额外核查总投影及 Gram 交叉项。六阶仅诊断。\\
+证据不足 & 区间过宽、数值界不可靠、遗漏中心或达不到计划功效时暂停。按层报告点估计及失败数。不得挑种子、事后换主项或原队列追补。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 新八项族已包含原四项，原判用于可比性。若误差差可证明恒为零，按恒等式记平局。若两模型完全相同则保留 $D$，无法主张独立增益。有限中心的自助上界为近似统计界，先用开发模拟核查其覆盖、极端中心影响和联合通过概率。
+
+\clearpage\chapterpage{02.9--02.10　 风险保护、功效与交接}\label{new:handoff}
+\vhead{沿用 LC5.7 的风险定义}物理矩验收与似然风险分别记录。新候选同步在独立广域 P/G、压力层和同矩混合样本上做风险检查，保留与模型版本绑定的收据。令 $t$ 为同一观测的 ACC--AST 联合得分标签，两模型都用同一标签。
+\[
+ r_{is}=(g^B_{is}-t_i)^2-(g^D_i-t_i)^2,\qquad
+ n_{is}=\{\ell_D(y_i)-\ell_{B,s}(y_i)\}/60 .
+\]
+\noindent 对实现和两种子按原协议取平均，再按中心等权，逐种子结果并列。保留原单侧 $0.05/24$ 修正。广域 P 的 $r$ 上界 $\le0.25\,({\rm nat}/u)^2$，广域 P 与 G 的 $n$ 上界各 $\le0.01$ nat/维。使用专门在已知混合上训练的两套对应权重，逐种子近远点对合并 RMSE 均须 $\le\min(0.1~{\rm nat},0.7E_0)$。$E_0$ 取本批零修正误差。原筛选的 0.04022 nat 只适用于原批次。
+\vhead{样本量和风险预算}设某项差值的准入界为 $m$，预期均值 $\mu<m$，独立中心均值的标准差为 $\hat\sigma$。按各族项数 $K$ 初估
+\[
+ n\ \ge\ \left\lceil
+ \left(\frac{(z_{1-0.05/K}+z_{0.8})\hat\sigma}{m-\mu}\right)^2
+ \right\rceil .
+\]
+\noindent 基于开发队列分层估计中心间及中心内方差。用两级配对模拟复核各项及全套同时通过功效 $\ge0.80$，核对高杠杆中心与尾部分辨率。解析恒等项单列。没有可信间隔或算力不足时，只做开发并报告可检测界。此处没有登记新的正式样本数。
+\vhead{02.10 必备收据}
+\begin{enumerate}[itemsep=3pt]
+\item 数据与目标清单。源 ID、相位、响应、频点、白化、先验、权重与代码哈希，开发与独立队列查重，分层数目和资源预算。
+\item 统计明细。每中心物理标签、模型输出、各类差值、重抽索引摘要、两个种子的同时上界、校准风险、尾部、数值稳定性、失败与耗时。保留全部登记分母。
+\item 由单独验证器重算判定。缺件、哈希不匹配、非有限值、交叉污染或阈值失败均停止。回到开发阶段改版时另开队列，原失败收据保留。
+\end{enumerate}
+\decision{唯一授权范围}{全部通过仅表示可以启动正式第 03 项参数外推检查。第 04 项用另一批数据检验冻结方案，按 LC5.7 再筛选并依次完成 LC1 至 LC4。原 LC5.8 的确认不能迁给新权重。}
+
+\clearpage\chapterpage{从高阶验收到论文结论}\label{new:science}
+\vhead{三个问题使用三类证据}物理生成律是否满足高阶约束，归一化似然是否校准，以及十参数推断是否改善，各有独立的样本、指标与停止条件。第 \ref{v19:gain} 节的历史复算表明，在已见 P 上，$D-M$ 约为 $+7.086$ nat，两个 $B-D$ 分别约为 $-0.0010$、$-0.0023$ nat。评价新权重应保留 $D$ 作为强对照。
+\begin{center}\small\begin{tabularx}{\linewidth}{p{23mm}Yp{46mm}}\toprule
+步骤 & 执行和暂停条件 & 交付的图表\\\midrule
+03 外推 & 在从未参与训练及筛选的中心重验分层四阶与方向得分。区间须在 $\pm0.5$ nat/$u$ 内，含缓冲半宽 $\le0.25$，设计功效 $\ge0.8$。 & 参数距离、边界切片、逐层风险与高阶最坏值。\\
+04 确认 & 冻结版本与开封顺序。风险复筛、数值与终端敏感性、同坐标已知答案、物理平均得分、同观测网格依次通过。 & B2、真值网格及误差分解。单次峰位偏移单列。\\
+05 投影采样 & 更换权重即更换目标，G/P 均重做短链和精确恢复。第 \ref{v19:sample} 节两半全局接受及全部原标准通过，才另行登记正式链。 & P 第 4 链风险、三分界跨越、尾部 ESS、恢复与成本。\\
+06 全带 & 每日 $5\to16\to32\to64\to128\to395$ 点。逐级核验源与相位、白化、残差、外推、混合和预算。 & 维度、源数与精度曲线。60 维结果只在当前投影有效。\\
+07 独立集合 & 以第 \ref{v19:confirm} 节风险 $R$ 为主终点。每个声明分别登记非劣、优效、成本及失败界。覆盖和 SBC 分开验收。 & A4、B5 按中心配对差、区间、分母与缺失敏感性。\\
+08 论文 & 三配置、扩时、百万独立源和 PN/GN 各自重验。缺失的配置与模型只列计划。 & A3、B4 代表性十参数后验和 A5、B6 成分谱，附时间与算力。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{什么证据支持“得分学习有用”}对 $C\in\{D,L,E,B_{\neg{\rm DSM}}\}$，记 $U_C$ 为 $R(B)-R(C)$ 的同时上界。两个训练种子分别满足 $U_C<-\delta_C$ 才对相应比较主张优效。超越强高斯和线性对照后，仍须通过同结构去 DSM 对照才能把收益归因于得分训练。若 $E$ 精度相当，须另验预设等效界，报告速度与资源，不宣布全面领先。
+\decision{现有证据支持的结论}{可报告同观测二阶贡献、高阶结构失配及修复的开发诊断。对未见物理注入的后验改善仍待检验。若增益低于可检测水平，报告效应区间和适用域，保留负结果。}
+
+\clearpage
+\lhead{\color{deep}路线 A/B\quad 全带迁移与独立验证}
+\newcommand{\evlink}[2]{\href{https://github.com/leichang131-debug/Score-Based-Diffusion-Galactic-Confusion-Foreground-Marginalization-and-SGWB-Joint-Inference/blob/06c49ec477fc3df16a3c7689e13d7ab5a2691b51/results/research/route-b/#1/README.md}{#2}}
+\chapterpage{v1.9.3 的起点与证据边界}\label{cur:state}
+\decision{当前裁决}{第 01--05 项的新版目标符合第 06 项开发准入。第 06--08 项均待执行。长窗计算先用旧样例开发。独立确认与生产按新目标分开登记。}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{24mm}YY}\toprule
+冻结记录 & 已有证据 & 对下游的限制\\\midrule
+\evlink{v19-step01}{01 投影} & 同一逐源实现、相位和观测可由 4\,740 维取出 60 维。 & 只证明索引与物理输入一致。两种观测的似然不可替换。\\
+\evlink{v191-step024}{02.4} 至 \evlink{v191-step028-redo}{02.8} & 响应中最强的 1\,264 源贡献约 45.85\% 白化前景功率。固定八轴失败。改为 64 条非正交物理方向后通过张量开发检查。 & 拟合方向数和拟合振幅分别验收。字典能量覆盖不代表参数后验改善。\\
+\evlink{v191-step029-formal}{02.9}、\evlink{v191-step0210-pressure}{02.10} & 512 个广域中心各 32 对 G/P，64 个同矩混合中心各 16 次。原判与独立复算一致，压力层另行补测。 & 风险非劣通过。物理 P 的每维负对数似然差上界仍可为正。\\
+\evlink{v191-step03-extrapolation}{03 外推}、\evlink{v191-step04-confirmation}{04 确认} & 外推 1\,088 个中心、34\,816 对。LC1 最大参数对误差 $7.41\,10^{-11}$ nat。LC3 通过 48/48，LC4 检查 14\,770 个节点组合。 & 仅限登记方向、分层与两天等臂五点。逐源高阶残差在部分中心仍大。\\
+\evlink{v191-step05-acc-formal}{05 正式链}、\evlink{v191-step05-acc-confirmations}{新确认} & 新 ACC--AST 提议通过。两批共四组四链通过，批间 76/76 项通过。 & 同一对 G/P 观测，重复的是采样流。两套模型均做过似然验收，正式链使用主权重。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{采样基准}两批确认各组每链 12\,288 步，弃 256，共保留 192\,512 个状态。最大 $\widehat R=1.00237$，最小尾部 ESS 为 1\,555.25。G 的 ACC 下 5\% ESS 为 3\,741.48 和 2\,606.75，P 的 ACC 下 2.5\% 分位 MCSE 为 0.05331 和 0.12077。合计 196\,623 次完整调用，各作业耗时和 3\,118.81 秒，并行经过 1\,062.24 秒。
+\vhead{版本分离}旧 P6.6.6 保留首对 5/10、核心 3/4 与失败档案。第 05 项的新结果不填入这些旧槽。训练随机种子、采样重复和独立注入分别计数。
+
+\clearpage\chapterpage{审核发现及其对实验设计的影响}\label{cur:risk}
+\noindent 以下数值来自冻结收据及随附开发复算。每一行给出一项可以证伪的解释，以及应当先做的检验。探索结果不改变既有通过标准。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{26mm}YY}\toprule
+风险 & 当前可核查的现象 & 下一步与判定\\\midrule
+二阶与学习作用混淆 & 相对真值的网格变化中，$|D-M|$ 与 $|B-D|$ 的中位数约 0.237 和 0.00271 nat。前者在约 95.3\% 的节点更大。 & 对相同观测分别直接求 $M,D,B$ 后验。比较条件曲线时固定其余九个参数，边缘分布另画。\\
+后验改变有限 & 用 $B$ 样本重加权至 $D$，两批总变差估计 G 为 0.417/0.422\%，P 为 0.927/0.926\%。 & 可能遗漏共同未探索的模式。先做独立 $D$ 链、反向权重与批间误差。小差异本身也可能合理。\\
+声波识别弱 & P 两批中 $\log_{10}\Omega_0$ 的 95\% 宽度为对应先验区间的 99.87/100.17\%，峰频为 100.76/100.06\%。 & 检查无声波、弱注入和带内峰。报告上限、先验敏感性与联合约束，不凭峰位宣称探测。\\
+训练损失贡献小 & P 每批抽取 512 个状态。主模型与同种子去 DSM 模型的绝对对数密度差中位数约 $1.5$--$1.6\,10^{-8}$ nat。 & 匹配初始化、训练流与预算，保存损失梯度和参数更新。比较两个训练种子各自的独立注入风险。\\
+压力层局部失配 & 交叉层 256 个中心，两个种子分别在 71 和 70 个中心的四阶误差大于 $D$，共同 70 个。六阶方向误差比曾达 2.13--5.41。 & 单列共同恶化率与最坏分位数。事后缩放约 0.4 只用于归因，不能在这些中心改完再确认。\\
+外推和边缘事件 & P 两批约 24.89/26.16\% 状态的 $\log_{10}\Omega_{\AST}<-13.25$。第 03 项已检查中心最低约 $-13.228$。 & 补足先验底部和高 ACC 的交叉层。中心覆盖与后验覆盖分别统计。长窗先量化罕见事件可测性。\\\bottomrule
+\end{tabularx}\end{center}
+\decision{论证范围}{单一观测的峰位可发生统计偏移。用独立实现上的参数得分、覆盖率和配对风险判断系统偏差。不得把真值强制设为每次观测的最大似然点。}
+
+\clearpage\chapterpage{06.0　先登记观测、参数域和比较基准}\label{cur:freeze}
+\vhead{先核验 05 交接}读取独立验收、目标哈希、观测、训练权重、先验、提议和 76 项比较。主训练种子 2612692931，复核种子 2612692932。锁定每份数据的响应、源 ID、相位和窗。数据律 G 采用匹配高斯前景，P 逐源叠加。二者配对共享仪器和两类背景。$D$ 指有限窗完整高斯似然。G/P 标识数据，$O,M,D,B$ 标识分析方法。
+\vhead{同域复核}按 06.0.1 登记后，给 05 原 G、P 各跑独立 $D$，同观测比较 $B$ 和 $D$，核对分位数、峰频质量、二维尾部、双向重加权和误差。次训练种子使用独立提议验证与采样。直接链与加权结果不相容时检查漏模、雅可比和权重尾部。此步只建立参照，不要求 $B$ 与 $D$ 相同。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{36mm}YY}\toprule
+均匀坐标（按表 1） & 05 延续域与参考注入 & 迁移条件\\\midrule
+$N_{\rm acc}/10^{-15},\delta x/10^{-12}$ & 均 $[0,20]$，注入 $(3.4,7.7)$ & 含低端、单零和双零数值压力点。\\
+$\log_{10} A_1,\alpha_1$ & $[-15.4,-15],[-5.7,-5.2]$，注入 $(-15.19,-5.47)$ & 原宽域为 $[-18,-12],[-8,-2]$。\\
+$\log_{10} A_2,\alpha_2$ & $[-6.32,-6],[-6.2,-5.7]$，注入 $(-6.11,-5.99)$ & 原宽域为 $[-10,-2],[-8,-2]$。\\
+$\log_{10}\Omega_{\AST},\varepsilon$ & $[-14,-9],[-1,3]$，注入 $(-11.65,0.72)$ & 在弱幅度下检查斜率可辨识性。\\
+$\log_{10}\Omega_0,\log_{10}(f_p/{\rm Hz})$ & $[-13,-10],[-3,-0.5]$，注入 $(-11.63,-2.5)$ & 参考峰为 3.162 mHz。原图 8 峰为 5.623 mHz，另设复现点。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{先验变更}扩频阶段先沿用 05 局部域。生产前单独验证宽域的逐源振幅映射、目录可实现性、协方差正定性与外推，重训并重做 06、07 相应验收。若不成立，三配置统一限定域并公开范围。不得按单次后验裁剪。
+\vhead{独立流}开发、训练、选择、功效复核、筛选、确认、生产和两个采样复核批次各用新根种子。物理实现与采样随机数分开。按配置、中心、实现、源、日、链派生子流。跨日相位由同一历元传播，不能逐日重抽。核对 ID 与内容散列交集，仅允许登记的配对关系重合。
+
+\clearpage
+\lhead{\color{deep}路线 A/B\quad 九十天联合似然计算}
+\chapterpage{06.0 的执行顺序与交付条件}\label{cw:map}
+\decision{首先解决哪项问题}{十个待估参数保持不变。九十天时域宽带有 510\,840 个实坐标，数据向量约 4.09 MB，单份双精度稠密协方差却约 1.90 TiB。先压缩计算中的重复结构，所有登记的观测坐标和跨块关联都要有去向。}
+\vhead{执行顺序}先按第 \pageref{cur:freeze} 页复核第 05 项交接，再按下表登记八项。首次使用已公开资料和独立开发流。前四项产生可核验的算子，后三项在同一目标上检验近似、归一化与采样，最后测算资源。每项交付原始记录、独立复算及判定。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{16mm}p{34mm}Y r}\toprule
+编号 & 本项产物 & 允许交给下一项的条件 & 页码\\\midrule
+06.0.1 & 冻结清单与基准 & 观测、先验、随机流、误差预算及旧域直接 $D$ 对照可查。 & \pageref{cw:1}\\
+06.0.2 & 相干源响应与谱带矩 & 分片和整段使用同一源与相位，跨日和频带边界闭合。 & \pageref{cw:2}\\
+06.0.3 & 平稳协方差算子 & 伴随、谱归一化、边界和稠密对照通过。 & \pageref{cw:3}\\
+06.0.4 & 固定窗变换 & 可逆且含雅可比，未删除真实交叉项。 & \pageref{cw:4}\\
+06.0.5 & 完整高斯求解器 & 联合对数密度、导数和全局误差受控，超界的近似限预筛。 & \pageref{cw:5}\\
+06.0.6 & 共享投影与密度比 & 模板、白化、归一化和小维恒等式可复算。 & \pageref{cw:6}\\
+06.0.7 & 两阶段采样器 & 目标固定、可逆、精确重启，与直接法的比较可判读。 & \pageref{cw:7}\\
+06.0.8 & A800 资源实测 & 分层报告精度、成本、可承受的最大规模和停止原因。 & \pageref{cw:8}\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{避免循环依赖}06.0 用小维已知目标和公开全带样例验算法。06.0.6 可用解析模板和原五点模型，06.0.7 可用精确低维目标。新权重尚不存在时，长窗 $B$ 成本列为待测。06.1--06.6 再用冻结的新输入逐级验物理与推断。08 的每个新域在生产前补做实际模型的 06.0.8。
+\vhead{两种签收}开发记录可支持继续开发下一档。正式准入还要看该域的原始观测、全局误差界、归一化、双种子和独立确认。长窗测速可提前，07 科学判定与 08 三配置生产顺序不变。
+\vhead{如何执行门槛}本版新增的算子和采样器检查在 06.0.1 登记，资源上限先核实可用硬件再冻结。第 06.1--07.7 项原标准不变。每项标出未测、未通过或通过，分母缺失不得判过。
+
+\clearpage\chapterpage{分块复算　跨日信息与压缩方向}\label{cw:comparison}
+\vhead{反号检验}将第二天三个通道的全部复系数同时反号。每天的自谱和互谱完全相同，跨日积反号。对四中心各一对 G/P 固定观测，使用四个 $D$ 打分。一个 P 观测的银河参数对 $\Delta\ell$ 改变 0.739848 nat。只读每日谱的方法对这两份输入至少有一份误差约为 0.369924 nat 或更大。此例说明信息会丢失，不估计实际偏差发生率。
+\vhead{先看一个分界}在两天 395 点锚点上，对两块分别白化，令交叉块奇异值为 $s_j$。丢弃第 $r$ 个之后的典型相关对，高斯真值相对截断模型的 KL 为
+\[
+ D_{\rm KL}=-\tfrac12\sum_{j>r}\log(1-s_j^2).
+\]
+\noindent 同一锚点要使此量不超过 0.01 nat，按天分割需 1\,179 个方向，按频率分割只需 24 个。后者最强相关系数约 0.999998，必须保留。KL 只作结构诊断。
+\begin{center}\small
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \shift/\title in {0/{单次分界\enspace 3 个参数对},8.22/{频率树\enspace 21 个参数对}}{
+\begin{scope}[shift={(\shift,0)}]
+\node[anchor=west,text=deep,font=\bfseries] at (.5,5.08){\title};
+\foreach \y/\txt in {0.4/0.0001,1.25/0.001,2.1/0.01,2.95/0.1,3.8/1,4.65/10}{
+\draw[black!12] (1.43,\y)--(7.5,\y);
+\node[anchor=east,font=\scriptsize] at (1.37,\y){\txt};}
+\draw[deep,dashed] (1.43,2.95)--(7.5,2.95);
+\foreach \x/\r in {1.85/24,4.43/48,7.01/96}{
+\node[font=\footnotesize] at (\x,.10){\r};}
+\end{scope}}
+\newcommand{\crow}[6]{\draw[#1,very thick] plot[mark=#2,mark size=1.7pt] coordinates {(1.85+#3,{3.8+.85*log10(#4)}) (4.43+#3,{3.8+.85*log10(#5)}) (7.01+#3,{3.8+.85*log10(#6)})};}
+\crow{rust}{*}{0}{4.84551}{2.70604}{2.87775}
+\crow{aqua}{square*}{0}{.031899}{.00159349}{.00007963}
+\crow{rust}{*}{8.22}{4.55263}{2.34553}{1.35628}
+\crow{deep}{triangle*}{8.22}{.261136}{.016583}{.00079990}
+\crow{aqua}{square*}{8.22}{.401947}{.028082}{.0010052}
+\node[font=\small] at (4.35,-.43){\textcolor{rust}{按天}\qquad\textcolor{aqua}{按频率}};
+\node[font=\small] at (12.56,-.43){\textcolor{rust}{对角尺度}\quad\textcolor{deep}{开发锚点}\quad\textcolor{aqua}{仅用窗}};
+\end{tikzpicture}
+\par\footnotesize 横轴为各分界保留秩（倍增），纵轴为最大参数对误差（nat，对数刻度）。虚线为 0.1 nat。\\
+两图均用 64 条历史 G，参数对不同。符号间连线仅方便读图。
+\end{center}
+\vhead{再验整棵树}左图沿频率切成 197 和 198 点。右图含 6 个远点和第 25 号压力点，递归到 16 个叶块，每叶 24 或 25 点。21 对乘 64 条观测共 1\,344 次相关比较。秩 48 时仅用窗把最大误差从 2.34553 降至 0.02808 nat，开发锚点为 0.01658 nat。优先选不依赖注入的固定窗方案。
+\decision{证据边界}{原型显式建矩阵并逐点做完整 SVD。七点没有覆盖全部近点、导数、独立 P 或长窗。以上数字用于选方法，不能签发 06.2 或推算 A800 工期。}
+
+\clearpage\chapterpage{06.0.1　冻结计算协议和同观测基准}\label{cw:1}
+\vhead{输入}用 \texttt{e7c9a19} 追溯 v1.9.2 及第 05 项收据。校验观测、模型权重、十个参数的顺序、单位、先验边界、采样坐标与物理坐标的雅可比。保留原 76 项端点及失败批次。禁止把重加权结果当成直接链。
+\begin{enumerate}[label=\arabic*.,itemsep=5pt]
+\item 创建目标清单。每行绑定几何、TDI 代次、TCB 起点、采样间隔、日历掩码、窗、源表和选择规则、数据律、配置版本、先验、目标、权重与求解器。原始观测和变换后的输入分别取散列。相同输入下允许比较 $O,M,D,B$，不同几何另立编号。
+\item 登记三套用途。历史重放用 60 维八条探针和 LC5.4 的 64 条 G、26 个参数点。独立开发覆盖第 \pageref{cur:cal} 页各压力层与带内、带外峰。新确认流加锁，到达该域的正式准入条件后才可读取。记录哪些点参与选秩，不能再把它们当作盲测。
+\item 冻结每域维度、子带和预期分母。规定参数距离、近远点表、差分步长、失效返回值和尾部事件。固定数值精度、设备、计时同步方式、候选秩、叶宽、训练与候选搜索预算、重复数和成本上限。按第 \pageref{cur:gain} 页用开发流另定科学样本量。
+\item 为开发、训练、选择、保留确认、生产、两批采样复核分配不同根流，登记生成算法及版本。分别派生源相位、仪器、背景、提议和接受随机数。日序号只进入确需独立的成分。同源的初相位键不含日期、线程或频块。
+\item 同域直接参照按第 \pageref{cur:freeze} 页执行。先在已签收的两天五点观测上登记 $D$，做 G、P 的独立直接采样和双向权重核查。用第 \pageref{cur:chain}--\pageref{cur:rare} 页规则审计，列出 $B_1,B_2$ 的直接结果、重加权差、有效权重数和最大权重。缺少的直接链须单列待补。
+\end{enumerate}
+\vhead{拒绝测试}在副本中依次置换两个频点、反转虚部、缺失一天、复用种子、丢失跨带源、替换窗或权重。所有副本须在读取保留流之前被拒绝并写明原因。冻结版复读应还原相同目标编号。
+\decision{验收与交付}{\path{protocol.json}、\path{targets.csv}、\path{streams.json}、\path{inputs.sha256} 及同域直接链收据齐全，未授权交集为零，拒绝用例全部生效。缺基准时仅可调试无保留流的算子。输入改变后重建受影响的下游记录。}
+
+\clearpage\chapterpage{06.0.2　连续波外差与相干逐源累加}\label{cw:2}
+\vhead{目标}通过外差去掉快速载频，在缓慢变化的包络上求轨道响应，再恢复每日复数短时傅里叶系数（SFT）。借鉴已知脉冲星外差与 LISA 分带实现。保持原 TDI、历元与观测维度，参见第 \pageref{cw:refs} 页。
+\[
+ h_s^I(t)=\Re\!\left[g_s^I(t)e^{2\pi i f_{c,s}(t-t_0)}\right],\quad
+ g_s^I(t)=A_s^I(t)e^{i[\Phi_s(t)-2\pi f_{c,s}(t-t_0)]}.
+\]
+\noindent $\Phi_s$ 包含统一历元的初相位、频漂和多普勒延迟。复响应中的相位只能记一次。载频选择不改变原始源频率。
+\begin{enumerate}[label=\arabic*.,itemsep=4pt]
+\item 先用单源、邻频双源、跨午夜、跨频块和频带边缘样例校核全时间直接波形。延迟查询按实际轨道依次求值。慢包络从 16 点每源每天开始，加倍到 32、64 点。时间护栏从每侧 64 个原始采样点起，载频护栏从 $50\,\mu{\rm Hz}$ 起。另测原响应截断半径 28 格及扩展档。三类护栏逐一改变。降采样前检查包络频带与混叠。用同一时间网格的直接响应校核解调和重调制，包括负频支路。
+\item 按稳定行号生成同源系数。P 用均匀初相位，G 用相同二阶矩的复高斯，两支分别传播 $z_s$ 和 $z_s^*$。同一实现的同一源在所有日期、通道与频块上复用。历史重放先还原旧序列到 ID 的映射，新实现才切换到按键派生。
+\item 每块分核心区和重叠区。先按源合并跨界响应，核心坐标只写一次。令 $a_s,b_s$ 是相位 $0,\pi/2$ 的实坐标响应。对每个载频谱带 $j$ 缓存局部因子或作用函数，
+\[
+ K_j=\tfrac12\sum_{s\in j}(a_sa_s^\mathsf T+b_sb_s^\mathsf T),\qquad
+ C_{\GB}(\theta)=\sum_j w_j(\theta)^2 K_j .
+\]
+\noindent $w_j$ 为相对缓存基准的振幅比。若输入已为功率比则直接乘 $K_j$。保留跨块外积，禁止按块独立抽相位或保存每带一个全维稠密矩阵。
+\item 改变源批大小、线程顺序和分带位置重放，再做固定 ID 与按观测时长重选亮源两套对照。每次只改变一个条件，复核银河四参数到振幅的映射。
+\end{enumerate}
+\decision{验收与交付}{同支撑重排后 ID、相位键、核心写入次数逐项一致。无降采样的往返波形、重排前后的观测与二阶矩相对误差各 $\le10^{-10}$。包络降采样与物理截断另按第 \pageref{cur:src} 页连续两档变化均 $\le1\%$、分带功率保留 $\ge99.5\%$。输出源清单、接缝误差、收敛表及逐带缓存指纹。任一失败先扩护栏或修正传播。}
+
+\clearpage\chapterpage{06.0.3　无矩阵平稳协方差与伴随}\label{cw:3}
+\vhead{输入与约定}用第 \pageref{cur:time} 页的时域布局。设 $A$ 为从连续实时间序列到逐日频率实坐标的算子，$F$ 为整段正交归一 Fourier 变换。平稳时间协方差的谱块为 $S_\theta$。按全局 FFT 的归一化定义谱块，日内 rFFT 仍不缩放。
+\[
+ C_{\rm stat}v=A F^* S_\theta F A^\mathsf T v,\qquad
+ C_\theta v=C_{\rm stat}v+C_{\GB}v+C_{\rm other}v .
+\]
+\noindent 末项只收录尚未计入的时变或边界修正。把同一 ACC、OMS、天体物理背景或声波贡献登记在唯一位置。
+\begin{enumerate}[label=\arabic*.,itemsep=5pt]
+\item 实现 \texttt{forward} 和 \texttt{adjoint}。正向按日期裁剪、去均值、乘窗、做 rFFT，输出实部与负虚部。伴随先散回选频点，按符号恢复复数，内部频点的默认 irFFT 乘 $n_{\rm FFT}/2$，再乘窗、去均值并补回裁剪位置。含直流或 Nyquist 时须单列端点权重。
+\item 实现 \texttt{matvec}。先应用伴随，再在整段频域逐频乘三通道谱矩阵，回时域后应用正向。核对仓库 $\E[Z_i^* Z_j]$ 到列协方差的共轭。当前单边谱内部频点按 $1/(2\Delta t)$ 转为平稳乘子。逐分量检查，不再重复乘 645.4875。
+\item 用白谱、含复互谱的有色谱、真实频率依赖响应逐级试验。小维用全部单位向量重建矩阵；两天全带同稠密参考比固定随机向量及边缘、近零通道。对实内积检验 $\langle Ax,y\rangle=\langle x,A^\mathsf Ty\rangle$。整段周期仅适用于同律生成器，非周期边界需嵌入、填充并回切核验。
+\item 不等臂或时变响应不能共用同一个平稳乘子时，加入独立响应算子与其伴随。只将平稳近似用作预条件器，重测真实算子残差。若只验证周期例子，明确限定为周期平稳项。
+\end{enumerate}
+\vhead{误差口径}矩阵比较用相对 Frobenius 范数，向量用相对二范数。伴随差以两侧范数乘积之和归一，近零样例使用同量纲全局参照。分量可为半正定；完整目标在保留子空间必须正定。
+\decision{验收与交付}{稠密与算子对照、伴随和对称残差均 $\le10^{-10}$。完整小维分解成功，无未解释的负特征值或非有限输出。保存维度、谱表、端点、逐项误差和计时。仅正的单次 Rayleigh 商不能证明正定。}
+\clearpage\chapterpage{06.0.4　固定窗预白化与密度守恒}\label{cw:4}
+\vhead{为何先变换坐标}窗函数把相邻频率混合在一起。例如本次按频率二分的最大典型相关系数接近 1，直接对多层交叉块截断，误差会被后续白化放大。用只依赖观测设计的可逆变换先缓解这种耦合，再压缩其余结构。
+\vhead{第一步，构造两套频率行}对裁剪后的 $n=17\,214$ 点，用对称 Hann 权 $h_t$、频率编号 $k$ 和去均值算子 $M_n=I-\mathbf 1\mathbf 1^\mathsf T/n$。对实部和负虚部分别定义
+\[
+ H_c=[h_t\cos(2\pi kt/n)]_{kt}M_n,\qquad
+ H_s=[h_t\sin(2\pi kt/n)]_{kt}M_n.
+\]
+\noindent 先将每一行乘窗后减去该行的时间均值，等价于输入先去均值再乘窗。实际用实部和负虚部各自的 Gram，避免把一般复交叉项当成零。
+\vhead{第二步，锁定基底}对 $b=c,s$，令 $L_bL_b^\mathsf T=H_bH_b^\mathsf T$。按每一天、每一通道和每一实分量重复应用 $L_b^{-1}$，合并为 $W$。相同掩码可共享分解。若有缺测或采样变化，按对应的有效时间行重建。用三角求解，不显式形成逆矩阵。记录最小主元、条件数、掩码与排列散列。
+\[
+ y'=Wy,\quad C'_\theta=WC_\theta W^\mathsf T,\quad
+ \ell_\theta(y)=\ell'_\theta(y')+\log|\det W| .
+\]
+\noindent 右端最后一项为各个实际使用的三角因子对角对数和的负值。已有 XYZ 稳定基、尺度换算和采样坐标雅可比分列。所有物理模板同时变换。$W$ 在参数变化时固定。后续仍按完整 $C'_\theta$ 白化，保留实虚、跨日和通道相关。
+\vhead{第三步，三种变换对照}依次比较仅对角缩放、固定开发锚点和仅用窗。先禁用压缩，再按相同叶宽和秩启用。旧锚点可用于历史对照，禁止读取未知注入或在验证数据上选择变换。新中心改变参数时，$W$ 和输入指纹保持不变。
+\vhead{验收}无截断时，向量与协方差正反变换相对误差各 $\le10^{-10}$。良态小维的对数密度与参数差值误差各 $\le10^{-7}$ nat。病态全带另用中心相对解或更高精度核算，计入严格参考误差，按第 \pageref{cw:bounds} 页验收。分别测含与不含雅可比的绝对值，防止常数在点对中相消。
+\decision{退回条件}{秩亏、坐标遗漏或雅可比不一致时退回掩码与基底核查。不得删频点、替换观测或添加未登记的对角扰动。交付变换配置、往返残差、密度分解和未截断参考。}
+
+\clearpage\chapterpage{06.0.5　以频率为主的完整高斯求解器}\label{cw:5}
+\noindent 对每个 $\theta$，同一次因子分解应支持矩阵作用、白化、批量求解和对数行列式。保留归一化常数与固定坐标变换。令 $C'=C'_\theta$，
+\[
+ \ell_D=-\tfrac12\left[y'^\mathsf T(C')^{-1}y'+\log\det C'+d\log(2\pi)\right]
+              +\log|\det W| .
+\]
+\vhead{一、排列与叶块}按频率、日期、实虚、通道排序，保存逆排列。两天用全部 395 点，先试叶宽上限 32，分别重放秩 24、48、96。上限只约束树的划分，不能据此确定九十天秩。相邻强关联保留直接作用。由小型 Cholesky 开始向上合并。
+\vhead{二、合并两个子块}设 $Q_a,Q_b$ 将各子块白化，$K$ 为交叉协方差，构造 $R=Q_a K Q_b^\mathsf T=U\operatorname{diag}(s)V^\mathsf T$。记子块白化后的观测为 $x_a,x_b$。在保留方向上令
+\[
+ p_j=u_j^\mathsf T x_a,\quad q_j=v_j^\mathsf T x_b,\qquad
+ t_j^\pm=\frac{p_j\pm q_j}{\sqrt{2(1\pm s_j)}} .
+\]
+\noindent 正交补不变。二次型把 $p_j^2+q_j^2$ 换成 $(t_j^+)^2+(t_j^-)^2$，行列式递推为
+\[
+ \log\det C'_{\rm parent}=\log\det C'_a+\log\det C'_b+
+ \sum_{j\ {\rm retained}}\log(1-s_j^2).
+\]
+\noindent 实现用稳定的 $\operatorname{log1p}(-s_j^2)$。保留所有方向且子块准确时是恒等式；截断后对应一个近似协方差。记录每个节点的 $s_1$、首个丢弃值、尾谱、内存和分解时间。若 $s_1\ge1$，停止该分解，检查子块精度与正定性，禁止硬截到 1 以下。
+\vhead{三、把诊断版改为快速版}先检验精确稀疏性与填充。开发集上用模板和矩阵作用生成共享行列基，冻结树、近场、投影基与各层秩。候选点仅更新小核 $U_{ab}^\mathsf T K_\theta V_{ab}$、精确保留块和分解。用未见中心测子空间外残差。不能每次调用重建全矩阵做全 SVD。若固定投影不能通过，则扩大基并重新验证。
+\vhead{四、时间扩展}每频点有 $6T$ 个坐标，90 天已有 540 个。逐层测秩与填充率，必要时在频率叶块内再分日期。跨日余项继续保留。只有整段周期平稳、每日算子相同的部分才可用日序 DFT 精确解耦。其余情况用作预条件器，并对原问题复核。
+\decision{输出}{提交树拓扑、秩和填充表、逐节点残差、失败点与逐参数的白化、二次型、行列式、求解及导数。下一页的整体误差检验决定能否作为完整目标。}
+
+\clearpage\chapterpage{06.0.5 复核　从局部截断到联合误差}\label{cw:bounds}
+\vhead{先固定分母}用 LC5.4 的 26 个参数点重算 $\binom{26}{2}=325$ 对。中心和 18 个近点给 171 对，至少一端属于 7 个远端或压力点的有 154 对。对 64 条 G 共 20\,800 次比较。按观测编号保存矩阵，另用新开发 G/P 与压力层。第 \pageref{cw:comparison} 页的 21 对只覆盖远端内部。各对共享观测，不能当作独立模拟。
+\vhead{可做稠密解时}以中心缩放的 Cholesky 及独立高精度或另一稳定分解作对照。每组先核对绝对密度、行列式和二次型，再算
+\[
+ e_{ab}=(\widetilde\ell_a-\widetilde\ell_b)-(\ell^D_a-\ell^D_b).
+\]
+\noindent 三个方向重放全部步长，对局部导数和尺度化曲率复算。各层单列模型误差、参考不确定度及总额。参考双解在点对上限差 0.01 nat，超限须提高精度；两解相近本身不能排除共用的建模错误。
+\vhead{无法做全维稠密解时}保留精确小窗、跨界和随机主子矩阵。用独立严格解检查，另证整体界。设 $C$ 为该坐标下的完整协方差，$\widetilde C$ 为近似。若有可验证上界
+\[
+ \left\|\widetilde C^{-1/2}(C-\widetilde C)\widetilde C^{-1/2}\right\|_2
+ \le\eta<1,\qquad \widetilde Q=y^\mathsf T\widetilde C^{-1}y ,
+\]
+则由相对特征值区间 $[1-\eta,1+\eta]$ 得到单点结构误差界
+\[
+ b_{\rm struct}\le\tfrac12\left[-d\log(1-\eta)+
+                    \eta\widetilde Q/(1-\eta)\right].
+\]
+\noindent 若此界过松，按节点留存尾谱、投影能量和误差向父节点传播的上界，不能仅加各层 KL。对迭代解 $x$，令 $r=y-\widetilde Cx$。若 $\widetilde C\succeq aM$ 且 $a>0,M\succ0$，则二次型超过 $2y^\mathsf T x-x^\mathsf T\widetilde C x$ 的量至多为 $r^\mathsf TM^{-1}r/a$。这只控制求解残差。还要计行列式、舍入与参考误差，点对取两端之和。导数和曲率按差分系数绝对值传播或单独证明。
+\decision{必须同时满足}{按第 \pageref{cur:band} 页，含误差预算的点对 RMSE $\le\min(0.5,0.5E_0)$，近、远两表各自最大误差 $\le0.1$ nat，方向得分误差 $\le0.05$ nat/$u$，尺度化曲率误差 $\le0.01$。$E_0$ 为同输入 $M$ 的点对 RMSE。无全局界、误差超支或分母不全时仅准预筛，保留可用的精确参考。}
+
+\clearpage\chapterpage{06.0.6　共享高斯求解与归一化修正}\label{cw:6}
+\vhead{先核对接口}第 05 项的 60 维权重和解析分布用于重放。第 \pageref{cur:model} 页的高维结构仍需重新训练。在相同响应、先验和观测下计算 $\ell_B=\ell_D+\log R_\phi$，使 $R_\phi>0$ 且 $\E_D R_\phi=1$。完整 $D$ 的行列式与雅可比只算一次。
+\vhead{一、共用求解}把相干物理模板组成 $V$，与观测一起解
+\[
+ C[x,X]=[y,V],\qquad JJ^\mathsf T=V^\mathsf T X,\qquad
+ t=J^{-1}V^\mathsf T x .
+\]
+\noindent $C$、$V$ 和 $y$ 必须在同一坐标。使用预白化时改为 $C',WV,Wy$。$J$ 取正对角的下三角因子。若 $y\sim D$，则 $\operatorname{Cov}(t)=I$。单模板投影为 $v^\mathsf T C^{-1}y/\sqrt{v^\mathsf TC^{-1}v}$。对 64 个模板、8 条观测共 512 个投影，原算与独立核算的最大误差分别为 $2.22\times10^{-15}$ 和 $2.44\times10^{-15}$。此检验没有测量高维模板分母的成本。
+\vhead{二、核对模型}先测正交单组，再测多组和近共线反例。按第 \pageref{cur:model} 页在组内用标准化分量乘积或联合密度，组间以非负且和为 1 的权重混合。组内依赖未经处理时不能把比值直接连乘。若模板依赖参数，差分时同步更新 $C,V,J$ 和网络条件；冻结排序与符号。病态 Gram 退回选基，不随采样状态临时删轴。
+\vhead{三、显式相位对照}若单独处理强源，先从其余模拟和训练残差中剔除该源。以剩余协方差 $C_0$ 和 $H_s=[a_s,b_s]$ 为基准，令 $m=H_s^\mathsf T C_0^{-1}y$、$G_s=H_s^\mathsf T C_0^{-1}H_s$ 及 $u=(\cos\phi,\sin\phi)^\mathsf T$，则单源相对 $C_0$ 的密度比为
+\[
+ R_s=\frac{1}{2\pi}\int_0^{2\pi}
+ \exp\left(u^\mathsf Tm-\tfrac12u^\mathsf TG_su\right)\,\dd\phi .
+\]
+\noindent 与直接相位积分交叉检查。重叠源用联合 Gram 和联合积分。相对 $D$ 比较时还须换回同一分母。该支路不替代完整显式 $E$ 或去 DSM 对照。
+\decision{验收与交付}{良态小维下直接白化与求解投影的最大误差和单位 Gram 残差各 $\le10^{-10}$；零修正绝对误差 $\le10^{-7}$ nat。提交归一化推导、数值积分误差界、模板数和批量解成本。新域仍须重测 $H_P$、完整四阶、六阶、尾部和 06.5 的全部风险及似然门槛。}
+
+\clearpage\chapterpage{06.0.7　固定目标的延迟接受与重启}\label{cw:7}
+\vhead{目的}将按日功率、半相干统计量或低秩解用于第一步，减少昂贵调用。第二步使用冻结的目标密度 $\pi$。先在已知答案上开发，再在 05 同观测上与直接 MH 比较。未签收的高维 $B$ 不进入生产。
+\vhead{一、冻结代理}写入目标、提议核 $q$、代理 $\widetilde\pi$ 及先验与坐标雅可比的散列。须有 $\pi(x)>0\Rightarrow\widetilde\pi(x)>0$。用先验边缘、退化带和尾部反例检查代理无额外硬截断。用对数域计算，近似不稳定时返回登记的有限保护值。不得把数值溢出当作物理拒绝。
+\vhead{二、逐提议校正}当前状态 $x$，从 $q(x'|x)$ 提议 $x'$，两步使用独立均匀数。
+\[
+ \alpha_1=\min\!\left(1,\frac{\widetilde\pi(x')q(x|x')}
+                                     {\widetilde\pi(x)q(x'|x)}\right),
+ \qquad
+ \alpha_2=\min\!\left(1,\frac{\pi(x')\widetilde\pi(x)}
+                                     {\pi(x)\widetilde\pi(x')}\right).
+\]
+\noindent 首步拒绝就复用当前完整值。首步通过才求候选完整值，两步都通过才移动。两阶段正反向接受比的乘积恢复 $\pi(x')q(x|x')/[\pi(x)q(x'|x)]$。完整目标的近似误差仍须另验。禁止轮流以两种后验收样。
+\vhead{三、验证顺序}先对可枚举的非对称提议转移矩阵检查行和与详细平衡。再测解析高斯、已知混合和退化多峰目标。代理等于完整目标时第二步必过。故意破坏支持集、漏提议比、交换权重须被拒绝。对照直接 MH 与延迟接受的分位数、峰频概率和联合事件，两侧采用独立流，按第 \pageref{cur:rare} 页同时满足四倍联合 MCSE 与绝对界。
+\vhead{四、中断恢复}四链各 1\,024 步，弃前 128。第 137 步原子保存状态、两套密度值、提议和两步 RNG、缓存键、调用和拒绝计数。恢复后与连续运行逐字段比对，只有计时可不同。按第 \pageref{cur:chain} 页检查三处跨越、两半全局接受、ACC 下尾与退化带。短链检查工程一致性，正式精度须在足额独立批次上复核。
+\decision{验收与退回}{小型转移的最大行和误差、概率流不平衡各 $\le10^{-12}$。无恢复差异、无支持缺口、无不可判读的端点。在同一硬件与同一目标上，满足精度且最差尾部 ESS/小时提高才选延迟接受，否则保留直接 MH。输出两级接受率、调用账本、混合与失败明细。}
+
+\clearpage\chapterpage{06.0.8　A800 长窗测速与资源决策}\label{cw:8}
+\vhead{先分清测量对象}用本地单 FFT 工作线程预热一次、重复五次。合成谱为固定复通道矩阵乘有色标量，整段周期，直流和 Nyquist 为零。三天 126 维缩小例与稠密投影相对误差 $2.28\times10^{-15}$。九十天的一次矩阵向量乘法记录如下。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{Yrrr}\toprule
+日频点编号 & 实维 & 中位时间 & 进程历史峰值\\\midrule
+87--481，395 点 & 213\,300 & 0.1404 s & 252.7 MiB\\
+87--1032，946 点 & 510\,840 & 0.1415 s & 264.5 MiB\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 独立目录重放两档的中位数分别约为 0.1378 与 0.1394 s。未含实际谱表重建、银河项、求解、行列式和得分模型。进程峰值含此前测试。以上 CPU 数字不能换算成 A800 正式调用耗时。
+\vhead{一、逐档测量}按第 \pageref{cur:time} 页对 2、4、8 天同带，8 天扩带、30 天扩带、90 天同带与扩带依次测量。先用合成算子测内存与边界，再用已验收的物理目标测完整调用。分开记录固定 ID、重选源和不等臂。无该域真实权重时只报告可用模块。
+\vhead{二、固定口径}记录设备型号、空闲显存、CPU 线程、库版本、精度、批次及缓存状态。中心、尾部、压力点分层，冷启动单列；建议每层预热 5 次再测至少 100 次不同参数调用，分别计相同参数复用。GPU 计时前后同步，记录原始时间、均值、中位、P95、显存与主存峰值、磁盘、预计算及 I/O。单链、四链并发和第 137 步重启分测。
+\vhead{三、编制预算}按实际开销计 $\bar t_{\rm step}\simeq t_{\rm cheap}+p_1t_{\rm full\mid pass}+t_{\rm other}$，其中 $p_1$ 为第一步通过率。以每组 $4\times12\,288=49\,152$ 次提议估算初始量，另列初始化、允许延长、两批确认、重训及独立复核。15 个 P 拟合各三批若限定七天串行等效，均摊约 0.273 s/提议，尚未计 G 和独立集合。
+\vhead{实际交付}按配置提交逐调用时间表、原始设备日志、资源峰值、重启核对与预算表。将完整调用次数与保留样本分列。以总墙钟除以全部链提议数核算并发时的平均每步成本，另报最差尾部 ESS/小时。
+\decision{建议预算与通过条件}{试定完整 $D$ 中位数不超过 1 s、$B$ 不超过 2 s，平均每步争取 0.25 s、上限 0.50 s，四链合计显存峰值上限 64 GiB、单组首预算 12 小时。上述为待登记目标。以开测前锁定的上限逐项判定，数值精度、恢复、完整成本均过线才放行该域。资源不足时保留较短窗，不靠缩减观测或放宽精度判过。}
+
+\clearpage\chapterpage{06.0 交接　成本超限时如何处理}\label{cw:refs}
+\vhead{记录实际适用范围}按日期、频带、几何和输入律逐行列出已测乘法、联合密度、采样以及独立复核。只有合成乘法数据时，完整调用和正式链列标为待测。短窗验收不要求先获得九十天训练权重。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{32mm}YY}\toprule
+出现的问题 & 应当采取的措施 & 复验入口\\\midrule
+频带内秩或时间填充过快 & 减小频率叶宽，叶内分时间，测近场精确块与跨日余项。 & 06.0.3--06.0.5，确认同一物理输入与全局误差。\\
+模板分母或 Gram 太贵 & 合并右端、缓存固定量，按模板组测条件数与吞吐。 & 06.0.6，换基或删模板还须回到 06.3--06.5。\\
+预筛损伤尾部混合 & 复核代理支持、低 ACC 高 AST 和极端峰频，比较直接法。 & 06.0.7，正式流不用于改提议。\\
+对数行列式成为瓶颈 & 先检查结构化分解的秩、基底与重用。仍超预算可登记辅助变量试验。 & 保留逐点参考，独立验算扩展目标。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{备选研究支路}设匹配 G 模拟器可精确抽取 $\xi\sim{\cal N}(0,C_\theta)$。在原实坐标中引入 $u=C_\theta^{-1}\xi$，其条件协方差为 $C_\theta^{-1}$。对 $D$ 取 $R=1$，对已归一化的 $B$ 取 $R=p_B/p_D$。可试验
+\[
+ p(\theta,u\mid y)\propto p(\theta)R(y,\theta)
+ \exp[-(y^\mathsf T C_\theta^{-1}y+u^\mathsf T C_\theta u)/2].
+\]
+\noindent 对 $u$ 积分恢复 $|C_\theta|^{-1/2}$ 因子。固定 $u$ 更新参数后再按条件律刷新。模拟器与目标不完全同律、解误差无界、增广链混合不良时停用。该方法不自动给出归一化的逐点似然或证据，不能替代 LC1--LC4。若 $R$ 自身仍需行列式，须据实计费。
+\vhead{可追溯的方法来源}参见\href{https://arxiv.org/abs/0909.3583}{LIGO S5 脉冲星外差}、\href{https://arxiv.org/abs/1201.4321}{StackSlide}、\href{https://arxiv.org/abs/2301.03673}{LISA 多源全局分析}和\href{https://arxiv.org/abs/2601.00169}{太极一年分段分析}。采用相干响应、分带重叠和分段组织，半相干功率只作预筛。数值方法参考\href{https://arxiv.org/abs/1403.6015}{高斯过程层次分解}、\href{https://arxiv.org/abs/1503.00996}{两阶段延迟接受}和\href{https://arxiv.org/abs/1709.03312}{高斯场辅助变量采样}。这些工作不验证本项目的误差或性能数值。
+\decision{交接范围}{每项独立复算通过后签发该用途、该维度的结论。只通过稠密参考时，保留在可承担的尺度继续 06.1--06.2。完整参考缺失则停在开发阶段。未完成 06.6 和 07 的目标不能进入三配置生产。}
+\clearpage
+\lhead{\color{deep}路线 A/B\quad 全带迁移与独立验证}
+\chapterpage{06.1--06.2　从五频点恢复两天联合观测}\label{cur:band}
+\noindent 每日按频率排列 XYZ2 的实部与负虚部，每频点六个实数。令天数 $T$，每日点数 $F$，实维 $d=6TF$。保留日、完整频点编号、通道、实虚和符号映射。取消写死的 60 维和 $(2,5,6)$ 形状。频率互换、缺日、共轭、错误窗与缺源均须触发拒绝测试。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{22mm}r p{31mm}Y}\toprule
+每日点数 & 实维 & 零基起点 & 同一天内的取点规则\\\midrule
+5 & 60 & 五个散点 & 在 $k=87,\ldots,481$ 中取相对位置 $0,1,197,198,394$。\\
+16 & 192 & 0、190、379 & 每个起点向右取 16 点，三段各核验。\\
+32 & 384 & 0、182、363 & 逐段与 16 点共同部分复核。\\
+64 & 768 & 0、166、331 & 测跨段和跨日相关，检查方向容量。\\
+128 & 1\,536 & 0、134、267 & 复核快速解远点和负载峰值。\\
+395 & 4\,740 & 0 & 恢复全部 2\,370 个复数，含段与段之间遗漏的频点。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{06.1 数据闭合}同一两天原始实现分别直接构造和按选择矩阵 $S$ 投影。替换五点专用的三分块逻辑。对跨块源以同一相位累加完整稀疏支撑，保存块间乘积。用单源跨界和小规模整块求和验证无漏项、无重复。核实源 ID 与相位逐项相同，间接参与者按响应计数。对非零观测及协方差要求相对二范数、Frobenius 误差均 $\le10^{-10}$，零块按同容差及全局尺度检验。验收 $SC_\theta S^\mathsf T$，不能截取精度子块。五散点与连续窗只比交集，必要时构造并集重算。各段通过仍需单独验联合全带。
+\vhead{06.2 先建 $D$}实坐标协方差含跨通道、跨频、跨日与复伪协方差。用稠密分解核对零修正、白化、二次型和对数行列式。按近、远、边界、后验和参数退化点分表。对快速解，以同子集 $M$ 点对误差 $E_0$ 为参照，要求
+\[
+ \RMS_{\Delta\ell}\le\min(0.5,0.5E_0),\quad
+ \max_{\rm near,far}|\delta\Delta\ell|\le0.1\ {\rm nat},\quad
+ e_{\partial_u}\le0.05\ {\rm nat}/u,\quad e_{\rm curv}\le0.01 .
+\]
+\decision{失败处理}{\evlink{p66-tdcii-lc54}{原稠密参考}已通过。跨日半径 128 的远点误差 0.1223 nat 超标。先用稠密解，快速解仅可作有完整第二步校正的预筛。不得独立相乘各段边缘密度。}
+
+\clearpage\chapterpage{06.3　先测模型容量与声波信息}\label{cur:cap}
+\noindent 以 $C$ 表示含全部成分的实协方差，$C_{\GB}$ 表示前景部分。对独立均匀初相位的正弦源，令 $z_s=C^{-1/2}h_s$，$e_s=\E\|z_s\|^2$，$\rho=\tr(C^{-1}C_{\GB})/d$。相位平均给出白化四阶累积量 $K$ 的负双迹
+\[
+ H_P=-\sum_{i,j}K_{iijj}=\sum_{s=1}^{N}\E\|z_s\|^4
+ \ \ge\ \sum_s e_s^2\ \ge\ d^2\rho^2/N .
+\]
+\noindent 对原单次只激活一个方向的归一化对称双峰混合，方向权重之和为 1。$\lambda=0.50$、$|\delta|<0.97$ 给出 $H_B\le 2\lambda\max|\delta|^4<0.885293$。增加互斥方向数无法提高此上限。同类显式 $E$ 也须单列其上限。五点上两个种子的 $H_B$ 为 0.27961 和 0.27948。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{23mm}Yrr}\toprule
+每日点数 & $H_P$，低 / 中 / 高连续段 & 去声波 KL & 移峰 KL\\\midrule
+5 散点 & 0.309 & 0.0527 & 0.0481\\
+16 & 2.663 / 0.988 / 2.358 & 0.373 & 0.331\\
+32 & 5.440 / 4.601 / 2.782 & 0.673 & 0.634\\
+64 & 12.159 / 8.017 / 3.872 & 1.270 & 1.195\\
+128 & 33.702 / 25.117 / 4.421 & 2.143 & 2.064\\
+395 全带 & 66.212 & 3.904 & 3.446\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 表中为单一注入开发复算，连续段的 KL 列只列中段。用 $D_{\rm KL}(G_{\rm inj}\Vert G_{\rm alt})$ 比较去声波或将峰移至 20.732 mHz，其他参数固定。16 点低段去声波 KL 仅 0.000174 nat。全带去声波对数比单次标准差约 2.88 nat。KL 不能替代边缘证据或探测率。
+\vhead{为何先改结构}全带 $\rho=0.24955$，用 218\,547 源已得下界 6.402。即使只要求在该锚点精确匹配 $H_P$，同样幅度上限的同时激活模型也至少需要 75 条方向。这是必要条件，不能直接当作最优秩或新验收线。容量不足仍可能局部优于 $D$。
+\decision{开发裁决}{全带条件数约 $1.12\times10^9$。在新中心复算 $H$、完整张量、条件数与含干扰参数的声波信息。若物理下界已超过候选上限，则停止其全带匹配主张，保留为消融。不得因 KL 大就跳过高阶验收。}
+
+\clearpage\chapterpage{06.4　归一化扩容与双种子对照}\label{cur:model}
+\vhead{第一步，投影对照}仅当坐标包含选择块 $S$ 时，使用 $p_{\rm proj}(y)=q_S(Sy)\,p_D(y_R\mid Sy)$。检查 $q_S=p_{D,S}$ 时回到 $D$。保留完整条件项，测量未修正的正交补、跨段混合和跨日尾部。该模型只用于定位信息损失。
+\vhead{第二步，验证可同时激活的候选}作为新增开发支路，取 $LL^\mathsf T=C_\theta$，$z=L^{-1}y$。每组方向 $W_g$ 满足 $W_g^\mathsf TW_g=I_{r_g}$，组间允许非正交。取条件权重 $\pi_g\ge0,\sum_g\pi_g=1$ 和 $0\le\lambda\le1$，令
+\[
+ \frac{p_B(y\mid\theta)}{p_D(y\mid\theta)}
+ =1-\lambda+\lambda\sum_g\pi_g
+ \prod_{j=1}^{r_g}\frac{q_{gj}(w_{gj}^\mathsf Tz\mid\theta)}
+                         {\varphi_1(w_{gj}^\mathsf Tz)} .
+\]
+\noindent 每个 $q_{gj}$ 归一、零均值、单位方差，$\varphi_1$ 为标准高斯。组内基准独立，故每项积分为 1，并保持统一二阶矩。双峰特例有 $H_B=2\lambda\sum_g\pi_g\sum_j\delta_{gj}^4$。组内依赖显著时另测联合块密度，禁止将任意相关方向的一维比直接相乘。
+\vhead{显式对照的可行性}完整 $E$ 指使用全部合格源的物理模型。旧单方向 $E$ 若超过上限，保留不可表达记录。新增 $E_{\rm group}$ 采用上式同组数和秩，用逐源物理矩拟合权重及幅度，不用 DSM。独立核验归一、矩、参数导数与成本。只有通过的模型才可用于同域采样，明确标记它与原解析 $E$ 的差别。对照不可用时不声明胜过该对照。
+\vhead{第三步，实现与反例}先在小维做积分和解析矩，再核对同矩混合、逐源 P 和 G。对固定观测求参数导数，包含 $L,W_g,\pi_g$、幅度和雅可比对参数的依赖。检查排序换轴、近重根及参数边界的连续性。用 log-sum-exp 求混合，禁止以方向得分直接代替密度。若使用概率流，则同时核对端点、散度和导数。
+\vhead{第四步，分清贡献}锁定 $D$、共享基底线性 $L$、完整显式 $E$、扩容物理对照、$B$ 与同结构去 DSM。此处 $L$ 作为对照名时与上式分解因子区分。1\% 压缩 $E$ 仅作成本诊断。两个训练种子各自共享初值、批次、噪声、模拟预算和选模次数，移除 DSM 后保留其他损失及归一化。记录算力、梯度范数、夹角、有效参数更新、密度差和第三方复算。
+\decision{退回条件}{先比较小维极限、单轴退化、有限性及低阶恒等式，再在新开发流检验 $H$ 与张量。若去 DSM 后结果难以区分，保留两者进入同预算比较，限定对训练机制的结论。}
+
+\clearpage\chapterpage{06.5　逐层重做物理验收与似然确认}\label{cur:cal}
+\vhead{06.5a 分层与矩}复用第 03 项的低 ACC $[0.5,3]$、高幅低斜率 AST $[-10.25,-9.1]\times[-0.99,-0.4]$、二者交叉、内部点、先验面和峰频尾部。新增极低 AST $[-14,-13.25]$ 及其与高 ACC $[15,20]$ 的交叉层，另测带内、带外峰。新增区间是本版开发设计。冻结互斥规则、权重，按 07.3 在本域重定样本量。记录最近训练中心距离、分层有效数和重复 ID。
+\par 每层两个种子均测 $d$ 个对角、$d(d-1)/2$ 个混合项、至少 24 条独立投影和完整四阶张量。以正尺度归一化相对 $D$ 的平方误差差，用分块 Gram 收缩计算完整范数，小维逐项比对。原四项、扩展八项保留两套同时界，各上界 $\le0$ 且两种子完整张量上界各 $<0$。按声明层数再校正。数值截断上界并入误差，不得以点抽样代替完整张量。
+\par 自选方向、六阶、99\% 与 99.9\% 分位及联合超越概率分层报告，按预定精度给区间和有效事件数。六阶单列诊断。若损害已登记的尾部或覆盖主终点，按相应终点停机。固定观测的两步长方向得分差 $\le0.001$ nat/$u$，边界用域内单边差分。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{21mm}Y}\toprule
+06.5b 顺序 & 通过标准。每一步的输入和上一步收据必须同时核验\\\midrule
+LC5.7 & P 的 ACC--AST 得分平方风险差上界 $\le0.25$，P/G 每维超额 NLL 上界各 $\le0.01$。先平均实现和种子，再按中心等权。每层至少 16\,000 次整中心重抽，单侧尾概率 $\le0.05/\max(24,K)$。专用同矩混合两种子各 $\RMS\le\min(0.10,0.7E_0)$ nat。\\
+LC1 & 生产与严格概率流同一目标，参数对最坏误差 $\le0.1$ nat，容差和终端敏感性各 $<0.01$ nat。\\
+LC2 & 同域零修正误差 $\le10^{-7}$。两种子在 G 上似然差 $\RMS\le\min(0.5,0.5E_0)$ nat。另取新同矩混合，沿用上方混合界。G 取 $M$ 为 $E_0$ 对照，混合取零修正。若 G 的 $E_0=0$，改用 $10^{-7}$ 绝对误差。\\
+LC3 & 银河、ACC--AST、声波三个方向，两种子各算 G/P。检验真值处参数得分的有符号均值，双侧同时区间落在 $\pm0.5$ nat/$u$ 内，含缓冲半宽 $\le0.25$，步长和流误差各 $\le0.05$。\\
+LC4 & 原探针复用。十条一维及 $(\alpha_2,\varepsilon)$、$(\log\Omega_{\AST},\varepsilon)$、声波幅频、ACC 与 AST 幅度四张二维，补银河幅度与斜率。逐点核对 $B-M=(D-M)+(B-D)$ 的对数似然差，无缺失节点或非有限值。\\\bottomrule
+\end{tabularx}\end{center}
+
+\vhead{本层通过条件}各压力层分别满足矩与风险界。LC1 新探针可复用于 LC2、LC4，同矩混合和 LC3 另开独立流。$K$ 计入该检验族的全部登记比较。预先校验重抽分位数的尾部精度。若端点数增加，先增加独立开发与重抽预算。任一环节超界、精度不足或无法复算时，禁止打开下一保留流。
+
+\clearpage\chapterpage{06.6　正式采样、独立复核与退出}\label{cur:chain}
+\vhead{固定目标}先验证 $D$ 和两套 $B$，其余对照沿用同一流程。每个配置、窗、频带、先验、权重和观测分别绑定目标。保留完整先验与坐标雅可比。提议拟合在开发期结束。正式链只允许保持同一目标的更新核。若近似核先筛选、后校正，第二步的接受率为
+\[
+ a_2(x,x')=\min\left(1,\frac{\pi(x')\widetilde\pi(x)}
+                                    {\pi(x)\widetilde\pi(x')}\right)
+\]
+\noindent 第一步按含提议比的 $\widetilde\pi$ 做 MH，要求覆盖 $\pi$ 支持。随机改变高斯与学习后验占比的调度不满足此协议。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{23mm}Y}\toprule
+执行次序 & 每个已登记目标分别核对\\\midrule
+开发和短链 & 极低 AST、低 ACC 高 AST 和 $\alpha_2$ 上尾双向往返。四链各 1\,024 步，弃 128。第 137 步重启，除计时外逐字段相等。汇总局部/全局接受率至少 0.08/0.05，每链保留段两半各有全局接受。每链对 $-2.95,-2.8,-2.5$ 各跨越至少 2 次，两侧有占用且区域 ESS、MCSE 有限。\\
+生产 & 新流四链各 12\,288 步，弃 256，每 1\,536 步原子检查点。最大秩 $\widehat R\le1.01$，最小 bulk ESS $\ge400$、tail ESS $\ge200$、区域 ESS $\ge200$，最大区域 MCSE $\le0.05$，逐链逐界跨越 $\ge8$。均值 MCSE 有限。\\
+延长 & 首预算未过六项且独立复核满足 $\widehat R\le1.05$、bulk $\ge150$、尾和区域各 $\ge100$、跨越各 $\ge8$、各项有限，核验前缀与随机状态后只可续一次至 24\,576。单独精度不足不准延长已通过的链。\\
+独立确认 & 固定观测与目标，两个新根流各跑 G/P，全部四组通过。G 的 ACC 下 5\% ESS $\ge200$，P 的 ACC 下 2.5\% 分位 MCSE $\le0.4$。逐项重算下一页的 76 个端点。\\\bottomrule
+\end{tabularx}\end{center}
+\decision{第 06 项交接}{每档、每段留存同域验证与混合检查。395 点联合目标须有全部物理、数值、短链、生产和两批确认收据，完成独立重放及资源测量后进入 07。仅改提议重做采样系列，改变密度、窗或坐标退回相应的模型验收。}
+
+\clearpage\chapterpage{批间一致性与长窗稀有事件}\label{cur:rare}
+\noindent 对每个待确认的目标族，G/P 各检验 38 项。两批使用同一物理观测和权重，不合并种子。按有效样本相关性计算每批分位数或概率的 MCSE，保存每条链估计和合并结果。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{26mm}Yrr}\toprule
+端点 & 每组统计量 & 单批 MCSE 上限 & 批间绝对上限\\\midrule
+30 个分位数 & 十参数各取 2.5\%、50\%、97.5\% & $0.02 w_j$ & $0.10 w_j$\\
+3 个概率 & 峰频对数低于三个登记分界的概率 & 0.0125 & 0.05\\
+5 个联合事件 & 下列五个指示量分别求后验均值 & 0.0125 & 0.05\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 记 $a=N_{\rm acc}/10^{-15}$、$b=\log_{10}\Omega_{\AST}$、$f=\log_{10}(f_p/{\rm Hz})$。五个联合区域沿用原定义，$w_j$ 是登记坐标的先验宽度。
+\[
+\begin{gathered}
+ (a<1,\ f<-2.5),\quad (a<3,\ b\ge-11.5),\quad
+ (b<-13.9,\ f<-2.8),\\
+ (\alpha_2\ge-5.725,\ f<-2.5),\qquad(\varepsilon<-0.9,\ f<-2.8).
+\end{gathered}
+\]
+\noindent 对每个端点 $k$，两批估计 $t_{1k},t_{2k}$、正且有限的误差 $m_{1k},m_{2k}$ 须同时满足上表及
+\[
+ |t_{1k}-t_{2k}|\le\min\!\left\{4\sqrt{m_{1k}^2+m_{2k}^2},\,a_k^{\max}\right\}.
+\]
+\vhead{长窗可能出现的问题}若数据已强烈排除某峰频区，一条链零跨越可能源于真实小概率或链滞留。常数指示量、零 MCSE、没有有效尾部样本均记未决。保留 05 全部原判与失败记录。
+\vhead{先做可测性试验}新窗只用开发流，以分区约束积分、桥接或温度路径独立估计区域质量。用已知多峰分布校验漏模风险和概率上界。可测则按原门执行；不可测先停止登记。另立协议时预设分区权重误差、可忽略质量上界、漏模反例、预算及等效性证据，另用独立流确认。不得看到生产结果后移动分界或直接判过。
+\decision{两类独立性}{两个采样批次验证相同后验可复现。新中心、新前景相位和新仪器实现才为第 07 项提供统计独立性。整条链的状态数不能当作注入次数。}
+
+\clearpage\chapterpage{07.1--07.3　独立增益的可证伪检验}\label{cur:gain}
+\decision{07.1 先确定主张}{主要对象为未见 P 实现的四个 SGWB 坐标。$O$ 是原全通道、逐块高斯，$M$ 匹配逐源二阶块，$D$ 还保留跨频、跨日和伪协方差。正文以 $O$ 对 $B$ 展示端到端差异，以 $D$ 对 $B$ 检验独立的高阶信息。}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{32mm}YY}\toprule
+预先登记的比较 & 可以回答 & 不能由此推出\\\midrule
+$O\to M\to D$ & 前景二阶匹配及完整关联各贡献多少。 & 学习或高阶信息的贡献。\\
+$O$ 对 $B$ & 整条分析路线的净改变。 & 相对正确二阶模型仍有收益。\\
+$D,L$ 分别对 $B$ & 在完整高斯及线性对照之上的改善。 & 改善来自特定训练损失。\\
+$E$ 对 $B$ & 学习模型是否优于显式物理近似。 & 压缩版失败不代表完整 $E$ 失败。\\
+去 DSM 对 $B$ & 同结构、同预算下得分匹配的附加贡献。 & 两者近似相同不能说明得分训练必要。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{07.2 固定主终点}设 $J$ 为两项 AST 和两项声波参数。令 $m^C_{ij}$ 是参数 $j$ 的后验中位数，$\theta^\star_{ij}$ 为对应真值，$w_j$ 为同域先验宽度。对方法 $C$ 与训练种子 $s$，
+\[
+ R_i(C)=\frac14\sum_{j\in J}\frac{|m^C_{ij}-\theta^\star_{ij}|}{w_j},\qquad
+ d_{is}(C)=R_i(B_s)-R_i(C).
+\]
+\noindent 先按同一中心内配对实现求均值，再按中心等权。十参数偏差、联合退化方向、声波带内积分、谱区间分数和耗时为次终点。不可按结果替换主终点。
+\vhead{07.3 选择样本量}开发 A 先用新中心估计中心间、中心内方差及其相关性。按第 \ref{v19:confirm} 节公式选候选 $n$ 和每中心配对数 $r$。逐对照锁定最小科学改善 $\delta_C>0$、设计改善 $b_C>\delta_C$、G 非劣界、覆盖容差、宽度与失败率上限、排队以外的算力上限。给出物理解释和最小可检测改善。缺任一值不开放保留流。
+\par 开发 B 用全新实现独立检验设计。模拟零界、强偏态、高杠杆中心和联合备择。各零情景错误通过率的同时上界 $\le5\%$，联合功效下界 $\ge80\%$。否则回到设计，禁止借用 02.9 的 $512\times32$ 作为后验样本量。
+
+\clearpage\chapterpage{07.4--07.7　覆盖、失败分母与科学裁决}\label{cur:lc6}
+\vhead{07.4 锁定三套集合}新中心、新相位和新仪器流与 01--06 的调参和先导分离。每条观测共享给所有对照。跨日截取、同中心复本和三配置共同注入均以预登记的中心 ID 聚类。先验预测与固定真值分别生成。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{23mm}YY}\toprule
+集合 & 估计量与判定 & 保护措施\\\midrule
+未见 P 与 G & P 计算配对风险上界。G 检查非劣与虚假非高斯信号。对每个种子和声明的配置给同时区间。 & 逐层报告极低 AST、交叉区、高频尾部和主要退化方向。不得从多配置中挑选胜者。\\
+重复注入 & 固定中心估计 68\%、95\% 条件覆盖、宽度和符号偏差。无声波另测误检率、上限与带内功率。 & 条件覆盖按登记的容许偏离判定。无声波时峰频不可识别，不对其计算真值恢复率。\\
+先验预测 & 按登记先验抽真值并模拟观测，检查十参数、联合函数、观测相关统计量的 SBC 秩与同时置信带。 & 处理自相关、离散并列和有效后验抽样。与条件覆盖分表。先验样本本身也可能近似均匀秩，需并查信息量。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{07.5 采样与复核}代表性目标执行第 \ref{cur:chain}--\ref{cur:rare} 节。集合中每个拟合均须通过正式诊断。预先指定跨批复算的层、抽样比例、误差上限和失败处理。未经独立等效验证，不得用单链、重加权或代理后验替换正式验收。
+\vhead{07.6 完整分母}按中心与实现两级配对重抽。另报告中心四阶恶化率、六阶残差与四个 SGWB 有符号偏差的关联，并在压力层内分开估计。单侧族错误率 0.05，比较族含种子、主要终点和声明配置。报告计划数、两侧成功、各侧单独失败及双失败。由 $0\le R\le1$ 对缺失结果取最不利界。若删掉失败才通过，记证据不足。
+\vhead{07.7 进入 08 的条件}所有预定队列、数值质量、G 保护、覆盖、宽度、成本、失败率和独立复核通过且结论可判读。双种子各自对 $D,L$ 同时有 $U_C<-\delta_C$ 才称独立改善。与完整 $E$、去 DSM 的优效各按自身界限单列。若未证实改善，可交接负结果并另行登记长窗物理检验，不得以扩大样本直至显著为目标。精度不足或校准失效时停止正式扩展。
+
+\vhead{如何解释否定结果}若区间整体落在预定等效带内并通过双单侧检验，才可主张等效。若上界不足以证明优效、下界仍容许有意义的改善，结论为不确定。若区间排除最小有意义改善，报告该域的增益上限。禁止把缺少显著差异解释为两者等价。
+
+\clearpage\chapterpage{08.1　分开延长时间与扩展频带}\label{cur:time}
+\decision{维度口径}{两天每日 395 点的 4\,740 是原工程实维。保持该频带延至九十天是 213\,300 实维。每日约 946 点才得到候选的 510\,840 实维。十个物理参数与观测维度分别记录。}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{27mm}rrrY}\toprule
+等臂时域阶段 & 点/日 & 复数 & 实数 & 新的验证对象\\\midrule
+2 天投影 & 5 & 30 & 60 & 已通过的局部锚点。\\
+2 天全带 & 395 & 2\,370 & 4\,740 & 06 的全带联合密度。\\
+4 天同带 & 395 & 4\,740 & 9\,480 & 日界、跨日尾项与重复相位。\\
+8 天同带 & 395 & 9\,480 & 18\,960 & 只改变时间，测内存和耗时增长。\\
+8 天扩带 & 946 & 22\,704 & 45\,408 & 约 1--12 mHz，检验峰及下降段。\\
+30 天中试 & 946 & 85\,140 & 170\,280 & 优先中试，预先登记是否采用。\\
+90 天同带 & 395 & 106\,650 & 213\,300 & 同带对照，定位时间贡献。\\
+90 天扩带 & 946 & 255\,420 & 510\,840 & 候选主域，重新核验实际掩码。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{逐级流程}07 退出后，先等臂时域 4 天，再 8 天同带，后做 8 天扩带。分别审计起始、末尾和跨日段。优先做 30 天中试，资源或误差外推不可靠时必须做。90 天先同带，后扩带。若只通过窄带，按窄带范围报告。表中使用每日等点数；有额外掩码时按 $d=6\sum_t F_t$ 逐日重算。
+\vhead{观测合同}延续 5 s 采样，每天 17\,280 点，首尾各去 33 点，17\,214 点去均值、Hann 窗、未缩放 rFFT。核对单双边功率和 PSD 换算因子 645.4875，仅转换一次。有色谱保留有限窗卷积。TCB 起点 180 s 的 90 天候选原始末样为 7\,776\,175 s。对每个历元和延迟查询检查轨道插值范围，禁止外推。
+\vhead{验收}同窗直接生成与长窗截取共用物理历元、轨道和噪声母流。对齐后验证原始共同部分及一致窗下的投影，按 06.1 记录误差。变窗、重新筛源与响应更换逐项独立比较。每个新域复验 06 的物理、似然、采样标准，并用新独立实现验证预定的 07 结论。
+
+\clearpage\chapterpage{08.2　逐源规模、响应与仪器噪声}\label{cur:src}
+\noindent 数据来自 TDC II 模拟源表。论文明确区分模拟的逐源波形与真实天文观测。来源、版本、SHA-256、时间单位、源表原始行号、相位键和亮源处理共同决定数据身份。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{34mm}rY}\toprule
+现有数据层 & 唯一源或目录行 & 可以支持的描述\\\midrule
+原始目录 & 45\,798\,127 & 亮源目录 18\,984，按 ID 查交集，不能直接相加。\\
+受控候选池 & 1\,569\,591 & 约 0.4--13 mHz，含 18\,416 个亮源交集。\\
+两天护栏 & 218\,547 & 0.95--5.65 mHz 的 395 点分析域，含护栏。\\
+五点响应 & 126\,308 & 五点各自响应邻域的并集，跨通道和跨日去重。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{08.2a 重新清点}按源、时间和频段分块生成，按稳定 ID 合并。保留选中、亮源移除、非零响应和超过数值阈值的唯一计数、逐带功率、最高贡献分位与有效源数 $(\sum_s e_s)^2/\sum_s e_s^2$。一条源在 90 天内只计一次。仅当预先规定的有效贡献判据下实际唯一贡献源至少 $10^6$ 才称百万源注入。
+\vhead{08.2b 识别选择效应}第一套固定 ID、历元和初相位，分离窗口效应。第二套按时长与几何重选可分辨源，重新标定银河四参数、未分辨残差与亮源减除误差。两套结果分列。控制 P 从成分生成，官方 2.8 等已含前景的数据用于独立对照，禁止再直接叠加同一前景。
+\vhead{08.2c 护栏收敛}沿用两天 $\pm50\,\mu{\rm Hz}$ 起值，按多普勒与频漂扩展。检查内部块两端各 64 点护栏、频带边缘、核心和首末日。按原指标连续两次扩展相对变化各 $\le1\%$、分带保留功率 $\ge99.5\%$，并复核四阶、相位传播、尾部和混合项。失败时扩大护栏和源池，不用补零或缩减分母代替。
+\vhead{08.2d 分离噪声机制}先完成稳定仪器下的 G/P。再在等臂时域对六条 OMS 链路于 TDI 前注入登记的随机非稳态、非高斯成分，生成 GN/PN，重建匹配二阶参考并独立复验。分别比较 G 到 P、G 到 GN、P 到 PN，避免把仪器效应归给前景。未通过的配置限制相应结论。
+
+\clearpage\chapterpage{08.3　长窗联合似然和计算准入}\label{cur:cost}
+\vhead{08.3a 确定计算规模}复用第 \pageref{cw:map}--\pageref{cw:refs} 页的八项方法，在新域重新实测。九十天宽带若按 $d=510\,840$ 计算，一份双精度实稠密矩阵需 $8d^2/2^{40}\simeq1.90$ TiB，尚未计分解、梯度与并发副本。不得用 60 维调用速度乘频点比来预估 A800 工期。先在新硬件实测单条链、四链并发和恢复时的峰值。
+\vhead{08.3b 保留完整模型}按日、频带与通道构造块算子。核实精确稀疏性，再用固定窗预白化、分频分解和 FFT 算子。保留实虚混合、复伪协方差、跨日相关、窗泄漏和不等臂时变响应。分别验证
+\[
+ \ell_D=-\tfrac12\left(d\log(2\pi)+\log\det C_\theta+
+ y^\mathsf T C_\theta^{-1}y\right),\qquad
+ \ell_B=\ell_D+\log(p_B/p_D).
+\]
+\noindent 报告预条件、残差、谱界、行列式误差、点对误差、梯度曲率、截断秩与稳定性。向量求解准确不保证对数行列式准确。$B$ 的白化与 $D$ 使用相同因子约定，避免加两次雅可比。短窗稠密对照与长窗小子块的一致性均属必要检查。
+\vhead{08.3c 无法稠密分解时}用可控的精确子问题及独立更严格求解器，并给出整个目标的误差上界。将参考误差一并计入 06.2、LC1 和参数导数预算。两套同偏近似彼此接近不能签收。若有随机迹估计，记录探针和偏差，固定随机数只会固定近似。不能把含噪对数似然直接放入普通 MH。未经校正的模型只能标为近似对照。
+\vhead{08.3d 成本预算}在新域的中心、尾部和压力点分层测冷启动、重复调用中位数和第 95 百分位。分别记录生成、训练、预热、提议、生产、确认、转移与独立复核。按完整拟合计
+\[
+ T_{\rm work}=T_{\rm fixed}+\sum_k n_k\bar t_k+T_{\rm I/O},\qquad
+ c_{\rm tail}=\frac{T_{\rm elapsed}}{\min_j{\rm ESS}^{\rm tail}_j}.
+\]
+\noindent $n_k$ 分开计廉价筛选、完整密度和校验调用。以实测并行批次和最慢作业计算经过时间。按首预算、允许延长、双确认分别给出区间。算力、显存、磁盘、墙钟和有效样本成本均须满足事先登记上限。
+\decision{停机线}{无整体数值误差界、超预算或恢复不一致时停止生产。优先保留已验证的较短时间或较窄频带，明确其适用范围。}
+
+\clearpage\chapterpage{08.4--08.6　三配置正式采样顺序}\label{cur:run}
+\decision{先固定配对，再分配置运行}{先等臂时域，再静态等臂频域，最后不等臂时域。每个配置先通过 G 控制，再分析 P。论文展示顺序仍为静态等臂频域、等臂时域、不等臂时域。}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{31mm}YY}\toprule
+配置准入 & 必须独立完成的检查 & 不允许的替代\\\midrule
+08.4 等臂 TD & 承接 06、07。独立生成九十天连续相位、三通道响应、各成分及完整窗协方差。先同带再扩带。 & 五点或两天收据直接用于九十天。\\
+08.5 静态等臂 FD & 固定静态几何，独立构造保留同一源初相位、谱线泄漏和跨日相干的 P。以直接时域变换对照解析频域响应，另生成匹配 G。 & 把独立高斯抽样当作 P。旧 2.5 s 网格的窄、宽带各为 396、945 点，不能直接沿用时域索引。\\
+08.6 不等臂 TD & 逐日读取实际轨道，验证光行时、延迟顺序、TDI、插值和端点护栏。用单源、跨午夜及静态极限复核新响应。 & 复制等臂权重与提议，或外推越界轨道。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{每一行的执行单}先冻结相同物理频带、可用日期和先验。若原生网格不同，按物理频率预登记共同带和各自原生敏感性结果。三配置共用真值、可配对的源和随机实现；各自有不同的观测哈希。同一配置及数据律内共用同一 $y$。事先按登记顺序取首个无输入缺陷的代表性注入，拟合失败保留原编号。
+\begin{enumerate}[itemsep=3pt]
+\item 先在独立验证观测上走 06.1--06.6，确认后登记生产观测。G 控制依次跑 $O,M,D,B_1,B_2$，核对匹配极限和虚假改善。通过后才打开该配置的 P 代表性观测。
+\item P 先跑 $O$、$M$、$D$，锁定三套高斯结果，再跑预选 $B_1$ 和独立权重 $B_2$，随后补齐 $L$、可行的完整显式对照和去 DSM。每个目标走短链、恢复、正式与复核流程。不得挑选更接近注入的一套权重。
+\item 独立重复 07，完成该配置的科学判定。三配置的代表性 P 至少 $3\times4=12$ 个核心拟合，另加 3 个次权重拟合。G、消融、独立集合和重复确认另计。旧 \texttt{fit\_079/081/083} 保留在复现组。
+\end{enumerate}
+\noindent 如静态 FD 尚无相干 P 实现，只能交付 G 控制。严禁把控制组拼入三配置逐源主图。未完成配置保留空缺及停机原因。
+
+\clearpage\chapterpage{08.7　论文正文图与证据对应关系}\label{cur:fig}
+\decision{正文固定两幅完整角图}{图 6 为路线 A 的 $O$，图 7 为路线 B 的预选 $B_1$。各图叠加三配置完整十参数后验，连续排版。图 8 在各配置内部直接比较 $O,M,D,B$。三图共用同一组预登记 P 注入。}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{27mm}YY}\toprule
+正文图号 & 图中内容 & 证据及可以回答的问题\\\midrule
+1 方法总图 & TDC II、逐源响应、G/P 配对、二阶基线、得分修正与独立验证。 & 哪些条件共用、哪些随机流隔离？标注训练与推断的分界。\\
+2 前景与仪器 & 频率占据数、有效源数、天频图、成分谱与亮源处理。 & 离散性和非稳态来自哪里？区分前景与仪器。\\
+3 维度与物理 & 窗引入的相关矩阵，投影、连续带与全带 $H$ 和声波信息区间。 & 多少二阶结构被遗漏？原结构能否容纳高阶量？\\
+4 似然校准 & 同观测 $M,D,B$ 条件切片、二维退化方向、平均得分与 PF 误差。 & 数值误差和参数偏移能否区分？\\
+5 物理消融 & $D,L,E,B$、去 DSM 的完整四阶、六阶、尾部、风险差及计算成本。 & 结构、振幅、训练各自贡献。展示两种子和压力层负结果。\\
+\textbf{6 路线 A} & \textbf{原高斯，三配置完整十参数。} & 未施加学习修正的传统推断。\\
+\textbf{7 路线 B} & \textbf{得分修正，三配置完整十参数。} & 相同真值和显示尺度下查看后验变化。\\
+8 配对归因 & 每配置一栏，突出两组 SGWB 二维面及 $B-D$ 差。 & 二阶与高阶修正分别改变什么？\\
+9 集合验证 & 风险差与同时界、68/95\% 覆盖、宽度、SBC 及失败分母。 & 主科学结论依据。标出最小改善和非劣界。\\
+10 谱恢复 & 银河、AST、声波和总谱的联合样本带；噪声按同一响应约定另列。 & 在有效频带内恢复了哪些成分？标出峰与上限。\\
+11 稳健性 & G/P 与 GN/PN、观测时长、亮源残余和边界层。 & 增益在哪些条件下失效？无独立收据的分支不画结果。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 图号是本研究编排。正文篇幅紧张时可合并方法与诊断图，保留图 6、7 的完整矩阵及图 8、9 的直接对照。开发复算不占用生产结果位置。
+
+\clearpage\chapterpage{主图绘制规范与论文表格}\label{cur:tables}
+\vhead{两个完整矩阵}图 6 和图 7 分别占一幅跨双栏图。横纵坐标遵循表 1 顺序，每图展示 10 个一维边缘和 45 个二维边缘。三配置用相同颜色和线型，真值用黑色标线。每个参数取两图全部六份后验与注入的共同显示范围。三种配置各自归一，禁止把各配置样本连接成联合后验。
+\begin{center}\small
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\name in {0/图 6\quad 路线 A,5.55/图 7\quad 路线 B}{
+\begin{scope}[shift={(\x,0)}]
+\node[deep,anchor=west] at (0,4.6){\bfseries\name};
+\foreach \i in {0,...,9}{\foreach \j in {0,...,\i}{\fill[fill=shade] (.398*\j,3.58-.398*\i) rectangle ++(.36,.36);}
+\fill[aqua] (.398*\i,3.58-.398*\i) rectangle ++(.36,.36);}
+\end{scope}}
+\node[anchor=west,deep] at (10.65,4.6){\bfseries 图 8\quad 同观测对照};
+\foreach \y/\c in {3.45/静态等臂 FD,2.07/等臂 TD,.69/不等臂 TD}{
+\fill[fill=shade] (10.75,\y-.52) rectangle (16.12,\y+.48);
+\node[anchor=west,deep,font=\footnotesize] at (10.8,\y){\c};
+\node[anchor=east,aqua,font=\footnotesize] at (16.1,\y){$O,M,D,B$};}
+\end{tikzpicture}\par
+{\footnotesize 布局示意。深色格为一维，浅色格为二维。图中未填入任何预测后验。}
+\end{center}
+\vhead{密度与图例}Python 生成矢量 PDF，统一 LaTeX 符号和单位。对数坐标的密度用该坐标的样本计算。全量样本先归一再裁图，注明截尾质量。二维等密度线分别包围 68\%、95\% 概率质量，保留多峰，检查带宽与边界。条件似然、边缘后验分轴并注明固定参数。每一成分谱先逐个联合样本计算，再取逐频可信带。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{30mm}Y}\toprule
+正文表格 & 必须列出的信息\\\midrule
+表 I 数据与先验 & 配置、天数、掩码、实维、唯一源、先验、真值、单位、亮源规则。\\
+表 II 模型与验收 & $O,M,D,L,E,B$ 及去 DSM、训练种子、误差、方向得分和最差采样诊断。\\
+表 III 主结果 & 按配置和种子分列配对数、风险差、同时界、覆盖、宽度、失败及可支持的结论。\\
+表 IV 资源 & 训练与推断分摊、调用数、墙钟、峰值内存和单位有效样本成本。\\\bottomrule
+\end{tabularx}\end{center}
+\noindent 附录保留各链轨迹、全部网格、次权重角图、强对照、罕见事件、消融明细与失败账本。没有同输入无声波模型的独立证据时不标 Bayes 因子。
+
+\clearpage\chapterpage{从登记到交接的最小验收清单}\label{cur:handoff}
+\noindent 以下名称为新实验建议的文件接口。每个配置、观测律、时长、频带、模型和训练种子单列一行。更换任一字段就生成新目标 ID，冻结后保存版本、时间和 SHA-256。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{21mm}Yp{53mm}}\toprule
+交接 & 最小材料 & 允许的下一步\\\midrule
+05 到 06 & 原确认收据、观测、先验、提议、两批 76 项结果与独立复算。 & 只开放 06.0.1，登记 $D$ 直接后验与八项计算协议。\\
+06.0--06.2 & 八项的分域收据、映射与拒绝测试、全局误差、资源实测和独立复算。 & 对每个登记子带冻结参考，开始扩容开发。\\
+06.3--06.5 & 容量界、强对照、双种子与消融、梯度、张量、外推、LC5.7 及 LC1--4。 & 暂停不合格候选。只有通过的目标可以试跑短链。\\
+06.6 到 07 & 链与恢复、调用、计时、批间精度、独立验证与两天完整联合域签收。 & 开展全带独立集合。不能用开发数据确定正式效应。\\
+07 到 08 & 先导、设计复核、保留流、全分母、按声明划分的裁决和成本表。 & 按证据强度选择验证性扩展或仅研究物理信息上限。\\
+08 到论文 & 每个生产域的完整收据、原始链清单、谱样本、图表数据和可重建脚本。 & 每条主张能追到冻结版本和独立注入。缺少的方法或配置须在正文标明。\\\bottomrule
+\end{tabularx}\end{center}
+\vhead{统一文件接口}先写 \path{protocol.json}、\path{streams.json}、\path{inputs.sha256}，再记录 \path{results.json}、全链与 \path{timing.json}。独立程序只读输入、原始数组和协议，重建区间和诊断，输出 \path{independent-verification.json} 与 \path{decision.json}。比较输入指纹、实际分母、失败明细和授权下一步。不接受仅有布尔通过值的摘要。
+\vhead{禁止的捷径}同一保留流不能用于调参再验收。无效拟合不从分母删除。不同观测、先验或模型的链不得拼接。缺关键输入、目标不一致或复算冲突即停止。新实验阈值和样本量未冻结前只允许开发与功效评估。
+\decision{本版交付范围}{版本更新不启动采样。两天、九十天，单一配置、三配置，以及控制前景、官方发布数据的结论分开陈述。最终论文以完成的最高验证范围为准。}
+\clearpage\chapterpage{参考依据}
+\subsection{复核来源及其使用边界}
+\par 仓库\href{https://github.com/leichang131-debug/Score-Based-Diffusion-Galactic-Confusion-Foreground-Marginalization-and-SGWB-Joint-Inference/tree/main/docs/research-plan/route-ab}{路线计划索引}串联 P3.8 高斯参考、P4 的 B2 验收、P5 接口以及可复算的 60 维残差基底诊断。
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Liang 等，\href{https://arxiv.org/html/2608.11276v2}{\emph{Full-Covariance Bayesian Inference of Stochastic Gravitational-Wave Backgrounds with Time-Domain Simulations for Taiji-like Missions}}。沿用式 (2.9)--(2.15)、(2.24) 与表 1 的符号。参见\href{https://github.com/Eric-Friedman-666/taiji-sgwb-time-domain}{作者代码}。
+\item TDC II 的\href{https://github.com/TriangleDataCenter/Taiji-Data-Challenge-II-Docs-Links}{官方文档}、\href{https://zenodo.org/records/17538642}{训练数据产品}与\href{https://github.com/TriangleDataCenter/TDCII_Training_Sets}{官方数据脚本}。
+\item Du 等，\href{https://arxiv.org/abs/2505.16500}{TDC II 数据生成、源种群与 Triangle}。Jiang 等，\href{https://arxiv.org/abs/2601.00169}{2.8 与 2.9 的数据及谱模型}。
+\item 仓库提交 \texttt{ad07145} 下的 \path{external/taiji-sgwb-time-domain/py_code/}。参数、模型与推断程序保留原版，新增模拟器、代理与验收由本项目单独记录。
+\item Song 等，\href{https://arxiv.org/abs/2011.13456}{\emph{Score-Based Generative Modeling through Stochastic Differential Equations}}，ICLR 2021。得分与概率流密度框架。
+\item \href{https://doi.org/10.1137/22M1476770}{\emph{Multilevel Delayed Acceptance MCMC}}。用于核对可逆代理转移与完整目标校正。
+\item Zheng 等，\href{https://proceedings.mlr.press/v202/zheng23c.html}{\emph{Improved Techniques for Maximum Likelihood Estimation for Diffusion ODEs}}，ICML 2023。
+\item Talts 等，\href{https://arxiv.org/abs/1804.06788}{\emph{Validating Bayesian Inference Algorithms with Simulation-Based Calibration}}。独立先验预测与后验秩检验。
+\item Zhang、Wang 与 Du，\href{https://arxiv.org/html/2612.03439v1}{\emph{Joint Bayesian inference of massive black-hole binaries and instrumental noise with learned Galactic foreground subtraction}}。参见\href{https://github.com/zhang-dingkai/taiji-foreground-subtraction/blob/main/docs/pipeline.md}{公开复现说明}。
+\item Brehmer 等，\href{https://arxiv.org/abs/1805.12244}{\emph{Mining gold from implicit models to improve likelihood-free inference}}。联合得分及潜变量监督。本文的逐源标签需另验条件生成律。
+\item Lu 等，\href{https://proceedings.mlr.press/v162/lu22f.html}{\emph{Maximum Likelihood Training for Score-based Diffusion ODEs by High Order Denoising Score Matching}}，ICML 2022。去噪得分与概率流最大似然目标的差别。
+\item Durkan 等，\href{https://proceedings.mlr.press/v119/durkan20a.html}{\emph{On Contrastive Learning for Likelihood-free Inference}}，ICML 2020。参数对分类及密度比估计的依据。
+\item Modrák 等，\href{https://arxiv.org/abs/2211.02383}{\emph{Simulation-Based Calibration Checking for Bayesian Computation: The Choice of Test Quantities Shapes Sensitivity}}。用于设计观测相关的 SBC 检验量。
+\end{enumerate}
+\subsection{证据复核入口}
+查阅同目录的 \path{v1.9.3-evidence.md}、\path{v1.9.3-audit/} 及 \path{v1.9.3-verification.json}。上版全带容量与第 05 项复核见 \path{v1.9.2-evidence.md}，历史协议见 \path{v1.9.1-evidence.md}。
+\end{document}

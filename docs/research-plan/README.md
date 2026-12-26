@@ -2,9 +2,11 @@
 
 ## Active research plan
 
-The [Route A/B v1.9.2 plan](route-ab/route-ab-implementation-plan-v1.9.2.pdf) defines the next tests for higher-order foreground statistics, parameter extrapolation, full-band transfer and the added value of score learning. It distinguishes the 60-coordinate LC5.9 projection from the 4,740-coordinate two-day input. Both use the ten-parameter TDC II model. See the [execution and evidence index](route-ab/README.md), [v1.9.2 evidence register](route-ab/v1.9.2-evidence.md) and [audit replay](route-ab/v1.9.2-audit/README.md). The index preserves v1.1 through v1.9.1.
+The [Route A/B v1.9.3 plan](route-ab/route-ab-implementation-plan-v1.9.3.pdf) defines the ten-parameter TDC II study. The [item 05 sampling confirmations](../../results/research/route-b/v191-step05-acc-confirmations/README.md) apply to a fixed two-day pair with 60 real coordinates. The full two-day input has 4,740 real coordinates.
 
-[Item 05 sampling confirmation](../../results/research/route-b/v191-step05-acc-confirmations/README.md) passed on the two-day, 60-coordinate target. Sections 52–69 specify the next experiments. Item 06 checks joint full-band models. Item 07 tests independent inference gains. Item 08 separates time and bandwidth expansion, then qualifies three configurations for 90-day analysis. LC5.9 production sampling and the original P6.6.6 long chains remain paused.
+**Next work.** Items 06.0.1–06.0.8 cover coherent continuous-wave processing, window prewhitening, a frequency-first solver, normalized score corrections, delayed acceptance and A800 benchmarks. The archived two-day comparisons and the synthetic 90-day FFT test are development evidence. Item 06 still requires full-band validation. Item 07 tests independent inference gains. Item 08 separates time and bandwidth expansion before testing all three 90-day configurations. LC5.9 production sampling and the original P6.6.6 long chains remain paused.
+
+[LaTeX source](route-ab/route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](route-ab/v1.9.3-evidence.md) · [Development replay](route-ab/v1.9.3-audit/README.md) · [Build verification](route-ab/v1.9.3-verification.json) · [Index and archived plans through v1.9.2](route-ab/README.md)
 
 ## Current baseline
 
