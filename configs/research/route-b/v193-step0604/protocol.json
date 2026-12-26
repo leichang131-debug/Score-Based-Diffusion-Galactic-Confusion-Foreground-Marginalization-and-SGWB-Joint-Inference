@@ -1,0 +1,224 @@
+{
+  "stage": "v1.9.3 06.0.4",
+  "parent_commit": "00d593e53e602b35ed5f2d1b11f72b05047a7768",
+  "parent_decision": "results/research/route-b/v193-step0603/decision.json",
+  "pinned_sha256": {
+    "results/research/route-b/v193-step0603/decision.json": "d38fe8e584f6610e5903fab14d059dd72c96253b1a176e61436f27ebdd963fa8",
+    "results/research/route-b/v193-step0603/SHA256SUMS": "0dc7c6acb20b75d3db471ecfedc6ae03d3326ed76c8ccefcdd2e9698e479f147",
+    "results/research/route-b/v193-step0603/spectral-tables.npz": "8912e4b41015764240c8d88c8e8b66877939deb82f024c0dc9cca22e3fb63018",
+    "results/research/route-b/v193-step0603/dense-reference.json": "f87d9d6bc34b894fbd100f74e9496d91e412393ce1bc002dcee4ae9a30b28640",
+    "results/research/route-b/v193-step0603/dense-reference.npz": "49065c3b606b09f1c9e03ffd87c894e5e6177179dc3bc8779b46f0c68acf3206",
+    "configs/research/route-b/v193-step0603/protocol.json": "232219beb12123d428859dd9b9024397445cc864850cf790e06e5592fa9e5585",
+    "configs/research/route-b/v193-step0602/protocol.json": "14fceec06e8835c8e010bd174c46af56dd4bdcc9b2f36d46b2f61389e4ab54ac",
+    "configs/research/route-b/v193-step0601/protocol.json": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+    "configs/research/route-b/tdcii-p66-lc54.json": "74bebfeb4e642543cde72dd82b8e272c7cbac846d4923e6e1a37c4068ad38d76",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "results/research/route-b/p66-tdcii-lc54/curvature.json": "9d58ec8b9055ea11696b3cc463a0a22ad7ab5f92f21692be9dab2a110ebf0313",
+    "results/research/route-b/p66-tdcii-lc54/generator.json": "6f8ab075c9d6be93b956ad1f478826a1985c9634dd33f354789a43adbc4e2391",
+    "results/research/route-b/p66-tdcii-lc54/physical.json": "feba533505e486db019e7a53fbb31d1ee3a81ef9ed96bc652a292148ebb24de7",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v193-step0602/population-retarded/streamed-actions.npz": "4da1bb9a8e6f9811b925acf3b74d1a317ed39c8d86283291f0416ffa99be0355",
+    "results/research/route-b/v193-step0602/population-forward/streamed-actions.npz": "76e9200dc7d4ef5c1f327d46e4bcdcd1c20a890da24671319b131d40d481cf95",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz": "ee125d58e0a2450e55c186a8637a6fd86d83ac252708ed14e60ce97f80708854",
+    "results/research/route-a/p3-tdcii-correlated/finite-window-cache.npz": "ea9c3d1462bb88e0e96896b99dbcc9de996794e5a565b85944a214a0408c060a",
+    "scripts/research/route-b/verify-tdcii-v193-step0603-reference.py": "45e7f14d772d2162ae85696fc0e048b574081e33d69ece608ff64aa948c25ef5",
+    "scripts/research/route-b/verify-lc54-curvature.py": "b38b28a8985fad715a45d0c4dd1d1237236d122cffec1fd3c2aa8a939ddbc242",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.3.tex": "decd05c6f6af790ca69ce5558c1a2cd3bb9819d27a0f37337d23d54d0241b5ce"
+  },
+  "layout": {
+    "cadence_s": 5,
+    "days": 2,
+    "raw_samples_per_day": 17280,
+    "fft_samples": 17214,
+    "crop_each_side": 33,
+    "raw_day_starts_tcb_s": [
+      180.0,
+      86580.0
+    ],
+    "processing": [
+      "crop",
+      "subtract_retained_mean",
+      "symmetric_Hann",
+      "unscaled_rFFT",
+      "frequency_selection"
+    ],
+    "full_fft_bin_inclusive": [
+      87,
+      481
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "projection_fft_bins": [
+      87,
+      88,
+      284,
+      285,
+      481
+    ],
+    "full_real_dimension": 4740,
+    "projection_real_dimension": 60,
+    "complex_channels": [
+      "X2",
+      "Y2",
+      "Z2"
+    ],
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "packing": "C-order [day, bin, Re(U@XYZ), -Im(U@XYZ)], each part has 3 channels",
+    "byte_encoding": "C-order little-endian float64 or int64; complex128 before packing"
+  },
+  "geometry": "two-day equal-arm TDC II XYZ2 PN0 midpoint, fractional frequency, stable XYZ basis",
+  "development_anchor": {
+    "theta": [
+      3.4,
+      7.7,
+      -15.19,
+      -5.47,
+      -6.11,
+      -5.99,
+      -11.65,
+      0.72,
+      -11.63,
+      -2.5
+    ],
+    "source": "Existing P6 fixed_registered_points[1], pinned in 06.0.3. Comparison only; does not set or tune the Hann transform.",
+    "diagonal": "Fixed coordinate standard deviations from this D covariance",
+    "grouped": "One Cholesky per day, real/negative-imaginary part and transformed XYZ channel"
+  },
+  "window": {
+    "family": "window_only",
+    "rows": "Separate native cosine and positive sine, symmetric Hann then row demean; Cholesky per retained day mask and part",
+    "integer_basis": "input is already U=integer XYZ stable basis; Jacobian to raw XYZ includes 1580 log(6) in 4740D and 20 log(6) in 60D",
+    "determinant_convention": "log p_input(y) = log p_W(Wy) + log|det W|; comparison to archive adds the separate raw XYZ Jacobian",
+    "same_transform_for": [
+      "observations",
+      "physical_covariance",
+      "physical_means_and_templates"
+    ],
+    "full_data_conditioning": "No clipping, added diagonal or observational dimension deletion"
+  },
+  "uncompressed": {
+    "physical_nodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "historical_G": 64,
+    "all_pairs": 325,
+    "near_pairs": 171,
+    "far_pairs": 154,
+    "ordered_subsample": null,
+    "directions": [
+      "galactic_A2_alpha2",
+      "acc_ast",
+      "sound_wave"
+    ],
+    "steps": [
+      0.0078125,
+      0.00390625,
+      0.001953125
+    ],
+    "small": "All 64 60D marginals plus masked variable-day fixture and public paired G/P diagnostic",
+    "full_absolute": "record normalized density, quadratic, logdet, coordinate Jacobian, and result with omitted transform Jacobian",
+    "references": "Center-scaled relative Cholesky and independent LU of the same dense exact covariance; archive stable LC5.4 as independent renderer benchmark"
+  },
+  "compression_screen": {
+    "purpose": "Controlled engineering diagnostics for 06.0.5; residual limits for accepting the production solver remain separate",
+    "modes": [
+      "diagonal_only",
+      "development_anchor",
+      "window_only"
+    ],
+    "ordering": "frequency, day, real/negative-imaginary, stable XYZ channel",
+    "physical_nodes": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "historical_G": 64,
+    "pairs": 21,
+    "leaf_width_max_bins": 32,
+    "ranks": [
+      24,
+      48,
+      96
+    ],
+    "no_truncation_also_checked": true
+  },
+  "acceptance": {
+    "relative_roundtrip_max": 1e-10,
+    "good_small_absolute_nat_max": 1e-07,
+    "good_small_pair_nat_max": 1e-07,
+    "strict_reference_pair_nat_max": 0.01,
+    "full_near_max_with_reference_nat": 0.1,
+    "full_far_max_with_reference_nat": 0.1,
+    "pair_rmse_nat_cap": 0.5,
+    "pair_rmse_relative_to_matched": 0.5,
+    "direction_nat_per_u_max": 0.05,
+    "scaled_curvature_max": 0.01,
+    "unchanged_input_and_fixed_transform": true
+  },
+  "development_randomness": {
+    "root": 2612930633,
+    "algorithm": "SeedSequence and PCG64",
+    "roles": {
+      "synthetic_templates": 1,
+      "fixed_G_P_stationary_components": 2,
+      "masked_fixture": 3
+    },
+    "public_P_reuse": "A separately scoped paired diagnostic from the accepted public 06.0.2 source archive. Draw fresh stationary ACC/OMS/AST/SW for the 06.0.2 midpoint GB parameters and share that draw between G/P. No blind data."
+  },
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "independent_physical_confirmation_opened": false
+}
