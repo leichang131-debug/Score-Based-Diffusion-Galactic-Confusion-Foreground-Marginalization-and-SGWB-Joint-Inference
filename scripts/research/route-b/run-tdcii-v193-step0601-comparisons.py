@@ -320,7 +320,7 @@ def main():
         require(not path.exists(), f"Refusing to overwrite {path}")
         report = audit_confirmations(args.out, cfg, method)
     else:
-        require(args.law, "Register a law for the matched comparisons")
+        require(args.law is not None, "Register a law for the matched comparisons")
         path = out / f"matched-{args.law}.json"
         require(not path.exists() and not path.with_name(f"matched-{args.law}-likelihoods.npz").exists(),
                 "Refusing to overwrite matched comparisons")
