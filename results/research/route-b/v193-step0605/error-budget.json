@@ -1,0 +1,838 @@
+{
+  "protocol_sha256": "c96d2ecbdc0276d3b7e59571672121abf373a98973f37b7adc891d6a2d3063ef",
+  "reference": {
+    "same_matrix_cholesky_lu_pair_nat_max": 5.838385330747542e-13,
+    "historical_independent_pair_nat_max": 2.1717569325119257e-06,
+    "combined_pair_nat_bound_max": 2.171756960933635e-06,
+    "same_observation_matched_baseline_E0_rmse_nat": 10.292865254025237,
+    "pair_rmse_limit_nat": 0.5,
+    "reference_score_budget_max_nat_per_u": 1.4588254096281617e-05,
+    "reference_scaled_curvature_budget_max": 0.009582569502526894
+  },
+  "shape": {
+    "dimension": 4740,
+    "nodes": 26,
+    "observations": 64,
+    "parameter_pairs": 325,
+    "comparisons": 20800,
+    "near": 171,
+    "far": 154,
+    "direction_labels": [
+      "galactic_A2_alpha2",
+      "acc_ast",
+      "sound_wave"
+    ],
+    "steps": [
+      0.0078125,
+      0.00390625,
+      0.001953125
+    ]
+  },
+  "same_observation_values_sha256": "7dab16fdf3913723af20ec3e121ad1f570685577d68e14a205541d245476ae54",
+  "fixed_window_sha256": "884bf392da02e6e9b617c31a32ccd4b387dc10dd95a3cb50b4ee464610d19792",
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "independent_physical_confirmation_opened": false,
+  "phases": {
+    "full": {
+      "arrays_sha256": "54a28de5d3cd297d37f22a0cc1aea9c93965c0c2f0abf7deba54e5a9e2c51335",
+      "run_receipt_sha256": "fa0a5f3c1aef7602044c1a907395c7c74f31ab7385265c2ff9476727b97881a1",
+      "complete_points": 26,
+      "expected_points": 26,
+      "evaluated_parameter_pairs": 325,
+      "expected_parameter_pairs": 325,
+      "evaluated_point_pairs_times_observation_count": 20800,
+      "denominator_complete": true,
+      "solve_and_whiten": {
+        "solve_relative_residual": 4.811844350668247e-16,
+        "roundtrip_relative": 1.7831980163505116e-16,
+        "white_congruence_relative": 4.3071403677557465e-16,
+        "whitening_adjoint_relative": 5.723764947840614e-17,
+        "true_solve_relative_residual": 2.360303104666941e-15,
+        "true_white_congruence_relative": 1.928030043692691e-15,
+        "solution_vs_dense_relative": 2.3208693313108915e-15,
+        "inverse_action_agreement_relative": 1.5681324230951151e-15
+      },
+      "algebra_passed": true,
+      "exact_covariance_algebra_passed": true,
+      "absolute_checks": {
+        "against_same_matrix_dense_nat_max": 2.9103830456733704e-11,
+        "selected_against_rebuilt_dense_nat_max": 3.451714292168617e-08,
+        "direct_vs_exact_centered_nat_max": 1.9441358745098114e-08,
+        "vs_historical_absolute_nat_max": 3.131077392026782e-06,
+        "quadratic_abs_max": 3.456079866737127e-11,
+        "logdet_abs_max": 0.0
+      },
+      "empirical_finite_design": {
+        "admitted": true,
+        "gates": {
+          "paired_RMSE": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": true
+        },
+        "pair_model_error": {
+          "rmse_nat": 3.370702887382436e-09,
+          "near_max_nat": 3.4924596548080444e-10,
+          "far_max_nat": 3.3032847568392754e-08
+        },
+        "derivative_model_error": {
+          "score_max_nat_per_u": 2.2351741790771484e-08,
+          "scaled_curvature_max": 7.62939453125e-06,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              2.2351741790771484e-08,
+              2.2351741790771484e-08,
+              2.2351741790771484e-08
+            ],
+            [
+              5.587935447692871e-09,
+              7.450580596923828e-09,
+              7.450580596923828e-09
+            ],
+            [
+              1.862645149230957e-09,
+              3.725290298461914e-09,
+              7.450580596923828e-09
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              7.415292903118044e-09,
+              1.1264760948480255e-08,
+              4.248708520071154e-08
+            ],
+            [
+              1.3608536035879723e-07,
+              3.322216090887859e-07,
+              5.062888671634711e-07
+            ],
+            [
+              4.76837158203125e-07,
+              6.271114057141138e-07,
+              7.62939453125e-06
+            ]
+          ],
+          "score_rmse_nat_per_u": 4.673398167306122e-09,
+          "scaled_curvature_rmse": 3.35616653662783e-07
+        },
+        "pairs_with_total_budget": {
+          "rmse_nat": 3.162252295652749e-07,
+          "near_max_nat": 9.476209439363004e-08,
+          "far_max_nat": 2.1904998277477716e-06
+        },
+        "derivatives_with_total_budget": {
+          "score_max_nat_per_u": 1.4588254096281617e-05,
+          "scaled_curvature_max": 0.009590198897058144,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              9.909301468269405e-07,
+              2.5332034851999197e-06,
+              2.7790766239377263e-06
+            ],
+            [
+              4.8764064501938265e-06,
+              7.338826776503993e-06,
+              1.4349825676163164e-05
+            ],
+            [
+              3.488736957990568e-06,
+              5.375601809021191e-06,
+              1.4588254096281617e-05
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              6.952420876053208e-07,
+              5.524426374381106e-06,
+              1.4120160957135251e-05
+            ],
+            [
+              0.00022113897429826713,
+              0.0008357863139136966,
+              0.0009898910707580773
+            ],
+            [
+              0.0005812662402604474,
+              0.00326920606312342,
+              0.009590198897058144
+            ]
+          ],
+          "score_rmse_nat_per_u": 2.6893771311114994e-06,
+          "scaled_curvature_rmse": 0.0006043839949749795
+        }
+      },
+      "universal_structural": {
+        "exact_arithmetic_eta_max": 0.0,
+        "finite_eta_under_one_points": 26,
+        "scope": "each registered covariance, any observation for the analytical eta law; tabulated likelihood bounds evaluated on the 64 fixed observations",
+        "formula": "eta is the recursive envelope for the relative covariance operator. A bounded mode uses half of [-d log(1-eta) + eta*q/(1-eta)]. Add both endpoint bounds and independent numerical/reference uncertainty. Derivatives propagate absolute stencil coefficients.",
+        "bounded_for_all_nodes": true,
+        "worst_single_endpoint_bound_nat": 0.0,
+        "pairs_with_total_budget": {
+          "rmse_nat": 3.162252295652749e-07,
+          "near_max_nat": 9.476209439363004e-08,
+          "far_max_nat": 2.1904998277477716e-06
+        },
+        "grid_with_total_budget": {
+          "score_max_nat_per_u": 1.4588254096281617e-05,
+          "scaled_curvature_max": 0.009590198897058144,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              9.909301468269405e-07,
+              2.5332034851999197e-06,
+              2.7790766239377263e-06
+            ],
+            [
+              4.8764064501938265e-06,
+              7.338826776503993e-06,
+              1.4349825676163164e-05
+            ],
+            [
+              3.488736957990568e-06,
+              5.375601809021191e-06,
+              1.4588254096281617e-05
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              6.952420876053208e-07,
+              5.524426374381106e-06,
+              1.4120160957135251e-05
+            ],
+            [
+              0.00022113897429826713,
+              0.0008357863139136966,
+              0.0009898910707580773
+            ],
+            [
+              0.0005812662402604474,
+              0.00326920606312342,
+              0.009590198897058144
+            ]
+          ],
+          "score_rmse_nat_per_u": 2.6893771311114994e-06,
+          "scaled_curvature_rmse": 0.0006043839949749795
+        },
+        "gates": {
+          "paired_RMSE": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": true
+        },
+        "admitted": true
+      },
+      "exact_handoff_valid": true,
+      "fixed_rank_target_admitted": false
+    },
+    "rank24": {
+      "arrays_sha256": "2125c0e174dd4b34927eb24183a2f6b8098e2550755d7bcd0d48c3829d07ba48",
+      "run_receipt_sha256": "d2f032790b165cea5287396566a3c88ec30f4b74f2fcf612e0da8b86c124c9a5",
+      "complete_points": 26,
+      "expected_points": 26,
+      "evaluated_parameter_pairs": 325,
+      "expected_parameter_pairs": 325,
+      "evaluated_point_pairs_times_observation_count": 20800,
+      "denominator_complete": true,
+      "solve_and_whiten": {
+        "solve_relative_residual": 4.711292151570176e-16,
+        "roundtrip_relative": 1.8563566059163223e-16,
+        "white_congruence_relative": 4.3494676398293646e-16,
+        "whitening_adjoint_relative": 4.0186927061781806e-17,
+        "true_solve_relative_residual": 0.003821064167639743,
+        "true_white_congruence_relative": 0.0038485028443962233,
+        "solution_vs_dense_relative": 0.0038566534182651415,
+        "inverse_action_agreement_relative": 0.00354285096153233
+      },
+      "algebra_passed": true,
+      "exact_covariance_algebra_passed": false,
+      "absolute_checks": {
+        "against_same_matrix_dense_nat_max": 0.42839832592289895,
+        "selected_against_rebuilt_dense_nat_max": 0.42839831867604516,
+        "direct_vs_exact_centered_nat_max": 0.0,
+        "vs_historical_absolute_nat_max": 0.42839906105655245,
+        "quadratic_abs_max": 0.8704283645638498,
+        "logdet_abs_max": 0.014457446581218392
+      },
+      "empirical_finite_design": {
+        "admitted": false,
+        "gates": {
+          "paired_RMSE": true,
+          "near_pair_max": true,
+          "far_pair_max": false,
+          "directional_score": false,
+          "scaled_curvature": false
+        },
+        "pair_model_error": {
+          "rmse_nat": 0.04741193300823515,
+          "near_max_nat": 0.0029664354806300253,
+          "far_max_nat": 0.4019479285052512
+        },
+        "derivative_model_error": {
+          "score_max_nat_per_u": 0.18989049643278122,
+          "scaled_curvature_max": 0.06254942931262097,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              0.1619635932147503,
+              0.16196507588028908,
+              0.1619659587740898
+            ],
+            [
+              0.18985187076032162,
+              0.18988312035799026,
+              0.18989049643278122
+            ],
+            [
+              0.05853568576276302,
+              0.0585327073931694,
+              0.05853010714054108
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              0.0011821061079109734,
+              0.0011813747928309775,
+              0.0011824402020693826
+            ],
+            [
+              0.04973935558879992,
+              0.0495117152355267,
+              0.04855382104743295
+            ],
+            [
+              0.06237537840782186,
+              0.06254942931262097,
+              0.06188268941541951
+            ]
+          ],
+          "score_rmse_nat_per_u": 0.05859525714100042,
+          "scaled_curvature_rmse": 0.011041129801744577
+        },
+        "pairs_with_total_budget": {
+          "rmse_nat": 0.047412173388291554,
+          "near_max_nat": 0.0029664574540446687,
+          "far_max_nat": 0.40194928928396223
+        },
+        "derivatives_with_total_budget": {
+          "score_max_nat_per_u": 0.18989501149209786,
+          "scaled_curvature_max": 0.06480684077711206,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              0.16196461208460278,
+              0.1619661040664937,
+              0.1619662419062422
+            ],
+            [
+              0.1898532770588588,
+              0.189884807919384,
+              0.18989501149209786
+            ],
+            [
+              0.05853580124935576,
+              0.05853323639230723,
+              0.05853505434333783
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              0.0011834068915701787,
+              0.0011889087033036343,
+              0.0011965216782067157
+            ],
+            [
+              0.04979969675166152,
+              0.050145538758748796,
+              0.05157501915475885
+            ],
+            [
+              0.06246082279922509,
+              0.06259251506092944,
+              0.06480684077711206
+            ]
+          ],
+          "score_rmse_nat_per_u": 0.058596822923895106,
+          "scaled_curvature_rmse": 0.011384937794622378
+        }
+      },
+      "universal_structural": {
+        "exact_arithmetic_eta_max": 1.6005699019976396,
+        "finite_eta_under_one_points": 25,
+        "scope": "each registered covariance, any observation for the analytical eta law; tabulated likelihood bounds evaluated on the 64 fixed observations",
+        "formula": "eta is the recursive envelope for the relative covariance operator. A bounded mode uses half of [-d log(1-eta) + eta*q/(1-eta)]. Add both endpoint bounds and independent numerical/reference uncertainty. Derivatives propagate absolute stencil coefficients.",
+        "bounded_for_all_nodes": false,
+        "admitted": false
+      },
+      "exact_handoff_valid": false,
+      "fixed_rank_target_admitted": false
+    },
+    "rank48": {
+      "arrays_sha256": "770ad5e4c89ec639748f8a08fb0b27e709b23fb5a1b1441c2a097c02791ab92c",
+      "run_receipt_sha256": "979e187576bdb0ac2127a349fce07f5b35f89c6bc10dc841a0499e537fb5c326",
+      "complete_points": 26,
+      "expected_points": 26,
+      "evaluated_parameter_pairs": 325,
+      "expected_parameter_pairs": 325,
+      "evaluated_point_pairs_times_observation_count": 20800,
+      "denominator_complete": true,
+      "solve_and_whiten": {
+        "solve_relative_residual": 4.591232829573998e-16,
+        "roundtrip_relative": 1.8128383044854156e-16,
+        "white_congruence_relative": 4.357223164887958e-16,
+        "whitening_adjoint_relative": 4.818553405063241e-17,
+        "true_solve_relative_residual": 0.00020983288910774608,
+        "true_white_congruence_relative": 0.00018404330798519732,
+        "solution_vs_dense_relative": 0.00023014592286240904,
+        "inverse_action_agreement_relative": 0.00018360853507292134
+      },
+      "algebra_passed": true,
+      "exact_covariance_algebra_passed": false,
+      "absolute_checks": {
+        "against_same_matrix_dense_nat_max": 0.029616436775540933,
+        "selected_against_rebuilt_dense_nat_max": 0.029616452928166837,
+        "direct_vs_exact_centered_nat_max": 0.0,
+        "vs_historical_absolute_nat_max": 0.029616687825182453,
+        "quadratic_abs_max": 0.059358859127314645,
+        "logdet_abs_max": 0.00013312383089214563
+      },
+      "empirical_finite_design": {
+        "admitted": false,
+        "gates": {
+          "paired_RMSE": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": false
+        },
+        "pair_model_error": {
+          "rmse_nat": 0.0024673492472452644,
+          "near_max_nat": 0.0002573748060967773,
+          "far_max_nat": 0.02808015764458105
+        },
+        "derivative_model_error": {
+          "score_max_nat_per_u": 0.01647198759019375,
+          "scaled_curvature_max": 0.009454666496287796,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              0.01647198759019375,
+              0.016456667333841324,
+              0.016453154385089874
+            ],
+            [
+              0.010212751105427742,
+              0.010208901017904282,
+              0.01020669937133789
+            ],
+            [
+              0.0028015729039907455,
+              0.002801753580570221,
+              0.002803884446620941
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              0.0008025938674391693,
+              0.0007970121317307894,
+              0.0007909277954132367
+            ],
+            [
+              0.009454666496287796,
+              0.009401079041451328,
+              0.009430785512494206
+            ],
+            [
+              0.006603576452412153,
+              0.006607495788268413,
+              0.005568887770703103
+            ]
+          ],
+          "score_rmse_nat_per_u": 0.004312325075177443,
+          "scaled_curvature_rmse": 0.0013434322633457088
+        },
+        "pairs_with_total_budget": {
+          "rmse_nat": 0.002467547423921828,
+          "near_max_nat": 0.000257389940134356,
+          "far_max_nat": 0.028081596159623246
+        },
+        "derivatives_with_total_budget": {
+          "score_max_nat_per_u": 0.016472956168598785,
+          "scaled_curvature_max": 0.011447458684701668,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              0.016472956168598785,
+              0.016457624739558696,
+              0.016454011211948227
+            ],
+            [
+              0.010213045404810828,
+              0.010210145269752502,
+              0.010213434703643998
+            ],
+            [
+              0.0028057843472666377,
+              0.0028050802727221935,
+              0.002804368751647246
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              0.0008037021340225981,
+              0.0008085962266976785,
+              0.0008180077034197352
+            ],
+            [
+              0.009746705943332996,
+              0.010469422098391462,
+              0.010333854124306721
+            ],
+            [
+              0.006857924461803395,
+              0.006970939062288474,
+              0.011447458684701668
+            ]
+          ],
+          "score_rmse_nat_per_u": 0.004313758280979601,
+          "scaled_curvature_rmse": 0.0016785431133353548
+        }
+      },
+      "universal_structural": {
+        "exact_arithmetic_eta_max": 0.07955912874271742,
+        "finite_eta_under_one_points": 26,
+        "scope": "each registered covariance, any observation for the analytical eta law; tabulated likelihood bounds evaluated on the 64 fixed observations",
+        "formula": "eta is the recursive envelope for the relative covariance operator. A bounded mode uses half of [-d log(1-eta) + eta*q/(1-eta)]. Add both endpoint bounds and independent numerical/reference uncertainty. Derivatives propagate absolute stencil coefficients.",
+        "bounded_for_all_nodes": true,
+        "worst_single_endpoint_bound_nat": 400.7204893185798,
+        "pairs_with_total_budget": {
+          "rmse_nat": 421.4614510458453,
+          "near_max_nat": 435.6242961961144,
+          "far_max_nat": 625.7517847480029
+        },
+        "grid_with_total_budget": {
+          "score_max_nat_per_u": 110893.27747089033,
+          "scaled_curvature_max": 222558105.12671655,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              27724.229281489806,
+              55447.00269222229,
+              110893.27747089033
+            ],
+            [
+              27722.53336469369,
+              55446.15483413828,
+              110892.85362663864
+            ],
+            [
+              27722.938278221405,
+              55446.35725878941,
+              110892.9548679512
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              80657.35778831605,
+              322626.52745736844,
+              1290499.9789940533
+            ],
+            [
+              3979656.7068929602,
+              15964591.61518965,
+              63945200.53908501
+            ],
+            [
+              13909806.658650527,
+              55639466.35536779,
+              222558105.12671655
+            ]
+          ],
+          "score_rmse_nat_per_u": 71529.95967984757,
+          "scaled_curvature_rmse": 21557330.82184004
+        },
+        "gates": {
+          "paired_RMSE": false,
+          "near_pair_max": false,
+          "far_pair_max": false,
+          "directional_score": false,
+          "scaled_curvature": false
+        },
+        "admitted": false
+      },
+      "exact_handoff_valid": false,
+      "fixed_rank_target_admitted": false
+    },
+    "rank96": {
+      "arrays_sha256": "2ae3dd44eceaa8f513c220d301b9f6b90707c837c09e8c1bab9104d277874d33",
+      "run_receipt_sha256": "c800982ac71754f78d0c5efa07471c093b900fe6512104bdac4075a43e9d282c",
+      "complete_points": 26,
+      "expected_points": 26,
+      "evaluated_parameter_pairs": 325,
+      "expected_parameter_pairs": 325,
+      "evaluated_point_pairs_times_observation_count": 20800,
+      "denominator_complete": true,
+      "solve_and_whiten": {
+        "solve_relative_residual": 4.559382161056158e-16,
+        "roundtrip_relative": 1.7891878052728526e-16,
+        "white_congruence_relative": 4.297544279971266e-16,
+        "whitening_adjoint_relative": 4.667089311907853e-17,
+        "true_solve_relative_residual": 8.449219978421112e-06,
+        "true_white_congruence_relative": 7.695444055309569e-06,
+        "solution_vs_dense_relative": 8.77904234498556e-06,
+        "inverse_action_agreement_relative": 7.064818754159467e-06
+      },
+      "algebra_passed": true,
+      "exact_covariance_algebra_passed": false,
+      "absolute_checks": {
+        "against_same_matrix_dense_nat_max": 0.0010585294221527874,
+        "selected_against_rebuilt_dense_nat_max": 0.0010585265990812331,
+        "direct_vs_exact_centered_nat_max": 0.0,
+        "vs_historical_absolute_nat_max": 0.0010575857304502279,
+        "quadratic_abs_max": 0.0021171125772525556,
+        "logdet_abs_max": 5.372567102313042e-08
+      },
+      "empirical_finite_design": {
+        "admitted": false,
+        "gates": {
+          "paired_RMSE": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": false
+        },
+        "pair_model_error": {
+          "rmse_nat": 0.00010830594227491384,
+          "near_max_nat": 9.014649549499154e-06,
+          "far_max_nat": 0.0010039866028819233
+        },
+        "derivative_model_error": {
+          "score_max_nat_per_u": 0.0005769375711679459,
+          "scaled_curvature_max": 0.00241851806640625,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              0.00041973777115345,
+              0.0004195980727672577,
+              0.0004185587167739868
+            ],
+            [
+              0.0005769375711679459,
+              0.0005768910050392151,
+              0.000576309859752655
+            ],
+            [
+              0.0002032499760389328,
+              0.00020423904061317444,
+              0.00020538270473480225
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              9.874829587397938e-06,
+              1.1671947682625107e-05,
+              2.3436839362277552e-05
+            ],
+            [
+              0.0002907197733463306,
+              0.0002884221891352994,
+              0.0008825234588048357
+            ],
+            [
+              0.0005214872866151393,
+              0.000629425048828125,
+              0.00241851806640625
+            ]
+          ],
+          "score_rmse_nat_per_u": 0.00016759006325531905,
+          "scaled_curvature_rmse": 0.00018931519240197853
+        },
+        "pairs_with_total_budget": {
+          "rmse_nat": 0.00010852971316199181,
+          "near_max_nat": 9.01852038159845e-06,
+          "far_max_nat": 0.0010050793935363345
+        },
+        "derivatives_with_total_budget": {
+          "score_max_nat_per_u": 0.0005884096100885472,
+          "scaled_curvature_max": 0.010063221357995644,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              0.00041992217595065995,
+              0.0004204213680054636,
+              0.00042147190384866917
+            ],
+            [
+              0.0005771853044223008,
+              0.0005793795038471217,
+              0.0005884096100885472
+            ],
+            [
+              0.0002034530069394691,
+              0.0002064518709659069,
+              0.00020652266084653093
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              9.942001418031839e-06,
+              1.2885509246434199e-05,
+              2.6489459729177375e-05
+            ],
+            [
+              0.0003567165801143999,
+              0.0009930077739879074,
+              0.002138674648521063
+            ],
+            [
+              0.0007004755298112286,
+              0.0036640272301156074,
+              0.010063221357995644
+            ]
+          ],
+          "score_rmse_nat_per_u": 0.00016926142997580827,
+          "scaled_curvature_rmse": 0.0007545400794864783
+        }
+      },
+      "universal_structural": {
+        "exact_arithmetic_eta_max": 0.0022985722987073666,
+        "finite_eta_under_one_points": 26,
+        "scope": "each registered covariance, any observation for the analytical eta law; tabulated likelihood bounds evaluated on the 64 fixed observations",
+        "formula": "eta is the recursive envelope for the relative covariance operator. A bounded mode uses half of [-d log(1-eta) + eta*q/(1-eta)]. Add both endpoint bounds and independent numerical/reference uncertainty. Derivatives propagate absolute stencil coefficients.",
+        "bounded_for_all_nodes": true,
+        "worst_single_endpoint_bound_nat": 10.897778306822023,
+        "pairs_with_total_budget": {
+          "rmse_nat": 11.545981790787925,
+          "near_max_nat": 11.934267415273403,
+          "far_max_nat": 17.07635530919712
+        },
+        "grid_with_total_budget": {
+          "score_max_nat_per_u": 3037.4639993024675,
+          "scaled_curvature_max": 6097324.066828579,
+          "score_max_by_direction_and_step_nat_per_u": [
+            [
+              759.3908814267163,
+              1518.741952334366,
+              3037.4639993024675
+            ],
+            [
+              759.3448193784315,
+              1518.718925355261,
+              3037.4524920871854
+            ],
+            [
+              759.3558864430995,
+              1518.7244561975651,
+              3037.4552613155183
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              2210.1704944151497,
+              8840.602443510455,
+              35362.24180988068
+            ],
+            [
+              109026.57843181933,
+              437365.48904694454,
+              1751840.7820991457
+            ],
+            [
+              381080.7770388493,
+              1524329.4364421992,
+              6097324.066828579
+            ]
+          ],
+          "score_rmse_nat_per_u": 1959.7784877235829,
+          "scaled_curvature_rmse": 590609.0326641917
+        },
+        "gates": {
+          "paired_RMSE": false,
+          "near_pair_max": false,
+          "far_pair_max": false,
+          "directional_score": false,
+          "scaled_curvature": false
+        },
+        "admitted": false
+      },
+      "exact_handoff_valid": false,
+      "fixed_rank_target_admitted": false
+    }
+  },
+  "development_G_P": {
+    "nodes": [
+      0,
+      19,
+      25
+    ],
+    "pair_id_order": [
+      "G",
+      "P"
+    ],
+    "mode_densities": {
+      "full": [
+        [
+          216067.2429572748,
+          216013.89693425273
+        ],
+        [
+          216076.60894076596,
+          216023.34958435237
+        ],
+        [
+          214135.96665070282,
+          214128.20327837107
+        ]
+      ],
+      "rank24": [
+        [
+          216067.0346857187,
+          216014.05092136533
+        ],
+        [
+          216076.39223962594,
+          216023.54056462337
+        ],
+        [
+          214135.93246545858,
+          214128.2029856929
+        ]
+      ],
+      "rank48": [
+        [
+          216067.24761287562,
+          216013.90426245314
+        ],
+        [
+          216076.612695525,
+          216023.3511338858
+        ],
+        [
+          214135.966851305,
+          214128.2039120339
+        ]
+      ],
+      "rank96": [
+        [
+          216067.24345484408,
+          216013.89722896562
+        ],
+        [
+          216076.60966631115,
+          216023.34994546406
+        ],
+        [
+          214135.96665860075,
+          214128.2033077342
+        ]
+      ]
+    },
+    "max_abs_error_nat_vs_full": {
+      "full": 0.0,
+      "rank24": 0.21670114001608454,
+      "rank48": 0.007328200415940955,
+      "rank96": 0.0007255451928358525
+    },
+    "scope": "disclosed 06.0.4 pair, evaluated at three registered candidates"
+  },
+  "exact_handoff_valid": true,
+  "fixed_rank_targets_admitted": [],
+  "details_sha256": "eccc2b9a261f2e1537944c7ce9f05da9bcdb6428ddae499e399714ed2a978cf8"
+}
