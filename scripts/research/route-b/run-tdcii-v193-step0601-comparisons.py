@@ -3,6 +3,7 @@
 
 import argparse
 from hashlib import sha256
+from importlib import import_module
 from pathlib import Path
 from time import perf_counter
 
@@ -35,6 +36,8 @@ def load_direct(run, phase, law, method, cfg, *, optional=False):
             and receipt["registration_sha256"] == sha(folder / "registration.json")
             and receipt["method"] == method and receipt["phase"] == phase and receipt["law"] == law,
             f"Independent replay and frozen protocol differ for {method}/{phase}/{law}")
+    require(all(sha(folder / name) == digest for name, digest in receipt["checkpoint_sha256"].items()),
+            "An independently verified archive or checkpoint receipt has changed")
     if optional and not receipt["passed"]:
         return None
     require(receipt["passed"], f"{method}/{phase}/{law} did not pass the formal gates")
@@ -49,6 +52,7 @@ def load_direct(run, phase, law, method, cfg, *, optional=False):
             and registration["phase"] == phase and registration["observation_sha256"] == cfg["observation_sha256"][law]
             and registration["protocol_sha256"] == sha(CONFIG), f"Observation and run identity differ for {terminal}")
     retained = load_retained(terminal, registration, cfg)
+    retained["name"] = str(OUT / method / phase / law / terminal.name)
     retained["receipt_sha256"] = sha(audit)
     return retained
 
@@ -58,12 +62,17 @@ def load_legacy(cfg, batch, law):
     decision_path = Path(cfg["B1"]["same_observation_reference_receipt"])
     decision = read(decision_path)
     independent = decision_path.with_name("independent-verification.json")
-    require(decision["independent_receipt_sha256"] == sha(independent), "Historical independent receipt changed")
+    require(decision["independent_receipt_sha256"] == sha(independent)
+            == cfg["pinned_sha256"][str(independent)], "Historical independent receipt changed")
     expected = read(independent)["batches"][batch]["laws"][law]["final_checkpoint_sha256"]
     require(decision["eligible_for_item_06"] and decision["acc_precision_pass_by_batch"][batch][law]
             and decision["gate_pass_by_batch_and_law"][batch][law]
-            and expected == sha(path), f"B1 confirmation digest or receipt differs for {batch}/{law}")
-    registration = read(path.parent / "confirmation-registration.json")
+            and expected == sha(path) == cfg["pinned_sha256"][str(path)],
+            f"B1 confirmation digest or receipt differs for {batch}/{law}")
+    row = read(independent)["batches"][batch]["laws"][law]
+    stamp = path.parent / "confirmation-registration.json"
+    require(sha(stamp) == row["confirmation_registration_sha256"], f"Historical B1 registration differs for {batch}/{law}")
+    registration = read(stamp)
     parent = read(Path("configs/research/route-b/tdcii-v191-step05-acc-formal.json"))
     require(registration["observation_sha256"] == cfg["observation_sha256"][law]
             and parent["seed"] == cfg["B1"]["seed"] and parent["prior_bounds"] == cfg["prior_bounds"],
@@ -85,7 +94,8 @@ def load_retained(path, registration, cfg):
         target = source["target"][:, discard:]
     require(theta.shape == (4, steps - discard, 10) and logits.shape == theta.shape
             and target.shape == theta.shape[:2], f"Invalid shape in {path}")
-    require(np.isfinite(theta).all() and ((theta > lower) & (theta < upper)).all(),
+    require(np.isfinite(theta).all() and np.isfinite(logits).all() and np.isfinite(target).all()
+            and ((theta > lower) & (theta < upper)).all(),
             f"Retained sample outside frozen bounds in {path}")
     np.testing.assert_allclose(theta, lower + (upper - lower) * expit(logits), atol=5e-14, rtol=0)
     chart_log_prior = -(np.logaddexp(0., -logits) + np.logaddexp(0., logits)).sum(axis=-1)
@@ -296,6 +306,7 @@ def main():
     parser.add_argument("--law", choices=("G", "P"))
     args = parser.parse_args()
     require(az.__version__ == "0.21.0", "Use the registered ArviZ version")
+    import_module("validate-v193-step0601").validate(CONFIG.parent)
     cfg = read(CONFIG)
     require(cfg["sampling"]["LC5.9_formal_paused"] and cfg["sampling"]["P6.6.6_original_paused"],
             "Legacy suspension flags differ")
