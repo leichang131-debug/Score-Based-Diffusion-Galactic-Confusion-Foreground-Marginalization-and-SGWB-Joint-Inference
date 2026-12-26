@@ -25,7 +25,8 @@
     "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
     "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
     "src/sgwb_diffusion/likelihoods/tdcii_frequency_tree.py": "e68afb33417694d9f36c1968ce4997433f5c882020b5d0e47d17b3c3a09a551b",
-    "src/sgwb_diffusion/likelihoods/tdcii_fixed_prewhitening.py": "aa1117594bb7a5a3244111c165143ca94076ea1f8071ffb7e79786c31b2078f5"
+    "src/sgwb_diffusion/likelihoods/tdcii_fixed_prewhitening.py": "aa1117594bb7a5a3244111c165143ca94076ea1f8071ffb7e79786c31b2078f5",
+    "results/research/route-b/v191-step028-redo/decision.json": "8464523c50a473abdc0f97199c166e234fcf28aa6dd15a70d21f0ac67bcc09fc"
   },
   "geometry": "Two-day equal-arm, fixed Hann, XYZ2 stable basis, original packed spectral chart",
   "layout": {
@@ -151,7 +152,7 @@
       2612692932
     ],
     "lambda": 0.5,
-    "dictionary_axes_per_seed": 256,
+    "dictionary_axes_per_seed": 64,
     "probe_count": 8,
     "point_count": 30,
     "points": "Four disclosed step04 centers and all 26 LC5.4 archived nodes in order",
@@ -186,5 +187,12 @@
     "P6.6.6_original_paused": true
   },
   "independent_physical_confirmation_opened": false,
-  "sampling_or_training_started": false
+  "sampling_or_training_started": false,
+  "input_metadata_correction": {
+    "prior_protocol_sha256": "b1031dd7849f0e9bcbe265c9e56b883b496c4e12e076aa767378e9feb0af2bfd",
+    "prior_protocol_commit": "4a599f5",
+    "declared_axes_before": 256,
+    "declared_axes_after": 64,
+    "reason": "256 was a development comparison. The frozen step 05 weights and source templates use the 64-axis selected dictionary. Identity preflight halted the trained replay before any density evaluation. Target, observations, weights, solver and acceptance limits are identical."
+  }
 }
