@@ -1,0 +1,216 @@
+{
+  "stage": "v1.9.3 06.0.5",
+  "parent_commit": "6d5969c3b2886e60dd78a185c1e8890a52856a91",
+  "parent_decision": "results/research/route-b/v193-step0604/decision.json",
+  "pinned_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.3.tex": "decd05c6f6af790ca69ce5558c1a2cd3bb9819d27a0f37337d23d54d0241b5ce",
+    "results/research/route-b/v193-step0604/decision.json": "461c613a1c9b465f3ee466274077348046f7ccd33e553d9b871b03d5672af891",
+    "results/research/route-b/v193-step0604/SHA256SUMS": "ca28f285f9338bf6a0063891e5fc26fba0fc829473e8b21f0e6373c3cd5128e0",
+    "results/research/route-b/v193-step0604/physical-reference.json": "f50631f3509cb1fc2bb6e82e84929a956aff9fc77ec874543db9cc202397b0d7",
+    "results/research/route-b/v193-step0604/physical-verification.json": "fa9099f19e4ccafe29bd5acf00fcbb0ce3aad0d6248a207d339551cdda3290d6",
+    "results/research/route-b/v193-step0604/raw-reference.npz": "90ee1e1bf968ebd10b51967784dc811061b0d5052982a26ebe05782f6872aba7",
+    "results/research/route-b/v193-step0604/window-factors.npz": "2dac4b45d28689709de5fac23bcd28ebee021f96a3a3445dd82f51144f80ef9f",
+    "results/research/route-b/v193-step0604/density-conservation.npz": "e01e59424d2dac4353adf78f17f6f3472b5274eb8dc7ebbdf7eb903458ce59d3",
+    "results/research/route-b/v193-step0604/density-conservation.json": "2192c5e445f55dda54f7999e19da2bfa4dce405c415dfd1fe9106ca91a22b4b7",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "results/research/route-b/p66-tdcii-lc54/curvature.json": "9d58ec8b9055ea11696b3cc463a0a22ad7ab5f92f21692be9dab2a110ebf0313",
+    "configs/research/route-b/v193-step0604/protocol.json": "da144c09ef26609f1cdfcc7671344d0f018f086275f0e71c01d539e2f9423b0f",
+    "configs/research/route-b/tdcii-p66-lc54.json": "74bebfeb4e642543cde72dd82b8e272c7cbac846d4923e6e1a37c4068ad38d76",
+    "src/sgwb_diffusion/likelihoods/tdcii_fixed_prewhitening.py": "aa1117594bb7a5a3244111c165143ca94076ea1f8071ffb7e79786c31b2078f5",
+    "scripts/research/route-b/build-tdcii-v193-step0604-physical.py": "5e3e1ce04d654a2376c0d5d160c2be2e7fa5ad9ac46023ba5b4e77b62c25ed4d"
+  },
+  "physical_cache_manifest": "results/research/route-b/v193-step0604/physical-reference.json",
+  "reference_archive": "results/research/route-b/v193-step0604/raw-reference.npz",
+  "window_archive": "results/research/route-b/v193-step0604/window-factors.npz",
+  "layout": {
+    "cadence_s": 5,
+    "days": 2,
+    "raw_samples_per_day": 17280,
+    "fft_samples": 17214,
+    "crop_each_side": 33,
+    "raw_day_starts_tcb_s": [
+      180.0,
+      86580.0
+    ],
+    "processing": [
+      "crop",
+      "subtract_retained_mean",
+      "symmetric_Hann",
+      "unscaled_rFFT",
+      "frequency_selection"
+    ],
+    "full_fft_bin_inclusive": [
+      87,
+      481
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "projection_fft_bins": [
+      87,
+      88,
+      284,
+      285,
+      481
+    ],
+    "full_real_dimension": 4740,
+    "projection_real_dimension": 60,
+    "complex_channels": [
+      "X2",
+      "Y2",
+      "Z2"
+    ],
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "packing": "C-order [day, bin, Re(U@XYZ), -Im(U@XYZ)], each part has 3 channels",
+    "byte_encoding": "C-order little-endian float64 or int64; complex128 before packing"
+  },
+  "geometry": "two-day equal-arm TDC II XYZ2 PN0 midpoint, fractional frequency, stable XYZ basis",
+  "tree": {
+    "permutation": "bin, day, real/negative-imaginary, stable XYZ channel",
+    "coordinates_per_bin": 12,
+    "leaf_max_bins": 32,
+    "split": "balanced contiguous frequency intervals",
+    "near_field": "Exact leaves; in a fixed-basis comparator retain two bins on each child edge of every sibling cut with exact physical entries through deterministic subspace augmentation.",
+    "rank_grid": [
+      24,
+      48,
+      96
+    ],
+    "precedence": "Evaluate full-rank recursion across all registered points before comparing truncated ranks.",
+    "equilibration": "Positive per-point diagonal equilibration after frozen Hann; restore log determinant exactly",
+    "no_clipping_or_jitter": true
+  },
+  "full_matrix": {
+    "historical_G_observations": 64,
+    "parameter_nodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "pairs": 325,
+    "near_pairs": 171,
+    "far_pairs": 154,
+    "direction_labels": [
+      "galactic_A2_alpha2",
+      "acc_ast",
+      "sound_wave"
+    ],
+    "steps": [
+      0.0078125,
+      0.00390625,
+      0.001953125
+    ],
+    "development_G_P_control_nodes": [
+      0,
+      19,
+      25
+    ],
+    "development_G_P": "Use the disclosed paired observation in 06.0.4 density-conservation.npz and the three stress candidates. No blind stream.",
+    "action_and_whitening_probes": 4,
+    "action_and_whitening_norm": "check representation on analysis chart; measure true residual and exact-C whitening error separately"
+  },
+  "fixed_basis_comparator": {
+    "training_scope": "Single independent physical development anchor from 06.0.4; no LC5.4 evaluation data used to fit bases",
+    "cap_rank": 96,
+    "evaluation_nodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "fallback_for_fast_path": "Report unsupported/certification failures; no production qualification without bound and all gates."
+  },
+  "error_budget": {
+    "strict_reference_pair_nat_max": 0.01,
+    "pair_rmse_nat_cap": 0.5,
+    "pair_relative_to_E0_cap": 0.5,
+    "near_max_nat": 0.1,
+    "far_max_nat": 0.1,
+    "direction_max_nat_per_u": 0.05,
+    "scaled_curvature_max": 0.01,
+    "algebra_relative_max": 1e-10,
+    "full_direct_reference_absolute_nat_max": 0.01,
+    "reference_uncertainty": "Point-pair Cholesky/LU on rebuilt dense input plus discrepancy from archived independent LC5.4; include both in acceptance. Endpoint sum for bounds, take signed differences of observed deterministic reference errors and propagate their absolute values.",
+    "structural_bound": "Track a global whitened-operator error bound propagated up the tree. Report its conservative exact-target density bounds. Report exact reference discrepancies and compared sums on all finite registered nodes and observations independently.",
+    "gate_scope": "Denominator retained per rank and per method. Fixed-rank targeting requires all metrics plus a global certificate. Exact mode is mathematically untruncated and may be handed off only on the validated two-day physical reference if it passes."
+  },
+  "development_randomness": {
+    "root": 2612930634,
+    "method": "SeedSequence/PCG64",
+    "roles": {
+      "operator_probes": 1,
+      "acceptance_numerical": 2
+    }
+  },
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "independent_physical_confirmation_opened": false
+}
