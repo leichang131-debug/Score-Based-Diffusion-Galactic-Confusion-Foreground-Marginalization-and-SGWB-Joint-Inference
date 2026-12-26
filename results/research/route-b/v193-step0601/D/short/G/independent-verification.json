@@ -1,0 +1,2325 @@
+{
+  "law": "G",
+  "method": "D",
+  "phase": "short",
+  "protocol_commit": "119c164c3f7da8e8ae623ce5dda858303b302934",
+  "protocol_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+  "streams_sha256": "b81eeed11b08f41f39270ed99050c4b1cfdf64f934326554d0adb9bef35ea912",
+  "preflight_sha256": "499947b353e0db7f986c9701da6a8018ca8d2cb7f43324b8eb987e31fe763979",
+  "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+  "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+  "seed": null,
+  "keys": {
+    "proposal": [
+      12714062470430036891,
+      10908664916623533158,
+      13933366751842520016,
+      14083786618113138794
+    ],
+    "accept": [
+      10861930662904185459,
+      15613290206634482374,
+      11970582134002778490,
+      7337159470021209159
+    ]
+  },
+  "restart_keys": {
+    "proposal": [
+      13869158554017976836,
+      2316061660671843322,
+      8775206846228821189,
+      926746834283487362
+    ],
+    "accept": [
+      14202672900153715460,
+      2549773783988904239,
+      3228769931845132590,
+      8155636507972971179
+    ]
+  },
+  "sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "passed": true,
+  "extend_eligible": false,
+  "exact_checkpoint_recovery": true,
+  "checkpoint_sha256": {
+    "continuous.npz": "55a1eeae88c92586ab4530e4d6be3641652be1483ad2382308e0d313865688d1",
+    "prefix.npz": "5a1d395c881181e922616018006dba6ee2ab3acecd7e02addf0483644ba03ce5",
+    "restart-continuous.npz": "7667fa3eac72ecd51ee195bfc870d6ca81d6d9a74566e2e0c00283945d661100",
+    "resumed.npz": "b3e65645eb8bc9aec0392cb9607eac45ed2e60b915c871ae412cea891277f2b6"
+  },
+  "replay": {
+    "short": {
+      "rng_transitions_replayed": 4096,
+      "exact_rng_prefix_and_final": true,
+      "rng_states_verified": 8,
+      "likelihood_calls_verified": 4100,
+      "absolute_target_error_max_nat": 4.547473508864641e-13,
+      "chart_error_max": 0.0,
+      "independent_hastings_error_max_nat": 4.2010839251815923e-13,
+      "proposal_error_max": 3.552713678800501e-15,
+      "retained_witnesses": 32,
+      "proposed_witnesses": 32
+    },
+    "restart": {
+      "rng_transitions_replayed": 4096,
+      "exact_rng_prefix_and_final": true,
+      "rng_states_verified": 16,
+      "likelihood_calls_verified": 4100,
+      "absolute_target_error_max_nat": 9.094947017729282e-13,
+      "chart_error_max": 0.0,
+      "independent_hastings_error_max_nat": 4.0323300254385686e-13,
+      "proposal_error_max": 3.774758283725532e-15,
+      "retained_witnesses": 36,
+      "proposed_witnesses": 36
+    }
+  },
+  "result": {
+    "passed": true,
+    "retained_per_chain": 896,
+    "gates": {
+      "pooled_acceptance": true,
+      "crossings": true,
+      "occupied_both_sides": true,
+      "finite_region_ess_mcse": true,
+      "global_accept_both_halves": true
+    },
+    "branches": {
+      "local": {
+        "attempted": 2521,
+        "accepted": 1392,
+        "rate": 0.5521618405394685,
+        "attempted_by_chain": [
+          628,
+          623,
+          645,
+          625
+        ],
+        "accepted_by_chain": [
+          367,
+          341,
+          352,
+          332
+        ],
+        "rate_by_chain": [
+          0.5843949044585988,
+          0.5473515248796148,
+          0.5457364341085271,
+          0.5312
+        ]
+      },
+      "global": {
+        "attempted": 1063,
+        "accepted": 496,
+        "rate": 0.4666039510818438,
+        "attempted_by_chain": [
+          268,
+          273,
+          251,
+          271
+        ],
+        "accepted_by_chain": [
+          123,
+          115,
+          127,
+          131
+        ],
+        "rate_by_chain": [
+          0.458955223880597,
+          0.42124542124542125,
+          0.5059760956175299,
+          0.4833948339483395
+        ]
+      },
+      "global_joint": {
+        "attempted": 1063,
+        "accepted": 496,
+        "rate": 0.4666039510818438,
+        "attempted_by_chain": [
+          268,
+          273,
+          251,
+          271
+        ],
+        "accepted_by_chain": [
+          123,
+          115,
+          127,
+          131
+        ],
+        "rate_by_chain": [
+          0.458955223880597,
+          0.42124542124542125,
+          0.5059760956175299,
+          0.4833948339483395
+        ]
+      },
+      "conditional_acc_ast": {
+        "attempted": 717,
+        "accepted": 360,
+        "rate": 0.502092050209205,
+        "attempted_by_chain": [
+          185,
+          178,
+          165,
+          189
+        ],
+        "accepted_by_chain": [
+          99,
+          84,
+          78,
+          99
+        ],
+        "rate_by_chain": [
+          0.5351351351351351,
+          0.47191011235955055,
+          0.4727272727272727,
+          0.5238095238095238
+        ]
+      },
+      "conditional_sound_wave": {
+        "attempted": 560,
+        "accepted": 418,
+        "rate": 0.7464285714285714,
+        "attempted_by_chain": [
+          131,
+          142,
+          164,
+          123
+        ],
+        "accepted_by_chain": [
+          108,
+          96,
+          117,
+          97
+        ],
+        "rate_by_chain": [
+          0.8244274809160306,
+          0.676056338028169,
+          0.7134146341463414,
+          0.7886178861788617
+        ]
+      },
+      "conditional_galactic": {
+        "attempted": 341,
+        "accepted": 247,
+        "rate": 0.7243401759530792,
+        "attempted_by_chain": [
+          96,
+          74,
+          89,
+          82
+        ],
+        "accepted_by_chain": [
+          71,
+          58,
+          60,
+          58
+        ],
+        "rate_by_chain": [
+          0.7395833333333334,
+          0.7837837837837838,
+          0.6741573033707865,
+          0.7073170731707317
+        ]
+      },
+      "peak_frequency_regions": {
+        "attempted": 331,
+        "accepted": 227,
+        "rate": 0.6858006042296072,
+        "attempted_by_chain": [
+          80,
+          94,
+          82,
+          75
+        ],
+        "accepted_by_chain": [
+          55,
+          68,
+          57,
+          47
+        ],
+        "rate_by_chain": [
+          0.6875,
+          0.723404255319149,
+          0.6951219512195121,
+          0.6266666666666667
+        ]
+      },
+      "local_random_walk": {
+        "attempted": 151,
+        "accepted": 77,
+        "rate": 0.5099337748344371,
+        "attempted_by_chain": [
+          34,
+          41,
+          39,
+          37
+        ],
+        "accepted_by_chain": [
+          18,
+          21,
+          22,
+          16
+        ],
+        "rate_by_chain": [
+          0.5294117647058824,
+          0.5121951219512195,
+          0.5641025641025641,
+          0.43243243243243246
+        ]
+      },
+      "physical_acc_regions": {
+        "attempted": 421,
+        "accepted": 63,
+        "rate": 0.1496437054631829,
+        "attempted_by_chain": [
+          102,
+          94,
+          106,
+          119
+        ],
+        "accepted_by_chain": [
+          16,
+          14,
+          18,
+          15
+        ],
+        "rate_by_chain": [
+          0.1568627450980392,
+          0.14893617021276595,
+          0.16981132075471697,
+          0.12605042016806722
+        ]
+      }
+    },
+    "peak_frequency": {
+      "-2.95": {
+        "threshold": -2.95,
+        "mass_below": 0.029854910714285716,
+        "indicator_ess": 500.2390907671245,
+        "indicator_mcse": 0.007610234100986157,
+        "crossing_counts": [
+          14,
+          12,
+          10,
+          18
+        ],
+        "per_chain": [
+          {
+            "below": 24,
+            "above_or_equal": 872,
+            "up": 7,
+            "down": 7,
+            "round_trips": 7,
+            "longest_below": 8,
+            "longest_above_or_equal": 273
+          },
+          {
+            "below": 25,
+            "above_or_equal": 871,
+            "up": 6,
+            "down": 6,
+            "round_trips": 6,
+            "longest_below": 10,
+            "longest_above_or_equal": 230
+          },
+          {
+            "below": 29,
+            "above_or_equal": 867,
+            "up": 5,
+            "down": 5,
+            "round_trips": 5,
+            "longest_below": 14,
+            "longest_above_or_equal": 247
+          },
+          {
+            "below": 29,
+            "above_or_equal": 867,
+            "up": 9,
+            "down": 9,
+            "round_trips": 9,
+            "longest_below": 15,
+            "longest_above_or_equal": 233
+          }
+        ],
+        "crossings_by_branch": {
+          "global_joint": [
+            6,
+            2,
+            3,
+            10
+          ],
+          "conditional_acc_ast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "conditional_sound_wave": [
+            5,
+            6,
+            2,
+            7
+          ],
+          "conditional_galactic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "peak_frequency_regions": [
+            3,
+            4,
+            5,
+            1
+          ],
+          "local_random_walk": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "physical_acc_regions": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "-2.8": {
+        "threshold": -2.8,
+        "mass_below": 0.10379464285714286,
+        "indicator_ess": 604.7968578455942,
+        "indicator_mcse": 0.012403580528231324,
+        "crossing_counts": [
+          62,
+          46,
+          44,
+          52
+        ],
+        "per_chain": [
+          {
+            "below": 118,
+            "above_or_equal": 778,
+            "up": 31,
+            "down": 31,
+            "round_trips": 31,
+            "longest_below": 10,
+            "longest_above_or_equal": 126
+          },
+          {
+            "below": 90,
+            "above_or_equal": 806,
+            "up": 23,
+            "down": 23,
+            "round_trips": 23,
+            "longest_below": 10,
+            "longest_above_or_equal": 137
+          },
+          {
+            "below": 83,
+            "above_or_equal": 813,
+            "up": 22,
+            "down": 22,
+            "round_trips": 22,
+            "longest_below": 17,
+            "longest_above_or_equal": 104
+          },
+          {
+            "below": 81,
+            "above_or_equal": 815,
+            "up": 26,
+            "down": 26,
+            "round_trips": 26,
+            "longest_below": 15,
+            "longest_above_or_equal": 64
+          }
+        ],
+        "crossings_by_branch": {
+          "global_joint": [
+            23,
+            19,
+            18,
+            26
+          ],
+          "conditional_acc_ast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "conditional_sound_wave": [
+            24,
+            15,
+            16,
+            19
+          ],
+          "conditional_galactic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "peak_frequency_regions": [
+            14,
+            11,
+            10,
+            6
+          ],
+          "local_random_walk": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "physical_acc_regions": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "-2.5": {
+        "threshold": -2.5,
+        "mass_below": 0.23381696428571427,
+        "indicator_ess": 610.3537740689687,
+        "indicator_mcse": 0.017134603296565,
+        "crossing_counts": [
+          102,
+          98,
+          104,
+          96
+        ],
+        "per_chain": [
+          {
+            "below": 224,
+            "above_or_equal": 672,
+            "up": 51,
+            "down": 51,
+            "round_trips": 51,
+            "longest_below": 15,
+            "longest_above_or_equal": 82
+          },
+          {
+            "below": 216,
+            "above_or_equal": 680,
+            "up": 49,
+            "down": 49,
+            "round_trips": 49,
+            "longest_below": 20,
+            "longest_above_or_equal": 62
+          },
+          {
+            "below": 209,
+            "above_or_equal": 687,
+            "up": 52,
+            "down": 52,
+            "round_trips": 52,
+            "longest_below": 17,
+            "longest_above_or_equal": 32
+          },
+          {
+            "below": 189,
+            "above_or_equal": 707,
+            "up": 48,
+            "down": 48,
+            "round_trips": 48,
+            "longest_below": 15,
+            "longest_above_or_equal": 56
+          }
+        ],
+        "crossings_by_branch": {
+          "global_joint": [
+            46,
+            35,
+            44,
+            46
+          ],
+          "conditional_acc_ast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "conditional_sound_wave": [
+            39,
+            36,
+            34,
+            37
+          ],
+          "conditional_galactic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "peak_frequency_regions": [
+            17,
+            27,
+            23,
+            11
+          ],
+          "local_random_walk": [
+            0,
+            0,
+            3,
+            2
+          ],
+          "physical_acc_regions": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "half_chains": [
+      {
+        "chain": 1,
+        "longest_identical_state_segment": 8,
+        "first": {
+          "steps": [
+            129,
+            576
+          ],
+          "global_attempts": 136,
+          "global_accepted": 61,
+          "global_rate": 0.4485294117647059
+        },
+        "second": {
+          "steps": [
+            577,
+            1024
+          ],
+          "global_attempts": 132,
+          "global_accepted": 62,
+          "global_rate": 0.4696969696969697
+        }
+      },
+      {
+        "chain": 2,
+        "longest_identical_state_segment": 12,
+        "first": {
+          "steps": [
+            129,
+            576
+          ],
+          "global_attempts": 132,
+          "global_accepted": 65,
+          "global_rate": 0.49242424242424243
+        },
+        "second": {
+          "steps": [
+            577,
+            1024
+          ],
+          "global_attempts": 141,
+          "global_accepted": 50,
+          "global_rate": 0.3546099290780142
+        }
+      },
+      {
+        "chain": 3,
+        "longest_identical_state_segment": 14,
+        "first": {
+          "steps": [
+            129,
+            576
+          ],
+          "global_attempts": 126,
+          "global_accepted": 67,
+          "global_rate": 0.5317460317460317
+        },
+        "second": {
+          "steps": [
+            577,
+            1024
+          ],
+          "global_attempts": 125,
+          "global_accepted": 60,
+          "global_rate": 0.48
+        }
+      },
+      {
+        "chain": 4,
+        "longest_identical_state_segment": 9,
+        "first": {
+          "steps": [
+            129,
+            576
+          ],
+          "global_attempts": 145,
+          "global_accepted": 65,
+          "global_rate": 0.4482758620689655
+        },
+        "second": {
+          "steps": [
+            577,
+            1024
+          ],
+          "global_attempts": 126,
+          "global_accepted": 66,
+          "global_rate": 0.5238095238095238
+        }
+      }
+    ],
+    "diagnostics": {
+      "chains": 4,
+      "draws_per_chain": 896,
+      "rhat_rank": [
+        1.0084060175379963,
+        1.029906168521743,
+        1.0173922050594784,
+        1.0124684172362468,
+        1.0156127531237422,
+        1.0102128953761893,
+        1.0214602091581793,
+        1.0214068153790523,
+        1.0090985198443874,
+        1.004663051272321
+      ],
+      "ess_bulk": [
+        529.69573678199,
+        287.97268645873413,
+        286.05538326404735,
+        405.5559996264089,
+        419.5218835061724,
+        473.314955614695,
+        542.7297176523844,
+        265.7623652182196,
+        392.19772303991874,
+        607.131189797024
+      ],
+      "ess_tail": [
+        496.86630152186603,
+        368.019553897606,
+        229.619065470683,
+        311.20701355302896,
+        363.21230898323387,
+        466.8945528712616,
+        496.94080597568006,
+        370.68141903477033,
+        381.37042645227103,
+        481.0670443965876
+      ],
+      "mean_mcse": [
+        0.07523677045698456,
+        0.08720209455192668,
+        0.00595585974144882,
+        0.005964893782266655,
+        0.0042648751304672754,
+        0.006493949218222863,
+        0.042784264583178834,
+        0.06554465274395783,
+        0.042854092114708794,
+        0.02963238733740863
+      ],
+      "mean": [
+        3.872156047507987,
+        9.19623483920999,
+        -15.241401555196475,
+        -5.359688354371366,
+        -6.140750384371663,
+        -6.006403710383318,
+        -12.291894233044548,
+        0.8140251400520043,
+        -11.47241871149772,
+        -1.8164847167892835
+      ],
+      "covariance": [
+        [
+          2.8056709064366587,
+          -0.43341812052292006,
+          -0.03298374276969452,
+          0.022214656418138235,
+          -0.0034261903685298893,
+          -0.012063240386695897,
+          -0.7167113533046752,
+          0.03934792383461832,
+          -0.14772608384482552,
+          0.1454720128952531
+        ],
+        [
+          -0.43341812052292006,
+          2.1162027861448833,
+          0.01219323666107456,
+          -0.0044214496967149705,
+          0.005475761303412154,
+          0.011834856495004103,
+          0.025334302380534482,
+          -0.06779795919000038,
+          0.040897846837229926,
+          0.014545318440020712
+        ],
+        [
+          -0.03298374276969452,
+          0.01219323666107456,
+          0.012000411170152148,
+          0.002311903718221461,
+          0.00034668972890716077,
+          -0.0008853230189830261,
+          0.006716349142969483,
+          0.0012878109001889027,
+          0.0038168783946724706,
+          -0.00344142846077606
+        ],
+        [
+          0.022214656418138235,
+          -0.0044214496967149705,
+          0.002311903718221461,
+          0.013990684730467585,
+          -0.0005314284410625472,
+          0.003209993297884812,
+          -0.006488449412694584,
+          -0.0005711439067501966,
+          0.0053451592191322075,
+          -0.003538249286034499
+        ],
+        [
+          -0.0034261903685298893,
+          0.005475761303412154,
+          0.00034668972890716077,
+          -0.0005314284410625472,
+          0.007893610510072924,
+          0.0007768604444916045,
+          -0.0005551137444345277,
+          -0.0010475444530392952,
+          2.6588967950230934e-05,
+          0.002164595368726849
+        ],
+        [
+          -0.012063240386695897,
+          0.011834856495004103,
+          -0.0008853230189830261,
+          0.003209993297884812,
+          0.0007768604444916045,
+          0.01732053881675132,
+          -0.00902650631236439,
+          0.009577373314092677,
+          -8.790726758043022e-05,
+          -0.0009487242227458376
+        ],
+        [
+          -0.7167113533046752,
+          0.025334302380534482,
+          0.006716349142969483,
+          -0.006488449412694584,
+          -0.0005551137444345277,
+          -0.00902650631236439,
+          0.9719760166784661,
+          -0.45842547133466544,
+          -0.051189237919027436,
+          0.036418279374495974
+        ],
+        [
+          0.03934792383461832,
+          -0.06779795919000038,
+          0.0012878109001889027,
+          -0.0005711439067501966,
+          -0.0010475444530392952,
+          0.009577373314092677,
+          -0.45842547133466544,
+          1.096438388890534,
+          0.0016828594825351307,
+          -0.016661064015037017
+        ],
+        [
+          -0.14772608384482552,
+          0.040897846837229926,
+          0.0038168783946724706,
+          0.0053451592191322075,
+          2.6588967950230934e-05,
+          -8.790726758043022e-05,
+          -0.051189237919027436,
+          0.0016828594825351307,
+          0.6936651479699801,
+          0.004460439625821625
+        ],
+        [
+          0.1454720128952531,
+          0.014545318440020712,
+          -0.00344142846077606,
+          -0.003538249286034499,
+          0.002164595368726849,
+          -0.0009487242227458376,
+          0.036418279374495974,
+          -0.016661064015037017,
+          0.004460439625821625,
+          0.5299129785421451
+        ]
+      ]
+    },
+    "peak_frequency_quantile_ess": {
+      "0.05": 481.0670443965876,
+      "0.95": 749.942951306946
+    },
+    "per_chain_tail_ess_descriptive": [
+      [
+        232.7968105581119,
+        116.52285893792775,
+        63.78853227474244,
+        132.19128146756492,
+        93.71706761944871,
+        153.55920299167764,
+        143.5516403571492,
+        138.81896190163607,
+        70.6335425669682,
+        105.49156848669446
+      ],
+      [
+        116.42245909511051,
+        72.00945160430315,
+        110.39493570025529,
+        118.28378298028544,
+        55.459806836290575,
+        105.005795021479,
+        82.22059335403446,
+        107.11792233095609,
+        82.51692874000405,
+        131.97580438663553
+      ],
+      [
+        76.22402578058767,
+        83.77993508609745,
+        45.35304619502806,
+        84.58039470938435,
+        137.0777263310372,
+        116.48005656619382,
+        46.534624169471044,
+        52.94178459862987,
+        70.62336133990424,
+        84.1975961474201
+      ],
+      [
+        117.34977499956871,
+        95.84610043515126,
+        22.47303084378721,
+        70.48885840629801,
+        81.66783493067769,
+        67.58633939644778,
+        90.45361741864497,
+        104.71066896118296,
+        131.19333219009206,
+        113.21433320458421
+      ]
+    ],
+    "per_chain_half_tail_ess_descriptive": [
+      {
+        "first": [
+          90.14215322085899,
+          28.758879052079973,
+          52.971137860704935,
+          35.52187899791287,
+          34.69864271249299,
+          67.56777787981858,
+          60.775148436188154,
+          54.700425557669924,
+          53.92585150865952,
+          72.65212527618203
+        ],
+        "second": [
+          104.03251060744643,
+          66.70077708253396,
+          15.011446448914752,
+          87.516340259897,
+          59.86099894426723,
+          57.14643215168683,
+          48.60691981207056,
+          76.34406141224044,
+          66.17821102995161,
+          85.04261031435593
+        ]
+      },
+      {
+        "first": [
+          43.34133323485662,
+          33.02352050993631,
+          58.76030938416165,
+          53.49400440905483,
+          37.76177600858355,
+          39.58191828121682,
+          45.28668879375635,
+          23.144077448446776,
+          44.90342362689625,
+          76.94255515886385
+        ],
+        "second": [
+          41.720700535476496,
+          32.17570355447726,
+          38.15195749633212,
+          58.10463381081084,
+          25.44980519982715,
+          63.95772792990519,
+          67.71903967295552,
+          60.36002683399589,
+          36.37701997130979,
+          105.0983319466318
+        ]
+      },
+      {
+        "first": [
+          98.37732970407437,
+          34.90746696267598,
+          57.56984742149691,
+          80.0580801544827,
+          80.66444035837068,
+          74.2942132920266,
+          11.98552246146852,
+          60.646022546846005,
+          17.622421059949755,
+          44.991396185303536
+        ],
+        "second": [
+          99.11676509324691,
+          62.036610758081316,
+          15.961836214181345,
+          19.845374305100734,
+          82.72607927453747,
+          45.09765031028136,
+          42.508682574498536,
+          16.98241607989253,
+          64.63639741683933,
+          35.965088394905756
+        ]
+      },
+      {
+        "first": [
+          55.444858818883766,
+          29.544960140756363,
+          18.30293490931111,
+          34.7538223129837,
+          40.346203553028744,
+          45.259852789275364,
+          44.170163078361945,
+          49.613712398825015,
+          49.9803999543755,
+          100.48790988759451
+        ],
+        "second": [
+          54.42259944046985,
+          81.6383932843261,
+          56.635607652653206,
+          21.879717767332448,
+          33.32343595286164,
+          35.79678963528057,
+          109.0731939649011,
+          57.562670628577806,
+          86.0139407611226,
+          46.974481499829686
+        ]
+      }
+    ],
+    "per_chain_peak_frequency_quantile_ess_descriptive": [
+      {
+        "0.05": 105.49156848669446,
+        "0.95": 135.58553816127406
+      },
+      {
+        "0.05": 131.97580438663553,
+        "0.95": 228.64802394160395
+      },
+      {
+        "0.05": 84.1975961474201,
+        "0.95": 241.07681833004116
+      },
+      {
+        "0.05": 113.21433320458421,
+        "0.95": 152.98478170404735
+      }
+    ],
+    "formal_gates_descriptive": null
+  },
+  "acc_focus": {
+    "retained_per_chain": 896,
+    "accuracy": {
+      "acc_rank_rhat": 1.0084060175379963,
+      "acc_bulk_ess": 529.69573678199,
+      "acc_tail_ess": 496.86630152186603,
+      "acc_05_ess": 496.86630152186603,
+      "acc_025_ess": 704.411271981338,
+      "acc_025_mcse": 0.08812185954142379,
+      "acc_025": 0.3645746374799446
+    },
+    "acc_halves": {
+      "first": {
+        "q025": 0.22426207274764126,
+        "q025_mcse": 0.09883012540469094,
+        "q025_ess": 253.7085716780788
+      },
+      "second": {
+        "q025": 0.550739583432297,
+        "q025_mcse": 0.2238697716575469,
+        "q025_ess": 485.80963897515767
+      }
+    },
+    "acc_regions": {
+      "acc_003": {
+        "cut": 0.03,
+        "ast_min": null,
+        "entered": 1,
+        "exited": 1,
+        "chains_with_both_sides": 1,
+        "entered_per_chain": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "exited_per_chain": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "inside_by_chain": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "longest_inside": [
+          {
+            "length": 0,
+            "steps": null
+          },
+          {
+            "length": 0,
+            "steps": null
+          },
+          {
+            "length": 2,
+            "steps": [
+              446,
+              447
+            ]
+          },
+          {
+            "length": 0,
+            "steps": null
+          }
+        ],
+        "branches": {
+          "global": {
+            "enter_attempts": 24,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "acc_ast": {
+            "enter_attempts": 27,
+            "exit_attempts": 1,
+            "entered": 0,
+            "exited": 1
+          },
+          "sound_wave": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "galactic": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "peak": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "random_walk": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "physical_acc": {
+            "enter_attempts": 5,
+            "exit_attempts": 0,
+            "entered": 1,
+            "exited": 0
+          }
+        }
+      },
+      "acc_03": {
+        "cut": 0.3,
+        "ast_min": null,
+        "entered": 23,
+        "exited": 24,
+        "chains_with_both_sides": 4,
+        "entered_per_chain": [
+          9,
+          5,
+          5,
+          4
+        ],
+        "exited_per_chain": [
+          10,
+          5,
+          5,
+          4
+        ],
+        "inside_by_chain": [
+          21,
+          33,
+          18,
+          6
+        ],
+        "longest_inside": [
+          {
+            "length": 4,
+            "steps": [
+              467,
+              470
+            ]
+          },
+          {
+            "length": 15,
+            "steps": [
+              443,
+              457
+            ]
+          },
+          {
+            "length": 6,
+            "steps": [
+              130,
+              135
+            ]
+          },
+          {
+            "length": 2,
+            "steps": [
+              673,
+              674
+            ]
+          }
+        ],
+        "branches": {
+          "global": {
+            "enter_attempts": 98,
+            "exit_attempts": 22,
+            "entered": 15,
+            "exited": 16
+          },
+          "acc_ast": {
+            "enter_attempts": 97,
+            "exit_attempts": 7,
+            "entered": 6,
+            "exited": 7
+          },
+          "sound_wave": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "galactic": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "peak": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "random_walk": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "physical_acc": {
+            "enter_attempts": 62,
+            "exit_attempts": 5,
+            "entered": 2,
+            "exited": 1
+          }
+        }
+      },
+      "acc_1": {
+        "cut": 1.0,
+        "ast_min": null,
+        "entered": 59,
+        "exited": 60,
+        "chains_with_both_sides": 4,
+        "entered_per_chain": [
+          18,
+          13,
+          13,
+          15
+        ],
+        "exited_per_chain": [
+          19,
+          13,
+          13,
+          15
+        ],
+        "inside_by_chain": [
+          58,
+          58,
+          67,
+          43
+        ],
+        "longest_inside": [
+          {
+            "length": 9,
+            "steps": [
+              194,
+              202
+            ]
+          },
+          {
+            "length": 15,
+            "steps": [
+              443,
+              457
+            ]
+          },
+          {
+            "length": 22,
+            "steps": [
+              444,
+              465
+            ]
+          },
+          {
+            "length": 12,
+            "steps": [
+              223,
+              234
+            ]
+          }
+        ],
+        "branches": {
+          "global": {
+            "enter_attempts": 182,
+            "exit_attempts": 51,
+            "entered": 32,
+            "exited": 33
+          },
+          "acc_ast": {
+            "enter_attempts": 188,
+            "exit_attempts": 25,
+            "entered": 21,
+            "exited": 18
+          },
+          "sound_wave": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "galactic": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "peak": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "random_walk": {
+            "enter_attempts": 2,
+            "exit_attempts": 2,
+            "entered": 1,
+            "exited": 1
+          },
+          "physical_acc": {
+            "enter_attempts": 148,
+            "exit_attempts": 22,
+            "entered": 5,
+            "exited": 8
+          }
+        }
+      },
+      "low_acc_high_ast": {
+        "cut": 0.1,
+        "ast_min": -11.5,
+        "entered": 4,
+        "exited": 5,
+        "chains_with_both_sides": 1,
+        "entered_per_chain": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "exited_per_chain": [
+          5,
+          0,
+          0,
+          0
+        ],
+        "inside_by_chain": [
+          9,
+          0,
+          0,
+          0
+        ],
+        "longest_inside": [
+          {
+            "length": 3,
+            "steps": [
+              819,
+              821
+            ]
+          },
+          {
+            "length": 0,
+            "steps": null
+          },
+          {
+            "length": 0,
+            "steps": null
+          },
+          {
+            "length": 0,
+            "steps": null
+          }
+        ],
+        "branches": {
+          "global": {
+            "enter_attempts": 39,
+            "exit_attempts": 4,
+            "entered": 2,
+            "exited": 4
+          },
+          "acc_ast": {
+            "enter_attempts": 41,
+            "exit_attempts": 1,
+            "entered": 2,
+            "exited": 1
+          },
+          "sound_wave": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "galactic": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "peak": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "random_walk": {
+            "enter_attempts": 0,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          },
+          "physical_acc": {
+            "enter_attempts": 3,
+            "exit_attempts": 0,
+            "entered": 0,
+            "exited": 0
+          }
+        }
+      }
+    },
+    "historical_focus": {
+      "criteria": {
+        "ast_cuts": [
+          -13.9,
+          -13.5
+        ],
+        "ast_min_crossings_each_way": 4,
+        "ast_min_chains_visit": 2,
+        "weak_ast_global_min_crossings_each_way": 1,
+        "p1_global_max_gap": 256,
+        "p1_global_min_accepts_each_half": 1,
+        "alpha2_cut": -5.725,
+        "p4_alpha2_min_crossings_each_way": 4
+      },
+      "law": "G",
+      "retained_per_chain": 896,
+      "ast": {
+        "-13.9": {
+          "threshold": -13.9,
+          "direction": "lower",
+          "entered": 20,
+          "exited": 20,
+          "chains_both_sides": 4,
+          "by_branch": {
+            "global_joint": {
+              "enter_attempts": [
+                12,
+                8,
+                3,
+                15
+              ],
+              "exit_attempts": [
+                3,
+                9,
+                5,
+                2
+              ],
+              "entered": [
+                2,
+                3,
+                2,
+                4
+              ],
+              "exited": [
+                2,
+                3,
+                3,
+                1
+              ]
+            },
+            "conditional_acc_ast": {
+              "enter_attempts": [
+                3,
+                2,
+                7,
+                3
+              ],
+              "exit_attempts": [
+                3,
+                10,
+                3,
+                10
+              ],
+              "entered": [
+                1,
+                1,
+                3,
+                2
+              ],
+              "exited": [
+                1,
+                1,
+                2,
+                6
+              ]
+            },
+            "conditional_sound_wave": {
+              "enter_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exit_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "entered": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exited": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "conditional_galactic": {
+              "enter_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exit_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "entered": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exited": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "peak_frequency_regions": {
+              "enter_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exit_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "entered": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exited": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "local_random_walk": {
+              "enter_attempts": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "exit_attempts": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "entered": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "exited": [
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          "per_chain": [
+            {
+              "chain": 1,
+              "entered": 3,
+              "exited": 3,
+              "retained_inside": 12,
+              "retained_outside": 884,
+              "longest_inside": {
+                "length": 6,
+                "steps": [
+                  617,
+                  622
+                ]
+              },
+              "longest_outside": {
+                "length": 346,
+                "steps": [
+                  623,
+                  968
+                ]
+              }
+            },
+            {
+              "chain": 2,
+              "entered": 4,
+              "exited": 4,
+              "retained_inside": 35,
+              "retained_outside": 861,
+              "longest_inside": {
+                "length": 16,
+                "steps": [
+                  132,
+                  147
+                ]
+              },
+              "longest_outside": {
+                "length": 647,
+                "steps": [
+                  378,
+                  1024
+                ]
+              }
+            },
+            {
+              "chain": 3,
+              "entered": 6,
+              "exited": 6,
+              "retained_inside": 17,
+              "retained_outside": 879,
+              "longest_inside": {
+                "length": 8,
+                "steps": [
+                  968,
+                  975
+                ]
+              },
+              "longest_outside": {
+                "length": 431,
+                "steps": [
+                  379,
+                  809
+                ]
+              }
+            },
+            {
+              "chain": 4,
+              "entered": 7,
+              "exited": 7,
+              "retained_inside": 25,
+              "retained_outside": 871,
+              "longest_inside": {
+                "length": 6,
+                "steps": [
+                  419,
+                  424
+                ]
+              },
+              "longest_outside": {
+                "length": 198,
+                "steps": [
+                  520,
+                  717
+                ]
+              }
+            }
+          ]
+        },
+        "-13.5": {
+          "threshold": -13.5,
+          "direction": "lower",
+          "entered": 103,
+          "exited": 103,
+          "chains_both_sides": 4,
+          "by_branch": {
+            "global_joint": {
+              "enter_attempts": [
+                29,
+                32,
+                26,
+                40
+              ],
+              "exit_attempts": [
+                19,
+                28,
+                46,
+                23
+              ],
+              "entered": [
+                10,
+                12,
+                20,
+                22
+              ],
+              "exited": [
+                13,
+                10,
+                20,
+                14
+              ]
+            },
+            "conditional_acc_ast": {
+              "enter_attempts": [
+                17,
+                12,
+                19,
+                14
+              ],
+              "exit_attempts": [
+                16,
+                34,
+                26,
+                33
+              ],
+              "entered": [
+                9,
+                8,
+                10,
+                9
+              ],
+              "exited": [
+                7,
+                10,
+                11,
+                16
+              ]
+            },
+            "conditional_sound_wave": {
+              "enter_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exit_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "entered": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exited": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "conditional_galactic": {
+              "enter_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exit_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "entered": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exited": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "peak_frequency_regions": {
+              "enter_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exit_attempts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "entered": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exited": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "local_random_walk": {
+              "enter_attempts": [
+                1,
+                2,
+                1,
+                1
+              ],
+              "exit_attempts": [
+                1,
+                2,
+                2,
+                1
+              ],
+              "entered": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "exited": [
+                0,
+                1,
+                0,
+                1
+              ]
+            }
+          },
+          "per_chain": [
+            {
+              "chain": 1,
+              "entered": 20,
+              "exited": 20,
+              "retained_inside": 81,
+              "retained_outside": 815,
+              "longest_inside": {
+                "length": 9,
+                "steps": [
+                  318,
+                  326
+                ]
+              },
+              "longest_outside": {
+                "length": 143,
+                "steps": [
+                  387,
+                  529
+                ]
+              }
+            },
+            {
+              "chain": 2,
+              "entered": 21,
+              "exited": 21,
+              "retained_inside": 141,
+              "retained_outside": 755,
+              "longest_inside": {
+                "length": 18,
+                "steps": [
+                  225,
+                  242
+                ]
+              },
+              "longest_outside": {
+                "length": 112,
+                "steps": [
+                  243,
+                  354
+                ]
+              }
+            },
+            {
+              "chain": 3,
+              "entered": 31,
+              "exited": 31,
+              "retained_inside": 181,
+              "retained_outside": 715,
+              "longest_inside": {
+                "length": 32,
+                "steps": [
+                  301,
+                  332
+                ]
+              },
+              "longest_outside": {
+                "length": 100,
+                "steps": [
+                  600,
+                  699
+                ]
+              }
+            },
+            {
+              "chain": 4,
+              "entered": 31,
+              "exited": 31,
+              "retained_inside": 133,
+              "retained_outside": 763,
+              "longest_inside": {
+                "length": 13,
+                "steps": [
+                  317,
+                  329
+                ]
+              },
+              "longest_outside": {
+                "length": 103,
+                "steps": [
+                  787,
+                  889
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "global": [
+        {
+          "chain": 1,
+          "longest_no_global_accept": {
+            "length": 47,
+            "steps": [
+              487,
+              533
+            ],
+            "attempted_global": 9,
+            "accepted_local": 25
+          },
+          "first": {
+            "attempts": 136,
+            "accepted": 61,
+            "rate": 0.4485294117647059
+          },
+          "second": {
+            "attempts": 132,
+            "accepted": 62,
+            "rate": 0.4696969696969697
+          }
+        },
+        {
+          "chain": 2,
+          "longest_no_global_accept": {
+            "length": 63,
+            "steps": [
+              876,
+              938
+            ],
+            "attempted_global": 17,
+            "accepted_local": 16
+          },
+          "first": {
+            "attempts": 132,
+            "accepted": 65,
+            "rate": 0.49242424242424243
+          },
+          "second": {
+            "attempts": 141,
+            "accepted": 50,
+            "rate": 0.3546099290780142
+          }
+        },
+        {
+          "chain": 3,
+          "longest_no_global_accept": {
+            "length": 37,
+            "steps": [
+              888,
+              924
+            ],
+            "attempted_global": 7,
+            "accepted_local": 14
+          },
+          "first": {
+            "attempts": 126,
+            "accepted": 67,
+            "rate": 0.5317460317460317
+          },
+          "second": {
+            "attempts": 125,
+            "accepted": 60,
+            "rate": 0.48
+          }
+        },
+        {
+          "chain": 4,
+          "longest_no_global_accept": {
+            "length": 42,
+            "steps": [
+              873,
+              914
+            ],
+            "attempted_global": 10,
+            "accepted_local": 20
+          },
+          "first": {
+            "attempts": 145,
+            "accepted": 65,
+            "rate": 0.4482758620689655
+          },
+          "second": {
+            "attempts": 126,
+            "accepted": 66,
+            "rate": 0.5238095238095238
+          }
+        }
+      ],
+      "alpha2": {
+        "threshold": -5.725,
+        "direction": "upper",
+        "entered": 12,
+        "exited": 12,
+        "chains_both_sides": 4,
+        "by_branch": {
+          "global_joint": {
+            "enter_attempts": [
+              10,
+              17,
+              12,
+              13
+            ],
+            "exit_attempts": [
+              1,
+              1,
+              1,
+              4
+            ],
+            "entered": [
+              1,
+              2,
+              1,
+              3
+            ],
+            "exited": [
+              1,
+              1,
+              1,
+              4
+            ]
+          },
+          "conditional_acc_ast": {
+            "enter_attempts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exit_attempts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exited": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "conditional_sound_wave": {
+            "enter_attempts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exit_attempts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exited": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "conditional_galactic": {
+            "enter_attempts": [
+              5,
+              3,
+              5,
+              6
+            ],
+            "exit_attempts": [
+              4,
+              1,
+              1,
+              0
+            ],
+            "entered": [
+              3,
+              0,
+              0,
+              1
+            ],
+            "exited": [
+              3,
+              1,
+              1,
+              0
+            ]
+          },
+          "peak_frequency_regions": {
+            "enter_attempts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exit_attempts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exited": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "local_random_walk": {
+            "enter_attempts": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "exit_attempts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "exited": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "per_chain": [
+          {
+            "chain": 1,
+            "entered": 4,
+            "exited": 4,
+            "retained_inside": 12,
+            "retained_outside": 884,
+            "longest_inside": {
+              "length": 5,
+              "steps": [
+                314,
+                318
+              ]
+            },
+            "longest_outside": {
+              "length": 299,
+              "steps": [
+                726,
+                1024
+              ]
+            }
+          },
+          {
+            "chain": 2,
+            "entered": 2,
+            "exited": 2,
+            "retained_inside": 5,
+            "retained_outside": 891,
+            "longest_inside": {
+              "length": 3,
+              "steps": [
+                465,
+                467
+              ]
+            },
+            "longest_outside": {
+              "length": 467,
+              "steps": [
+                558,
+                1024
+              ]
+            }
+          },
+          {
+            "chain": 3,
+            "entered": 2,
+            "exited": 2,
+            "retained_inside": 10,
+            "retained_outside": 886,
+            "longest_inside": {
+              "length": 6,
+              "steps": [
+                919,
+                924
+              ]
+            },
+            "longest_outside": {
+              "length": 678,
+              "steps": [
+                241,
+                918
+              ]
+            }
+          },
+          {
+            "chain": 4,
+            "entered": 4,
+            "exited": 4,
+            "retained_inside": 9,
+            "retained_outside": 887,
+            "longest_inside": {
+              "length": 4,
+              "steps": [
+                349,
+                352
+              ]
+            },
+            "longest_outside": {
+              "length": 259,
+              "steps": [
+                766,
+                1024
+              ]
+            }
+          }
+        ]
+      },
+      "gates": {
+        "ast_bidirectional": true,
+        "weak_ast_global_bidirectional": true
+      },
+      "passed": true
+    }
+  },
+  "likelihood_calls": 4100,
+  "wall_seconds": 56.36628587499945,
+  "restart_calls": {
+    "prefix": 552,
+    "restart-continuous": 4100,
+    "resumed": 4100
+  },
+  "restart_wall_seconds": {
+    "prefix": 10.53472099999999,
+    "restart-continuous": 62.32856399999946,
+    "resumed": 68.61759854199954
+  },
+  "independent_replay_passed": true,
+  "registration_sha256": "713844cf63d2ac2b80df626407405759fd9e7f44ea0c518f3bf9edced06fcbbf",
+  "verifier_sha256": "f1e16466db54a89dcbbbc91360f339252b1fa6d9e8ef6f8900f51f4a224e88f6",
+  "verification_wall_seconds": 7.7914819170000555
+}
