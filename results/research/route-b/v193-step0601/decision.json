@@ -1,0 +1,1075 @@
+{
+  "stage": "v1.9.3 06.0.1",
+  "protocol_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+  "observation_span_days": 2,
+  "retained_frequencies_per_day": 5,
+  "observation_dimension": 60,
+  "independent_physical_streams_opened": false,
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "gates": {
+    "frozen_contract_and_seven_rejection_tests": true,
+    "independent_density_and_error_budget": true,
+    "short_checks_recovery_and_stress_traversals": true,
+    "D_G_and_P_formal_direct": true,
+    "B2_G_and_P_formal_direct": true,
+    "D_full_76_same_target_checks": true,
+    "B2_full_76_same_target_checks": true,
+    "reciprocal_overlap_reported_on_both_laws": true,
+    "archive_custody": true
+  },
+  "eligible_for_06_0_2": true,
+  "item_06_0_2_started": false,
+  "direct": {
+    "D": {
+      "formal": {
+        "G": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "D/formal/G/checkpoint-12288.npz",
+          "terminal_sha256": "0e57655cac4d4c27be8bc0e0c5e0512f9a4417cbc86c47af34ea8f4390e1a8b7",
+          "independent_audit_sha256": "5b4392d7343551f6205a64abc17e89a30d5ece407d615fbb3dbd633e28e02e6a",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 850.4148420399997,
+          "audit_seconds": 38.71523220799827,
+          "peak_rss_gib": 0.2731781005859375,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:40:29.990295+00:00",
+            "terminal_recorded_utc": "2026-12-26T09:54:41.598435+00:00",
+            "audited_recorded_utc": "2026-12-26T09:55:24.455692+00:00",
+            "registration_to_terminal_seconds": 851.6081399917603
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0020695676141353,
+              "member": "N_acc_amp"
+            },
+            "bulk": {
+              "value": 2399.597954514308,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1316.3896787290387,
+              "member": "log_A1"
+            },
+            "regional_ess": {
+              "value": 6888.5620631901365,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004889095060741312,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 152,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0020695676141353,
+            "acc_bulk_ess": 3144.9267460596493,
+            "acc_tail_ess": 1894.5218740173884,
+            "acc_05_ess": 1894.5218740173884,
+            "acc_025_ess": 3864.0821067830734,
+            "acc_025_mcse": 0.022835585782730455,
+            "acc_025": 0.28435556005670237
+          },
+          "failing_gates": []
+        },
+        "P": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "D/formal/P/checkpoint-12288.npz",
+          "terminal_sha256": "997fa459242bd7fb3dd01830f68b50a6af9c542b61a85d563a80c82ae087a606",
+          "independent_audit_sha256": "0967b34a41c500a517d6c585a76f8d0b8db9e6918f76ffb83318badaf5528669",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 852.1849710840006,
+          "audit_seconds": 39.275724709001224,
+          "peak_rss_gib": 0.2737884521484375,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:40:29.990294+00:00",
+            "terminal_recorded_utc": "2026-12-26T09:54:43.401073+00:00",
+            "audited_recorded_utc": "2026-12-26T09:55:26.244297+00:00",
+            "registration_to_terminal_seconds": 853.4107782840729
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0027951558665344,
+              "member": "log_A1"
+            },
+            "bulk": {
+              "value": 2453.446407491365,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1513.6798680092027,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 9349.748572817089,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004072161906122588,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 166,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0006979570417776,
+            "acc_bulk_ess": 4035.3867773151537,
+            "acc_tail_ess": 3886.417458095305,
+            "acc_05_ess": 3886.417458095305,
+            "acc_025_ess": 4841.913477455743,
+            "acc_025_mcse": 0.060619896858124855,
+            "acc_025": 0.6416374938656468
+          },
+          "failing_gates": []
+        }
+      },
+      "confirmation_1": {
+        "G": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "D/confirmation_1/G/checkpoint-12288.npz",
+          "terminal_sha256": "c0925f981b55bf5b7ee35c5d062d1c9526fb98547b2a57211214b9e344a0a20e",
+          "independent_audit_sha256": "4f41f6422fc7f470548c81b839e3377bae73b6cd2cafc83c3bcbd532d7bbb272",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1648.3618357909982,
+          "audit_seconds": 61.51978891699946,
+          "peak_rss_gib": 0.281402587890625,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:29.854135+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:26:44.340655+00:00",
+            "audited_recorded_utc": "2026-12-26T10:27:51.865720+00:00",
+            "registration_to_terminal_seconds": 1874.4865205287933
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0019647317031837,
+              "member": "delta_x_amp"
+            },
+            "bulk": {
+              "value": 2611.0320414469984,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1739.030518384042,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 7641.29256840483,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.0046142524502962865,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 142,
+          "focused_acc": {
+            "acc_rank_rhat": 1.000920335013476,
+            "acc_bulk_ess": 3663.8574518835644,
+            "acc_tail_ess": 3063.974785111153,
+            "acc_05_ess": 3063.974785111153,
+            "acc_025_ess": 3046.812742058195,
+            "acc_025_mcse": 0.034247103965314996,
+            "acc_025": 0.2761506652994653
+          },
+          "failing_gates": []
+        },
+        "P": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "D/confirmation_1/P/checkpoint-12288.npz",
+          "terminal_sha256": "f9660ab897a9ce16b967051227920038ef56920170e23ddeae09c0e1a22067a6",
+          "independent_audit_sha256": "a226c64dc542415938126022d7cf83f96b21a53c899f31cc5ee974c0f67f7860",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1650.912814584999,
+          "audit_seconds": 62.46893870799977,
+          "peak_rss_gib": 0.2820281982421875,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:29.854363+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:26:46.915969+00:00",
+            "audited_recorded_utc": "2026-12-26T10:27:54.912337+00:00",
+            "registration_to_terminal_seconds": 1877.0616064071655
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0016231613666569,
+              "member": "delta_x_amp"
+            },
+            "bulk": {
+              "value": 3046.754102395719,
+              "member": "alpha1"
+            },
+            "tail": {
+              "value": 2098.0103544523363,
+              "member": "alpha1"
+            },
+            "regional_ess": {
+              "value": 8497.73343985842,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004273547011677202,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 189,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0012147973032048,
+            "acc_bulk_ess": 4236.913433336958,
+            "acc_tail_ess": 2871.2822490694307,
+            "acc_05_ess": 2871.2822490694307,
+            "acc_025_ess": 3933.8110673460315,
+            "acc_025_mcse": 0.057803074283278966,
+            "acc_025": 0.5934720594086992
+          },
+          "failing_gates": []
+        }
+      },
+      "confirmation_2": {
+        "G": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "D/confirmation_2/G/checkpoint-12288.npz",
+          "terminal_sha256": "b51f6226674eada59ec3d95fe45c88c739c7c72c43b6d3dd9fb30517fab91b0e",
+          "independent_audit_sha256": "48e20704e6ae13d729fd4c3686ec4635a870dae858afef051ad0fd208ef0704f",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1654.1134837079971,
+          "audit_seconds": 61.540107208000336,
+          "peak_rss_gib": 0.2827606201171875,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:29.854047+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:26:50.172510+00:00",
+            "audited_recorded_utc": "2026-12-26T10:27:56.983433+00:00",
+            "registration_to_terminal_seconds": 1880.3184628486633
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0017501754044928,
+              "member": "alpha2"
+            },
+            "bulk": {
+              "value": 2543.090649416171,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1496.3887571647506,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 5343.066835557736,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.005540457860395909,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 140,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0016962118909836,
+            "acc_bulk_ess": 3855.918865367657,
+            "acc_tail_ess": 3593.75866929791,
+            "acc_05_ess": 3593.75866929791,
+            "acc_025_ess": 4617.460328755497,
+            "acc_025_mcse": 0.03202874873889111,
+            "acc_025": 0.33519286347258237
+          },
+          "failing_gates": []
+        },
+        "P": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "D/confirmation_2/P/checkpoint-12288.npz",
+          "terminal_sha256": "0235cc391c47f277e7b68ed90390d3f202bfa43e16c24b0369732c4efdf6dacf",
+          "independent_audit_sha256": "887a6b13bf30afc5f7c3908629c3e3d746c19cf8d0ea7511c785c858c6e379f4",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1653.297355210998,
+          "audit_seconds": 61.63914612500048,
+          "peak_rss_gib": 0.2827606201171875,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:29.854459+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:26:49.362873+00:00",
+            "audited_recorded_utc": "2026-12-26T10:27:56.344985+00:00",
+            "registration_to_terminal_seconds": 1879.508414030075
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0022857365908922,
+              "member": "log_A1"
+            },
+            "bulk": {
+              "value": 2620.4686626036587,
+              "member": "alpha1"
+            },
+            "tail": {
+              "value": 1449.4528411464253,
+              "member": "alpha1"
+            },
+            "regional_ess": {
+              "value": 8178.438347655614,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004375983883741199,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 166,
+          "focused_acc": {
+            "acc_rank_rhat": 1.001999325585742,
+            "acc_bulk_ess": 3459.301624377174,
+            "acc_tail_ess": 2892.1340496683824,
+            "acc_05_ess": 2892.1340496683824,
+            "acc_025_ess": 3622.3681420049156,
+            "acc_025_mcse": 0.07893774288318545,
+            "acc_025": 0.629095672309294
+          },
+          "failing_gates": []
+        }
+      }
+    },
+    "B2": {
+      "formal": {
+        "G": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "B2/formal/G/checkpoint-12288.npz",
+          "terminal_sha256": "82b670e1e96d8549980052bb32170a5412989635b416f307439a67fe5bfa44ff",
+          "independent_audit_sha256": "a86495f11670e6fe3bbcbda9ddedb5228da36bf8be8da30116f0b36cb68142c9",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 872.8069277500008,
+          "audit_seconds": 45.835264542000004,
+          "peak_rss_gib": 0.3543853759765625,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:40:31.534235+00:00",
+            "terminal_recorded_utc": "2026-12-26T09:55:05.683902+00:00",
+            "audited_recorded_utc": "2026-12-26T09:55:54.646977+00:00",
+            "registration_to_terminal_seconds": 874.149667263031
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0032423270510507,
+              "member": "delta_x_amp"
+            },
+            "bulk": {
+              "value": 2906.9828728759585,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 2072.3039365336977,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 8125.242604467172,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004478606623592204,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 142,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0011251889260278,
+            "acc_bulk_ess": 4163.435082606085,
+            "acc_tail_ess": 3134.5350275923665,
+            "acc_05_ess": 3134.5350275923665,
+            "acc_025_ess": 3048.088350646418,
+            "acc_025_mcse": 0.022242768356796894,
+            "acc_025": 0.24721536889376405
+          },
+          "failing_gates": []
+        },
+        "P": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "B2/formal/P/checkpoint-12288.npz",
+          "terminal_sha256": "c5760e66376eb7deef9746da822ad37d1e804533883eb87efdaa76e982230086",
+          "independent_audit_sha256": "63214ea63c9ce9672a1eaf86224911df845678670f0ebc043a6096c766d2518b",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 872.167922081002,
+          "audit_seconds": 46.01124833299946,
+          "peak_rss_gib": 0.35430908203125,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:40:31.530568+00:00",
+            "terminal_recorded_utc": "2026-12-26T09:55:05.053700+00:00",
+            "audited_recorded_utc": "2026-12-26T09:55:54.478966+00:00",
+            "registration_to_terminal_seconds": 873.523131608963
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0017608033145815,
+              "member": "alpha1"
+            },
+            "bulk": {
+              "value": 2230.800576914849,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1399.7827691069597,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 9210.017687682724,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004077999759594383,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 162,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0003126869644716,
+            "acc_bulk_ess": 5044.264261459989,
+            "acc_tail_ess": 4145.246379212241,
+            "acc_05_ess": 4145.246379212241,
+            "acc_025_ess": 6070.560383557482,
+            "acc_025_mcse": 0.056288677027607925,
+            "acc_025": 0.6985168304072356
+          },
+          "failing_gates": []
+        }
+      },
+      "confirmation_1": {
+        "G": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "B2/confirmation_1/G/checkpoint-12288.npz",
+          "terminal_sha256": "8cd3d9d5ce6d7f5fb5b362cff093c465939d61a8a1f979f4300a00e8e3e0b58d",
+          "independent_audit_sha256": "43b9bf4b9ff450f69903f61c5c37f8671b5d1888246545b704c88ae8d682a257",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1678.7581658750005,
+          "audit_seconds": 40.097853958001,
+          "peak_rss_gib": 0.35858154296875,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:58.981359+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:27:44.147212+00:00",
+            "audited_recorded_utc": "2026-12-26T10:28:28.583383+00:00",
+            "registration_to_terminal_seconds": 1905.1658535003662
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.00349483151658,
+              "member": "alpha_ast"
+            },
+            "bulk": {
+              "value": 2775.8243243275087,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1743.803619884412,
+              "member": "alpha_ast"
+            },
+            "regional_ess": {
+              "value": 4455.081396727766,
+              "member": "-2.95"
+            },
+            "regional_mcse": {
+              "value": 0.00495197179441093,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 130,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0008362660567927,
+            "acc_bulk_ess": 3670.894657070225,
+            "acc_tail_ess": 3242.678974260533,
+            "acc_05_ess": 3242.678974260533,
+            "acc_025_ess": 5150.234870996561,
+            "acc_025_mcse": 0.03032341666338531,
+            "acc_025": 0.323365231756041
+          },
+          "failing_gates": []
+        },
+        "P": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "B2/confirmation_1/P/checkpoint-12288.npz",
+          "terminal_sha256": "be42d28e149d2fad7af957f05eb6694fa883e576fe8fb6c6be773de51cb10172",
+          "independent_audit_sha256": "025626ebb6298679558fbd1f466cb2a1fb51afdc79302e0b22f0538dbdf9ba0d",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1673.6319735819998,
+          "audit_seconds": 42.62847333299942,
+          "peak_rss_gib": 0.3575592041015625,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:58.962563+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:27:39.099732+00:00",
+            "audited_recorded_utc": "2026-12-26T10:28:26.846527+00:00",
+            "registration_to_terminal_seconds": 1900.1371688842773
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0018313751557417,
+              "member": "delta_x_amp"
+            },
+            "bulk": {
+              "value": 3263.347670681864,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 2306.8375195768317,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 8788.664750150061,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004237677284607596,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 184,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0009266609760958,
+            "acc_bulk_ess": 4638.844768472802,
+            "acc_tail_ess": 2853.5279143901835,
+            "acc_05_ess": 2853.5279143901835,
+            "acc_025_ess": 2979.6523946217353,
+            "acc_025_mcse": 0.09194173096089941,
+            "acc_025": 0.6527130479921784
+          },
+          "failing_gates": []
+        }
+      },
+      "confirmation_2": {
+        "G": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "B2/confirmation_2/G/checkpoint-12288.npz",
+          "terminal_sha256": "cce3a9d2fd03862a0dc48049f4a34c72e4a52a7d572511dc1375e1951bb30d99",
+          "independent_audit_sha256": "ac153b73cc8f272f9e4e072313127d3bb45bdf9d062feaefc5e5a72735656325",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1679.5049784999992,
+          "audit_seconds": 39.469444292000844,
+          "peak_rss_gib": 0.358062744140625,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:59.045212+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:27:44.988877+00:00",
+            "audited_recorded_utc": "2026-12-26T10:28:28.793859+00:00",
+            "registration_to_terminal_seconds": 1905.943665266037
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0029553999882224,
+              "member": "delta_x_amp"
+            },
+            "bulk": {
+              "value": 2558.715115378004,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1978.4497831584931,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 6408.498128337524,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004974287965886202,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 136,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0010578732320004,
+            "acc_bulk_ess": 4470.062749858688,
+            "acc_tail_ess": 5540.733450926743,
+            "acc_05_ess": 5540.733450926743,
+            "acc_025_ess": 7705.877082066846,
+            "acc_025_mcse": 0.021169107077328192,
+            "acc_025": 0.38030043388699075
+          },
+          "failing_gates": []
+        },
+        "P": {
+          "passed": true,
+          "first_budget_passed": true,
+          "independent_replay_passed": true,
+          "terminal_path": "B2/confirmation_2/P/checkpoint-12288.npz",
+          "terminal_sha256": "0746b5fa80d10e8098ece75b28a1114f7760320f28af09c8558da167550e425b",
+          "independent_audit_sha256": "21ee4a6280393c279b2dce6ac3cd4bdbb121d945745bcada6ae8f4be89681f57",
+          "steps_per_chain": 12288,
+          "retained_per_chain": 12032,
+          "likelihood_calls": 49156,
+          "sampling_seconds": 1677.4352074599992,
+          "audit_seconds": 40.413609082999756,
+          "peak_rss_gib": 0.358245849609375,
+          "resource_timing": {
+            "registration_recorded_utc": "2026-12-26T09:55:59.015401+00:00",
+            "terminal_recorded_utc": "2026-12-26T10:27:42.946599+00:00",
+            "audited_recorded_utc": "2026-12-26T10:28:27.795011+00:00",
+            "registration_to_terminal_seconds": 1903.9311981201172
+          },
+          "extrema": {
+            "rhat": {
+              "value": 1.0015529516216743,
+              "member": "log_A2"
+            },
+            "bulk": {
+              "value": 2639.0213053230495,
+              "member": "delta_x_amp"
+            },
+            "tail": {
+              "value": 1750.6688398262982,
+              "member": "delta_x_amp"
+            },
+            "regional_ess": {
+              "value": 8869.275235056206,
+              "member": "-2.5"
+            },
+            "regional_mcse": {
+              "value": 0.004128529568858605,
+              "member": "-2.5"
+            }
+          },
+          "smallest_crossing_count": 188,
+          "focused_acc": {
+            "acc_rank_rhat": 1.0014433140059404,
+            "acc_bulk_ess": 4976.324969717277,
+            "acc_tail_ess": 5554.957953070154,
+            "acc_05_ess": 5554.957953070154,
+            "acc_025_ess": 7131.272213162063,
+            "acc_025_mcse": 0.04765505633300038,
+            "acc_025": 0.6944575678766651
+          },
+          "failing_gates": []
+        }
+      }
+    }
+  },
+  "short": {
+    "D": {
+      "G": {
+        "independent_audit_sha256": "65f05fc29faaf6432ca74efbd64f8ed7667b6561605f1e591fa3faa4f31dae0d",
+        "passed": true,
+        "likelihood_calls": 4100,
+        "sampling_seconds": 56.36628587499945,
+        "recovery_calls": {
+          "prefix": 552,
+          "restart-continuous": 4100,
+          "resumed": 4100
+        },
+        "recovery_seconds": {
+          "prefix": 10.53472099999999,
+          "restart-continuous": 62.32856399999946,
+          "resumed": 68.61759854199954
+        },
+        "audit_seconds": 7.7914819170000555
+      },
+      "P": {
+        "independent_audit_sha256": "76e0cc136798678551f93a35c5453252ee6e6a4b50b27fcb1d7bacda50ed3734",
+        "passed": true,
+        "likelihood_calls": 4100,
+        "sampling_seconds": 56.38201320799999,
+        "recovery_calls": {
+          "prefix": 552,
+          "restart-continuous": 4100,
+          "resumed": 4100
+        },
+        "recovery_seconds": {
+          "prefix": 10.51347162500042,
+          "restart-continuous": 62.25147762500001,
+          "resumed": 68.5841500409997
+        },
+        "audit_seconds": 7.514095250000537
+      }
+    },
+    "B2": {
+      "G": {
+        "independent_audit_sha256": "e64da47df50b16d24cdfa2e016d18f602cd083769937049fabe5af46c90a25af",
+        "passed": true,
+        "likelihood_calls": 4100,
+        "sampling_seconds": 57.42827683299947,
+        "recovery_calls": {
+          "prefix": 552,
+          "restart-continuous": 4100,
+          "resumed": 4100
+        },
+        "recovery_seconds": {
+          "prefix": 10.764873999999509,
+          "restart-continuous": 64.09815908400014,
+          "resumed": 68.55386912499944
+        },
+        "audit_seconds": 7.680246583000553
+      },
+      "P": {
+        "independent_audit_sha256": "4be37a2d76883b98f3b39aa8eacfde882ba3514f7834d8e51a5c0df6011abbbd",
+        "passed": true,
+        "likelihood_calls": 4100,
+        "sampling_seconds": 57.286714707999636,
+        "recovery_calls": {
+          "prefix": 552,
+          "restart-continuous": 4100,
+          "resumed": 4100
+        },
+        "recovery_seconds": {
+          "prefix": 10.745061833000364,
+          "restart-continuous": 63.76133595800002,
+          "resumed": 68.66979675000039
+        },
+        "audit_seconds": 7.71778387500035
+      }
+    }
+  },
+  "confirmation_comparisons": {
+    "D": {
+      "passed": true,
+      "counts": {
+        "G": 38,
+        "P": 38
+      },
+      "expected_metrics": 76,
+      "failures": {
+        "G": [],
+        "P": []
+      },
+      "sha256": "dbdea341f29f3ef54ffe3bedab7c3f6427fc5181881668058288ecb8f6de1369"
+    },
+    "B2": {
+      "passed": true,
+      "counts": {
+        "G": 38,
+        "P": 38
+      },
+      "expected_metrics": 76,
+      "failures": {
+        "G": [],
+        "P": []
+      },
+      "sha256": "f9000835792fbb7846ce5a09182218aaa4faef7c3e679e5c6df715381ffd4795"
+    }
+  },
+  "matched_overlap_diagnostics": {
+    "G": {
+      "sha256": "41b66c39c670482f1b1f7d38837ba5c3d8b70850606e39488373ebd7ad0a8360",
+      "direct_B2_present": true,
+      "complete": true,
+      "diagnostics": {
+        "B1_confirmation_1": {
+          "B_to_D": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48121.27078928091,
+            "raw_kish_fraction": 0.9998601809607902,
+            "maximum_normalized_weight": 2.2189305474664648e-05,
+            "chain_weight_fractions": [
+              0.250036606172109,
+              0.25001394782581754,
+              0.2500188090341485,
+              0.249930636967925
+            ],
+            "log_ratio_range": [
+              -0.11145710009077447,
+              0.053926884749671444
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          },
+          "D_to_B": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48120.500977420226,
+            "raw_kish_fraction": 0.9998441858672753,
+            "maximum_normalized_weight": 2.307255594576426e-05,
+            "chain_weight_fractions": [
+              0.2498763862175314,
+              0.2499009578492015,
+              0.2498878780431505,
+              0.2503347778901167
+            ],
+            "log_ratio_range": [
+              -0.08890421914020408,
+              0.11690798310928585
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          }
+        },
+        "B1_confirmation_2": {
+          "B_to_D": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48121.28486490288,
+            "raw_kish_fraction": 0.9998604734230153,
+            "maximum_normalized_weight": 2.215396590651967e-05,
+            "chain_weight_fractions": [
+              0.2500374920786704,
+              0.25016745675300156,
+              0.24992131006263674,
+              0.24987374110569133
+            ],
+            "log_ratio_range": [
+              -0.12319772258661033,
+              0.05218906247682753
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          },
+          "D_to_B": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48120.500977420226,
+            "raw_kish_fraction": 0.9998441858672753,
+            "maximum_normalized_weight": 2.307255594576426e-05,
+            "chain_weight_fractions": [
+              0.2498763862175314,
+              0.2499009578492015,
+              0.2498878780431505,
+              0.2503347778901167
+            ],
+            "log_ratio_range": [
+              -0.08890421914020408,
+              0.11690798310928585
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          }
+        },
+        "B2": {
+          "B_to_D": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48120.493725627864,
+            "raw_kish_fraction": 0.9998440351900737,
+            "maximum_normalized_weight": 2.2170478525360168e-05,
+            "chain_weight_fractions": [
+              0.24999622735412058,
+              0.24997343800586874,
+              0.25001371426359775,
+              0.250016620376413
+            ],
+            "log_ratio_range": [
+              -0.13264095177919444,
+              0.052418112392842886
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          },
+          "D_to_B": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48120.51780411023,
+            "raw_kish_fraction": 0.9998445354909873,
+            "maximum_normalized_weight": 2.3072430796964377e-05,
+            "chain_weight_fractions": [
+              0.24987676357298744,
+              0.24990060349876023,
+              0.24988778329089179,
+              0.2503348496373605
+            ],
+            "log_ratio_range": [
+              -0.08901696213069954,
+              0.11689004076833953
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          }
+        }
+      },
+      "runtime_seconds": 353.62544058300045
+    },
+    "P": {
+      "sha256": "859f5c7fc18e6ba7416e87e841a81fb103c948dd58a325c7e5aab8ba194e3e2d",
+      "direct_B2_present": true,
+      "complete": true,
+      "diagnostics": {
+        "B1_confirmation_1": {
+          "B_to_D": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48094.4839737275,
+            "raw_kish_fraction": 0.9993036065019844,
+            "maximum_normalized_weight": 2.501205654405406e-05,
+            "chain_weight_fractions": [
+              0.24998271218317603,
+              0.24983719979205585,
+              0.2502745983768652,
+              0.24990548964790288
+            ],
+            "log_ratio_range": [
+              0.0003600612349146104,
+              0.21149191329368477
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          },
+          "D_to_B": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48095.451905475595,
+            "raw_kish_fraction": 0.9993237181157661,
+            "maximum_normalized_weight": 2.1315804092868355e-05,
+            "chain_weight_fractions": [
+              0.24980338041095254,
+              0.2501544587436095,
+              0.2498873117836304,
+              0.2501548490618076
+            ],
+            "log_ratio_range": [
+              -0.20590683023419842,
+              -0.00047202423638736946
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          }
+        },
+        "B1_confirmation_2": {
+          "B_to_D": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48094.54076443593,
+            "raw_kish_fraction": 0.9993047864950949,
+            "maximum_normalized_weight": 2.517085099325422e-05,
+            "chain_weight_fractions": [
+              0.24998641341683434,
+              0.25026235237632377,
+              0.2497216202212219,
+              0.25002961398561996
+            ],
+            "log_ratio_range": [
+              0.0004862594846599677,
+              0.21740472365991081
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          },
+          "D_to_B": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48095.451905475595,
+            "raw_kish_fraction": 0.9993237181157661,
+            "maximum_normalized_weight": 2.1315804092868355e-05,
+            "chain_weight_fractions": [
+              0.24980338041095254,
+              0.2501544587436095,
+              0.2498873117836304,
+              0.2501548490618076
+            ],
+            "log_ratio_range": [
+              -0.20590683023419842,
+              -0.00047202423638736946
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          }
+        },
+        "B2": {
+          "B_to_D": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48094.09867910589,
+            "raw_kish_fraction": 0.9992956008790286,
+            "maximum_normalized_weight": 2.5212013974825588e-05,
+            "chain_weight_fractions": [
+              0.25012075347087886,
+              0.24996549266051388,
+              0.25010308392554215,
+              0.24981066994306517
+            ],
+            "log_ratio_range": [
+              0.0004102784118913405,
+              0.21918550261307246
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          },
+          "D_to_B": {
+            "consistent_count": 38,
+            "endpoint_count": 38,
+            "diagnostic_outside_gate": [],
+            "raw_kish_ess": 48095.42691970062,
+            "raw_kish_fraction": 0.9993231989631944,
+            "maximum_normalized_weight": 2.1316039452345644e-05,
+            "chain_weight_fractions": [
+              0.24980298581960275,
+              0.25015476669705294,
+              0.24988751961393912,
+              0.2501547278694052
+            ],
+            "log_ratio_range": [
+              -0.2042148515070039,
+              -0.0004714365845757129
+            ],
+            "chain_autocorrelation_included_in_kish": false
+          }
+        }
+      },
+      "runtime_seconds": 407.39231604199995
+    }
+  },
+  "totals": {
+    "D": {
+      "formal": {
+        "likelihood_calls": 98312,
+        "sum_sampling_seconds": 1702.5998131240003,
+        "sum_independent_audit_seconds": 77.9909569169995
+      },
+      "confirmation_1": {
+        "likelihood_calls": 98312,
+        "sum_sampling_seconds": 3299.274650375997,
+        "sum_independent_audit_seconds": 123.98872762499923
+      },
+      "confirmation_2": {
+        "likelihood_calls": 98312,
+        "sum_sampling_seconds": 3307.410838918995,
+        "sum_independent_audit_seconds": 123.17925333300082
+      }
+    },
+    "B2": {
+      "formal": {
+        "likelihood_calls": 98312,
+        "sum_sampling_seconds": 1744.9748498310028,
+        "sum_independent_audit_seconds": 91.84651287499946
+      },
+      "confirmation_1": {
+        "likelihood_calls": 98312,
+        "sum_sampling_seconds": 3352.3901394570003,
+        "sum_independent_audit_seconds": 82.72632729100042
+      },
+      "confirmation_2": {
+        "likelihood_calls": 98312,
+        "sum_sampling_seconds": 3356.9401859599984,
+        "sum_independent_audit_seconds": 79.8830533750006
+      }
+    }
+  }
+}
