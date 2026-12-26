@@ -22,7 +22,7 @@ METHODS = ("direct", "delayed")
 
 
 def digest(path):
-    with path.open("rb") as stream:
+    with Path(path).open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
 
 
@@ -33,6 +33,19 @@ def load(path):
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def check_registered_sources(identity):
+    scripts = Path("scripts/research/route-b")
+    references = {
+        "engine_sha256": Path("src/sgwb_diffusion/inference/fixed_delayed_acceptance.py"),
+        "full_evaluator_source_sha256": scripts / "tdcii_item05_target.py",
+        "proposal_code_sha256": scripts / "tdcii_item05_acc_sampler.py",
+    }
+    if identity["method"] == "delayed":
+        references["surrogate_code_sha256"] = scripts / "tdcii_v193_step0607_proxy.py"
+    require(all(digest(path) == identity[field] for field, path in references.items()),
+            "Current sources do not match the recorded engine, proposal, target or surrogate")
 
 
 def write(path, record):
@@ -170,7 +183,9 @@ def audit_short(root, protocol, protocol_hash, cfg):
             resumed = TRACK.read_trace(receipt(path, "resumed", index["resumed"]))
             for key in TRACK.CHECKPOINT - {"timing_json"}:
                 TRACK.assert_equal(uninterrupted[key], resumed[key], key)
-            keys = json.loads(resumed["identity_json"].item())["seed_keys"]
+            binding = json.loads(resumed["identity_json"].item())
+            check_registered_sources(binding["inputs"])
+            keys = binding["seed_keys"]
             require(keys == configurations["streams"]["short"][law][method],
                     f"Short stream is not the registered one for {law}/{method}")
             summary = TRACK.verify_trace(resumed, [checkpoint])
@@ -242,6 +257,14 @@ def audit_formal(root, protocol, protocol_hash, cfg, gate_records):
             require(identity["sampler"] == method and identity["inputs"] == record["identity"]
                     and identity["seed_keys"] == settings["streams"]["formal"][law][method],
                     f"Sampler's immutable input identity changed for {law}/{method}")
+            check_registered_sources(identity["inputs"])
+            require(record["legacy_sampling"] == protocol["legacy_sampling"]
+                    and record["identity"]["observation_sha256"] == cfg["observation_sha256"][law],
+                    f"Legacy custody or frozen observation changed for {law}/{method}")
+            if method == "delayed":
+                known_proxy = load(root / "proxy-support.json")["checked"][law]["proxy_table_metadata"]
+                require(record["identity"]["surrogate"] == known_proxy,
+                        f"Proxy table differs from the support audit for {law}")
             theta = prior[:, 0] + np.ptp(prior, axis=1) * expit(archive["eta"])
             elapsed = float(record["timing_seconds"]["algorithm_total_including_setup_and_io"])
             require(np.isfinite(elapsed) and elapsed > 0, "Missing same-hardware wall time")
@@ -422,6 +445,11 @@ def main():
                              load(Path(protocol["physical"]["target_config"])))
     else:
         report = verify(args.protocol, args.root)
+    if args.manifest and not args.short_only:
+        saved = load(args.root / "decision.json")
+        for label in ("stage", "protocol_sha256", "fixed_target_kernel_independently_verified",
+                      "sampler_selected", "eligible_for_06_0_8", "legacy_sampling"):
+            require(saved[label] == report[label], f"Published decision changed at {label}")
     if args.out:
         write(args.out, report)
     print(json.dumps(report, indent=2, allow_nan=False))

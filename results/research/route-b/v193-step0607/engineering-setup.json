@@ -3,7 +3,10 @@
     "dependency": "ArviZ 0.21.0 with Matplotlib 3.11 on the local CPU reference host",
     "initial_short_chain_diagnostics": "The first G short runs completed their chain and restart checkpoints. Their statistics process stopped on importing arviz because matplotlib.style.core had not been imported explicitly.",
     "resolution": "Load the Matplotlib style namespace before ArviZ. Reanalyze the original checkpoints and preserve their hashes, target, proposal and streams.",
-    "retained_short_errors": ["logs/short-G-direct-initial.log", "logs/short-G-delayed-initial.log"],
+    "retained_short_errors": [
+      "logs/short-G-direct-initial.log",
+      "logs/short-G-delayed-initial.log"
+    ],
     "analytic_diagnostic_setup": "Explicitly cast indicator draws to float for ArviZ MCSE; the initial completed Gaussian direct arm and repeated arm were byte-identical excluding timing."
   },
   "deployment_scope": {
@@ -11,5 +14,15 @@
     "benchmark_target": "Two-day equal-arm physical TDC II 60D, normalized B1",
     "older_sampling_resumed": false,
     "new_reference_injections_generated": false
+  },
+  "hardware_comparison": {
+    "cpu": "Apple M5",
+    "memory_gib": 16,
+    "architecture": "arm64",
+    "physical_processes_concurrent": 1,
+    "threads": 1,
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "wall_clock": "perf_counter elapsed sections including initialization, proxy tables, MCMC and checkpoint IO. Independent verification is separate."
   }
 }

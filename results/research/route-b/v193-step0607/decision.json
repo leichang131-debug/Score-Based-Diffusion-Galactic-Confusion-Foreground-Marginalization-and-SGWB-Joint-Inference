@@ -1,0 +1,394 @@
+{
+  "stage": "v1.9.3 06.0.7",
+  "protocol_sha256": "b1936e044d26c884e74cac19b7e0e13b1a6bab15b11745a39ab84a6ee001c9e8",
+  "fixed_target_kernel_independently_verified": true,
+  "finite_control": {
+    "row_sum_max_abs": 0.0,
+    "flow_max_abs": 8.673617379884035e-19
+  },
+  "continuous_controls": {
+    "endpoint_pairs": 42,
+    "accepted_analytic_oracles": 3,
+    "replayed_transitions": 200704
+  },
+  "proxy_support_passed": true,
+  "physical_restarts": {
+    "G/direct": {
+      "first_stage_rate": 1.0,
+      "second_stage_given_first": 0.4990234375,
+      "local_acceptance": 0.5257731958762887,
+      "global_acceptance": 0.4209039548022599,
+      "smallest_crossing_count": 6,
+      "replayed_transitions": 4096,
+      "restart_at": 137
+    },
+    "G/delayed": {
+      "first_stage_rate": 0.53173828125,
+      "second_stage_given_first": 0.9944903581267218,
+      "local_acceptance": 0.5539137380191693,
+      "global_acceptance": 0.4675925925925926,
+      "smallest_crossing_count": 10,
+      "replayed_transitions": 4096,
+      "restart_at": 137
+    },
+    "P/direct": {
+      "first_stage_rate": 1.0,
+      "second_stage_given_first": 0.5400390625,
+      "local_acceptance": 0.5652522017614091,
+      "global_acceptance": 0.501841620626151,
+      "smallest_crossing_count": 12,
+      "replayed_transitions": 4096,
+      "restart_at": 137
+    },
+    "P/delayed": {
+      "first_stage_rate": 0.52880859375,
+      "second_stage_given_first": 0.9916897506925207,
+      "local_acceptance": 0.5361397934868943,
+      "global_acceptance": 0.4634146341463415,
+      "smallest_crossing_count": 14,
+      "replayed_transitions": 4096,
+      "restart_at": 137
+    }
+  },
+  "physical_formal": {
+    "G/direct": {
+      "passed": true,
+      "dimensionality": 10,
+      "steps_per_chain": 12288,
+      "diagnostics_original": {
+        "rank_rhat": true,
+        "bulk_ess": true,
+        "tail_ess": true,
+        "crossings": true,
+        "region_ess": true,
+        "region_mcse": true
+      },
+      "formal_extrema": {
+        "rhat": {
+          "value": 1.0030655594873337,
+          "member": "delta_x_amp"
+        },
+        "bulk": {
+          "value": 2024.09785365079,
+          "member": "delta_x_amp"
+        },
+        "tail": {
+          "value": 965.5020519500637,
+          "member": "delta_x_amp"
+        },
+        "regional_ess": {
+          "value": 6068.847843261511,
+          "member": "-2.5"
+        },
+        "regional_mcse": {
+          "value": 0.005146500521646683,
+          "member": "-2.5"
+        }
+      },
+      "acc_focus_value": 1878.1858207088528,
+      "acc_focus_metric": "lower_5pct_ESS",
+      "cumulative_wall_seconds": 463.11722587399345,
+      "worst_tail_ess_per_hour": 7505.243149746148,
+      "likelihood_calls": 49155,
+      "proxy_calls": 0,
+      "proxy_values_equal_to_finite_guard": 0,
+      "timing_seconds_full": 458.408346244305,
+      "timing_seconds_proxy": 0.0,
+      "timing_seconds_checkpoint_write": 0.5260876239954086,
+      "stage_one_rate": 1.0,
+      "stage_two_rate_given_first": 0.5050965392362312,
+      "trace": {
+        "passed": true,
+        "method": "direct",
+        "dimension": 10,
+        "chains": 4,
+        "steps": 12288,
+        "prefixes": [
+          1536,
+          3072,
+          4608,
+          6144,
+          7680,
+          9216,
+          10752
+        ],
+        "cached_endpoints_recomputed": 8,
+        "checked_accept_rng_endpoints": 64,
+        "all_transitions": 49152,
+        "counts": {
+          "proposed": 49152,
+          "prior_rejections": 1,
+          "proxy_initial_calls": 0,
+          "proxy_proposal_calls": 0,
+          "full_initial_calls": 4,
+          "full_proposal_calls": 49151,
+          "stage_one_passes": 49151,
+          "stage_one_rejections": 0,
+          "stage_two_rejections": 24325,
+          "accepted": 24826
+        }
+      }
+    },
+    "G/delayed": {
+      "passed": true,
+      "dimensionality": 10,
+      "steps_per_chain": 12288,
+      "diagnostics_original": {
+        "rank_rhat": true,
+        "bulk_ess": true,
+        "tail_ess": true,
+        "crossings": true,
+        "region_ess": true,
+        "region_mcse": true
+      },
+      "formal_extrema": {
+        "rhat": {
+          "value": 1.0024635081682574,
+          "member": "log_Omega_0"
+        },
+        "bulk": {
+          "value": 2163.563693723561,
+          "member": "delta_x_amp"
+        },
+        "tail": {
+          "value": 1296.9968109600827,
+          "member": "delta_x_amp"
+        },
+        "regional_ess": {
+          "value": 7259.261845698975,
+          "member": "-2.5"
+        },
+        "regional_mcse": {
+          "value": 0.004769459635837676,
+          "member": "-2.5"
+        }
+      },
+      "acc_focus_value": 3798.835712903313,
+      "acc_focus_metric": "lower_5pct_ESS",
+      "cumulative_wall_seconds": 245.05552624999473,
+      "worst_tail_ess_per_hour": 19053.594060527324,
+      "likelihood_calls": 25292,
+      "proxy_calls": 49156,
+      "proxy_values_equal_to_finite_guard": 0,
+      "timing_seconds_full": 235.880800871033,
+      "timing_seconds_proxy": 3.254958524270478,
+      "timing_seconds_checkpoint_write": 0.6188885009978549,
+      "stage_one_rate": 0.5144856770833334,
+      "stage_two_rate_given_first": 0.997429610882632,
+      "trace": {
+        "passed": true,
+        "method": "delayed",
+        "dimension": 10,
+        "chains": 4,
+        "steps": 12288,
+        "prefixes": [
+          1536,
+          3072,
+          4608,
+          6144,
+          7680,
+          9216,
+          10752
+        ],
+        "cached_endpoints_recomputed": 8,
+        "checked_accept_rng_endpoints": 64,
+        "all_transitions": 49152,
+        "counts": {
+          "proposed": 49152,
+          "prior_rejections": 0,
+          "proxy_initial_calls": 4,
+          "proxy_proposal_calls": 49152,
+          "full_initial_calls": 4,
+          "full_proposal_calls": 25288,
+          "stage_one_passes": 25288,
+          "stage_one_rejections": 23864,
+          "stage_two_rejections": 65,
+          "accepted": 25223
+        }
+      }
+    },
+    "P/direct": {
+      "passed": true,
+      "dimensionality": 10,
+      "steps_per_chain": 12288,
+      "diagnostics_original": {
+        "rank_rhat": true,
+        "bulk_ess": true,
+        "tail_ess": true,
+        "crossings": true,
+        "region_ess": true,
+        "region_mcse": true
+      },
+      "formal_extrema": {
+        "rhat": {
+          "value": 1.0032737896562816,
+          "member": "log_A1"
+        },
+        "bulk": {
+          "value": 2576.680131406939,
+          "member": "log_A1"
+        },
+        "tail": {
+          "value": 1637.0939797088347,
+          "member": "log_A1"
+        },
+        "regional_ess": {
+          "value": 8036.4930495764565,
+          "member": "-2.8"
+        },
+        "regional_mcse": {
+          "value": 0.004406975354896796,
+          "member": "-2.5"
+        }
+      },
+      "acc_focus_value": 0.06632734737588297,
+      "acc_focus_metric": "q025_MCSE",
+      "cumulative_wall_seconds": 460.0645416679981,
+      "worst_tail_ess_per_hour": 12810.242462034445,
+      "likelihood_calls": 49156,
+      "proxy_calls": 0,
+      "proxy_values_equal_to_finite_guard": 0,
+      "timing_seconds_full": 455.39381522596886,
+      "timing_seconds_proxy": 0.0,
+      "timing_seconds_checkpoint_write": 0.5326347079935658,
+      "stage_one_rate": 1.0,
+      "stage_two_rate_given_first": 0.5403849283854166,
+      "trace": {
+        "passed": true,
+        "method": "direct",
+        "dimension": 10,
+        "chains": 4,
+        "steps": 12288,
+        "prefixes": [
+          1536,
+          3072,
+          4608,
+          6144,
+          7680,
+          9216,
+          10752
+        ],
+        "cached_endpoints_recomputed": 8,
+        "checked_accept_rng_endpoints": 64,
+        "all_transitions": 49152,
+        "counts": {
+          "proposed": 49152,
+          "prior_rejections": 0,
+          "proxy_initial_calls": 0,
+          "proxy_proposal_calls": 0,
+          "full_initial_calls": 4,
+          "full_proposal_calls": 49152,
+          "stage_one_passes": 49152,
+          "stage_one_rejections": 0,
+          "stage_two_rejections": 22591,
+          "accepted": 26561
+        }
+      }
+    },
+    "P/delayed": {
+      "passed": true,
+      "dimensionality": 10,
+      "steps_per_chain": 12288,
+      "diagnostics_original": {
+        "rank_rhat": true,
+        "bulk_ess": true,
+        "tail_ess": true,
+        "crossings": true,
+        "region_ess": true,
+        "region_mcse": true
+      },
+      "formal_extrema": {
+        "rhat": {
+          "value": 1.0020384942262635,
+          "member": "log_Omega_ast"
+        },
+        "bulk": {
+          "value": 3045.445288244178,
+          "member": "delta_x_amp"
+        },
+        "tail": {
+          "value": 2432.295916771751,
+          "member": "alpha1"
+        },
+        "regional_ess": {
+          "value": 8706.247414918178,
+          "member": "-2.5"
+        },
+        "regional_mcse": {
+          "value": 0.004197684369721933,
+          "member": "-2.5"
+        }
+      },
+      "acc_focus_value": 0.06067828580967599,
+      "acc_focus_metric": "q025_MCSE",
+      "cumulative_wall_seconds": 259.26401691699357,
+      "worst_tail_ess_per_hour": 33773.546381415996,
+      "likelihood_calls": 26916,
+      "proxy_calls": 49156,
+      "proxy_values_equal_to_finite_guard": 0,
+      "timing_seconds_full": 250.15213472097457,
+      "timing_seconds_proxy": 3.2178874201417784,
+      "timing_seconds_checkpoint_write": 0.6129003339920018,
+      "stage_one_rate": 0.5475260416666666,
+      "stage_two_rate_given_first": 0.9942776456599287,
+      "trace": {
+        "passed": true,
+        "method": "delayed",
+        "dimension": 10,
+        "chains": 4,
+        "steps": 12288,
+        "prefixes": [
+          1536,
+          3072,
+          4608,
+          6144,
+          7680,
+          9216,
+          10752
+        ],
+        "cached_endpoints_recomputed": 8,
+        "checked_accept_rng_endpoints": 64,
+        "all_transitions": 49152,
+        "counts": {
+          "proposed": 49152,
+          "prior_rejections": 0,
+          "proxy_initial_calls": 4,
+          "proxy_proposal_calls": 49152,
+          "full_initial_calls": 4,
+          "full_proposal_calls": 26912,
+          "stage_one_passes": 26912,
+          "stage_one_rejections": 22240,
+          "stage_two_rejections": 154,
+          "accepted": 26758
+        }
+      }
+    }
+  },
+  "physical_equivalence_and_efficiency": {
+    "G": {
+      "delayed_admitted": true,
+      "checked_endpoints": 38,
+      "passed_endpoints": 38,
+      "failed_endpoints": [],
+      "tail_ess_hour_ratio": 2.538704433736005
+    },
+    "P": {
+      "delayed_admitted": true,
+      "checked_endpoints": 38,
+      "passed_endpoints": 38,
+      "failed_endpoints": [],
+      "tail_ess_hour_ratio": 2.6364486450205944
+    }
+  },
+  "sampler_selected": "delayed_acceptance",
+  "eligible_for_06_0_8": true,
+  "scope": "Two-day equal-arm 60D B1 sampling. Advance only to A800 development timing, with independent physical and long-window production gates still required.",
+  "item_06_0_8_started": false,
+  "full_4740D_learned_model_accepted": false,
+  "production_90_day_accepted": false,
+  "held_out_physical_confirmation_opened": false,
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}

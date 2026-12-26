@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.0.7 fixed-target delayed acceptance and restart](v193-step0607/README.md). Both observation laws agreed with direct MH and improved the minimum tail ESS per hour, qualifying delayed acceptance for the frozen 60-coordinate B1.
+
 - [06.0.6 shared Gaussian solve and normalized correction](v193-step0606/README.md). Both frozen 60-coordinate likelihoods replayed, the single- and two-source phase controls passed, and the 4,740-coordinate full-rank Gaussian reused one factor for data and coherent templates. The fixed 60-coordinate target is eligible for 06.0.7 engineering.
 
 - [LC5.9 G proposal retry](p66-tdcii-lc59-g-retry/README.md). The new G and preserved P pilots passed the original short-chain and restart criteria. Formal sampling remains pending.
