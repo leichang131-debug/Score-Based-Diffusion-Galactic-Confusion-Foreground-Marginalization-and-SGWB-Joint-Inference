@@ -1,0 +1,311 @@
+{
+  "schema": "TDC II v1.9.3 06.0.6 exact shared Gaussian solve",
+  "passed": true,
+  "protocol_sha256": "fa1ddff54c7f7cb20f75510a2c7ca07ab5c4e6202c4d8b56b17134d60eb0fb2e",
+  "covariance_sha256": "36609bf1e2c9a73c44c6cf3c4f851a58db1ceefff951179198bf41144041b112",
+  "physical_templates": [
+    {
+      "column": 0,
+      "source_id": 21851014,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 1,
+      "source_id": 21851014,
+      "phase_rad": 1.5707963267948966
+    },
+    {
+      "column": 2,
+      "source_id": 8569774,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 3,
+      "source_id": 8569774,
+      "phase_rad": 1.5707963267948966
+    },
+    {
+      "column": 4,
+      "source_id": 8637401,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 5,
+      "source_id": 8637401,
+      "phase_rad": 1.5707963267948966
+    },
+    {
+      "column": 6,
+      "source_id": 36250844,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 7,
+      "source_id": 36250844,
+      "phase_rad": 1.5707963267948966
+    },
+    {
+      "column": 8,
+      "source_id": 37619562,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 9,
+      "source_id": 37619562,
+      "phase_rad": 1.5707963267948966
+    },
+    {
+      "column": 10,
+      "source_id": 14223028,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 11,
+      "source_id": 14223028,
+      "phase_rad": 1.5707963267948966
+    },
+    {
+      "column": 12,
+      "source_id": 40640322,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 13,
+      "source_id": 40640322,
+      "phase_rad": 1.5707963267948966
+    },
+    {
+      "column": 14,
+      "source_id": 23302886,
+      "phase_rad": 0.0
+    },
+    {
+      "column": 15,
+      "source_id": 23302886,
+      "phase_rad": 1.5707963267948966
+    }
+  ],
+  "coordinate_scope": "Exact covariance at the public engineering anchor applied to fixed observed and template right-hand sides",
+  "shared_solve_counts_by_phase": {
+    "projected": {
+      "passed": true,
+      "real_dimension": 60,
+      "observation_columns": 8,
+      "template_columns": 64,
+      "scalar_projections": 512,
+      "factorizations_in_shared_batch": 1,
+      "factor_actions_in_shared_batch": {
+        "whiten": 1,
+        "whiten_adjoint": 1,
+        "density_from_whitened": 1
+      },
+      "fixed_window_fingerprint": "5037c36335ebff0cd0c31b26335c3198cb17445f93bbec6d40b5e6c366874b23",
+      "leaf_width_bins": 1,
+      "relative_covariance_truncation_bound": 0.0,
+      "factor_storage_bytes": 27264,
+      "observation_array_sha256": "27a6bf744f66e44bb0bd636f972330bb3db1e0ab020a1e0a83c7d4193e97aef6",
+      "template_array_sha256": "a6b485b6cbce71ea2fad591ef4a6b41e9003cedbde3e280e815ec8aa5a3cae5b",
+      "timings_seconds": {
+        "fixed_window_setup": 0.001179666996904416,
+        "exact_covariance_and_factor_setup": 0.0006919170009496156,
+        "shared_batch": [
+          0.0002655830030562356,
+          0.00025991700022132136,
+          0.0002593339995655697,
+          0.0002553749982325826,
+          0.00025712500064400956
+        ],
+        "data_only_solve": [
+          0.00016745799803175032,
+          0.00016283300283248536,
+          0.00015750000238767825,
+          0.00015716599955339916,
+          0.00015579200044157915
+        ],
+        "template_only_solve": [
+          0.0002532920007070061,
+          0.0002409170010650996,
+          0.00024279199715238065,
+          0.00023508400045102462,
+          0.00023354100267169997
+        ],
+        "serial_solve_one_column_at_time": [
+          0.00925791600093362
+        ],
+        "independent_dense_factor_setup": 0.0001780419988790527,
+        "independent_dense_whitening_and_solve": 4.8082998546306044e-05,
+        "joint_gram_and_projection_with_reference": [
+          0.00012287500067031942,
+          0.00019295899983262643
+        ]
+      },
+      "comparisons": {
+        "batch_vs_column_precision_relative": 5.331467604654759e-16,
+        "dense_precision_balanced_relative": 4.467023740229309e-16,
+        "dense_precision_input_chart_relative": 6.967397640693305e-15,
+        "dense_shared_gram_relative": 4.0668728076254564e-16,
+        "dense_whitened_gram_relative": 4.20619030006004e-16,
+        "balanced_restored_rhs_relative": 2.871180898277304e-16,
+        "input_chart_restored_rhs_relative": 7.25191022548431e-16,
+        "scalar_scores_max_direct_white_abs": 3.552713678800501e-15,
+        "scalar_scores_max_dense_abs": 3.552713678800501e-15,
+        "scalar_scores_dense_relative": 5.456190357908094e-16,
+        "zero_correction_max_abs_nat": 0.0,
+        "xyz_jacobian_once_max_abs_nat": 7.105427357601002e-15,
+        "dense_logdet_max_abs_nat": 0.0,
+        "dense_raw_logpdf_max_abs_nat": 0.0
+      },
+      "joint_groups": [
+        {
+          "column_indices": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "normalized_gram_rcond": 0.3176529037886388,
+          "score_max_direct_white_abs": 1.7763568394002505e-15,
+          "score_max_dense_abs": 1.7763568394002505e-15,
+          "score_relative_dense": 5.787844362552519e-16,
+          "unit_gram_max_abs": 3.3306690738754696e-16,
+          "minimum_cholesky_diagonal": 7.3881893748354655
+        },
+        {
+          "column_indices": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "normalized_gram_rcond": 0.2611375571688545,
+          "score_max_direct_white_abs": 1.3322676295501878e-15,
+          "score_max_dense_abs": 1.6375789613221059e-15,
+          "score_relative_dense": 6.056415258771237e-16,
+          "unit_gram_max_abs": 4.440892098500626e-16,
+          "minimum_cholesky_diagonal": 8.42452428790261
+        }
+      ],
+      "negative_controls": {
+        "expected_rcond": 4.999889391401893e-13,
+        "two_scalar_projections_still_finite": true,
+        "near_collinear_group_rejection": "Template Gram reciprocal condition 4.9987792e-13 < 1e-10",
+        "duplicate_group_rejected": true,
+        "truncated_factor_rejected": true,
+        "reduced_external_core_rejected": true,
+        "chart_dimension_mismatch_rejected": true
+      }
+    },
+    "full": {
+      "passed": true,
+      "real_dimension": 4740,
+      "observation_columns": 8,
+      "template_columns": 16,
+      "scalar_projections": 128,
+      "factorizations_in_shared_batch": 1,
+      "factor_actions_in_shared_batch": {
+        "whiten": 1,
+        "whiten_adjoint": 1,
+        "density_from_whitened": 1
+      },
+      "fixed_window_fingerprint": "884bf392da02e6e9b617c31a32ccd4b387dc10dd95a3cb50b4ee464610d19792",
+      "leaf_width_bins": 32,
+      "relative_covariance_truncation_bound": 0.0,
+      "factor_storage_bytes": 179394816,
+      "observation_array_sha256": "907ed090b0084c1687b107be3765210479427534469f9f367470b9134b059d25",
+      "template_array_sha256": "4e702cd13962b46a5bb005016cd7b356910993f0d1ce00b78b05ee4ae45c2b3e",
+      "timings_seconds": {
+        "fixed_window_setup": 0.14095512499989127,
+        "exact_covariance_and_factor_setup": 5.242163791001076,
+        "shared_batch": [
+          0.0643696250008361,
+          0.06391612500010524,
+          0.06307783300144365,
+          0.06385087500166264,
+          0.0636999160014966
+        ],
+        "data_only_solve": [
+          0.03796783300276729,
+          0.03819629200006602,
+          0.038579708998440765,
+          0.038337834001140436,
+          0.03811762500117766
+        ],
+        "template_only_solve": [
+          0.044725165997078875,
+          0.04440125000110129,
+          0.044630333002714906,
+          0.044645041998592205,
+          0.04441920799945365
+        ],
+        "serial_solve_one_column_at_time": [
+          0.23602654200294637
+        ],
+        "independent_dense_factor_setup": 0.9260855409993383,
+        "independent_dense_whitening_and_solve": 0.02260175000265008,
+        "joint_gram_and_projection_with_reference": [
+          0.0008077500024228357
+        ]
+      },
+      "comparisons": {
+        "batch_vs_column_precision_relative": 1.5370921832785598e-11,
+        "dense_precision_balanced_relative": 2.9318397603381314e-15,
+        "dense_precision_input_chart_relative": 9.037947805922061e-13,
+        "dense_shared_gram_relative": 5.369597088926866e-15,
+        "dense_whitened_gram_relative": 2.75809019410515e-16,
+        "balanced_restored_rhs_relative": 7.835565248209357e-16,
+        "input_chart_restored_rhs_relative": 9.901017529844402e-13,
+        "scalar_scores_max_direct_white_abs": 2.149391775674303e-13,
+        "scalar_scores_max_dense_abs": 2.1327384303049257e-13,
+        "scalar_scores_dense_relative": 5.5449535952175044e-14,
+        "zero_correction_max_abs_nat": 0.0,
+        "xyz_jacobian_once_max_abs_nat": 6.366462912410498e-12,
+        "dense_logdet_max_abs_nat": 0.0,
+        "dense_raw_logpdf_max_abs_nat": 2.9103830456733704e-11
+      },
+      "joint_groups": [
+        {
+          "column_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "normalized_gram_rcond": 0.6202450172165687,
+          "score_max_direct_white_abs": 2.134958876354176e-13,
+          "score_max_dense_abs": 2.0761170560490427e-13,
+          "score_relative_dense": 5.5853351558030195e-14,
+          "unit_gram_max_abs": 5.551115123125783e-15,
+          "minimum_cholesky_diagonal": 0.07554989750527187
+        }
+      ],
+      "negative_controls": {}
+    }
+  },
+  "reference_arrays_sha256": "3dcf12330aaadf09eaacdae4c9a7dfa6493db0f1ca0faf8e93b645d0bc2284e5",
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "independent_physical_confirmation_opened": false,
+  "sampling_or_training_started": false
+}

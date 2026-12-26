@@ -1,0 +1,239 @@
+{
+  "stage": "v1.9.3 06.0.6",
+  "passed": true,
+  "protocol_sha256": "fa1ddff54c7f7cb20f75510a2c7ca07ab5c4e6202c4d8b56b17134d60eb0fb2e",
+  "input_sha256": {
+    "results/research/route-b/v193-step0602/waveform-quadratures.npz": "c5d5f55681d3f650d8f79a7858903c2a0374395be1097f0dd9ab7770e995efef",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz": "ee125d58e0a2450e55c186a8637a6fd86d83ac252708ed14e60ce97f80708854"
+  },
+  "normalized_controls": {
+    "passed": true,
+    "quadrature": "160 x 160 standard-normal Gauss-Hermite nodes",
+    "tolerance": 1e-10,
+    "lambda": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "group_weights": [
+      0.2,
+      0.5,
+      0.3
+    ],
+    "rotated_axis_rho": 0.95,
+    "delta": [
+      0.3,
+      0.4,
+      0.55,
+      [
+        0.35,
+        0.45
+      ]
+    ],
+    "case": [
+      "orthogonal_product",
+      "overlapping_rotated_axis",
+      "dependent_joint_block",
+      "zero_correction",
+      "strength_half_mixture",
+      "strength_one_mixture"
+    ],
+    "moment_order": [
+      "mass",
+      "mean1",
+      "mean2",
+      "cov11",
+      "cov12",
+      "cov21",
+      "cov22"
+    ],
+    "moment_errors": [
+      [
+        0.0,
+        2.614469330771335e-18,
+        0.0,
+        3.774758283725532e-15,
+        1.3391556320933437e-19,
+        1.6234737944799841e-18,
+        3.6637359812630166e-15
+      ],
+      [
+        3.3306690738754696e-16,
+        7.159122470193346e-18,
+        6.071532165918825e-18,
+        3.885780586188048e-15,
+        8.722589324275845e-17,
+        9.723444726602305e-17,
+        3.9968028886505635e-15
+      ],
+      [
+        5.551115123125783e-16,
+        1.1817803680091998e-17,
+        6.7220534694101275e-18,
+        4.218847493575595e-15,
+        1.0693257844864104e-16,
+        1.0370517116156414e-16,
+        4.107825191113079e-15
+      ],
+      [
+        2.220446049250313e-16,
+        4.440077254829401e-19,
+        6.071532165918825e-18,
+        3.9968028886505635e-15,
+        1.93610660981155e-18,
+        6.3214761032103675e-19,
+        3.885780586188048e-15
+      ],
+      [
+        3.3306690738754696e-16,
+        3.3610267347050637e-18,
+        7.806255641895632e-18,
+        3.9968028886505635e-15,
+        2.853472876642251e-17,
+        3.151283411201121e-17,
+        4.3298697960381105e-15
+      ],
+      [
+        2.220446049250313e-16,
+        6.965998958219366e-18,
+        6.7220534694101275e-18,
+        4.107825191113079e-15,
+        6.265310482768959e-17,
+        7.873233746605404e-17,
+        3.9968028886505635e-15
+      ]
+    ],
+    "minimum_grid_ratios": [
+      5.127302903131228e-30,
+      2.371145072091447e-79,
+      2.0931420963596768e-110,
+      1.0,
+      0.5,
+      1.0254605806262428e-30
+    ],
+    "invalid_group_weights_rejected": true,
+    "incorrect_correlated_product": {
+      "axis_correlations": [
+        0.95,
+        0.999999999999,
+        1.0
+      ],
+      "integrals": [
+        1.0013587350846613,
+        1.0017011141540126,
+        1.0017011141540206
+      ],
+      "duplicate_analytic_integral": 1.0017011141540209
+    }
+  },
+  "phase_marginalization": {
+    "passed": true,
+    "reference_chart": "packed stable XYZ, 2 days x 5 bins x 6 real coordinates",
+    "covariance_C0": "Probe-0 covariance minus its entire archived Galactic foreground covariance",
+    "covariance_D": "Add each controlled phase-randomized source once by D=C0+HH^T/2",
+    "observations": [
+      "probe-0/G",
+      "probe-0/P"
+    ],
+    "source_amplitude_multipliers": [
+      2.8310680391618424,
+      4.01541529198527
+    ],
+    "source_original_white_frobenius": [
+      0.282578867386333,
+      0.19923219438766207
+    ],
+    "source_final_white_frobenius": [
+      0.8,
+      0.8
+    ],
+    "strip_width": 0.5,
+    "frozen_log_error_gate_nat": 1e-10,
+    "near_collinear_rejected_at_frozen_rcond": true,
+    "near_collinear_independent_control_batches": 1,
+    "base_C0_factors": 1,
+    "base_C0_factor_seconds": 0.0006611669996345881,
+    "base_C0_batch_solves": 1,
+    "base_C0_batch_observations": 2,
+    "base_C0_batch_templates": 4,
+    "base_C0_batch_seconds": 0.00023475000125472434,
+    "gram_difference_max_abs": 1.6653345369377348e-16,
+    "phase_projection_difference_max_abs": 1.3322676295501878e-15,
+    "cases": [
+      {
+        "source_ids": [
+          21851014
+        ],
+        "matched_D_factors": 1,
+        "matched_D_factor_and_logpdf_seconds": 0.0005539999983739108,
+        "phase_grid_nodes_per_source": 64,
+        "direct_reference_nodes_per_source": 128,
+        "phase_grid_seconds": 0.00012720800077659078,
+        "phase_grid_log_error_bound_nat": [
+          1.4487602644444977e-13,
+          2.384805705036521e-12
+        ],
+        "phase_grid_log_absolute_integral_error_bound": [
+          -29.72289800824084,
+          -26.92190346030022
+        ],
+        "matched_moment_relative_error": 9.717338065092685e-18,
+        "phase_mean_max_abs_scaled": 4.575409951838601e-18,
+        "direct_gaussian_logpdf_difference_nat": 4.547473508864641e-13,
+        "matched_D_direct_logpdf_difference_nat": 9.094947017729282e-13,
+        "joint_gram_cross_block_frobenius": 0.0,
+        "joint_minus_ignore_crossblock_log_ratio_nat": [
+          0.0,
+          0.0
+        ],
+        "log_ratio_matched_D_nat": [
+          0.009749427575570735,
+          -0.5458339298115789
+        ],
+        "direct_ratio_matched_D_nat": [
+          0.009749427576025482,
+          -0.5458339298111241
+        ],
+        "positive_finite_ratios": true
+      },
+      {
+        "source_ids": [
+          21851014,
+          8569774
+        ],
+        "matched_D_factors": 1,
+        "matched_D_factor_and_logpdf_seconds": 0.0005452500008686911,
+        "phase_grid_nodes_per_source": 64,
+        "direct_reference_nodes_per_source": 128,
+        "phase_grid_seconds": 0.0011444999981904402,
+        "phase_grid_log_error_bound_nat": [
+          2.900531675956325e-12,
+          6.923871745120015e-11
+        ],
+        "phase_grid_log_absolute_integral_error_bound": [
+          -26.886127059203545,
+          -23.71346090902722
+        ],
+        "matched_moment_relative_error": 1.6652973914193017e-17,
+        "phase_mean_max_abs_scaled": 7.07662739820511e-18,
+        "direct_gaussian_logpdf_difference_nat": 9.094947017729282e-13,
+        "matched_D_direct_logpdf_difference_nat": 4.547473508864641e-13,
+        "joint_gram_cross_block_frobenius": 0.1623872458436695,
+        "joint_minus_ignore_crossblock_log_ratio_nat": [
+          0.0018388853769728541,
+          0.013240719755341246
+        ],
+        "log_ratio_matched_D_nat": [
+          0.01641300721985317,
+          -0.5496578845149998
+        ],
+        "direct_ratio_matched_D_nat": [
+          0.016413007219398423,
+          -0.5496578845154545
+        ],
+        "positive_finite_ratios": true
+      }
+    ]
+  },
+  "evidence_sha256": "32911461c657699108567b4547de07d757c150c438291231fbf4603a8838a513"
+}

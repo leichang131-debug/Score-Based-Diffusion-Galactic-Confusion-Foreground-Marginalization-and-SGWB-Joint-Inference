@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "scope": "Shared exact Gaussian solver replay of two frozen 60-real-coordinate B densities.",
+  "model_seeds": [
+    2612692931,
+    2612692932
+  ],
+  "parameter_nodes": 30,
+  "observations": 8,
+  "laws": [
+    "G",
+    "P"
+  ],
+  "density_columns": [
+    "D",
+    "B-2612692931",
+    "B-2612692932"
+  ],
+  "physical_templates_per_factor": 64,
+  "factor_count": 30,
+  "batch_count": 30,
+  "batch_rhs_per_point": 72,
+  "stencil_steps": [
+    0.0078125,
+    0.00390625,
+    0.001953125
+  ],
+  "normalization": {
+    "law": "R=(1-lambda)+lambda*sum_i w_i*(N(t_i;delta,1-delta**2)+N(t_i;-delta,1-delta**2))/(2*N(t_i;0,1))",
+    "proof": "Every t_i is marginal N(0,1) under D. Integration against D cancels its 1D denominator and leaves one per normalized signed component, regardless of cross-axis overlap. The convex weights including the reference component sum to one.",
+    "measure": "Physical stable XYZ; the legacy fixed per-coordinate scale is represented in the full covariance determinant once.",
+    "gauss_hermite_orders": [
+      64,
+      128,
+      512
+    ],
+    "normalization_tail_cut": 12
+  },
+  "metrics": {
+    "max_abs_projection": 4.440892098500626e-15,
+    "max_abs_historical_density_nat": [
+      1.3642420526593924e-12,
+      1.3642420526593924e-12,
+      1.3642420526593924e-12
+    ],
+    "max_abs_independent_density_nat": [
+      1.3642420526593924e-12,
+      1.3642420526593924e-12,
+      1.3642420526593924e-12
+    ],
+    "max_parameter_pair_discrepancy_nat": [
+      1.8189894035458565e-12,
+      1.8189894035458565e-12,
+      1.8189894035458565e-12
+    ],
+    "max_formula_closure_nat": 2.2726265314076954e-13,
+    "max_zero_correction_gap_nat": 0.0,
+    "max_abs_raw_xyz_jacobian_gap_nat": 7.105427357601002e-15,
+    "max_fixed_observation_score_gap_nat_per_u": [
+      2.3283064365386963e-10,
+      2.3283064365386963e-10,
+      2.3283064365386963e-10
+    ],
+    "max_fixed_observation_scaled_curvature_gap": [
+      4.014039504571188e-07,
+      4.76837158203125e-07,
+      3.980112175481554e-07
+    ],
+    "max_mass_error_by_gauss_hermite_order": [
+      2.220446049250313e-16,
+      4.440892098500626e-16,
+      9.992007221626409e-16
+    ],
+    "max_signed_component_norm_error_final_gauss_hermite_order": 1.7763568394002505e-15,
+    "max_exact_normal_cdf_closure_error": 2.220446049250313e-16,
+    "max_omitted_mass_bound": 1.871436385574341e-33,
+    "max_convex_weight_sum_error": 4.440892098500626e-16,
+    "min_learned_positive_convex_weight": 5.204795694455653e-05,
+    "min_positive_ratio_observed": 0.960228385222732,
+    "theoretical_ratio_floor": 0.5,
+    "conditional_displacement_min_max": [
+      0.2705110471747842,
+      0.7271764882104441
+    ]
+  },
+  "gates": {
+    "projection_replay": true,
+    "stable_measure_density": true,
+    "zero_correction": true,
+    "parameter_reevaluation": true,
+    "density_finite_positive": true,
+    "normalized_convex_mixture": true
+  },
+  "identity": {
+    "configs/research/route-b/tdcii-v191-step05-acc-formal.json": "d237c3a9da1c87a70b0c7f8c0c3cba1452153059ebd7be1778e9c8f49c44edc7",
+    "configs/research/route-b/v193-step0605/protocol.json": "c96d2ecbdc0276d3b7e59571672121abf373a98973f37b7adc891d6a2d3063ef",
+    "configs/research/route-b/tdcii-v191-step028-redo.json": "a798e289c91762ed698f06c0bc8fb9faf0e88608314b1d5dc1fc58d848437657",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/v191-step04-confirmation/probe-physical.npz": "ee125d58e0a2450e55c186a8637a6fd86d83ac252708ed14e60ce97f80708854",
+    "results/research/route-b/v191-step028-redo/physical.npz": "e68bf5e487b8c8824d0bdbb8d460b09aa183e2ab771e9d98e1518fca3456cb26",
+    "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f",
+    "results/research/route-b/v191-step028-redo/decision.json": "8464523c50a473abdc0f97199c166e234fcf28aa6dd15a70d21f0ac67bcc09fc",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d"
+  },
+  "protocol_sha256": "fa1ddff54c7f7cb20f75510a2c7ca07ab5c4e6202c4d8b56b17134d60eb0fb2e",
+  "timing_seconds": {
+    "factor_total": 0.020718624993605772,
+    "factor_median": 0.000563521000003675,
+    "shared_batch_total": 0.012478253000153927,
+    "shared_batch_median": 0.000337104500431451,
+    "audit_elapsed": 2.1749905409997154
+  },
+  "arrays_sha256": "742f482c548809d661139ef602ab097ed38bad6f944ed79ab42d16436335c07a"
+}

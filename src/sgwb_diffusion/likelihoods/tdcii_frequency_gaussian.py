@@ -110,8 +110,17 @@ class TDCIIFrequencyGaussian:
         scale = self._scales_for(y)
         return self.layout.from_frequency(scale*self.tree.matvec(scale*y))
 
+    def logpdf_from_whitened(self, whitened, *, raw_xyz_measure=False):
+        """Reuse whitened observations with this factor's determinant and measure."""
+        value = np.asarray(whitened)
+        dimension = self.tree.dimension
+        if (value.ndim not in (1, 2) or value.shape[0] != dimension
+                or value.dtype.kind not in "fiu" or not np.isfinite(value).all()):
+            raise ValueError("Whitened observation does not match the Gaussian factor")
+        value = value.astype(float, copy=False)
+        density = -.5*(dimension*np.log(2*np.pi)+self.logdet+np.sum(value*value,axis=0))
+        return density+(dimension//3)*np.log(6.) if raw_xyz_measure else density
+
     def logpdf(self, rhs, *, raw_xyz_measure=False):
         """Normalize in stable XYZ coordinates or in the upstream raw XYZ measure."""
-        x = self.whiten(rhs)
-        value = -.5*(self.tree.dimension*np.log(2*np.pi)+self.logdet+np.sum(x*x,axis=0))
-        return value+(self.tree.dimension//3)*np.log(6.) if raw_xyz_measure else value
+        return self.logpdf_from_whitened(self.whiten(rhs), raw_xyz_measure=raw_xyz_measure)
