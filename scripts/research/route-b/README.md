@@ -1,5 +1,7 @@
 # Route B execution
 
+[06.4 grouped density and training](../../../results/research/route-b/v193-step064/README.md). [Freeze the inputs](freeze-tdcii-v193-step064.py), [test the full conditional complement](verify-tdcii-v193-step064-projection.py), [build the D bank](build-tdcii-v193-step064-bank.py) and [compile the physical training panel](build-tdcii-v193-step064-training.py). [Fit the matched arms](train-tdcii-v193-step064-grouped.py), [build physical derivative stencils](prepare-tdcii-v193-step064-derivatives.py), [replay the Gaussian derivatives](replay-tdcii-v193-step064-covariance-stencils.py) and [verify the trained scores](verify-tdcii-v193-step064-fixed-y.py). [Validate the archived handoff](verify-tdcii-v193-step064.py).
+
 [Build the 06.3 source bank](build-tdcii-v193-step063-source-bank.py), [compute fourth cumulant bounds](run-tdcii-v193-step063-tensor.py), [measure fixed and nuisance-adjusted sound information](measure-tdcii-v193-step063-information.py) and [verify the panel](verify-tdcii-v193-step063.py). [Replay guide](../../../results/research/route-b/v193-step063/README.md).
 
 [Build the 06.2 covariance bank](build-tdcii-v193-step062-bank.py), [run exact and radius-128 Gaussian solves](run-tdcii-v193-step062.py) and [verify the frozen comparison](verify-tdcii-v193-step062.py). [Results and replay](../../../results/research/route-b/v193-step062/README.md).

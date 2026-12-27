@@ -28,6 +28,8 @@ The ten-parameter TDC II study asks whether score learning improves inference be
 | Projected confirmation | [LC3](../../../results/research/route-b/p66-tdcii-lc58-lc3/README.md) passed 46 of 48 directional tests. An [independent repeat](../../../results/research/route-b/p66-tdcii-lc58-lc3-precision/README.md) resolved the two precision misses. The [LC4 grids](../../../results/research/route-b/p66-tdcii-lc58-lc4/README.md) use both receipts. |
 | Sampling | The [G retry and original P pilot](../../../results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. The replacement item 05 target has separate receipts. Keep the [original P6.6.6 results](../../../results/research/route-b/p66-tdcii-first-fit/slot-outcomes.json) separate. Those chains remain paused. |
 
+[06.4 grouped normalization and double-seed comparison](../../../results/research/route-b/v193-step064/README.md) passed the development gate. Both seeds can enter 06.5 independent screening with the grouped explicit control and the same-structure no-DSM comparison. The 4,740-coordinate resource overrun and the updated candidate’s pressure-layer residuals remain open.
+
 ## Versions
 
 - [v1.9.3 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.9.3.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](v1.9.3-evidence.md) · [Development replay](v1.9.3-audit/README.md) · [Build verification](v1.9.3-verification.json)

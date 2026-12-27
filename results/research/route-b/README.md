@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.4 grouped normalized densities and matched training](v193-step064/README.md). The 60-, 192- and 4,740-coordinate development comparisons qualify both seeds for 06.5 independent screening. The report preserves the original derivative miss, the successful finer-stencil check and the low-ACC fourth-double-trace deficit.
+
 - [06.3 foreground capacity and sound information](v193-step063/README.md). The exact D panel supports 06.4 grouped-model development. The former single-active-axis models exceed their full-band capacity, and nuisance-adjusted sound information is reported separately.
 
 - [06.2 two-day Gaussian solver audit](v193-step062/README.md). All fourteen dense Gaussian windows qualify for 06.3 engineering. The joint radius-128 approximation fails the far-pair and scaled-curvature gates.
