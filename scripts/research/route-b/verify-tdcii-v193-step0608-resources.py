@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""Reconcile independently the 06.0.8 raw resources and parameter timing panels."""
+
+import argparse
+from collections import defaultdict
+import csv
+from hashlib import file_digest, sha256
+import json
+from pathlib import Path
+from math import isclose, isfinite
+
+import numpy as np
+
+
+CONFIG = Path("configs/research/route-b/v193-step0608/protocol.json")
+SCRIPTS = Path("scripts/research/route-b")
+GIB = 2 ** 30
+PHASES = (("continuous", "continuous"), ("split", "checkpoint-00137"), ("resume_segment", "resumed"))
+VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def close(x, y):
+    return isclose(x, y, rel_tol=1e-12, abs_tol=1e-12)
+
+
+def finite_number(x):
+    return type(x) in (int, float) and isfinite(x)
+
+
+def peak_samples(samples):
+    return max(samples) if samples else None
+
+
+def nonnegative(value):
+    return finite_number(value) and value >= 0
+
+
+def normalized_file_name(path, name):
+    check(Path(name).name == name, "Receipt contains an outside telemetry path")
+    return path / name
+
+
+def audit_host(root, protocol_sha):
+    path = root / "host.json"
+    if not path.is_file():
+        return {"status": "not_measured", "authenticated_machine_verified": False}
+    host = read(path)
+    inventory = host["gpu_inventory"]["gpu_inventory"]
+    parsed_devices = []
+    for number, name, driver, total, free in csv.reader(inventory["stdout"].splitlines(), skipinitialspace=True):
+        parsed_devices.append({"index": int(number), "name": name, "driver_version": driver,
+                               "total_mib": int(total), "free_mib": int(free)})
+    threads = host["thread_limits"]
+    verified = bool(host["protocol_sha256"] == protocol_sha
+                    and host["ready"] and host["server_qualified"] and host["hardware_custody_complete"]
+                    and inventory["exit_code"] == 0 and host["gpu_inventory"]["gpu_compute_processes"]["exit_code"] == 0
+                    and any("A800" in row["name"] for row in parsed_devices)
+                    and all(threads[k] == "1" for k in VARIABLES)
+                    and all(0 <= row["free_mib"] <= row["total_mib"] for row in parsed_devices)
+                    and host["scratch_available_bytes"] > 0 and len(host["host_fingerprint"]) == 64)
+    check(verified, "Host claims a remote release but hardware/registration custody is incomplete")
+    after_path = root / "host-after.json"
+    if after_path.is_file():
+        after = read(after_path)
+        check(after["protocol_sha256"] == protocol_sha and after["host_fingerprint"] == host["host_fingerprint"]
+              and after["observed_utc_epoch_seconds"] >= host["observed_utc_epoch_seconds"],
+              "Host before/after receipts do not describe the same boot/session")
+    affinity = host["cpu_affinity"]
+    return {"status": "verified", "authenticated_machine_verified": True,
+            "devices": parsed_devices, "available_cpu_affinity_count": len(affinity) if affinity is not None else None,
+            "scratch_available_bytes": host["scratch_available_bytes"], "cgroup": host["cgroup"],
+            "host_receipt_sha256": sha(path), "after_available": after_path.is_file()}
+
+
+def audit_phase(directory, mode, phase, phase_record, local):
+    records = []
+    for number in range(mode):
+        worker = directory / f"worker-{number}"
+        receipt = worker / f"{phase}.json"
+        archive = worker / f"{phase}.npz"
+        check(sha(receipt) == phase_record["worker_record_sha256"][number],
+              f"Worker receipt hash changed at {receipt}")
+        actual = read(receipt)
+        check(actual == phase_record["workers"][number] and sha(archive) == actual["checkpoint_sha256"]
+              and archive.stat().st_size == actual["checkpoint_disk_bytes"], "Worker or checkpoint record differs")
+        environment = actual["identity"]["bound_environment"]
+        check(environment["CUDA_VISIBLE_DEVICES"] == ""
+              and all(environment[v] == "1" for v in VARIABLES),
+              "Worker did not use the registered single-thread CPU backend")
+        if phase == "resumed":
+            check(actual["restore_input_sha256"] == sha(worker / "checkpoint-00137.npz"),
+                  "Different step-137 restore file")
+        records.append(actual)
+
+    path = normalized_file_name(directory, phase_record["retained_raw_telemetry"])
+    with path.open() as stream:
+        rows = [json.loads(line) for line in stream if line.strip()]
+    check(bool(rows), "Missing raw resource time series")
+    elapsed = phase_record["elapsed_seconds"]
+    times = [row["seconds_from_start"] for row in rows]
+    check(nonnegative(elapsed) and elapsed > 0 and all(nonnegative(t) for t in times)
+          and times == sorted(times) and times[-1] <= elapsed, "Invalid monotonic resource timing")
+    check(all(len(row["exit_codes"]) == len(row["worker_rss_bytes"]) == mode
+              and sum(code is None for code in row["exit_codes"]) == row["active_workers"]
+              and all(code in (None, 0) for code in row["exit_codes"]) for row in rows)
+          and rows[-1]["exit_codes"] == [0] * mode and phase_record["all_workers_exit_zero"],
+          "Raw telemetry does not establish successful subprocess completion")
+    overlap = max(row["active_workers"] for row in rows)
+    check(overlap == phase_record["peak_overlapping_workers"] == mode, "Concurrent-worker count is inconsistent")
+    rss = [row["aggregate_job_rss_bytes"] for row in rows]
+    for row in rows:
+        mem = row["worker_rss_bytes"]
+        check(all(x is None or (type(x) is int and x >= 0) for x in mem)
+              and type(row["aggregate_job_rss_bytes"]) is int
+              and row["aggregate_job_rss_bytes"] >= sum(x for x in mem if x is not None),
+              "RSS row cannot be attributed to its worker set")
+    check(phase_record["rss_observed_concurrent_peak_bytes"] == (None if local else max(rss)),
+          "Observed aggregate RAM peak does not match the time series")
+    bound = phase_record["rss_conservative_upper_bound_bytes"]
+    check(type(bound) is int and bound >= sum(worker["process_peak_rss_bytes"] for worker in records)
+          and bound >= max(rss), "RSS bound is not conservative")
+
+    pids = {str(worker["process_id"]) for worker in records}
+    vram = []
+    for row in rows:
+        values = row["gpu_used_mib_by_worker"]
+        if values is not None:
+            check(set(values) == pids and all(type(value) is int and value >= 0 for value in values.values()),
+                  "GPU memory sample contains an unknown worker or missing count")
+            vram.append(sum(values.values()))
+    gpu_peak = peak_samples(vram)
+    check(gpu_peak == phase_record["gpu_observed_worker_sum_peak_mib"],
+          "GPU attribution peak differs from raw PID samples")
+    check(gpu_peak is None if local else gpu_peak is not None,
+          "Expected genuine A800 resource sampling and no simulated local GPU result")
+    if not local:
+        check(all(any("A800" in card["name"] for card in phase_record[k])
+                  for k in ("gpu_before", "gpu_after")), "A800 inventory missing or mismatched")
+    return {
+        "worker_count": mode, "observed_peak_overlap": overlap, "samples": len(rows),
+        "sampled_accelerator_memory_rows": len(vram), "gpu_process_peak_mib": gpu_peak,
+        "worker_cpu_rss_lower_bound_bytes": max(rss),
+        "cpu_rss_upper_bound_bytes": bound, "wall_seconds": elapsed,
+        "max_segment_setup_seconds": max(worker["precomputation_seconds"] for worker in records),
+        "max_worker_checkpoint_write_seconds": max(worker["write_checkpoint_seconds"] for worker in records),
+        "phase_raw_sha256": sha(path),
+    }
+
+
+def audit_chains(case, cfg, protocol_sha, host, local=False):
+    path = case / "chains.json"
+    if not path.is_file():
+        return {"status": "not_measured"}
+    data = read(path)
+    mode_map = data["lanes"]
+    settings = cfg["chains"]
+    budgets = cfg["budgets"]
+    # Source bytes are pinned by the engine receipt. The smoke archive may
+    # contain fewer steps but cannot count towards an authentic allocation.
+    check(data["protocol_sha256"] == protocol_sha and data["local_smoke"] is local
+          and data["benchmark_source_sha256"] == sha(SCRIPTS / "bench-tdcii-v193-step0608-chains.py")
+          and data["legacy_sampling"] == cfg["legacy_sampling"],
+          "Chain execution is outside the registered evaluator or run scope")
+    check(host or local, "Authenticated host receipt is required for chain resource acceptance")
+    check(sorted(map(int, mode_map)) == ([1] if local else settings["worker_modes"]),
+          "One/four concurrency panel changed")
+    outputs = {}
+    for mode_text, row in mode_map.items():
+        mode = int(mode_text)
+        directory = case / f"workers-{mode}"
+        observed = {key: audit_phase(directory, mode, phase, row[key], local) for key, phase in PHASES}
+        steps = row["proposals"] // mode if local else settings["steps"]
+        check(row["proposals"] == mode * steps and row["retained_draws"] == mode * (steps - settings["burn"]),
+              "Original sampling denominator changed")
+        elapsed = observed["continuous"]["wall_seconds"]
+        avg = elapsed / row["proposals"]
+        hours = budgets["four_chain_initial_proposals"] * avg / 3600.
+        check(close(avg, row["measured_wall_per_proposal_seconds"])
+              and close(hours, row["one_49152_proposal_budget_wall_hour_projection"])
+              and close(avg * budgets["four_chain_extension_proposals_max"] / 3600.,
+                        row["extended_98304_proposal_budget_wall_hour_projection"])
+              and close(hours * budgets["separate_confirmation_batches"], row["two_independent_budgets_wall_hour_projection"]),
+              "Budget projections do not agree with raw workload and concurrent elapsed time")
+        raw_accum = sum(p.stat().st_size for p in directory.rglob("*") if p.is_file())
+        check(raw_accum == row["evidence_disk_bytes"], "Raw case disk use changed")
+        rss_bound = max(p["cpu_rss_upper_bound_bytes"] for p in observed.values())
+        gpu_peak = None if local else max(p["gpu_process_peak_mib"] for p in observed.values())
+        check(rss_bound == row["aggregate_cpu_rss_upper_bound_bytes"] and gpu_peak == row["max_sampled_worker_vram_mib"],
+              "Reported CPU/GPU aggregate does not match per-phase raw evidence")
+        expected_limits = {"four_chain_gpu_peak": gpu_peak is not None and gpu_peak * 2 ** 20 <= budgets["four_chain_gpu_gib_max"] * GIB,
+                           "cpu_rss": rss_bound <= budgets["job_cpu_rss_gib_max"] * GIB,
+                           "case_evidence_disk": raw_accum <= budgets["disk_gib_max"] * GIB,
+                           "mean_seconds_per_proposal": avg <= budgets["mean_seconds_per_proposal_max"],
+                           "one_budget_projected_wall_hours": hours <= budgets["first_budget_wall_hours_max"]}
+        passed = all(expected_limits.values()) and not local
+        check(expected_limits == row["limits"] and passed == row["budget_observations_met"],
+              "Raw resource calculations disagree with the registered budget result")
+        ess = row["risk_and_efficiency"]["minimum_tail_ess_per_wall_hour"]
+        if ess is not None:
+            check(finite_number(ess) and row["risk_and_efficiency"]["pilot_mixing_passed"]
+                  and close(ess, min(row["risk_and_efficiency"]["per_parameter_tail_ess"]) / (elapsed / 3600.)),
+                  "ESS per hour or original pilot interpretation does not reconcile")
+        outputs[mode_text] = {"raw_resource_verified": True, "remote_budget_passed": passed,
+                              "wall_seconds": elapsed, "measured_seconds_per_proposal": avg,
+                              "projected_initial_budget_hours": hours,
+                              "min_tail_ess_per_hour": ess, "phases": observed}
+    final = all(row["remote_budget_passed"] for row in outputs.values())
+    check(final == data["server_resource_budget_measurements_passed"], "Remote case classification changed")
+    return {"status": "local_smoke" if local else "measured", "raw_resource_verified": True,
+            "remote_budget_passed": final, "lanes": outputs}
+
+
+def audit_physical(case, cfg, protocol_sha, host, local=False):
+    path = case / "physical-calls.json"
+    if not path.is_file():
+        return {"status": "not_measured"}
+    report = read(path)
+    raw = case / "physical-calls.csv"
+    inventory = case / "gpu-device.log"
+    check(report["protocol_sha256"] == protocol_sha
+          and sha(inventory) == report["machine"]["gpu_inventory_sha256"]
+          and report["benchmark_code_sha256"] == sha(SCRIPTS / "benchmark-tdcii-v193-step0608-physical.py"),
+          "Physical call evidence no longer matches its evaluator or hardware inventory")
+    remote = not local and report["server_qualified"]
+    check(not remote or (host and report["machine"]["linux"] and "A800" in inventory.read_text()
+                         and report["machine"]["server_qualified"]
+                         and all(report["machine"]["threads"][key] == "1" for key in VARIABLES if key != "MKL_NUM_THREADS")),
+          "Physical-call rows do not match the checked A800 host and CPU execution mode")
+    check(not local or not report["server_qualified"], "Local diagnostic marked A800 qualified")
+    times = defaultdict(list)
+    keys = defaultdict(list)
+    peak_rows = []
+    target = Path(cfg["physical"]["target_config"])
+    bounds = np.asarray(read(target)["prior_bounds"])
+    if raw.is_file():
+        check(sha(raw) == report["raw_csv_sha256"] and raw.stat().st_size == report["csv_bytes"],
+              "Physical-call CSV differs after transfer")
+        with raw.open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                stamp = row["stratum"], row["phase"]
+                theta = np.asarray(json.loads(row["theta_json"]), dtype="<f8")
+                duration = float(row["seconds"])
+                peak = int(row["peak_rss_bytes"])
+                check(theta.shape == (10,) and np.isfinite(theta).all()
+                      and np.all(bounds[:, 0] < theta) and np.all(theta < bounds[:, 1])
+                      and sha256(theta.tobytes()).hexdigest() == row["theta_sha256"],
+                      "Physical call point hash or parameter domain changed")
+                check(finite_number(duration) and duration > 0 and peak > 0
+                      and all(isfinite(float(row[f"log_likelihood_{law}"])) for law in report["laws"]),
+                      "Physical-call row is incomplete or non-finite")
+                parts = [row[key] for key in ("covariance_seconds", "factor_seconds", "density_action_seconds")]
+                if any(parts):
+                    check(all(parts) and all(nonnegative(float(part)) for part in parts)
+                          and sum(map(float, parts)) <= duration + 1e-12, "Component timing exceeds complete call")
+                times[stamp].append(duration)
+                keys[stamp].append(row["theta_sha256"])
+                peak_rows.append(peak)
+    else:
+        check(not report["passed"] and not report["complete_timing_panel"] and report["raw_csv_sha256"] is None,
+              "Completed physical panel is missing original timings")
+    pooled = []
+    medians = {}
+    for stratum in cfg["physical"]["strata"]:
+        for phase in ("warmup", "unique_full_evaluation", "repeated_same_parameter_without_memoization"):
+            stamp = stratum, phase
+            if stamp not in times:
+                continue
+            arr = np.asarray(times[stamp])
+            subtotal = report["summary_by_stratum"][stratum][phase]
+            stats = [len(arr), np.median(arr), np.mean(arr), np.percentile(arr, 95)]
+            check(all(close(left, right) for left, right in zip(stats, [subtotal[key] for key in
+                      ("count", "median_seconds", "mean_seconds", "p95_seconds")], strict=True)),
+                  "Physical-call raw timing statistic changed")
+            if phase == "unique_full_evaluation":
+                pooled.extend(keys[stamp])
+                medians[stratum] = float(stats[1])
+            if phase == "repeated_same_parameter_without_memoization":
+                check(len(set(keys[stamp])) == 1
+                      and keys[stamp][0] == keys[stratum, "unique_full_evaluation"][0],
+                      "The same-point timing series mixed parameters")
+    check(len(pooled) == len(set(pooled)), "Duplicate physical theta across original strata")
+    settings, budgets = cfg["physical"], cfg["budgets"]
+    full_expected = settings["unique_calls_per_stratum"]
+    complete = all(len(times[k, "unique_full_evaluation"]) == full_expected for k in settings["strata"])
+    check(complete == report["complete_timing_panel"], "Complete-physical sample count changed")
+    if complete:
+        check(all(len(times[k, "warmup"]) == settings["warmup_per_stratum"]
+                  and len(times[k, "repeated_same_parameter_without_memoization"]) == settings["repeated_calls_per_stratum"]
+                  for k in settings["strata"]), "Missing registered warm-up or reuse timing rows")
+    checked = report["numerical_witness"]
+    if checked["passed"]:
+        if report["target"] == "D4740":
+            check(max(checked["hist_abs_max_nat"], checked["paired_abs_max_nat"]) <= checked["inherited_archived_abs_gate_nat"]
+                  and (checked["same_matrix_abs_max_nat"] is None
+                       or checked["same_matrix_abs_max_nat"] <= checked["same_matrix_gate_nat"]),
+                  "D4740 numerical witness not supported by reported errors")
+        else:
+            check(checked["abs_max_nat"] <= settings["gates"]["projected_abs_max_nat"],
+                  "Projected numerical witness exceeds the original gate")
+    label = "D" if report["target"].startswith("D") else "B"
+    measured_caps = (report["peak_rss_bytes"] <= budgets["job_cpu_rss_gib_max"] * GIB
+                     and report["wall_seconds"] <= budgets["first_budget_wall_hours_max"] * 3600.
+                     and report["csv_bytes"] <= budgets["disk_gib_max"] * GIB)
+    if peak_rows:
+        check(max(peak_rows) <= report["peak_rss_bytes"], "Physical process high-water RSS omits a measured sample")
+    gate = complete and all(v <= budgets[f"{label}_median_seconds_max"] for v in medians.values())
+    check(gate == report["call_budget_passed"] and measured_caps == report["resource_caps_passed"]
+          and (remote and gate and checked["passed"] and measured_caps) == report["passed"],
+          "Raw statistics do not agree with physical acceptance decision")
+    return {"status": report["result_status"], "numeric_witness_passed": checked["passed"], "scope": report["scope"],
+            "verified_unique_points": len(pooled), "unique_median_seconds_by_stratum": medians,
+            "available_raw_receipts_verified": True, "remote_budget_passed": report["passed"],
+            "total_elapsed_seconds": report["wall_seconds"], "peak_ram_bytes": report["peak_rss_bytes"]}
+
+
+def audit(root, protocol_path):
+    cfg = read(protocol_path)
+    protocol_sha = sha(protocol_path)
+    host = audit_host(root, protocol_sha)
+    authentic = host["authenticated_machine_verified"]
+    cases = [f"{target}-{law}" for target in cfg["chains"]["target_ids"] for law in cfg["chains"]["laws"]]
+    calls = {case: audit_physical(root / "physical" / case, cfg, protocol_sha, authentic)
+             for case in [*cases, "D4740"]}
+    chains = {case: audit_chains(root / "chains" / case, cfg, protocol_sha, authentic) for case in cases}
+    local = root / "local-smoke"
+    return {"protocol_sha256": protocol_sha, "host": host, "physical": calls, "chains": chains,
+            "local_smoke": {"D60-G-chains": audit_chains(local / "D60-G-chains", cfg, protocol_sha, False, True),
+                            "projected": {case: audit_physical(local / "projected" / case, cfg, protocol_sha, False, True)
+                                          for case in cases}},
+            "all_available_raw_receipts_verified": True}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--protocol", type=Path, default=CONFIG)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    result = audit(args.root, args.protocol)
+    with args.out.open("x") as stream:
+        json.dump(result, stream, ensure_ascii=False, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+if __name__ == "__main__":
+    main()
