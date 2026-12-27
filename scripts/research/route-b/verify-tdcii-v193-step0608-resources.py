@@ -303,6 +303,98 @@ def audit_window_custody(receipt):
     return custody
 
 
+def audit_full_panel(case, report, settings, rows, complete, local):
+    phases = ("warmup", "unique_full_evaluation", "repeated_same_parameter_without_memoization",
+              "same_parameter_reused_factor_density")
+    size = {"warmup": settings["warmup_per_stratum"], "unique_full_evaluation": settings["unique_calls_per_stratum"],
+            **dict.fromkeys(phases[2:], settings["repeated_calls_per_stratum"])}
+    if local and report["result_status"] == "engineering_smoke":
+        size = dict.fromkeys(phases, 1)
+    grid = [("cold", "density_uncached", 0)]
+    grid.extend((region, phase, index)
+                for region in settings["strata"] for phase in phases for index in range(size[phase]))
+    observed = [(row["stratum"], row["phase"], int(row["index"])) for row in rows]
+    check(observed == grid[:len(observed)], "D4740 physical observations are not in append order")
+    check(complete is False or len(observed) == len(grid), "D4740 physical panel is missing timing phases")
+    if not rows:
+        return {"rows_verified": 0, "expected_complete_rows": len(grid)}
+    settings_0605 = read("configs/research/route-b/v193-step0605/protocol.json")
+    reference_path = settings_0605["physical_cache_manifest"]
+    check(sha(reference_path) == settings_0605["pinned_sha256"][reference_path],
+          "Frozen D4740 reference manifest changed")
+    reference = read(reference_path)
+    truth = np.asarray(reference["matrices"][0]["theta"], dtype="<f8")
+    check(report["target"] == "D4740" and report["laws"] == ["G", "P"]
+          and rows[0]["theta_sha256"] == sha256(truth.tobytes()).hexdigest()
+          and report["binding"]["source_count"] == reference["source_count"]
+          and report["binding"]["source_ids_sha256"] == reference["source_ids_sha256"]
+          and report["binding"]["design"] == "rebuild" and not report["binding"]["rank_truncation"]
+          and report["binding"]["frequency_bins"] == settings_0605["layout"]["full_fft_bin_inclusive"]
+          and report["binding"]["leaf_max_bins"] == settings_0605["tree"]["leaf_max_bins"],
+          "D4740 source roster, cold point or physical model changed")
+    density_archive = Path("results/research/route-b/v193-step0604/density-conservation.npz")
+    check(sha(density_archive) == settings_0605["pinned_sha256"][density_archive.as_posix()],
+          "Frozen D4740 G/P pair changed")
+    with np.load(density_archive, allow_pickle=False) as data:
+        expected_obs = {law: sha256(np.ascontiguousarray(y, dtype="<f8").tobytes()).hexdigest()
+                        for law, y in zip(("G", "P"), data["new_gp_paired_observations"], strict=True)}
+    check(expected_obs == report["binding"]["observation_sha256"], "D4740 physical G/P pair differs")
+    seen, first_points = set(), {}
+    gaps = []
+    for row in rows:
+        stratum, phase = row["stratum"], row["phase"]
+        datum = row["theta_sha256"]
+        parts = [row[f"{what}_seconds"] for what in ("covariance", "factor", "density_action")]
+        reused = phase == phases[3]
+        check(all(bool(value) != reused for value in parts), "D4740 fresh/reused timing fields do not separate scopes")
+        if phase in ("density_uncached", *phases[:2]):
+            check(datum not in seen, "D4740 cold or fresh theta was duplicated")
+            seen.add(datum)
+            if phase == phases[1] and int(row["index"]) == 0:
+                first_points[stratum] = row
+        else:
+            first = first_points[stratum]
+            check(datum == first["theta_sha256"], "D4740 repeated timing used a different parameter")
+            gaps.extend(abs(float(row[f"log_likelihood_{law}"]) - float(first[f"log_likelihood_{law}"]))
+                        for law in ("G", "P"))
+    # Test same call/time reuse with the already registered same-matrix density tolerance.
+    maximum = max(gaps, default=0.)
+    check(maximum <= 1e-7, "D4740 reused and recomputed density differ at fixed parameters")
+    for region, seconds in report.get("repeat_cache_construction_seconds", {}).items():
+        check(region in first_points and nonnegative(seconds) and seconds > 0,
+              "D4740 reused factor construction is missing or invalid")
+    if complete:
+        check(set(report["repeat_cache_construction_seconds"]) == set(settings["strata"]),
+              "D4740 factor construction timings are incomplete")
+    matched_panel = case.parent / "D60-G" / "physical-calls.csv"
+    matched_rows = 0
+    if matched_panel.is_file() and not local:
+        with matched_panel.open(newline="") as stream:
+            by_coord = {(row["stratum"], row["phase"], int(row["index"])): row["theta_sha256"]
+                        for row in csv.DictReader(stream)}
+        for key, row in zip(observed, rows, strict=True):
+            if key[1] != phases[3]:
+                check(by_coord[key] == row["theta_sha256"],
+                      "D4740 parameter differs from independently retained 60D registered panel")
+                matched_rows += 1
+    prefix_path = case / "first-cold.csv"
+    if prefix_path.is_file():
+        prefix = prefix_path.read_bytes()
+        check(len(prefix.splitlines()) == 2 and (case / "physical-calls.csv").read_bytes().startswith(prefix),
+              "Final A800 D4740 CSV does not extend the retained original cold row")
+    known_seconds = sum(float(row["seconds"]) for row in rows)
+    known_seconds += sum(report.get("repeat_cache_construction_seconds", {}).values())
+    known_seconds += sum(report.get(key, 0.) for key in ("construction_seconds", "numerical_witness_seconds"))
+    check(known_seconds <= report["wall_seconds"], "D4740 total phase timings exceed measured wall time")
+    sizes = {path.name: path.stat().st_size for path in case.iterdir() if path.is_file()}
+    return {"rows_verified": len(rows), "expected_complete_rows": len(grid), "cold_theta_sha256": rows[0]["theta_sha256"],
+            "all_timing_and_likelihood_rows_reconciled": True, "registered_theta_matched_reference_rows": matched_rows,
+            "cold_prefix_sha256": sha(prefix_path) if prefix_path.is_file() else None,
+            "observed_same_theta_likelihood_gap_nat": maximum, "same_theta_density_pairs": len(gaps),
+            "known_seconds_accounted": known_seconds, "evidence_file_bytes": sizes,
+            "evidence_total_bytes": sum(sizes.values())}
+
+
 def audit_physical(case, cfg, protocol_sha, host, local=False):
     path = case / "physical-calls.json"
     frozen = case / "frozen-window.json"
@@ -333,6 +425,7 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
     times = defaultdict(list)
     keys = defaultdict(list)
     peak_rows = []
+    full_rows = []
     target = Path(cfg["physical"]["target_config"])
     bounds = np.asarray(read(target)["prior_bounds"])
     if raw.is_file():
@@ -355,6 +448,8 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
                 if any(parts):
                     check(all(parts) and all(nonnegative(float(part)) for part in parts)
                           and sum(map(float, parts)) <= duration + 1e-12, "Component timing exceeds complete call")
+                if custody:
+                    full_rows.append(row)
                 times[stamp].append(duration)
                 keys[stamp].append(row["theta_sha256"])
                 peak_rows.append(peak)
@@ -363,8 +458,9 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
               "Completed physical panel is missing original timings")
     pooled = []
     medians = {}
-    for stratum in cfg["physical"]["strata"]:
-        for phase in ("warmup", "unique_full_evaluation", "repeated_same_parameter_without_memoization"):
+    for stratum in ("cold", *cfg["physical"]["strata"]):
+        for phase in ("warmup", "unique_full_evaluation", "repeated_same_parameter_without_memoization",
+                      "same_parameter_reused_factor_density", "density_uncached"):
             stamp = stratum, phase
             if stamp not in times:
                 continue
@@ -390,7 +486,10 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
         check(all(len(times[k, "warmup"]) == settings["warmup_per_stratum"]
                   and len(times[k, "repeated_same_parameter_without_memoization"]) == settings["repeated_calls_per_stratum"]
                   for k in settings["strata"]), "Missing registered warm-up or reuse timing rows")
+    details = audit_full_panel(case, report, settings, full_rows, complete, local) if custody else None
     checked = report["numerical_witness"]
+    if complete:
+        check(checked["passed"], "Timed completed physical panel did not pass its prior numerical witness")
     if checked["passed"]:
         if report["target"] == "D4740":
             exact = read("configs/research/route-b/v193-step0605/protocol.json")
@@ -418,6 +517,9 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
                      and report["csv_bytes"] <= budgets["disk_gib_max"] * GIB)
     if peak_rows:
         check(max(peak_rows) <= report["peak_rss_bytes"], "Physical process high-water RSS omits a measured sample")
+    if details and "evidence_total_bytes" in details:
+        check(details["evidence_total_bytes"] <= budgets["disk_gib_max"] * GIB,
+              "Full D4740 evidence exceeds the originally registered disk limit")
     gate = complete and all(v <= budgets[f"{label}_median_seconds_max"] for v in medians.values())
     check(gate == report["call_budget_passed"] and measured_caps == report["resource_caps_passed"]
           and (remote and gate and checked["passed"] and measured_caps) == report["passed"],
@@ -426,7 +528,10 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
             "verified_unique_points": len(pooled), "unique_median_seconds_by_stratum": medians,
             "available_raw_receipts_verified": True, "remote_budget_passed": report["passed"],
             "total_elapsed_seconds": report["wall_seconds"], "peak_ram_bytes": report["peak_rss_bytes"],
-            "frozen_window": custody}
+            "frozen_window": custody, **({"full_d4740_raw_panel": details,
+                                          "recorded_full_d4740_numerical_witness": checked,
+                                          "full_d4740_call_median_gate_seconds": budgets["D_median_seconds_max"]}
+                                         if details else {})}
 
 
 def audit(root, protocol_path):
