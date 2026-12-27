@@ -1,5 +1,7 @@
 # Route B configuration
 
+The [06.2 two-day Gaussian solver protocol](v193-step062/protocol.json) freezes the 06.1 inputs, fourteen selectors, parameter pairs, derivative stencils and numerical gates. [Results and replay](../../../results/research/route-b/v193-step062/README.md).
+
 [Item 05 ACC-aware formal budget](protocol-05-acc-formal.md) · [Results](../../../results/research/route-b/v191-step05-acc-formal/README.md).
 
 [Item 05 ACC-aware retry](protocol-05-acc-retry.md) · [Results](../../../results/research/route-b/v191-step05-acc-retry/README.md).

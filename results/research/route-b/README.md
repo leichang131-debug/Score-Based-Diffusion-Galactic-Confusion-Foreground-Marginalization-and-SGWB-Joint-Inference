@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.2 two-day Gaussian solver audit](v193-step062/README.md). All fourteen dense Gaussian windows qualify for 06.3 engineering. The joint radius-128 approximation fails the far-pair and scaled-curvature gates.
+
 - [06.1 two-day equal-arm data closure](v193-step061/README.md). The fixed G/P pair and four covariance points passed fourteen windows including the joint 395-bin reference.
 
 - [06.0 scoped handoff](v193-step060-handoff/README.md). The eight receipts retain the full-band D numerical pass and the measured runtime budget failure.

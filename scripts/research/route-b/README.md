@@ -1,5 +1,7 @@
 # Route B execution
 
+[Build the 06.2 covariance bank](build-tdcii-v193-step062-bank.py), [run exact and radius-128 Gaussian solves](run-tdcii-v193-step062.py) and [verify the frozen comparison](verify-tdcii-v193-step062.py). [Results and replay](../../../results/research/route-b/v193-step062/README.md).
+
 [Run 02.8](run-tdcii-v191-step028.py) generates the frozen development inputs, trains the matched arms and assesses the likelihood, costs and power. [Explicit moment replay](tdcii_budget_explicit.py) runs before assessment. [Independent verifier](verify-tdcii-v191-step028.py) replays the experiment archive. [Reproduction and findings](../../../results/research/route-b/v191-step028/README.md).
 
 [Run 02.7](run-tdcii-v191-step027.py) to rebuild the paired development observations and check fixed-y differences, amplitude caps and fourth- and sixth-order projections. [Summarize the layers](summarize-tdcii-v191-step027.py) and [verify the archive](verify-tdcii-v191-step027.py). [Reproduction and admission](../../../results/research/route-b/v191-step027/README.md).
