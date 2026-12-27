@@ -14,6 +14,10 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.1 two-day equal-arm data closure](v193-step061/README.md). The fixed G/P pair and four covariance points passed fourteen windows including the joint 395-bin reference.
+
+- [06.0 scoped handoff](v193-step060-handoff/README.md). The eight receipts retain the full-band D numerical pass and the measured runtime budget failure.
+
 - [06.0.8 A800 timing and resource decision](v193-step0608/README.md). Seven CPU operator tiers, all six two-day projected D/B targets, and 30 exact step-137 recoveries passed. The two-day 60-coordinate reference is qualified for 06.1 engineering.
 
 - [06.0.7 fixed-target delayed acceptance and restart](v193-step0607/README.md). Both observation laws agreed with direct MH and improved the minimum tail ESS per hour, qualifying delayed acceptance for the frozen 60-coordinate B1.
