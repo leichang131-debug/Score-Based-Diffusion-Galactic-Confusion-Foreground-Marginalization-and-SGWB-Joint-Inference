@@ -1,0 +1,181 @@
+{
+  "target": "D4740",
+  "laws": [
+    "G",
+    "P"
+  ],
+  "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd",
+  "benchmark_code_sha256": "a33c6d36e59797c36296d25a0ab2eaac6e8aed258c866745385eca21f23231e7",
+  "passed": false,
+  "call_budget_passed": false,
+  "complete_timing_panel": true,
+  "numerical_witness": {
+    "passed": true,
+    "archived_parameter_nodes": 26,
+    "hist_abs_max_nat": 4.858302418142557e-07,
+    "paired_abs_max_nat": 1.684820745140314e-07,
+    "inherited_archived_abs_gate_nat": 0.01,
+    "same_matrix_abs_max_nat": 3.864988684654236e-08,
+    "new_same_matrix_nodes": 9,
+    "same_matrix_gate_nat": 1e-07,
+    "prior_all_node_acceptance": "results/research/route-b/v193-step0605/decision.json",
+    "window_jacobian_drift": 0.0
+  },
+  "design": "two-day_eq_fixed_IDs",
+  "admitted_sampler_scope": "no_full_band_chain",
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "physical_confirmation_opened": false,
+  "production_chain_started": false,
+  "machine": {
+    "server_qualified": true,
+    "linux": true,
+    "gpu_inventory_sha256": "bb78d2f4f3b49e780f20110678e4810f8031981c2573b8399254ec7e8873c75a",
+    "path": "CPU FP64; CUDA kernels not used by this target",
+    "machine": "x86_64",
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "cpu_available_bytes": 1449583931392,
+    "scratch_free_bytes": 1050587447296
+  },
+  "server_qualified": true,
+  "scope": "complete_parameter_dependent_covariance_and_density",
+  "construction_seconds": 134.74792376696132,
+  "binding": {
+    "observation_sha256": {
+      "G": "93ce99b8e6feaebf4bda8e54f9625110f14bf67f17233dc1c7b85be2ca30d36a",
+      "P": "3f0d34cfdcadf63aef204e38cc13cf254f9cdac6cdab16c07c3f2f3b273ed257"
+    },
+    "measure": "Raw XYZ; stable XYZ channel determinant counted once",
+    "window_fingerprint": "884bf392da02e6e9b617c31a32ccd4b387dc10dd95a3cb50b4ee464610d19792",
+    "frequency_bins": [
+      87,
+      481
+    ],
+    "leaf_max_bins": 32,
+    "rank_truncation": false,
+    "design": "rebuild",
+    "frozen_source_ids": true,
+    "source_checks": {
+      "small_projected_moments_relative": 2.279750397695081e-14,
+      "full_dense_vs_canonical_direct_actions_relative": 6.660339205350488e-16,
+      "full_direct_vs_prior_operator_relative": 7.327007895444283e-14
+    },
+    "source_ids_sha256": "33b0815f307d86fd6e7d2bc547e2bc2c7a3224b2fb040aad45950c8a17094ca9",
+    "source_count": 218547,
+    "source_moment_bytes": 1258185600
+  },
+  "real_dimension": 4740,
+  "numerical_witness_seconds": 1312.7924582670094,
+  "repeat_cache_construction_seconds": {
+    "center": 44.17529767897213,
+    "tail": 29.438751247012988,
+    "stress": 27.858757034002338
+  },
+  "result_status": "budget_or_precision_failed",
+  "summary_by_stratum": {
+    "center": {
+      "repeated_same_parameter_without_memoization": {
+        "count": 10,
+        "mean_seconds": 46.49332139590988,
+        "median_seconds": 47.154112662014086,
+        "p95_seconds": 53.27669215312635
+      },
+      "same_parameter_reused_factor_density": {
+        "count": 10,
+        "mean_seconds": 0.12081898350734263,
+        "median_seconds": 0.11975465301657096,
+        "p95_seconds": 0.12532188549521378
+      },
+      "unique_full_evaluation": {
+        "count": 100,
+        "mean_seconds": 34.79233170974767,
+        "median_seconds": 33.73238221698557,
+        "p95_seconds": 44.04134820972977
+      },
+      "warmup": {
+        "count": 5,
+        "mean_seconds": 40.613121172005776,
+        "median_seconds": 41.29767883103341,
+        "p95_seconds": 44.253820508613714
+      }
+    },
+    "tail": {
+      "repeated_same_parameter_without_memoization": {
+        "count": 10,
+        "mean_seconds": 30.823609638185008,
+        "median_seconds": 28.261599811987253,
+        "p95_seconds": 39.23048859627452
+      },
+      "same_parameter_reused_factor_density": {
+        "count": 10,
+        "mean_seconds": 0.08077825459185987,
+        "median_seconds": 0.08073966999654658,
+        "p95_seconds": 0.08122082164918538
+      },
+      "unique_full_evaluation": {
+        "count": 100,
+        "mean_seconds": 34.903493725234874,
+        "median_seconds": 34.59754248851095,
+        "p95_seconds": 46.15405818570289
+      },
+      "warmup": {
+        "count": 5,
+        "mean_seconds": 49.77073546078755,
+        "median_seconds": 47.80993659095839,
+        "p95_seconds": 61.66244274118216
+      }
+    },
+    "stress": {
+      "repeated_same_parameter_without_memoization": {
+        "count": 10,
+        "mean_seconds": 33.74254362130305,
+        "median_seconds": 30.439546966488706,
+        "p95_seconds": 46.85991425979882
+      },
+      "same_parameter_reused_factor_density": {
+        "count": 10,
+        "mean_seconds": 0.08368666509049945,
+        "median_seconds": 0.08535525746992789,
+        "p95_seconds": 0.0889486200059764
+      },
+      "unique_full_evaluation": {
+        "count": 100,
+        "mean_seconds": 27.58474501971679,
+        "median_seconds": 25.48595016350737,
+        "p95_seconds": 36.95210978222021
+      },
+      "warmup": {
+        "count": 5,
+        "mean_seconds": 27.75954408439575,
+        "median_seconds": 28.039791808987502,
+        "p95_seconds": 29.78896630979143
+      }
+    },
+    "cold": {
+      "density_uncached": {
+        "count": 1,
+        "mean_seconds": 31.399026023980696,
+        "median_seconds": 31.399026023980696,
+        "p95_seconds": 31.399026023980696
+      }
+    }
+  },
+  "raw_csv_sha256": "8019d67d881c73dc1081d5d8c5aef4ebec583891d7f3cdca2459d5bee7889d72",
+  "peak_rss_bytes": 3536130048,
+  "scratch_free_bytes_after": 677177954304,
+  "wall_seconds": 13012.915872820013,
+  "csv_bytes": 155483,
+  "resource_caps_passed": true,
+  "call_median_gate_seconds": 1.0,
+  "frozen_window_custody_sha256": "51b9140bc575a0508c8d8b98de383d8e6177b7013eac93ce35b366bf7fbc44f5",
+  "frozen_window_runner_source_sha256": "92ceae72603b59316ee62e21bc4795a6b365a02c2c19f159979eec724c77873c"
+}

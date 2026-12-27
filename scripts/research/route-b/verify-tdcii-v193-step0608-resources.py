@@ -303,9 +303,39 @@ def audit_window_custody(receipt):
     return custody
 
 
-def audit_full_panel(case, report, settings, rows, complete, local):
+def audit_full_prefixes(case, rows_verified, limit):
+    """Confirm the final file retains every byte and record of interim snapshots."""
+    final = (case / "physical-calls.csv").read_bytes()
+    checks = {}
+    for name, fixed_count in (("first-cold.csv", 1), ("center-snapshot.csv", None)):
+        path = case / name
+        if not path.is_file():
+            continue
+        prefix = path.read_bytes()
+        check(prefix.endswith(b"\n") and final.startswith(prefix),
+              f"D4740 final CSV does not extend the retained {name} byte-for-byte")
+        with path.open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        count = len(rows)
+        check(1 <= count <= rows_verified and (fixed_count is None or count == fixed_count),
+              f"D4740 {name} snapshot row count changed")
+        record = {"sha256": sha(path), "bytes": len(prefix), "rows": count}
+        if fixed_count is None:
+            unique = [float(row["seconds"]) for row in rows
+                      if row["stratum"] == "center" and row["phase"] == "unique_full_evaluation"]
+            check(len(unique) == 100 and {row["stratum"] for row in rows} == {"cold", "center"},
+                  "D4740 center snapshot omitted an original fresh θ or extends past center")
+            record.update(center_unique_calls=len(unique), center_median_seconds=float(np.median(unique)),
+                          center_calls_over_budget=sum(value > limit for value in unique))
+        checks[name] = record
+    return checks
+
+
+def audit_full_panel(case, report, settings, budgets, rows, complete, local):
     phases = ("warmup", "unique_full_evaluation", "repeated_same_parameter_without_memoization",
               "same_parameter_reused_factor_density")
+    check(settings["unique_calls_per_stratum"] == 100 and budgets["D_median_seconds_max"] == 1.,
+          "D4740 source protocol changes the original 100 calls per stratum or 1-second gate")
     size = {"warmup": settings["warmup_per_stratum"], "unique_full_evaluation": settings["unique_calls_per_stratum"],
             **dict.fromkeys(phases[2:], settings["repeated_calls_per_stratum"])}
     if local and report["result_status"] == "engineering_smoke":
@@ -377,11 +407,10 @@ def audit_full_panel(case, report, settings, rows, complete, local):
                 check(by_coord[key] == row["theta_sha256"],
                       "D4740 parameter differs from independently retained 60D registered panel")
                 matched_rows += 1
-    prefix_path = case / "first-cold.csv"
-    if prefix_path.is_file():
-        prefix = prefix_path.read_bytes()
-        check(len(prefix.splitlines()) == 2 and (case / "physical-calls.csv").read_bytes().startswith(prefix),
-              "Final A800 D4740 CSV does not extend the retained original cold row")
+    prefixes = audit_full_prefixes(case, len(rows), budgets["D_median_seconds_max"])
+    rss = [int(row["peak_rss_bytes"]) for row in rows]
+    check(rss == sorted(rss) and rss[-1] <= report["peak_rss_bytes"],
+          "D4740 process high-water RSS is inconsistent across append-only timings")
     known_seconds = sum(float(row["seconds"]) for row in rows)
     known_seconds += sum(report.get("repeat_cache_construction_seconds", {}).values())
     known_seconds += sum(report.get(key, 0.) for key in ("construction_seconds", "numerical_witness_seconds"))
@@ -389,9 +418,12 @@ def audit_full_panel(case, report, settings, rows, complete, local):
     sizes = {path.name: path.stat().st_size for path in case.iterdir() if path.is_file()}
     return {"rows_verified": len(rows), "expected_complete_rows": len(grid), "cold_theta_sha256": rows[0]["theta_sha256"],
             "all_timing_and_likelihood_rows_reconciled": True, "registered_theta_matched_reference_rows": matched_rows,
-            "cold_prefix_sha256": sha(prefix_path) if prefix_path.is_file() else None,
+            "cold_prefix_sha256": prefixes.get("first-cold.csv", {}).get("sha256"),
+            "retained_csv_prefixes": prefixes,
             "observed_same_theta_likelihood_gap_nat": maximum, "same_theta_density_pairs": len(gaps),
-            "known_seconds_accounted": known_seconds, "evidence_file_bytes": sizes,
+            "known_seconds_accounted": known_seconds, "max_observed_row_process_rss_bytes": rss[-1],
+            "process_rss_after_last_timed_row_extra_bytes": report["peak_rss_bytes"] - rss[-1],
+            "evidence_file_bytes": sizes,
             "evidence_total_bytes": sum(sizes.values())}
 
 
@@ -486,7 +518,7 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
         check(all(len(times[k, "warmup"]) == settings["warmup_per_stratum"]
                   and len(times[k, "repeated_same_parameter_without_memoization"]) == settings["repeated_calls_per_stratum"]
                   for k in settings["strata"]), "Missing registered warm-up or reuse timing rows")
-    details = audit_full_panel(case, report, settings, full_rows, complete, local) if custody else None
+    details = audit_full_panel(case, report, settings, budgets, full_rows, complete, local) if custody else None
     checked = report["numerical_witness"]
     if complete:
         check(checked["passed"], "Timed completed physical panel did not pass its prior numerical witness")
