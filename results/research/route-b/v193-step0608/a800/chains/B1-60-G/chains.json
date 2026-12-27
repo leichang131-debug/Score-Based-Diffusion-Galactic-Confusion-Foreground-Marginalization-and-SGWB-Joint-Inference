@@ -1,0 +1,1914 @@
+{
+  "scope": "a800_host_cpu_fp64",
+  "model": "B1-60",
+  "law": "G",
+  "complete_likelihood_observation_dimension": 60,
+  "full_4740_chain_candidate": "not admitted by 06.0.7",
+  "production_admitted": false,
+  "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd",
+  "device_inventory": [
+    {
+      "index": 0,
+      "name": "NVIDIA A800 80GB PCIe",
+      "total_mib": 81920,
+      "used_mib": 11584,
+      "free_mib": 69455
+    }
+  ],
+  "benchmark_source_sha256": "edf05b93f8f689f763d1ea048d73698c20be1c9d4a31d063919c8d7e63b20061",
+  "local_smoke": false,
+  "server_resource_budget_measurements_passed": true,
+  "benchmark_working_volume_free_bytes_before": 1077885054976,
+  "benchmark_working_volume_free_bytes_after": 1054473601024,
+  "lanes": {
+    "1": {
+      "budget_observations_met": true,
+      "limits": {
+        "four_chain_gpu_peak": true,
+        "cpu_rss": true,
+        "case_evidence_disk": true,
+        "mean_seconds_per_proposal": true,
+        "one_budget_projected_wall_hours": true
+      },
+      "scope": "Three 06.0.8 engineering windows with unchanged frozen likelihood",
+      "continuous": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 1,
+        "elapsed_seconds": 25.44215107697528,
+        "rss_observed_concurrent_peak_bytes": 415137792,
+        "rss_conservative_upper_bound_bytes": 422805504,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "continuous-resources.jsonl",
+        "worker_record_sha256": [
+          "2099c33497a24f69bde9aadcd6fc023068bce9c0a62336b58eda8243a448c523"
+        ],
+        "workers": [
+          {
+            "process_id": 506024,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                8718724578517925633
+              ],
+              "stage1": [
+                18382314131573527377
+              ],
+              "stage2": [
+                8577509764085196461
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 1,
+              "worker": 0,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "a14762a38003e10614868d9e21babafbc85c39679de779cabe19717092cb7871",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 4.102080766984727,
+            "proxy_precompute_seconds": 3.489941401989199,
+            "segment_seconds": {
+              "full_seconds": 17.237785316072404,
+              "proxy_seconds": 0.6583318409975618,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 18.601014577026945
+            },
+            "write_checkpoint_seconds": 0.007279607991222292,
+            "process_seconds_after_import": 22.713135897996835,
+            "process_peak_rss_bytes": 368541696,
+            "checkpoint_disk_bytes": 112721,
+            "cumulative_counts": {
+              "accepted": 534,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 537,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 537,
+              "stage_one_rejections": 487,
+              "stage_two_rejections": 3
+            },
+            "segment_counts": {
+              "accepted": 534,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 537,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 537,
+              "stage_one_rejections": 487,
+              "stage_two_rejections": 3
+            }
+          }
+        ]
+      },
+      "split": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 1,
+        "elapsed_seconds": 9.223382085969206,
+        "rss_observed_concurrent_peak_bytes": 416059392,
+        "rss_conservative_upper_bound_bytes": 422780928,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "checkpoint-00137-resources.jsonl",
+        "worker_record_sha256": [
+          "688b6dcb1361d07eeb24a6546d1ae1f0734b575cde98005d9b61471eff27af59"
+        ],
+        "workers": [
+          {
+            "process_id": 506101,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                8718724578517925633
+              ],
+              "stage1": [
+                18382314131573527377
+              ],
+              "stage2": [
+                8577509764085196461
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 1,
+              "worker": 0,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "1ba1c546c76d920c69541e9606278af0a63e22633844e5e118fb9a9435aac666",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 4.537539363023825,
+            "proxy_precompute_seconds": 3.9655823729699478,
+            "segment_seconds": {
+              "full_seconds": 2.162938076944556,
+              "proxy_seconds": 0.08826688583940268,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 2.341832324047573
+            },
+            "write_checkpoint_seconds": 0.0031974639859981835,
+            "process_seconds_after_import": 6.885246630990878,
+            "process_peak_rss_bytes": 368517120,
+            "checkpoint_disk_bytes": 21744,
+            "cumulative_counts": {
+              "accepted": 66,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 66,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 66,
+              "stage_one_rejections": 71,
+              "stage_two_rejections": 0
+            },
+            "segment_counts": {
+              "accepted": 66,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 66,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 66,
+              "stage_one_rejections": 71,
+              "stage_two_rejections": 0
+            }
+          }
+        ]
+      },
+      "resume_segment": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 1,
+        "elapsed_seconds": 23.974139796046074,
+        "rss_observed_concurrent_peak_bytes": 412860416,
+        "rss_conservative_upper_bound_bytes": 421855232,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "resumed-resources.jsonl",
+        "worker_record_sha256": [
+          "90730479ab83d3facfbfeb63c2730831f4b597dbd2d00cb68eebec1594006029"
+        ],
+        "workers": [
+          {
+            "process_id": 506132,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                8718724578517925633
+              ],
+              "stage1": [
+                18382314131573527377
+              ],
+              "stage2": [
+                8577509764085196461
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 1,
+              "worker": 0,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "f26ad34e510332d3068c5667c6c1cacb7e43f7e74dcf79fcee5befae3618f53b",
+            "restore_input_sha256": "1ba1c546c76d920c69541e9606278af0a63e22633844e5e118fb9a9435aac666",
+            "precomputation_seconds": 4.280852530966513,
+            "proxy_precompute_seconds": 3.6726528530125506,
+            "segment_seconds": {
+              "full_seconds": 15.733044022112153,
+              "proxy_seconds": 0.5309536951826885,
+              "restart_read_seconds": 0.003511157992761582,
+              "wall_seconds": 16.826880744018126
+            },
+            "write_checkpoint_seconds": 0.009209622046910226,
+            "process_seconds_after_import": 21.125102202990092,
+            "process_peak_rss_bytes": 367591424,
+            "checkpoint_disk_bytes": 112738,
+            "cumulative_counts": {
+              "accepted": 534,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 537,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 537,
+              "stage_one_rejections": 487,
+              "stage_two_rejections": 3
+            },
+            "segment_counts": {
+              "accepted": 468,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 471,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 887,
+              "stage_one_passes": 471,
+              "stage_one_rejections": 416,
+              "stage_two_rejections": 3
+            }
+          }
+        ]
+      },
+      "exact_restart": [
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "delayed",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 537,
+              "stage_one_passes": 537,
+              "stage_one_rejections": 487,
+              "stage_two_rejections": 3,
+              "accepted": 534
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 4.547473508864641e-13,
+          "max_log_hastings_error": 2.824407374646398e-13,
+          "max_proposal_replay_gap": 1.9984014443252818e-15,
+          "checkpoints": {
+            "continuous": "a14762a38003e10614868d9e21babafbc85c39679de779cabe19717092cb7871",
+            "checkpoint-00137": "1ba1c546c76d920c69541e9606278af0a63e22633844e5e118fb9a9435aac666",
+            "resumed": "f26ad34e510332d3068c5667c6c1cacb7e43f7e74dcf79fcee5befae3618f53b"
+          }
+        }
+      ],
+      "risk_and_efficiency": {
+        "minimum_tail_ess_per_wall_hour": null,
+        "scope": "No four-chain pilot ESS at this mode"
+      },
+      "independent_audit_seconds": 5.466386246029288,
+      "proposals": 1024,
+      "retained_draws": 896,
+      "full_evaluations_including_initialization": 538,
+      "proxy_evaluations_including_initialization": 1025,
+      "continuous_counts": {
+        "accepted": 534,
+        "full_initial_calls": 1,
+        "full_proposal_calls": 537,
+        "prior_rejections": 0,
+        "proposed": 1024,
+        "proxy_initial_calls": 1,
+        "proxy_proposal_calls": 1024,
+        "stage_one_passes": 537,
+        "stage_one_rejections": 487,
+        "stage_two_rejections": 3
+      },
+      "measured_wall_per_proposal_seconds": 0.02484585066110867,
+      "nominal_target_point25_seconds_met": true,
+      "one_49152_proposal_budget_wall_hour_projection": 0.339228681026337,
+      "extended_98304_proposal_budget_wall_hour_projection": 0.678457362052674,
+      "two_independent_budgets_wall_hour_projection": 0.678457362052674,
+      "projections_scope": "Linear sampling-only estimate from this occupancy. Preprocessing for other windows, retraining, independent validation and I/O outside this job require actual measurements.",
+      "evidence_disk_bytes": 364828,
+      "aggregate_cpu_rss_upper_bound_bytes": 422805504,
+      "max_sampled_worker_vram_mib": 0
+    },
+    "4": {
+      "budget_observations_met": true,
+      "limits": {
+        "four_chain_gpu_peak": true,
+        "cpu_rss": true,
+        "case_evidence_disk": true,
+        "mean_seconds_per_proposal": true,
+        "one_budget_projected_wall_hours": true
+      },
+      "scope": "Three 06.0.8 engineering windows with unchanged frozen likelihood",
+      "continuous": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 4,
+        "elapsed_seconds": 31.875309104041662,
+        "rss_observed_concurrent_peak_bytes": 1554395136,
+        "rss_conservative_upper_bound_bytes": 1783779328,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "continuous-resources.jsonl",
+        "worker_record_sha256": [
+          "efba99f7e00a1ae8c66aaa343ed7c95a7623a4fdd3e4a46f36a3e69780b455a3",
+          "e6c0b2a30d953e67a01de0219514906ef3416bae3c348898a27db79c5a823ae4",
+          "b821b875a2399e86799b5844f9b81c8fad5f74f52f14adff8b8dce6b5ad6a30d",
+          "bf93a7b613399fc85a052456ab96a24f06aa794e685bfb62642a4252cc808dec"
+        ],
+        "workers": [
+          {
+            "process_id": 506215,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                13830730231645849216
+              ],
+              "stage1": [
+                13067368069399453997
+              ],
+              "stage2": [
+                5531170269959394829
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 0,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "878443397cc86561e51c56c81e4154d686a4a17da41c8d01000c6afcba398de6",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 4.491067740949802,
+            "proxy_precompute_seconds": 3.8605412330362014,
+            "segment_seconds": {
+              "full_seconds": 20.8948084936128,
+              "proxy_seconds": 0.8647630237974226,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 22.69960567902308
+            },
+            "write_checkpoint_seconds": 0.009854826959781349,
+            "process_seconds_after_import": 27.20324405899737,
+            "process_peak_rss_bytes": 367841280,
+            "checkpoint_disk_bytes": 110311,
+            "cumulative_counts": {
+              "accepted": 528,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 529,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 529,
+              "stage_one_rejections": 495,
+              "stage_two_rejections": 1
+            },
+            "segment_counts": {
+              "accepted": 528,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 529,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 529,
+              "stage_one_rejections": 495,
+              "stage_two_rejections": 1
+            }
+          },
+          {
+            "process_id": 506216,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                8975753507058645055
+              ],
+              "stage1": [
+                1107227654048166229
+              ],
+              "stage2": [
+                14500158211346105822
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 1,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "4da2e9bff34a6621aca41078e568801d2f3faf2b15a2818cb03dcd6b023a33f4",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 5.113812461961061,
+            "proxy_precompute_seconds": 4.212046205997467,
+            "segment_seconds": {
+              "full_seconds": 19.705827139143366,
+              "proxy_seconds": 0.7266344849485904,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 21.20340577600291
+            },
+            "write_checkpoint_seconds": 0.007134268991649151,
+            "process_seconds_after_import": 26.32710357097676,
+            "process_peak_rss_bytes": 368336896,
+            "checkpoint_disk_bytes": 113083,
+            "cumulative_counts": {
+              "accepted": 547,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 550,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 550,
+              "stage_one_rejections": 474,
+              "stage_two_rejections": 3
+            },
+            "segment_counts": {
+              "accepted": 547,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 550,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 550,
+              "stage_one_rejections": 474,
+              "stage_two_rejections": 3
+            }
+          },
+          {
+            "process_id": 506217,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                6980972335376094029
+              ],
+              "stage1": [
+                14055500648251695780
+              ],
+              "stage2": [
+                10070591452402381470
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 2,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "ec3cc1d6351a2d5bd24c727269fd5992dc7ed21456c8af287e53969cda872ae1",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 4.747142440988682,
+            "proxy_precompute_seconds": 4.111256725969724,
+            "segment_seconds": {
+              "full_seconds": 16.447756120702252,
+              "proxy_seconds": 0.6050493505899794,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 17.689828306960408
+            },
+            "write_checkpoint_seconds": 0.007314859016332775,
+            "process_seconds_after_import": 22.44661066395929,
+            "process_peak_rss_bytes": 368779264,
+            "checkpoint_disk_bytes": 110974,
+            "cumulative_counts": {
+              "accepted": 502,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 503,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 503,
+              "stage_one_rejections": 521,
+              "stage_two_rejections": 1
+            },
+            "segment_counts": {
+              "accepted": 502,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 503,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 503,
+              "stage_one_rejections": 521,
+              "stage_two_rejections": 1
+            }
+          },
+          {
+            "process_id": 506218,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                18355769628992481486
+              ],
+              "stage1": [
+                11861464952253674154
+              ],
+              "stage2": [
+                17323322134407543663
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 3,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "5b5ac4001bb5f3f9d65f7b95e69dd4c6efd5bdf2c6b265539de5e65775a092ad",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 6.077541119011585,
+            "proxy_precompute_seconds": 5.139430363022257,
+            "segment_seconds": {
+              "full_seconds": 20.648204906086903,
+              "proxy_seconds": 0.8435080420458689,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 22.370637182029895
+            },
+            "write_checkpoint_seconds": 0.008152702008374035,
+            "process_seconds_after_import": 28.45928658702178,
+            "process_peak_rss_bytes": 368783360,
+            "checkpoint_disk_bytes": 108915,
+            "cumulative_counts": {
+              "accepted": 507,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 508,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 508,
+              "stage_one_rejections": 516,
+              "stage_two_rejections": 1
+            },
+            "segment_counts": {
+              "accepted": 507,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 508,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 508,
+              "stage_one_rejections": 516,
+              "stage_two_rejections": 1
+            }
+          }
+        ]
+      },
+      "split": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 4,
+        "elapsed_seconds": 12.601951157965232,
+        "rss_observed_concurrent_peak_bytes": 1550458880,
+        "rss_conservative_upper_bound_bytes": 1782853632,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "checkpoint-00137-resources.jsonl",
+        "worker_record_sha256": [
+          "574b85205f74d07cdf13bca9739a83a4c352809237942c05537e9db6619cce6c",
+          "c0bcee18843e4bd05f614e2a2857ec9ff5a3cf223a402870c5c795c6bd554cd1",
+          "33fefb0fdb7712935c49fb219959ce4e56242351d640a2508429d95096936e69",
+          "54e62bc7ef2f6f57332e270bd46f814d38630fa513aa07878cf03e6f7bb36dfc"
+        ],
+        "workers": [
+          {
+            "process_id": 506485,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                13830730231645849216
+              ],
+              "stage1": [
+                13067368069399453997
+              ],
+              "stage2": [
+                5531170269959394829
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 0,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "b6a23a35703de18071e7588352ffed034de278559f2de005318f058d031ee3f6",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 5.985924270004034,
+            "proxy_precompute_seconds": 5.350558539968915,
+            "segment_seconds": {
+              "full_seconds": 2.6739570774370804,
+              "proxy_seconds": 0.10200364369666204,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 2.895207845955156
+            },
+            "write_checkpoint_seconds": 0.005956591048743576,
+            "process_seconds_after_import": 8.892376729054376,
+            "process_peak_rss_bytes": 369614848,
+            "checkpoint_disk_bytes": 21544,
+            "cumulative_counts": {
+              "accepted": 69,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 70,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 70,
+              "stage_one_rejections": 67,
+              "stage_two_rejections": 1
+            },
+            "segment_counts": {
+              "accepted": 69,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 70,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 70,
+              "stage_one_rejections": 67,
+              "stage_two_rejections": 1
+            }
+          },
+          {
+            "process_id": 506486,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                8975753507058645055
+              ],
+              "stage1": [
+                1107227654048166229
+              ],
+              "stage2": [
+                14500158211346105822
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 1,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "3bf36e895b2de0c847a53ca850551102d603d81d23b3fc46685b950c66f43c09",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 5.792634596989956,
+            "proxy_precompute_seconds": 5.020687845011707,
+            "segment_seconds": {
+              "full_seconds": 2.8835066980100237,
+              "proxy_seconds": 0.11543739191256464,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 3.129147914936766
+            },
+            "write_checkpoint_seconds": 0.006068494985811412,
+            "process_seconds_after_import": 8.935732648998965,
+            "process_peak_rss_bytes": 367116288,
+            "checkpoint_disk_bytes": 21251,
+            "cumulative_counts": {
+              "accepted": 70,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 70,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 70,
+              "stage_one_rejections": 67,
+              "stage_two_rejections": 0
+            },
+            "segment_counts": {
+              "accepted": 70,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 70,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 70,
+              "stage_one_rejections": 67,
+              "stage_two_rejections": 0
+            }
+          },
+          {
+            "process_id": 506487,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                6980972335376094029
+              ],
+              "stage1": [
+                14055500648251695780
+              ],
+              "stage2": [
+                10070591452402381470
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 2,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "754a3a5b5db2a1f7fb8caa1deb8a37e2207ed4fbfcfc2374da5a689ca277ed81",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 5.223246957000811,
+            "proxy_precompute_seconds": 4.63428663299419,
+            "segment_seconds": {
+              "full_seconds": 2.568050645990297,
+              "proxy_seconds": 0.10614897374762222,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 2.7808665650663897
+            },
+            "write_checkpoint_seconds": 0.003227244014851749,
+            "process_seconds_after_import": 8.009958979964722,
+            "process_peak_rss_bytes": 367210496,
+            "checkpoint_disk_bytes": 21851,
+            "cumulative_counts": {
+              "accepted": 67,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 67,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 67,
+              "stage_one_rejections": 70,
+              "stage_two_rejections": 0
+            },
+            "segment_counts": {
+              "accepted": 67,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 67,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 67,
+              "stage_one_rejections": 70,
+              "stage_two_rejections": 0
+            }
+          },
+          {
+            "process_id": 506488,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                18355769628992481486
+              ],
+              "stage1": [
+                11861464952253674154
+              ],
+              "stage2": [
+                17323322134407543663
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 3,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "63b385878aa549d51f0eb59f7ef3b7251b508be7090cb7aa3ff27dcb1a168795",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 5.900726191990543,
+            "proxy_precompute_seconds": 5.044592604972422,
+            "segment_seconds": {
+              "full_seconds": 3.04224618896842,
+              "proxy_seconds": 0.11982729233568534,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 3.2994869429967366
+            },
+            "write_checkpoint_seconds": 0.004892105993349105,
+            "process_seconds_after_import": 9.208536880032625,
+            "process_peak_rss_bytes": 368873472,
+            "checkpoint_disk_bytes": 21346,
+            "cumulative_counts": {
+              "accepted": 74,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 74,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 74,
+              "stage_one_rejections": 63,
+              "stage_two_rejections": 0
+            },
+            "segment_counts": {
+              "accepted": 74,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 74,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 137,
+              "stage_one_passes": 74,
+              "stage_one_rejections": 63,
+              "stage_two_rejections": 0
+            }
+          }
+        ]
+      },
+      "resume_segment": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 4,
+        "elapsed_seconds": 29.993573262996506,
+        "rss_observed_concurrent_peak_bytes": 1549783040,
+        "rss_conservative_upper_bound_bytes": 1782321152,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "resumed-resources.jsonl",
+        "worker_record_sha256": [
+          "56ea7c2b2d8be80cf47342687192e1f2dae7dbb996da5c20500cbf3084659d35",
+          "fafbffc7ea4d75f15a6c04a6e7d1346aacad1261fc742ff7141114171e464126",
+          "dd2b4794219cab6f41373cd428c12e140e50ac0b197a6be6d46aebb8de30bd3b",
+          "e5c5ad57b2e888b7237d605559fa54b9e2dac96a228188892d05b9deaceae673"
+        ],
+        "workers": [
+          {
+            "process_id": 506694,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                13830730231645849216
+              ],
+              "stage1": [
+                13067368069399453997
+              ],
+              "stage2": [
+                5531170269959394829
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 0,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "23e71c719d39fdbc6322fb38d1f9537a3c0993fa55ead91989f5d8576f919c79",
+            "restore_input_sha256": "b6a23a35703de18071e7588352ffed034de278559f2de005318f058d031ee3f6",
+            "precomputation_seconds": 5.923975826008245,
+            "proxy_precompute_seconds": 5.06287219398655,
+            "segment_seconds": {
+              "full_seconds": 19.044832901563495,
+              "proxy_seconds": 0.8686895139398985,
+              "restart_read_seconds": 0.005869608954526484,
+              "wall_seconds": 20.87873994500842
+            },
+            "write_checkpoint_seconds": 0.010573911014944315,
+            "process_seconds_after_import": 26.823738640989177,
+            "process_peak_rss_bytes": 368427008,
+            "checkpoint_disk_bytes": 110326,
+            "cumulative_counts": {
+              "accepted": 528,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 529,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 529,
+              "stage_one_rejections": 495,
+              "stage_two_rejections": 1
+            },
+            "segment_counts": {
+              "accepted": 459,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 459,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 887,
+              "stage_one_passes": 459,
+              "stage_one_rejections": 428,
+              "stage_two_rejections": 0
+            }
+          },
+          {
+            "process_id": 506695,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                8975753507058645055
+              ],
+              "stage1": [
+                1107227654048166229
+              ],
+              "stage2": [
+                14500158211346105822
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 1,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "dd9cf9ae42019e3ebc22223486ed0c6fa8f68632bf6e191a9e6668a253955326",
+            "restore_input_sha256": "3bf36e895b2de0c847a53ca850551102d603d81d23b3fc46685b950c66f43c09",
+            "precomputation_seconds": 4.636452372011263,
+            "proxy_precompute_seconds": 3.8054255239549093,
+            "segment_seconds": {
+              "full_seconds": 15.068256448430475,
+              "proxy_seconds": 0.5378317677532323,
+              "restart_read_seconds": 0.00534039200283587,
+              "wall_seconds": 16.182991134992335
+            },
+            "write_checkpoint_seconds": 0.019538900000043213,
+            "process_seconds_after_import": 20.851056210987736,
+            "process_peak_rss_bytes": 368812032,
+            "checkpoint_disk_bytes": 113097,
+            "cumulative_counts": {
+              "accepted": 547,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 550,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 550,
+              "stage_one_rejections": 474,
+              "stage_two_rejections": 3
+            },
+            "segment_counts": {
+              "accepted": 477,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 480,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 887,
+              "stage_one_passes": 480,
+              "stage_one_rejections": 407,
+              "stage_two_rejections": 3
+            }
+          },
+          {
+            "process_id": 506696,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                6980972335376094029
+              ],
+              "stage1": [
+                14055500648251695780
+              ],
+              "stage2": [
+                10070591452402381470
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 2,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "183ec4c0dd84e2d34b16e1e0ff9e8d4db7266450e49785c0da198984cab34653",
+            "restore_input_sha256": "754a3a5b5db2a1f7fb8caa1deb8a37e2207ed4fbfcfc2374da5a689ca277ed81",
+            "precomputation_seconds": 4.912020618037786,
+            "proxy_precompute_seconds": 4.273240776034072,
+            "segment_seconds": {
+              "full_seconds": 17.24706636375049,
+              "proxy_seconds": 0.6856746495468542,
+              "restart_read_seconds": 0.004986967018339783,
+              "wall_seconds": 18.67193489795318
+            },
+            "write_checkpoint_seconds": 0.00892949104309082,
+            "process_seconds_after_import": 23.601892239996232,
+            "process_peak_rss_bytes": 366944256,
+            "checkpoint_disk_bytes": 110986,
+            "cumulative_counts": {
+              "accepted": 502,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 503,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 503,
+              "stage_one_rejections": 521,
+              "stage_two_rejections": 1
+            },
+            "segment_counts": {
+              "accepted": 435,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 436,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 887,
+              "stage_one_passes": 436,
+              "stage_one_rejections": 451,
+              "stage_two_rejections": 1
+            }
+          },
+          {
+            "process_id": 506697,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                18355769628992481486
+              ],
+              "stage1": [
+                11861464952253674154
+              ],
+              "stage2": [
+                17323322134407543663
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 3,
+              "target": "B1-60",
+              "law": "G",
+              "observation_sha256": "c831c22af37099faafbee27dc8a6556d3793b7f28fc8de488f3b110ca55a4898",
+              "sha256": {
+                "full_source_sha256": "fe00612a6fa9fadf963b3b11c714c613669c12dd3bc3ddd6fc32b8d7fdb8b639",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "a08a5a24685541bab91696c273821aa0e7f24582096922add786da6f8ac2b5d5",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": {
+                "table_and_observation_sha256": "081305712662dfafe6762a1fd60d454918820216ece195f9574136e628310312",
+                "component_log10_amplitude": -12.0,
+                "fallback_log_likelihood": 0.0,
+                "ast_slope_and_log_peak_nodes": 65,
+                "interpolation": "Convex interpolation of 60D finite-window covariance of AST and sound separately. ACC, OMS, Galactic terms exact in the existing chart. Learned correction omitted at first stage. Full normalized B1 at stage two.",
+                "fallback": "Finite prior log density in eta for a supported row whose approximation fails. Original target decides prior support."
+              },
+              "proxy_source_sha256": "acc3933edc660cfd8f7b734393f6c6947503a694b7394295a0823ab607b0e05a",
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "873fdc2ea02a15ac472364b69e6cba78806bd4293466ae9cf44614c771695e19",
+            "restore_input_sha256": "63b385878aa549d51f0eb59f7ef3b7251b508be7090cb7aa3ff27dcb1a168795",
+            "precomputation_seconds": 5.383245192002505,
+            "proxy_precompute_seconds": 4.545226857007947,
+            "segment_seconds": {
+              "full_seconds": 16.121842243010178,
+              "proxy_seconds": 0.6050173408002593,
+              "restart_read_seconds": 0.004139592056162655,
+              "wall_seconds": 17.37092782999389
+            },
+            "write_checkpoint_seconds": 0.009321936988271773,
+            "process_seconds_after_import": 22.77169750398025,
+            "process_peak_rss_bytes": 368099328,
+            "checkpoint_disk_bytes": 108927,
+            "cumulative_counts": {
+              "accepted": 507,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 508,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "stage_one_passes": 508,
+              "stage_one_rejections": 516,
+              "stage_two_rejections": 1
+            },
+            "segment_counts": {
+              "accepted": 433,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 434,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 887,
+              "stage_one_passes": 434,
+              "stage_one_rejections": 453,
+              "stage_two_rejections": 1
+            }
+          }
+        ]
+      },
+      "exact_restart": [
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "delayed",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 529,
+              "stage_one_passes": 529,
+              "stage_one_rejections": 495,
+              "stage_two_rejections": 1,
+              "accepted": 528
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 0.0,
+          "max_log_hastings_error": 4.565237077258644e-13,
+          "max_proposal_replay_gap": 4.218847493575595e-15,
+          "checkpoints": {
+            "continuous": "878443397cc86561e51c56c81e4154d686a4a17da41c8d01000c6afcba398de6",
+            "checkpoint-00137": "b6a23a35703de18071e7588352ffed034de278559f2de005318f058d031ee3f6",
+            "resumed": "23e71c719d39fdbc6322fb38d1f9537a3c0993fa55ead91989f5d8576f919c79"
+          }
+        },
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "delayed",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 550,
+              "stage_one_passes": 550,
+              "stage_one_rejections": 474,
+              "stage_two_rejections": 3,
+              "accepted": 547
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 4.547473508864641e-13,
+          "max_log_hastings_error": 1.8118839761882555e-13,
+          "max_proposal_replay_gap": 1.7763568394002505e-15,
+          "checkpoints": {
+            "continuous": "4da2e9bff34a6621aca41078e568801d2f3faf2b15a2818cb03dcd6b023a33f4",
+            "checkpoint-00137": "3bf36e895b2de0c847a53ca850551102d603d81d23b3fc46685b950c66f43c09",
+            "resumed": "dd9cf9ae42019e3ebc22223486ed0c6fa8f68632bf6e191a9e6668a253955326"
+          }
+        },
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "delayed",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 503,
+              "stage_one_passes": 503,
+              "stage_one_rejections": 521,
+              "stage_two_rejections": 1,
+              "accepted": 502
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 4.547473508864641e-13,
+          "max_log_hastings_error": 2.255973186038318e-13,
+          "max_proposal_replay_gap": 2.6645352591003757e-15,
+          "checkpoints": {
+            "continuous": "ec3cc1d6351a2d5bd24c727269fd5992dc7ed21456c8af287e53969cda872ae1",
+            "checkpoint-00137": "754a3a5b5db2a1f7fb8caa1deb8a37e2207ed4fbfcfc2374da5a689ca277ed81",
+            "resumed": "183ec4c0dd84e2d34b16e1e0ff9e8d4db7266450e49785c0da198984cab34653"
+          }
+        },
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "delayed",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 1,
+              "proxy_proposal_calls": 1024,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 508,
+              "stage_one_passes": 508,
+              "stage_one_rejections": 516,
+              "stage_two_rejections": 1,
+              "accepted": 507
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 0.0,
+          "max_log_hastings_error": 1.8118839761882555e-13,
+          "max_proposal_replay_gap": 2.6645352591003757e-15,
+          "checkpoints": {
+            "continuous": "5b5ac4001bb5f3f9d65f7b95e69dd4c6efd5bdf2c6b265539de5e65775a092ad",
+            "checkpoint-00137": "63b385878aa549d51f0eb59f7ef3b7251b508be7090cb7aa3ff27dcb1a168795",
+            "resumed": "873fdc2ea02a15ac472364b69e6cba78806bd4293466ae9cf44614c771695e19"
+          }
+        }
+      ],
+      "risk_and_efficiency": {
+        "per_parameter_tail_ess": [
+          398.96899028016384,
+          246.37795705493022,
+          161.94187285405204,
+          194.92701005091658,
+          240.33390799541047,
+          285.34922806053726,
+          393.02294855993597,
+          81.4245732687948,
+          272.704154750586,
+          664.9540832205911
+        ],
+        "rhat_rank": [
+          1.0124100561332854,
+          1.0140846259155551,
+          1.0251720211044413,
+          1.0202981543899596,
+          1.0142288684304182,
+          1.01128228348872,
+          1.0140070658925637,
+          1.0198533623533124,
+          1.0184767549797102,
+          1.007446917115021
+        ],
+        "pilot_mixing_checks": {
+          "pooled_acceptance": true,
+          "crossings": true,
+          "occupied_both_sides": true,
+          "finite_region_ess_mcse": true,
+          "global_accept_both_halves": true
+        },
+        "pilot_mixing_passed": true,
+        "minimum_tail_ess": 81.4245732687948,
+        "minimum_tail_ess_per_wall_hour": 9196.097920521617,
+        "scope": "Descriptive four-chain engineering pilot"
+      },
+      "independent_audit_seconds": 9.850383213022724,
+      "proposals": 4096,
+      "retained_draws": 3584,
+      "full_evaluations_including_initialization": 2094,
+      "proxy_evaluations_including_initialization": 4100,
+      "continuous_counts": {
+        "accepted": 2084,
+        "full_initial_calls": 4,
+        "full_proposal_calls": 2090,
+        "prior_rejections": 0,
+        "proposed": 4096,
+        "proxy_initial_calls": 4,
+        "proxy_proposal_calls": 4096,
+        "stage_one_passes": 2090,
+        "stage_one_rejections": 2006,
+        "stage_two_rejections": 6
+      },
+      "measured_wall_per_proposal_seconds": 0.007782057886728921,
+      "nominal_target_point25_seconds_met": true,
+      "one_49152_proposal_budget_wall_hour_projection": 0.10625103034680554,
+      "extended_98304_proposal_budget_wall_hour_projection": 0.21250206069361108,
+      "two_independent_budgets_wall_hour_projection": 0.21250206069361108,
+      "projections_scope": "Linear sampling-only estimate from this occupancy. Preprocessing for other windows, retraining, independent validation and I/O outside this job require actual measurements.",
+      "evidence_disk_bytes": 1187364,
+      "aggregate_cpu_rss_upper_bound_bytes": 1783779328,
+      "max_sampled_worker_vram_mib": 0
+    }
+  },
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}

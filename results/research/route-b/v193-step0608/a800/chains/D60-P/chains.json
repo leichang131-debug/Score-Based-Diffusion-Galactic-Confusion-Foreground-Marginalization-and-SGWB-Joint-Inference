@@ -1,0 +1,1809 @@
+{
+  "scope": "a800_host_cpu_fp64",
+  "model": "D60",
+  "law": "P",
+  "complete_likelihood_observation_dimension": 60,
+  "full_4740_chain_candidate": "not admitted by 06.0.7",
+  "production_admitted": false,
+  "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd",
+  "device_inventory": [
+    {
+      "index": 0,
+      "name": "NVIDIA A800 80GB PCIe",
+      "total_mib": 81920,
+      "used_mib": 11584,
+      "free_mib": 69455
+    }
+  ],
+  "benchmark_source_sha256": "edf05b93f8f689f763d1ea048d73698c20be1c9d4a31d063919c8d7e63b20061",
+  "local_smoke": false,
+  "server_resource_budget_measurements_passed": true,
+  "benchmark_working_volume_free_bytes_before": 1079067541504,
+  "benchmark_working_volume_free_bytes_after": 1077887254528,
+  "lanes": {
+    "1": {
+      "budget_observations_met": true,
+      "limits": {
+        "four_chain_gpu_peak": true,
+        "cpu_rss": true,
+        "case_evidence_disk": true,
+        "mean_seconds_per_proposal": true,
+        "one_budget_projected_wall_hours": true
+      },
+      "scope": "Three 06.0.8 engineering windows with unchanged frozen likelihood",
+      "continuous": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 1,
+        "elapsed_seconds": 42.83053691399982,
+        "rss_observed_concurrent_peak_bytes": 329879552,
+        "rss_conservative_upper_bound_bytes": 325988352,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "continuous-resources.jsonl",
+        "worker_record_sha256": [
+          "8959a984fc791d9e778fa3b94a5236085251427fca2d24a693ca70d8df115972"
+        ],
+        "workers": [
+          {
+            "process_id": 505268,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                6693565013631482375
+              ],
+              "stage1": [
+                304015816505105563
+              ],
+              "stage2": [
+                13038083374789546926
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 1,
+              "worker": 0,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "376f84b1c9dc0a543b12836998f51c3f8dc3fc51b7de7661e60b2ff0cb4c384c",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.12469974596751854,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 39.30917727260385,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 40.15045530296629
+            },
+            "write_checkpoint_seconds": 0.007530266011599451,
+            "process_seconds_after_import": 40.287251796980854,
+            "process_peak_rss_bytes": 272510976,
+            "checkpoint_disk_bytes": 107149,
+            "cumulative_counts": {
+              "accepted": 567,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 457
+            },
+            "segment_counts": {
+              "accepted": 567,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 457
+            }
+          }
+        ]
+      },
+      "split": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 1,
+        "elapsed_seconds": 7.397293251007795,
+        "rss_observed_concurrent_peak_bytes": 329801728,
+        "rss_conservative_upper_bound_bytes": 327053312,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "checkpoint-00137-resources.jsonl",
+        "worker_record_sha256": [
+          "2a084f3450a01b1696568ec9a9473d3195167a005215be79506d7b4446cf1745"
+        ],
+        "workers": [
+          {
+            "process_id": 505386,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                6693565013631482375
+              ],
+              "stage1": [
+                304015816505105563
+              ],
+              "stage2": [
+                13038083374789546926
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 1,
+              "worker": 0,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "0c34bd30f1acb917ceeec29b247f1e05ae358e6fefb75e4b4e00e9c90091e49f",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.10806069802492857,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 4.773503392469138,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 4.872056026011705
+            },
+            "write_checkpoint_seconds": 0.0031600160291418433,
+            "process_seconds_after_import": 4.985283935035113,
+            "process_peak_rss_bytes": 273575936,
+            "checkpoint_disk_bytes": 21536,
+            "cumulative_counts": {
+              "accepted": 78,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 59
+            },
+            "segment_counts": {
+              "accepted": 78,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 59
+            }
+          }
+        ]
+      },
+      "resume_segment": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 1,
+        "elapsed_seconds": 34.46748510398902,
+        "rss_observed_concurrent_peak_bytes": 330035200,
+        "rss_conservative_upper_bound_bytes": 326787072,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "resumed-resources.jsonl",
+        "worker_record_sha256": [
+          "2e05b38779ae8433d89c6abb1231c7fb78eca51431bb7dfeb023f20e1d67644c"
+        ],
+        "workers": [
+          {
+            "process_id": 505407,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                6693565013631482375
+              ],
+              "stage1": [
+                304015816505105563
+              ],
+              "stage2": [
+                13038083374789546926
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 1,
+              "worker": 0,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "4098bec4d7d46895811e4254364561a3f3c1ad60dcadb286254f55b9dac01860",
+            "restore_input_sha256": "0c34bd30f1acb917ceeec29b247f1e05ae358e6fefb75e4b4e00e9c90091e49f",
+            "precomputation_seconds": 0.12010343599831685,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 31.104429843602702,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.003795116033870727,
+              "wall_seconds": 31.755419487017207
+            },
+            "write_checkpoint_seconds": 0.009782943001482636,
+            "process_seconds_after_import": 31.894370739988517,
+            "process_peak_rss_bytes": 273309696,
+            "checkpoint_disk_bytes": 107170,
+            "cumulative_counts": {
+              "accepted": 567,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 457
+            },
+            "segment_counts": {
+              "accepted": 489,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 887,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 887,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 398
+            }
+          }
+        ]
+      },
+      "exact_restart": [
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "direct",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 457,
+              "accepted": 567
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 0.0,
+          "max_log_hastings_error": 3.8191672047105385e-13,
+          "max_proposal_replay_gap": 1.7763568394002505e-15,
+          "checkpoints": {
+            "continuous": "376f84b1c9dc0a543b12836998f51c3f8dc3fc51b7de7661e60b2ff0cb4c384c",
+            "checkpoint-00137": "0c34bd30f1acb917ceeec29b247f1e05ae358e6fefb75e4b4e00e9c90091e49f",
+            "resumed": "4098bec4d7d46895811e4254364561a3f3c1ad60dcadb286254f55b9dac01860"
+          }
+        }
+      ],
+      "risk_and_efficiency": {
+        "minimum_tail_ess_per_wall_hour": null,
+        "scope": "No four-chain pilot ESS at this mode"
+      },
+      "independent_audit_seconds": 4.386520089989062,
+      "proposals": 1024,
+      "retained_draws": 896,
+      "full_evaluations_including_initialization": 1025,
+      "proxy_evaluations_including_initialization": 0,
+      "continuous_counts": {
+        "accepted": 567,
+        "full_initial_calls": 1,
+        "full_proposal_calls": 1024,
+        "prior_rejections": 0,
+        "proposed": 1024,
+        "proxy_initial_calls": 0,
+        "proxy_proposal_calls": 0,
+        "stage_one_passes": 1024,
+        "stage_one_rejections": 0,
+        "stage_two_rejections": 457
+      },
+      "measured_wall_per_proposal_seconds": 0.04182669620507795,
+      "nominal_target_point25_seconds_met": true,
+      "one_49152_proposal_budget_wall_hour_projection": 0.5710738255199976,
+      "extended_98304_proposal_budget_wall_hour_projection": 1.1421476510399953,
+      "two_independent_budgets_wall_hour_projection": 1.1421476510399953,
+      "projections_scope": "Linear sampling-only estimate from this occupancy. Preprocessing for other windows, retraining, independent validation and I/O outside this job require actual measurements.",
+      "evidence_disk_bytes": 398888,
+      "aggregate_cpu_rss_upper_bound_bytes": 327053312,
+      "max_sampled_worker_vram_mib": 0
+    },
+    "4": {
+      "budget_observations_met": true,
+      "limits": {
+        "four_chain_gpu_peak": true,
+        "cpu_rss": true,
+        "case_evidence_disk": true,
+        "mean_seconds_per_proposal": true,
+        "one_budget_projected_wall_hours": true
+      },
+      "scope": "Three 06.0.8 engineering windows with unchanged frozen likelihood",
+      "continuous": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 4,
+        "elapsed_seconds": 44.343164237972815,
+        "rss_observed_concurrent_peak_bytes": 1378701312,
+        "rss_conservative_upper_bound_bytes": 1533501440,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "continuous-resources.jsonl",
+        "worker_record_sha256": [
+          "88c9d4251a326495b4cfe7aa9de138c5c55b993912a51636dda66ff0d1b0d4f1",
+          "cc544bd12ad834b3727b54c6ff77b72348069e18763a864bdf433425babc8ccd",
+          "b89bd273f44737a551102b66bc4605c879b20f5e0a968ffacbf7e769ac4c0374",
+          "eb19a784f29fac0a7cedddb0de154ed43ea0a10cf16f3c83d4ddce9014c5e43f"
+        ],
+        "workers": [
+          {
+            "process_id": 505511,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                7925021521188398583
+              ],
+              "stage1": [
+                1263034864021305723
+              ],
+              "stage2": [
+                9066511322025895619
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 0,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "c4f08f6f8e794bb3e28febf1b7fd33b1c50832253b7dddbc755bc621edaa088c",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.16402281797491014,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 39.23341793619329,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 40.007077919959556
+            },
+            "write_checkpoint_seconds": 0.008992761024273932,
+            "process_seconds_after_import": 40.18305838899687,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 103302,
+            "cumulative_counts": {
+              "accepted": 546,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 478
+            },
+            "segment_counts": {
+              "accepted": 546,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 478
+            }
+          },
+          {
+            "process_id": 505512,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                3772918101469325124
+              ],
+              "stage1": [
+                7647136575118846537
+              ],
+              "stage2": [
+                326540100588800949
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 1,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "7532aa245bbd6e33f189bdd1aa0e14cc89af4dee158d903d044f13cc547473d9",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.19068376696668565,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 40.016761359758675,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 40.779629125026986
+            },
+            "write_checkpoint_seconds": 0.006764882011339068,
+            "process_seconds_after_import": 40.980506901978515,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 107206,
+            "cumulative_counts": {
+              "accepted": 590,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 434
+            },
+            "segment_counts": {
+              "accepted": 590,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 434
+            }
+          },
+          {
+            "process_id": 505513,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                12063527901019661939
+              ],
+              "stage1": [
+                16071530198591220973
+              ],
+              "stage2": [
+                2663978055748806915
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 2,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "911b162f92ddb915391f28d76b5686d2c451cc2a816847b880ff62f335fdccdb",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.10886870202375576,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 39.47615774226142,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 40.24036468198756
+            },
+            "write_checkpoint_seconds": 0.006986220949329436,
+            "process_seconds_after_import": 40.35877230198821,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 103634,
+            "cumulative_counts": {
+              "accepted": 559,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 465
+            },
+            "segment_counts": {
+              "accepted": 559,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 465
+            }
+          },
+          {
+            "process_id": 505514,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                10205652061743012695
+              ],
+              "stage1": [
+                852184967381973579
+              ],
+              "stage2": [
+                8162129190725576693
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 3,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "68c9347e2cd30926c1ccdd36bd218a242571eafc05bf7b670e6cc17cbf86c797",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.10762644105125219,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 38.3435068873805,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 39.11005734704668
+            },
+            "write_checkpoint_seconds": 0.010007618984673172,
+            "process_seconds_after_import": 39.23031533299945,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 109494,
+            "cumulative_counts": {
+              "accepted": 580,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 444
+            },
+            "segment_counts": {
+              "accepted": 580,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 444
+            }
+          }
+        ]
+      },
+      "split": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 4,
+        "elapsed_seconds": 9.899470278003719,
+        "rss_observed_concurrent_peak_bytes": 1379004416,
+        "rss_conservative_upper_bound_bytes": 1533501440,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "checkpoint-00137-resources.jsonl",
+        "worker_record_sha256": [
+          "acd911eff2df97eff90f53d17ccbd4268a338edeac636e725fad63b12e718043",
+          "8828180214003daefd40391203a5796ea27e69e3b469c8174953bbc9271891e9",
+          "10a278694e46eab5379cec4f9f3ee72903380571677f2638e13dde57e101a1ca",
+          "479a8b16d9d2ef5140fd262cbd08a73a561f14712a9e4683041fa2bb2b464bc7"
+        ],
+        "workers": [
+          {
+            "process_id": 505651,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                7925021521188398583
+              ],
+              "stage1": [
+                1263034864021305723
+              ],
+              "stage2": [
+                9066511322025895619
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 0,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "9a133ad141a6d7228a1ee1df7ecf61da8fbbcfa4ef51a5d4caec7520ceadbea5",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.1630725979921408,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 6.298750841640867,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 6.456162939954083
+            },
+            "write_checkpoint_seconds": 0.004328238021116704,
+            "process_seconds_after_import": 6.62659184995573,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 20602,
+            "cumulative_counts": {
+              "accepted": 87,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 50
+            },
+            "segment_counts": {
+              "accepted": 87,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 50
+            }
+          },
+          {
+            "process_id": 505652,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                3772918101469325124
+              ],
+              "stage1": [
+                7647136575118846537
+              ],
+              "stage2": [
+                326540100588800949
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 1,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "d74120efeba6c917c6525c971bcea2911706ab8d96478e3ba5d26d7581ffd7f3",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.1092837139731273,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 5.681048958504107,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 5.805883337045088
+            },
+            "write_checkpoint_seconds": 0.003330594045110047,
+            "process_seconds_after_import": 5.9209167920053005,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 20556,
+            "cumulative_counts": {
+              "accepted": 68,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 69
+            },
+            "segment_counts": {
+              "accepted": 68,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 69
+            }
+          },
+          {
+            "process_id": 505653,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                12063527901019661939
+              ],
+              "stage1": [
+                16071530198591220973
+              ],
+              "stage2": [
+                2663978055748806915
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 2,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "2f8a157b0f5ce1c072a70294bfe2bc564097dbd6ba8b45489f943c8e175118aa",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.10832647798815742,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 4.913518137240317,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 5.010371811978985
+            },
+            "write_checkpoint_seconds": 0.004650448972824961,
+            "process_seconds_after_import": 5.125715415982995,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 19459,
+            "cumulative_counts": {
+              "accepted": 76,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 61
+            },
+            "segment_counts": {
+              "accepted": 76,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 61
+            }
+          },
+          {
+            "process_id": 505654,
+            "physical_steps_per_chain": 137,
+            "seed_keys": {
+              "proposal": [
+                10205652061743012695
+              ],
+              "stage1": [
+                852184967381973579
+              ],
+              "stage2": [
+                8162129190725576693
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 3,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "51fa3eb6e2f46107987419a261d8763627c4fbb01f2bdd0a49f6df339f0c1cbd",
+            "restore_input_sha256": null,
+            "precomputation_seconds": 0.10816455900203437,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 5.303551217075437,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0,
+              "wall_seconds": 5.405903796956409
+            },
+            "write_checkpoint_seconds": 0.003183932974934578,
+            "process_seconds_after_import": 5.519381560967304,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 20873,
+            "cumulative_counts": {
+              "accepted": 81,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 56
+            },
+            "segment_counts": {
+              "accepted": 81,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 137,
+              "prior_rejections": 0,
+              "proposed": 137,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 137,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 56
+            }
+          }
+        ]
+      },
+      "resume_segment": {
+        "all_workers_exit_zero": true,
+        "peak_overlapping_workers": 4,
+        "elapsed_seconds": 45.28126890998101,
+        "rss_observed_concurrent_peak_bytes": 1367293952,
+        "rss_conservative_upper_bound_bytes": 1533501440,
+        "gpu_observed_worker_sum_peak_mib": 0,
+        "gpu_before": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "gpu_after": [
+          {
+            "index": 0,
+            "name": "NVIDIA A800 80GB PCIe",
+            "total_mib": 81920,
+            "used_mib": 11584,
+            "free_mib": 69455
+          }
+        ],
+        "retained_raw_telemetry": "resumed-resources.jsonl",
+        "worker_record_sha256": [
+          "4f48be6edbe4ba9fd2351c3216e862ec8ce91aaed9a2e5608590b894b4c402bf",
+          "bbf0bd72452417fd52d233c9dd982bca84f35b206a571d59f5bbe1074fbfc3c8",
+          "677594176bdfcd441fbb9544c24f6e146b704f18483619d5b999f25a83183b2a",
+          "ec6a0d8e0a470150570132d0edbc10d22efe645c91d0411b61ad11433ccf3c15"
+        ],
+        "workers": [
+          {
+            "process_id": 505689,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                7925021521188398583
+              ],
+              "stage1": [
+                1263034864021305723
+              ],
+              "stage2": [
+                9066511322025895619
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 0,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "4464c3be0d2b1bdb00169ecd59c7185410e88cb7c5eeead240ee85f7e4d5502a",
+            "restore_input_sha256": "9a133ad141a6d7228a1ee1df7ecf61da8fbbcfa4ef51a5d4caec7520ceadbea5",
+            "precomputation_seconds": 0.16548625100404024,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 36.31173569109524,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.005866708001121879,
+              "wall_seconds": 37.05617549299495
+            },
+            "write_checkpoint_seconds": 0.0064715000335127115,
+            "process_seconds_after_import": 37.237817898974754,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 103320,
+            "cumulative_counts": {
+              "accepted": 546,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 478
+            },
+            "segment_counts": {
+              "accepted": 459,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 887,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 887,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 428
+            }
+          },
+          {
+            "process_id": 505690,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                3772918101469325124
+              ],
+              "stage1": [
+                7647136575118846537
+              ],
+              "stage2": [
+                326540100588800949
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 1,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "cda0dfe82cc9574476fb8065a0adf3d8e051c26fee5844e8a08618ebd7cb98c8",
+            "restore_input_sha256": "d74120efeba6c917c6525c971bcea2911706ab8d96478e3ba5d26d7581ffd7f3",
+            "precomputation_seconds": 0.1619028589921072,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 40.51550186530221,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.005371239967644215,
+              "wall_seconds": 41.364825339987874
+            },
+            "write_checkpoint_seconds": 0.009505542984697968,
+            "process_seconds_after_import": 41.5458452529856,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 107227,
+            "cumulative_counts": {
+              "accepted": 590,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 434
+            },
+            "segment_counts": {
+              "accepted": 522,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 887,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 887,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 365
+            }
+          },
+          {
+            "process_id": 505691,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                12063527901019661939
+              ],
+              "stage1": [
+                16071530198591220973
+              ],
+              "stage2": [
+                2663978055748806915
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 2,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "757ef6a5efbe9b00b54ab26c5e229135509e8de407f3513a64702306016c63ff",
+            "restore_input_sha256": "2f8a157b0f5ce1c072a70294bfe2bc564097dbd6ba8b45489f943c8e175118aa",
+            "precomputation_seconds": 0.17490812204778194,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 35.674306324042846,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.005582378013059497,
+              "wall_seconds": 36.35471441200934
+            },
+            "write_checkpoint_seconds": 0.006805009033996612,
+            "process_seconds_after_import": 36.5456575070275,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 103658,
+            "cumulative_counts": {
+              "accepted": 559,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 465
+            },
+            "segment_counts": {
+              "accepted": 483,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 887,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 887,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 404
+            }
+          },
+          {
+            "process_id": 505692,
+            "physical_steps_per_chain": 1024,
+            "seed_keys": {
+              "proposal": [
+                10205652061743012695
+              ],
+              "stage1": [
+                852184967381973579
+              ],
+              "stage2": [
+                8162129190725576693
+              ]
+            },
+            "identity": {
+              "phase_binding": "v1.9.3-06.0.8-benchmark",
+              "local_smoke": false,
+              "mode": 4,
+              "worker": 3,
+              "target": "D60",
+              "law": "P",
+              "observation_sha256": "afb09e10dc7793e0af68e37222d1df9566d6bf65e860d4bc4b004ab28447f0d6",
+              "sha256": {
+                "full_source_sha256": "bfeb62272999702b431d2a6c551dc36bd1e58d02a7144ab311c859b39973ed8d",
+                "proposal_source_sha256": "f1ab2066c2ecfbb3e6a28ac28f56731c613985249758ca2c89e7bafbe02601d5",
+                "engine_sha256": "dd3174ccf50c04c424a2fff3f93819accb1c8b7492b16d95768d831eb5a9855b",
+                "proposal_sha256": "2c0dbb179717d43b9ffaa1073674513fdf38ec669079e0aea831255fd3d987b4",
+                "target_config_sha256": "748c23b2bd6331afd329b72f1ba6f33be38b1051cd245699d411d35c59b1e6db",
+                "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd"
+              },
+              "proxy": null,
+              "proxy_source_sha256": null,
+              "software": {
+                "python": "3.12.4",
+                "numpy": "1.26.4",
+                "architecture": "x86_64",
+                "system": "Linux"
+              },
+              "bound_environment": {
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "VECLIB_MAXIMUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "CUDA_VISIBLE_DEVICES": ""
+              }
+            },
+            "checkpoint_sha256": "68f25da908726666075fbb8c8e26bf012621c73634e0071711ec297518d9e6aa",
+            "restore_input_sha256": "51fa3eb6e2f46107987419a261d8763627c4fbb01f2bdd0a49f6df339f0c1cbd",
+            "precomputation_seconds": 0.1749085359624587,
+            "proxy_precompute_seconds": 0.0,
+            "segment_seconds": {
+              "full_seconds": 37.229458636196796,
+              "proxy_seconds": 0.0,
+              "restart_read_seconds": 0.0055823849979788065,
+              "wall_seconds": 37.973164163006004
+            },
+            "write_checkpoint_seconds": 0.006868676980957389,
+            "process_seconds_after_import": 38.16409132600529,
+            "process_peak_rss_bytes": 306700288,
+            "checkpoint_disk_bytes": 109516,
+            "cumulative_counts": {
+              "accepted": 580,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "prior_rejections": 0,
+              "proposed": 1024,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 444
+            },
+            "segment_counts": {
+              "accepted": 499,
+              "full_initial_calls": 0,
+              "full_proposal_calls": 887,
+              "prior_rejections": 0,
+              "proposed": 887,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "stage_one_passes": 887,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 388
+            }
+          }
+        ]
+      },
+      "exact_restart": [
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "direct",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 478,
+              "accepted": 546
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 0.0,
+          "max_log_hastings_error": 2.398081733190338e-13,
+          "max_proposal_replay_gap": 1.7763568394002505e-15,
+          "checkpoints": {
+            "continuous": "c4f08f6f8e794bb3e28febf1b7fd33b1c50832253b7dddbc755bc621edaa088c",
+            "checkpoint-00137": "9a133ad141a6d7228a1ee1df7ecf61da8fbbcfa4ef51a5d4caec7520ceadbea5",
+            "resumed": "4464c3be0d2b1bdb00169ecd59c7185410e88cb7c5eeead240ee85f7e4d5502a"
+          }
+        },
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "direct",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 434,
+              "accepted": 590
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 0.0,
+          "max_log_hastings_error": 1.652011860642233e-13,
+          "max_proposal_replay_gap": 1.7763568394002505e-15,
+          "checkpoints": {
+            "continuous": "7532aa245bbd6e33f189bdd1aa0e14cc89af4dee158d903d044f13cc547473d9",
+            "checkpoint-00137": "d74120efeba6c917c6525c971bcea2911706ab8d96478e3ba5d26d7581ffd7f3",
+            "resumed": "cda0dfe82cc9574476fb8065a0adf3d8e051c26fee5844e8a08618ebd7cb98c8"
+          }
+        },
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "direct",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 465,
+              "accepted": 559
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 0.0,
+          "max_log_hastings_error": 4.04121180963557e-13,
+          "max_proposal_replay_gap": 3.552713678800501e-15,
+          "checkpoints": {
+            "continuous": "911b162f92ddb915391f28d76b5686d2c451cc2a816847b880ff62f335fdccdb",
+            "checkpoint-00137": "2f8a157b0f5ce1c072a70294bfe2bc564097dbd6ba8b45489f943c8e175118aa",
+            "resumed": "757ef6a5efbe9b00b54ab26c5e229135509e8de407f3513a64702306016c63ff"
+          }
+        },
+        {
+          "independent_trace": {
+            "passed": true,
+            "method": "direct",
+            "dimension": 10,
+            "chains": 1,
+            "steps": 1024,
+            "prefixes": [
+              137
+            ],
+            "cached_endpoints_recomputed": 2,
+            "checked_accept_rng_endpoints": 4,
+            "all_transitions": 1024,
+            "counts": {
+              "proposed": 1024,
+              "prior_rejections": 0,
+              "proxy_initial_calls": 0,
+              "proxy_proposal_calls": 0,
+              "full_initial_calls": 1,
+              "full_proposal_calls": 1024,
+              "stage_one_passes": 1024,
+              "stage_one_rejections": 0,
+              "stage_two_rejections": 444,
+              "accepted": 580
+            }
+          },
+          "exact_restart_at": 137,
+          "independent_target_witnesses": 5,
+          "max_log_target_error_nat": 0.0,
+          "max_log_hastings_error": 4.742872761198669e-13,
+          "max_proposal_replay_gap": 1.7763568394002505e-15,
+          "checkpoints": {
+            "continuous": "68c9347e2cd30926c1ccdd36bd218a242571eafc05bf7b670e6cc17cbf86c797",
+            "checkpoint-00137": "51fa3eb6e2f46107987419a261d8763627c4fbb01f2bdd0a49f6df339f0c1cbd",
+            "resumed": "68f25da908726666075fbb8c8e26bf012621c73634e0071711ec297518d9e6aa"
+          }
+        }
+      ],
+      "risk_and_efficiency": {
+        "per_parameter_tail_ess": [
+          136.95056787301502,
+          213.14632524017887,
+          205.424281051941,
+          415.1114275340786,
+          345.9147203955505,
+          450.3402488677409,
+          714.4824515532656,
+          488.22573286967247,
+          313.9002260883871,
+          602.7325291857788
+        ],
+        "rhat_rank": [
+          1.0184092651152505,
+          1.0257214305214897,
+          1.011362961193719,
+          1.0102475477541746,
+          1.0234423817317966,
+          1.0086692113778768,
+          1.0087334865224153,
+          1.0092974223464062,
+          1.0080612203978092,
+          1.012362797738148
+        ],
+        "pilot_mixing_checks": {
+          "pooled_acceptance": true,
+          "crossings": true,
+          "occupied_both_sides": true,
+          "finite_region_ess_mcse": true,
+          "global_accept_both_halves": true
+        },
+        "pilot_mixing_passed": true,
+        "minimum_tail_ess": 136.95056787301502,
+        "minimum_tail_ess_per_wall_hour": 11118.332505479157,
+        "scope": "Descriptive four-chain engineering pilot"
+      },
+      "independent_audit_seconds": 14.91669084498426,
+      "proposals": 4096,
+      "retained_draws": 3584,
+      "full_evaluations_including_initialization": 4100,
+      "proxy_evaluations_including_initialization": 0,
+      "continuous_counts": {
+        "accepted": 2275,
+        "full_initial_calls": 4,
+        "full_proposal_calls": 4096,
+        "prior_rejections": 0,
+        "proposed": 4096,
+        "proxy_initial_calls": 0,
+        "proxy_proposal_calls": 0,
+        "stage_one_passes": 4096,
+        "stage_one_rejections": 0,
+        "stage_two_rejections": 1821
+      },
+      "measured_wall_per_proposal_seconds": 0.010825967831536332,
+      "nominal_target_point25_seconds_met": true,
+      "one_49152_proposal_budget_wall_hour_projection": 0.14781054745990937,
+      "extended_98304_proposal_budget_wall_hour_projection": 0.29562109491981875,
+      "two_independent_budgets_wall_hour_projection": 0.29562109491981875,
+      "projections_scope": "Linear sampling-only estimate from this occupancy. Preprocessing for other windows, retraining, independent validation and I/O outside this job require actual measurements.",
+      "evidence_disk_bytes": 1194543,
+      "aggregate_cpu_rss_upper_bound_bytes": 1533501440,
+      "max_sampled_worker_vram_mib": 0
+    }
+  },
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}

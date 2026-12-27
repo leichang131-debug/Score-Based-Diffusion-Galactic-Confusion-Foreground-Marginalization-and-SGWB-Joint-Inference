@@ -86,7 +86,7 @@ def audit_host(root, protocol_sha):
             "host_receipt_sha256": sha(path), "after_available": after_path.is_file()}
 
 
-def audit_phase(directory, mode, phase, phase_record, local):
+def audit_phase(directory, mode, phase, phase_record, local, target_identity, registered):
     records = []
     for number in range(mode):
         worker = directory / f"worker-{number}"
@@ -97,7 +97,26 @@ def audit_phase(directory, mode, phase, phase_record, local):
         actual = read(receipt)
         check(actual == phase_record["workers"][number] and sha(archive) == actual["checkpoint_sha256"]
               and archive.stat().st_size == actual["checkpoint_disk_bytes"], "Worker or checkpoint record differs")
-        environment = actual["identity"]["bound_environment"]
+        identity = actual["identity"]
+        check(all(identity[key] == value for key, value in target_identity.items())
+              and identity["worker"] == number and identity["mode"] == mode
+              and identity["local_smoke"] is local and identity["sha256"]["protocol_sha256"] == registered["protocol_sha256"]
+              and identity["sha256"]["target_config_sha256"] == registered["target_config_sha256"],
+              "Worker custody does not match the registered case")
+        check(local or identity["software"]["system"] == "Linux", "Remote worker did not run on Linux")
+        settings = registered["settings"]
+        labels = [settings["root"], 3, int(local), settings["target_ids"].index(identity["target"]),
+                  settings["laws"].index(identity["law"]), mode, number]
+        roles = ("proposal", "stage1", "stage2")
+        seed_keys = {role: [int(np.random.SeedSequence([*labels, i]).generate_state(1, np.uint64)[0])]
+                     for i, role in enumerate(roles)}
+        check(actual["seed_keys"] == seed_keys, "Worker random stream is outside registration")
+        expected_steps = settings["restart"] if phase == "checkpoint-00137" else registered["steps"]
+        segment_steps = expected_steps - (settings["restart"] if phase == "resumed" else 0)
+        check(actual["physical_steps_per_chain"] == actual["cumulative_counts"]["proposed"] == expected_steps
+              and actual["segment_counts"]["proposed"] == segment_steps,
+              "Worker's checkpoint or proposal segment has the wrong denominator")
+        environment = identity["bound_environment"]
         check(environment["CUDA_VISIBLE_DEVICES"] == ""
               and all(environment[v] == "1" for v in VARIABLES),
               "Worker did not use the registered single-thread CPU backend")
@@ -131,8 +150,15 @@ def audit_phase(directory, mode, phase, phase_record, local):
     check(phase_record["rss_observed_concurrent_peak_bytes"] == (None if local else max(rss)),
           "Observed aggregate RAM peak does not match the time series")
     bound = phase_record["rss_conservative_upper_bound_bytes"]
-    check(type(bound) is int and bound >= sum(worker["process_peak_rss_bytes"] for worker in records)
-          and bound >= max(rss), "RSS bound is not conservative")
+    monitor_high_water = bound - sum(worker["process_peak_rss_bytes"] for worker in records)
+    check(type(bound) is int and monitor_high_water > 0, "Missing resource-monitor RSS accounting")
+    # Linux statm and getrusage use different accounting. Keep both original
+    # values and the stricter per-process high-water or externally sampled peak.
+    external_worker_high_water = [max(row["worker_rss_bytes"][index] or 0 for row in rows)
+                                  for index in range(mode)]
+    reconciled_bound = max(max(rss), monitor_high_water + sum(
+        max(process["process_peak_rss_bytes"], sampled)
+        for process, sampled in zip(records, external_worker_high_water, strict=True)))
 
     pids = {str(worker["process_id"]) for worker in records}
     vram = []
@@ -154,14 +180,17 @@ def audit_phase(directory, mode, phase, phase_record, local):
         "worker_count": mode, "observed_peak_overlap": overlap, "samples": len(rows),
         "sampled_accelerator_memory_rows": len(vram), "gpu_process_peak_mib": gpu_peak,
         "worker_cpu_rss_lower_bound_bytes": max(rss),
-        "cpu_rss_upper_bound_bytes": bound, "wall_seconds": elapsed,
+        "reported_cpu_rss_upper_bound_bytes": bound,
+        "reconciled_cpu_rss_upper_bound_bytes": reconciled_bound,
+        "external_sample_exceeded_reported_cpu_bound": max(rss) > bound,
+        "wall_seconds": elapsed,
         "max_segment_setup_seconds": max(worker["precomputation_seconds"] for worker in records),
         "max_worker_checkpoint_write_seconds": max(worker["write_checkpoint_seconds"] for worker in records),
         "phase_raw_sha256": sha(path),
     }
 
 
-def audit_chains(case, cfg, protocol_sha, host, local=False):
+def audit_chains(case, cfg, protocol_sha, host, target, law, local=False):
     path = case / "chains.json"
     if not path.is_file():
         return {"status": "not_measured"}
@@ -169,11 +198,16 @@ def audit_chains(case, cfg, protocol_sha, host, local=False):
     mode_map = data["lanes"]
     settings = cfg["chains"]
     budgets = cfg["budgets"]
+    target_config = Path(cfg["physical"]["target_config"])
+    target_identity = {"target": target, "law": law, "phase_binding": "v1.9.3-06.0.8-benchmark",
+                       "observation_sha256": read(target_config)["observation_sha256"][law]}
     # Source bytes are pinned by the engine receipt. The smoke archive may
     # contain fewer steps but cannot count towards an authentic allocation.
     check(data["protocol_sha256"] == protocol_sha and data["local_smoke"] is local
           and data["benchmark_source_sha256"] == sha(SCRIPTS / "bench-tdcii-v193-step0608-chains.py")
-          and data["legacy_sampling"] == cfg["legacy_sampling"],
+          and data["legacy_sampling"] == cfg["legacy_sampling"]
+          and data["model"] == target and data["law"] == law
+          and data["complete_likelihood_observation_dimension"] == cfg["physical"]["reference_small_dim"],
           "Chain execution is outside the registered evaluator or run scope")
     check(host or local, "Authenticated host receipt is required for chain resource acceptance")
     check(sorted(map(int, mode_map)) == ([1] if local else settings["worker_modes"]),
@@ -182,8 +216,14 @@ def audit_chains(case, cfg, protocol_sha, host, local=False):
     for mode_text, row in mode_map.items():
         mode = int(mode_text)
         directory = case / f"workers-{mode}"
-        observed = {key: audit_phase(directory, mode, phase, row[key], local) for key, phase in PHASES}
         steps = row["proposals"] // mode if local else settings["steps"]
+        registered = {"settings": settings, "steps": steps, "protocol_sha256": protocol_sha,
+                      "target_config_sha256": sha(target_config)}
+        observed = {key: audit_phase(directory, mode, phase, row[key], local, target_identity, registered)
+                    for key, phase in PHASES}
+        check(len(row["exact_restart"]) == mode
+              and all(item["exact_restart_at"] == settings["restart"] for item in row["exact_restart"]),
+              "Resource case has no exact step-137 receipt for each worker")
         check(row["proposals"] == mode * steps and row["retained_draws"] == mode * (steps - settings["burn"]),
               "Original sampling denominator changed")
         elapsed = observed["continuous"]["wall_seconds"]
@@ -197,7 +237,8 @@ def audit_chains(case, cfg, protocol_sha, host, local=False):
               "Budget projections do not agree with raw workload and concurrent elapsed time")
         raw_accum = sum(p.stat().st_size for p in directory.rglob("*") if p.is_file())
         check(raw_accum == row["evidence_disk_bytes"], "Raw case disk use changed")
-        rss_bound = max(p["cpu_rss_upper_bound_bytes"] for p in observed.values())
+        rss_bound = max(p["reported_cpu_rss_upper_bound_bytes"] for p in observed.values())
+        reconciled_rss_bound = max(p["reconciled_cpu_rss_upper_bound_bytes"] for p in observed.values())
         gpu_peak = None if local else max(p["gpu_process_peak_mib"] for p in observed.values())
         check(rss_bound == row["aggregate_cpu_rss_upper_bound_bytes"] and gpu_peak == row["max_sampled_worker_vram_mib"],
               "Reported CPU/GPU aggregate does not match per-phase raw evidence")
@@ -206,9 +247,10 @@ def audit_chains(case, cfg, protocol_sha, host, local=False):
                            "case_evidence_disk": raw_accum <= budgets["disk_gib_max"] * GIB,
                            "mean_seconds_per_proposal": avg <= budgets["mean_seconds_per_proposal_max"],
                            "one_budget_projected_wall_hours": hours <= budgets["first_budget_wall_hours_max"]}
-        passed = all(expected_limits.values()) and not local
-        check(expected_limits == row["limits"] and passed == row["budget_observations_met"],
+        reported_pass = all(expected_limits.values()) and not local
+        check(expected_limits == row["limits"] and reported_pass == row["budget_observations_met"],
               "Raw resource calculations disagree with the registered budget result")
+        passed = reported_pass and reconciled_rss_bound <= budgets["job_cpu_rss_gib_max"] * GIB
         ess = row["risk_and_efficiency"]["minimum_tail_ess_per_wall_hour"]
         if ess is not None:
             check(finite_number(ess) and row["risk_and_efficiency"]["pilot_mixing_passed"]
@@ -217,18 +259,65 @@ def audit_chains(case, cfg, protocol_sha, host, local=False):
         outputs[mode_text] = {"raw_resource_verified": True, "remote_budget_passed": passed,
                               "wall_seconds": elapsed, "measured_seconds_per_proposal": avg,
                               "projected_initial_budget_hours": hours,
-                              "min_tail_ess_per_hour": ess, "phases": observed}
+                              "min_tail_ess_per_hour": ess,
+                              "reconciled_cpu_rss_upper_bound_bytes": reconciled_rss_bound,
+                              "reported_remote_budget_passed": reported_pass, "phases": observed}
     final = all(row["remote_budget_passed"] for row in outputs.values())
-    check(final == data["server_resource_budget_measurements_passed"], "Remote case classification changed")
+    original = all(row["reported_remote_budget_passed"] for row in outputs.values())
+    check(original == data["server_resource_budget_measurements_passed"], "Recorded remote case classification changed")
     return {"status": "local_smoke" if local else "measured", "raw_resource_verified": True,
-            "remote_budget_passed": final, "lanes": outputs}
+            "reported_remote_budget_passed": original, "remote_budget_passed": final, "lanes": outputs}
+
+
+def audit_window_custody(receipt):
+    name = "benchmark-tdcii-v193-step0608-d4740-frozen-window.py"
+    source = SCRIPTS / name
+    if not source.is_file():
+        source = Path(__file__).with_name(name)
+    custody = read(receipt)
+    plan = read("configs/research/route-b/v193-step0605/protocol.json")
+    density_key = "results/research/route-b/v193-step0604/density-conservation.json"
+    archive = plan["window_archive"]
+    check(custody["portable_runner_source_sha256"] == sha(source) and custody["archive"] == archive
+          and custody["archive_sha256"] == sha(archive) == plan["pinned_sha256"][archive]
+          and sha(density_key) == plan["pinned_sha256"][density_key],
+          "Portable D4740 fixed Hann custody does not match the independent release")
+    reference = read(density_key)["modes"]["window_only"]["full"]
+    with np.load(archive, allow_pickle=False) as data:
+        bounds = plan["layout"]["full_fft_bin_inclusive"]
+        check(np.array_equal(data["bins"], np.arange(bounds[0], bounds[-1] + 1))
+              and int(data["fft_samples"]) == plan["layout"]["fft_samples"],
+              "Archived fixed Hann chart changed")
+        check(custody["transform_fingerprint"] == data["fingerprint"].item() == reference["transform_sha256"],
+              "Portable D4740 fixed Hann fingerprint changed")
+        separate_logdet = -3 * plan["layout"]["days"] * sum(
+            np.log(np.diag(data[k])).sum() for k in ("cosine_lower", "sine_lower"))
+    check(abs(custody["window_logabsdet"] - separate_logdet) <= 1e-10
+          and abs(custody["window_logabsdet"] - reference["transform_logabsdet"]) <= 1e-10
+          and custody["archived_jacobian_abs_error_nat"] <= 1e-10
+          and set(custody["replayed_gram_relative_error"]) == {"cosine", "sine"}
+          and all(nonnegative(v) and v <= 1e-10 for v in custody["replayed_gram_relative_error"].values())
+          and nonnegative(custody["packed_roundtrip_relative_error"])
+          and custody["packed_roundtrip_relative_error"] <= 1e-10,
+          "Independently protected fixed Hann replay failed")
+    return custody
 
 
 def audit_physical(case, cfg, protocol_sha, host, local=False):
     path = case / "physical-calls.json"
+    frozen = case / "frozen-window.json"
+    custody = audit_window_custody(frozen) if frozen.is_file() else None
     if not path.is_file():
-        return {"status": "not_measured"}
+        return {"status": "window_verified_no_complete_calls" if custody else "not_measured",
+                "remote_budget_passed": False, "frozen_window": custody}
     report = read(path)
+    if custody:
+        check(report["target"] == "D4740" and sha(frozen) == report["frozen_window_custody_sha256"]
+              and custody["portable_runner_source_sha256"] == report["frozen_window_runner_source_sha256"],
+              "Portable D4740 complete-call receipt is not bound to the inspected fixed Hann")
+        if "binding" in report:
+            check(report["binding"]["window_fingerprint"] == custody["transform_fingerprint"],
+                  "Reported D4740 complete call used a different transform")
     raw = case / "physical-calls.csv"
     inventory = case / "gpu-device.log"
     check(report["protocol_sha256"] == protocol_sha
@@ -304,10 +393,22 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
     checked = report["numerical_witness"]
     if checked["passed"]:
         if report["target"] == "D4740":
-            check(max(checked["hist_abs_max_nat"], checked["paired_abs_max_nat"]) <= checked["inherited_archived_abs_gate_nat"]
+            exact = read("configs/research/route-b/v193-step0605/protocol.json")
+            exact_nodes = len(exact["full_matrix"]["parameter_nodes"])
+            exact_budget = exact["error_budget"]
+            check(checked["inherited_archived_abs_gate_nat"] == exact_budget["full_direct_reference_absolute_nat_max"]
+                  and checked["same_matrix_gate_nat"] == 1e-7
+                  and max(checked["hist_abs_max_nat"], checked["paired_abs_max_nat"]) <= checked["inherited_archived_abs_gate_nat"]
                   and (checked["same_matrix_abs_max_nat"] is None
                        or checked["same_matrix_abs_max_nat"] <= checked["same_matrix_gate_nat"]),
                   "D4740 numerical witness not supported by reported errors")
+            if complete:
+                check(checked["archived_parameter_nodes"] == exact_nodes and checked["new_same_matrix_nodes"] == 9
+                      and checked["same_matrix_abs_max_nat"] is not None
+                      and report["binding"]["rank_truncation"] is False
+                      and report["binding"]["frozen_source_ids"] is True
+                      and report["real_dimension"] == settings["reference_full_dim"],
+                      "Complete D4740 omitted the archived or same-matrix witness denominator")
         else:
             check(checked["abs_max_nat"] <= settings["gates"]["projected_abs_max_nat"],
                   "Projected numerical witness exceeds the original gate")
@@ -324,7 +425,8 @@ def audit_physical(case, cfg, protocol_sha, host, local=False):
     return {"status": report["result_status"], "numeric_witness_passed": checked["passed"], "scope": report["scope"],
             "verified_unique_points": len(pooled), "unique_median_seconds_by_stratum": medians,
             "available_raw_receipts_verified": True, "remote_budget_passed": report["passed"],
-            "total_elapsed_seconds": report["wall_seconds"], "peak_ram_bytes": report["peak_rss_bytes"]}
+            "total_elapsed_seconds": report["wall_seconds"], "peak_ram_bytes": report["peak_rss_bytes"],
+            "frozen_window": custody}
 
 
 def audit(root, protocol_path):
@@ -335,10 +437,19 @@ def audit(root, protocol_path):
     cases = [f"{target}-{law}" for target in cfg["chains"]["target_ids"] for law in cfg["chains"]["laws"]]
     calls = {case: audit_physical(root / "physical" / case, cfg, protocol_sha, authentic)
              for case in [*cases, "D4740"]}
-    chains = {case: audit_chains(root / "chains" / case, cfg, protocol_sha, authentic) for case in cases}
+    extra_d = root / "physical" / "D4740-frozen-window"
+    if extra_d.exists():
+        calls["D4740-frozen-window"] = audit_physical(extra_d, cfg, protocol_sha, authentic)
+    elif (root / "d4740-preflight-window.json").is_file():
+        calls["D4740-frozen-window"] = {"status": "window_verified_no_complete_calls",
+                                        "remote_budget_passed": False,
+                                        "frozen_window": audit_window_custody(root / "d4740-preflight-window.json")}
+    chains = {f"{target}-{law}": audit_chains(root / "chains" / f"{target}-{law}", cfg, protocol_sha,
+                                             authentic, target, law)
+              for target in cfg["chains"]["target_ids"] for law in cfg["chains"]["laws"]}
     local = root / "local-smoke"
     return {"protocol_sha256": protocol_sha, "host": host, "physical": calls, "chains": chains,
-            "local_smoke": {"D60-G-chains": audit_chains(local / "D60-G-chains", cfg, protocol_sha, False, True),
+            "local_smoke": {"D60-G-chains": audit_chains(local / "D60-G-chains", cfg, protocol_sha, False, "D60", "G", True),
                             "projected": {case: audit_physical(local / "projected" / case, cfg, protocol_sha, False, True)
                                           for case in cases}},
             "all_available_raw_receipts_verified": True}
