@@ -30,6 +30,8 @@ The ten-parameter TDC II study asks whether score learning improves inference be
 
 [06.4 grouped normalization and double-seed comparison](../../../results/research/route-b/v193-step064/README.md) passed the development gate. Both seeds can enter 06.5 independent screening with the grouped explicit control and the same-structure no-DSM comparison. The 4,740-coordinate resource overrun and the updated candidate’s pressure-layer residuals remain open.
 
+[06.5a independent development A](../../../results/research/route-b/v193-step065a/README.md) completed the frozen cohort. The full-band moment gates, the precision cross-check and rare-event design require further work. The next confirmatory streams remain sealed.
+
 ## Versions
 
 - [v1.9.3 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.9.3.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](v1.9.3-evidence.md) · [Development replay](v1.9.3-audit/README.md) · [Build verification](v1.9.3-verification.json)
