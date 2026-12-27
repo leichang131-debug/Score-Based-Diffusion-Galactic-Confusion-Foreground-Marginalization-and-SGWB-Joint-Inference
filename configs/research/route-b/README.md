@@ -1,5 +1,7 @@
 # Route B configuration
 
+[06.3 physical capacity and sound protocol](v193-step063/protocol.json) freezes five new development centers, an archived anchor and all fourteen inherited selectors. [Verification](../../../results/research/route-b/v193-step063/README.md).
+
 The [06.2 two-day Gaussian solver protocol](v193-step062/protocol.json) freezes the 06.1 inputs, fourteen selectors, parameter pairs, derivative stencils and numerical gates. [Results and replay](../../../results/research/route-b/v193-step062/README.md).
 
 [Item 05 ACC-aware formal budget](protocol-05-acc-formal.md) · [Results](../../../results/research/route-b/v191-step05-acc-formal/README.md).

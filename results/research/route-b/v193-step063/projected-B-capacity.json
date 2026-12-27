@@ -1,0 +1,91 @@
+{
+  "protocol_sha256": "40ca3de2708556bdf275aecd88dfe087841e6e944968f035bf31301a4feb5896",
+  "input_freeze_sha256": "27370fc4d3f4a2e5232fd2cd58ba7c41d935bd39f5f4590044c8e7c126bf2a45",
+  "implementation_sha256": "87a1a1a90639f9dadc3686b29c3de50f59213ddd969cec5d6d18cf476f3b6866",
+  "centers": [
+    "historical-anchor",
+    "interior-in-band",
+    "low-acc-low-peak",
+    "shallow-high-ast-high-peak",
+    "low-acc-high-ast-in-band",
+    "high-acc-low-ast"
+  ],
+  "scope": "Existing B weights replayed in the 60-dimensional marginal.",
+  "B": {
+    "lambda": 0.5,
+    "strict_delta_cap": 0.97,
+    "strict_H_cap": 0.8852928099999999,
+    "projected_seeds": {
+      "2612692931": {
+        "weight_sha256": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+        "delta": [
+          0.7271764882104441,
+          0.4364393932884348,
+          0.7594408719270335,
+          0.566969679238503,
+          0.7300948640738645,
+          0.5231442132262687
+        ],
+        "sum_weights": [
+          1.0000000000000004,
+          1.0,
+          1.0,
+          1.0,
+          0.9999999999999999,
+          0.9999999999999998
+        ],
+        "negative_double_trace": [
+          0.27961425836448994,
+          0.03628238049599502,
+          0.3326410676793151,
+          0.10333307090364723,
+          0.28413005372620115,
+          0.07490067005661305
+        ],
+        "directions": 64
+      },
+      "2612692932": {
+        "weight_sha256": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+        "delta": [
+          0.727089101798561,
+          0.43662883903445576,
+          0.7595028941230739,
+          0.56696080185725,
+          0.7300027131149746,
+          0.5230327258362942
+        ],
+        "sum_weights": [
+          0.9999999999999996,
+          0.9999999999999998,
+          0.9999999999999998,
+          0.9999999999999999,
+          1.0,
+          1.0
+        ],
+        "negative_double_trace": [
+          0.27947987512752304,
+          0.03634541806273393,
+          0.3327497458280582,
+          0.10332659926641102,
+          0.28398663181492834,
+          0.07483684206409526
+        ],
+        "directions": 64
+      }
+    }
+  },
+  "E": {
+    "lambda": 0.5,
+    "strict_delta_cap": 0.97,
+    "strict_H_cap": 0.8852928099999999,
+    "complete_physical_tensor_match_requires_delta": "(H_P/(2 lambda))**(1/4)"
+  },
+  "strict_positive_variance_single_axis_H_cap_if_delta_cap_relaxed": 1.0,
+  "simultaneous_group_rule": "H_B < 2 lambda delta_cap^4 max_g rank_g; rank lower bound is floor(H_P/cap)+1.",
+  "held_out_physical_confirmation_opened": false,
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "passed": true
+}

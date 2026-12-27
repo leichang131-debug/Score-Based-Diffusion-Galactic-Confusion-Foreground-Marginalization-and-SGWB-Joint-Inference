@@ -1,5 +1,7 @@
 # Route B execution
 
+[Build the 06.3 source bank](build-tdcii-v193-step063-source-bank.py), [compute fourth cumulant bounds](run-tdcii-v193-step063-tensor.py), [measure fixed and nuisance-adjusted sound information](measure-tdcii-v193-step063-information.py) and [verify the panel](verify-tdcii-v193-step063.py). [Replay guide](../../../results/research/route-b/v193-step063/README.md).
+
 [Build the 06.2 covariance bank](build-tdcii-v193-step062-bank.py), [run exact and radius-128 Gaussian solves](run-tdcii-v193-step062.py) and [verify the frozen comparison](verify-tdcii-v193-step062.py). [Results and replay](../../../results/research/route-b/v193-step062/README.md).
 
 [Run 02.8](run-tdcii-v191-step028.py) generates the frozen development inputs, trains the matched arms and assesses the likelihood, costs and power. [Explicit moment replay](tdcii_budget_explicit.py) runs before assessment. [Independent verifier](verify-tdcii-v191-step028.py) replays the experiment archive. [Reproduction and findings](../../../results/research/route-b/v191-step028/README.md).
