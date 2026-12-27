@@ -1,0 +1,25 @@
+{
+  "stage": "06.4 fixed-observation derivative stencil refinement",
+  "protocol_sha256": "ff14179e11fad550fe51995c7cb9dadbb7314cdfdf001c187cd82999a53a24ad",
+  "original_two_prior_scaled_steps": [
+    0.001,
+    0.0005
+  ],
+  "refined_two_prior_scaled_steps": [
+    0.000125,
+    6.25e-05
+  ],
+  "trigger": {
+    "center": "low-acc-low-peak-validation",
+    "window": "f395-0",
+    "direction": "acc_ast",
+    "gaussian_analytic_vs_original_finest_abs_nat_per_u": 0.0016656367945167005,
+    "frozen_tolerance_nat_per_u": 0.001
+  },
+  "scope": "Replay all original physical center/window/direction rows at both refined steps with the same fixed raw observations, models, likelihoods, and tolerance. Retain the original two-step result.",
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "held_out_physical_confirmation_opened": false
+}
