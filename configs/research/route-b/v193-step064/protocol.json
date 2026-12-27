@@ -1,0 +1,1419 @@
+{
+  "stage": "v1.9.3 06.4 normalized grouped physical development",
+  "parent_commit": "8908996117216b21fb67d68cb91be5b027bb34dd",
+  "parent_report": "results/research/route-b/v193-step063/independent-verification.json",
+  "pinned_repository_sha256": {
+    "configs/research/route-b/v193-step063/protocol.json": "40ca3de2708556bdf275aecd88dfe087841e6e944968f035bf31301a4feb5896",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.3.tex": "decd05c6f6af790ca69ce5558c1a2cd3bb9819d27a0f37337d23d54d0241b5ce",
+    "results/research/route-b/v193-step063/SHA256SUMS": "6bddb75db83a69977c5c14f28635cd9a2e8f4bea477a0ed02b74a1af78c95040",
+    "results/research/route-b/v193-step063/input-freeze.json": "27370fc4d3f4a2e5232fd2cd58ba7c41d935bd39f5f4590044c8e7c126bf2a45",
+    "results/research/route-b/v193-step063/source-bank.json": "f2cee3affa6c2d90c9bb5f364c3e85fac8143033e309239d79fa4fc088365af0",
+    "results/research/route-b/v193-step063/covariance-bank.json": "49e04c5ba0f438738f83e9b842b53e27e0137c33e56ed944029516ef2f390559",
+    "results/research/route-b/v193-step063/dense-bridge.json": "7bd8d9ab8049116d08f0400cb4792f5a7fb5fcb967c7fb5f41f0e312ff16f180",
+    "results/research/route-b/v193-step063/independent-verification.json": "f197d3ca5a508e10a7de9c62453c4bab65ff093e1bbf17eb119af575341a9a10",
+    "results/research/route-b/v193-step063/tensor-receipt.json": "f7bee71a65eab4bff35ce405ec8ea892de3b6907c949e7c5c66c775e882a715e",
+    "results/research/route-b/v193-step063/tensor-witness.npz": "de67cdb94c92957d20afc6d91c2d9d3124ab85b38b7989ac6358cb6b6324beb5",
+    "results/research/route-b/v193-step063/scatter-tensor-norm.json": "cefc2d50f541c6f99dce9f298d436829f00d04cf4c16e8694f4c8c3633bbade6",
+    "results/research/route-b/v193-step063/sound-information.json": "7d92b8e853bd1fddcc0a3e00ff6001d7072ece037115f423f3f0d97628a0dd5d",
+    "scripts/research/route-b/build-tdcii-v193-step063-bank.py": "2030872e39e777c4eac0437e1523217dd1567b18a1b13459748a73c8be724659",
+    "scripts/research/route-b/run-tdcii-v193-step063-tensor.py": "16469ddf5ba402645d93142ac0eb29ffea4125791f0678ef456bbf226fad429f",
+    "scripts/research/route-b/build-tdcii-v193-step063-source-bank.py": "2ea14d1b7e25588f5f63911192506ea8b250d77849d725ca32bb8b5bfea4b9f7",
+    "scripts/research/route-b/measure-tdcii-v193-step063-information.py": "7a49d3f37a801087ef6200cf3070b11ec6fc1e0976c28a601779f1d8287983c9",
+    "scripts/research/route-b/tdcii_v193_step062_gaussian.py": "7ea29d26c4c9509c0327f7005023213ea966d8470da7986e39768fe38fae6f5d",
+    "scripts/research/route-b/tdcii_explicit_density.py": "880d256fd60eda3bd2ba73805de83d9fc236037e2484b30ee2b44150eadb85e2",
+    "scripts/research/route-b/tdcii_explicit_tensor.py": "56d8d764be13062257e3c9b26430ca37d0256da6d0a9a5f6e254b1127959812b",
+    "results/research/route-b/v193-step0603/spectral-tables.npz": "8912e4b41015764240c8d88c8e8b66877939deb82f024c0dc9cca22e3fb63018",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "runs/route-a/tdcii-p2-convergence/spectral-levels.npz": "95859994bd0e346faf21265171a11515ad2a70acfd825d43aef36a66304aabe2",
+    "configs/research/route-b/tdcii-v191-step028-redo.json": "a798e289c91762ed698f06c0bc8fb9faf0e88608314b1d5dc1fc58d848437657",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692931.npz": "6cefeb99b04d1a8b951f0f60b7f6b318811505547fbe23b612c0b456ac05274c",
+    "results/research/route-b/v191-step028-redo/weights/physical-B-2612692932.npz": "69cb651a6c3ca49dc1091b43b00293b71d9aeb2ba2a5dd7b47bf4c8d74eb3c6d",
+    "results/research/route-b/v191-step028-redo/weights/physical-anchor.npz": "e7840734d3bdcd38ca4211ec0d1e4837d2d1732273f281c84afe221814ea6a6f"
+  },
+  "geometry": "equal_arm_td, XYZ2, PN0, fractional-frequency TDC II",
+  "layout": {
+    "cadence_s": 5,
+    "days": 2,
+    "raw_samples_per_day": 17280,
+    "fft_samples": 17214,
+    "crop_each_side": 33,
+    "raw_day_starts_tcb_s": [
+      180.0,
+      86580.0
+    ],
+    "processing": [
+      "crop",
+      "subtract_retained_mean",
+      "symmetric_Hann",
+      "unscaled_rFFT",
+      "frequency_selection"
+    ],
+    "full_fft_bin_inclusive": [
+      87,
+      481
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "projection_fft_bins": [
+      87,
+      88,
+      284,
+      285,
+      481
+    ],
+    "full_real_dimension": 4740,
+    "projection_real_dimension": 60,
+    "complex_channels": [
+      "X2",
+      "Y2",
+      "Z2"
+    ],
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "packing": "C-order [day, bin, Re(U@XYZ), -Im(U@XYZ)], each part has 3 channels",
+    "byte_encoding": "C-order little-endian float64 or int64; complex128 before packing"
+  },
+  "foreground": {
+    "phase_epoch_tcb_s": 0,
+    "phase_key": [
+      2612930631,
+      1,
+      0,
+      0
+    ],
+    "archived_realization_keys": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "algorithm": "NumPy PCG64 keyed by SeedSequence([root, geometry, center, realization, role, catalogue_row_id]); role 5 P, role 6 G; no day/bin/worker key",
+    "source_ids_count": 218547,
+    "source_ids_sha256": "33b0815f307d86fd6e7d2bc547e2bc2c7a3224b2fb040aad45950c8a17094ca9",
+    "source_ids_archive": "runs/route-a/tdcii-p2-convergence/spectral-levels.npz",
+    "observation_renderer": "sequential_retardation",
+    "covariance_renderer": "archived_Triangle",
+    "archived_phase_coefficient_hashes": {
+      "G": "246c9afffad87c979eb775f62237f19f53f36fce2d77e27331f0398db597c91b",
+      "P": "9c6413e4c5da7792142b6aafc93477609ce56a27efaf7f88a4bc4fa267d97239"
+    }
+  },
+  "prior_bounds": [
+    [
+      0.0,
+      20.0
+    ],
+    [
+      0.0,
+      20.0
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14.0,
+      -9.0
+    ],
+    [
+      -1.0,
+      3.0
+    ],
+    [
+      -13.0,
+      -10.0
+    ],
+    [
+      -3.0,
+      -0.5
+    ]
+  ],
+  "centers": [
+    {
+      "id": "historical-anchor",
+      "stratum": "historical-anchor",
+      "theta": [
+        3.4,
+        7.7,
+        -15.19,
+        -5.47,
+        -6.11,
+        -5.99,
+        -11.65,
+        0.72,
+        -11.63,
+        -2.5
+      ],
+      "role": "basis_anchor",
+      "bounds": null,
+      "parent_index": 0
+    },
+    {
+      "id": "interior-in-band",
+      "stratum": "interior-in-band",
+      "theta": [
+        10.349527566338573,
+        5.670369386958265,
+        -15.329045353540844,
+        -5.387347494611854,
+        -6.265169602175195,
+        -6.010075861429176,
+        -12.58115406415005,
+        2.2064167984865297,
+        -11.79854603819409,
+        -2.7239709842773916
+      ],
+      "role": "fit",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.85,
+          -2.38
+        ]
+      ],
+      "seed_key": [
+        2612930730,
+        1,
+        0
+      ],
+      "parent_index": 1
+    },
+    {
+      "id": "low-acc-low-peak",
+      "stratum": "low-acc-low-peak",
+      "theta": [
+        0.7194774079032824,
+        5.816193134598599,
+        -15.231399784426582,
+        -5.314338373063245,
+        -6.255377228456393,
+        -5.861518196210258,
+        -11.828661392908803,
+        0.6199503316056875,
+        -11.102906242972258,
+        -2.977766456130166
+      ],
+      "role": "fit",
+      "bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.995,
+          -2.965
+        ]
+      ],
+      "seed_key": [
+        2612930730,
+        1,
+        1
+      ],
+      "parent_index": 2
+    },
+    {
+      "id": "shallow-high-ast-high-peak",
+      "stratum": "shallow-high-ast-high-peak",
+      "theta": [
+        3.2611232878636223,
+        11.078440053989032,
+        -15.100791637195263,
+        -5.56826095285405,
+        -6.2151908245960525,
+        -5.998082447895529,
+        -9.1837969976946,
+        -0.8057876448466983,
+        -10.954340346406877,
+        -1.7983430911363798
+      ],
+      "role": "fit",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -1.85,
+          -1.45
+        ]
+      ],
+      "seed_key": [
+        2612930730,
+        1,
+        2
+      ],
+      "parent_index": 3
+    },
+    {
+      "id": "low-acc-high-ast-in-band",
+      "stratum": "low-acc-high-ast-in-band",
+      "theta": [
+        1.2638568192323139,
+        11.932881017473658,
+        -15.077418112022562,
+        -5.596790738823651,
+        -6.103966776167359,
+        -5.847276843184876,
+        -9.507111460471478,
+        -0.8659069498097375,
+        -10.707407591976477,
+        -2.5287580906703253
+      ],
+      "role": "fit",
+      "bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.85,
+          -2.38
+        ]
+      ],
+      "seed_key": [
+        2612930730,
+        1,
+        3
+      ],
+      "parent_index": 4
+    },
+    {
+      "id": "high-acc-low-ast",
+      "stratum": "high-acc-low-ast",
+      "theta": [
+        15.469344231300166,
+        15.448086856888237,
+        -15.07729284604874,
+        -5.620065003174844,
+        -6.08004431754194,
+        -5.849301530294875,
+        -13.32493195574901,
+        2.3583288438112384,
+        -10.635733139154393,
+        -2.4474097726562105
+      ],
+      "role": "fit",
+      "bounds": [
+        [
+          15.0,
+          20.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -14.0,
+          -13.25
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.73,
+          -2.4
+        ]
+      ],
+      "seed_key": [
+        2612930730,
+        1,
+        4
+      ],
+      "parent_index": 5
+    },
+    {
+      "id": "interior-in-band-validation",
+      "stratum": "interior-in-band",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.85,
+          -2.38
+        ]
+      ],
+      "theta": [
+        11.186970145537408,
+        16.10205142772561,
+        -15.069426979339212,
+        -5.315115146990034,
+        -6.106638762571782,
+        -5.960420411945185,
+        -10.160745386186068,
+        1.308623152616052,
+        -11.458089957800423,
+        -2.8462627856365312
+      ],
+      "role": "validation",
+      "seed_key": [
+        2612930740,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "low-acc-low-peak-validation",
+      "stratum": "low-acc-low-peak",
+      "bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.995,
+          -2.965
+        ]
+      ],
+      "theta": [
+        1.2682636241390113,
+        13.186327618573882,
+        -15.190114163526605,
+        -5.597349050904636,
+        -6.235949269457723,
+        -6.057032180642342,
+        -12.127259195550678,
+        2.1355974535906133,
+        -11.93001625762595,
+        -2.974600921985494
+      ],
+      "role": "validation",
+      "seed_key": [
+        2612930740,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "shallow-high-ast-high-peak-validation",
+      "stratum": "shallow-high-ast-high-peak",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -1.85,
+          -1.45
+        ]
+      ],
+      "theta": [
+        8.17521141406085,
+        4.991031042304222,
+        -15.24209384737034,
+        -5.617513553390303,
+        -6.057861482103687,
+        -5.784768349064801,
+        -9.454124501459734,
+        -0.7069827522267773,
+        -11.967440963792585,
+        -1.6843409018511175
+      ],
+      "role": "validation",
+      "seed_key": [
+        2612930740,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "low-acc-high-ast-in-band-validation",
+      "stratum": "low-acc-high-ast-in-band",
+      "bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.85,
+          -2.38
+        ]
+      ],
+      "theta": [
+        0.7197496723673509,
+        11.024163701300115,
+        -15.314976425645105,
+        -5.282556766843647,
+        -6.082166555929775,
+        -6.122555085762331,
+        -10.106270956166222,
+        -0.7841100243966163,
+        -10.74279605388181,
+        -2.621236632134273
+      ],
+      "role": "validation",
+      "seed_key": [
+        2612930740,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "high-acc-low-ast-validation",
+      "stratum": "high-acc-low-ast",
+      "bounds": [
+        [
+          15.0,
+          20.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -14.0,
+          -13.25
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.73,
+          -2.4
+        ]
+      ],
+      "theta": [
+        17.171521638757245,
+        4.846935454274915,
+        -15.070723326144927,
+        -5.570377716445282,
+        -6.209373267199862,
+        -5.883318761483852,
+        -13.414286434689132,
+        2.2170651554190433,
+        -11.271485675836363,
+        -2.5606368096301653
+      ],
+      "role": "validation",
+      "seed_key": [
+        2612930740,
+        1,
+        4
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "id": "five-scattered",
+      "fft_bins": [
+        87,
+        88,
+        284,
+        285,
+        481
+      ],
+      "rank": 32,
+      "dimension": 60
+    },
+    {
+      "id": "f16-0",
+      "fft_bins": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "rank": 64,
+      "dimension": 192
+    },
+    {
+      "id": "f395-0",
+      "fft_bins": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481
+      ],
+      "rank": 128,
+      "dimension": 4740
+    }
+  ],
+  "projection": {
+    "selector_id": "five-scattered",
+    "parent_id": "f395-0",
+    "seed": 2612930744,
+    "tail_draws": 8192,
+    "physical_tail_draws": 256,
+    "tail_probs": [
+      0.99,
+      0.999
+    ],
+    "probe_count": 24,
+    "control_delta": 0.65
+  },
+  "derivatives": {
+    "seed": 2612930745,
+    "fixed_y_observations": 2,
+    "relative_step_sizes": [
+      0.001,
+      0.0005
+    ],
+    "physical_centers": [
+      "historical-anchor",
+      "low-acc-low-peak-validation"
+    ],
+    "direction_labels": [
+      "galactic_A2_alpha2",
+      "acc_ast",
+      "sound_wave"
+    ],
+    "directions": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.21,
+        0.29,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -2.35,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.37,
+        -0.5
+      ]
+    ],
+    "scope": "Hold observed raw y fixed. Include Gaussian factor, density determinant, trainable head and mixing terms, and test varying group frames and normalizing weights on separate smooth controls."
+  },
+  "models": {
+    "lambda": 0.5,
+    "delta_cap": 0.97,
+    "groups": 2,
+    "ranks": {
+      "five-scattered": 32,
+      "f16-0": 64,
+      "f395-0": 128
+    },
+    "basis_top_atoms": 512,
+    "head_hidden_width": 16,
+    "initial_delta_clip": [
+      0.02,
+      0.9
+    ],
+    "basis_policy": "Historical anchor alone. Pivoted QR and left singular directions from identical frozen whitened phase atoms, with deterministic signs and completion. Freeze signed directions in each native-white chart for all centers and heads.",
+    "arm_policy": {
+      "D": "Complete finite-window Gaussian in each selected chart.",
+      "L": "Shared-frame conditional diagonal Gaussian variance correction trained as a development linear control.",
+      "E_legacy": "Single-active physical E capacity counterexample retained from 06.3. Evaluate only feasible domains and label the scope.",
+      "E_group": "Same normalized family and matched epochs and seed starts. Source physical fourth projections and exact model Gram only.",
+      "B": "Fixed positive conditional density with clean P likelihood, shared physics losses and analytic VP observation-score DSM.",
+      "B_noDSM": "Same B including remaining losses, order, init, noise, batches and costs tracked. DSM coefficient exactly zero."
+    }
+  },
+  "training": {
+    "seeds": [
+      2612930742,
+      2612930743
+    ],
+    "data_root": 2612930741,
+    "center_root": 2612930740,
+    "updates": 192,
+    "batch_size": 16,
+    "draws_per_center": 16,
+    "noise_replicates_per_update": 1,
+    "optimizer": {
+      "name": "Adam",
+      "lr": 0.008,
+      "ema_decay": 0.95,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "loss": {
+      "tensor": 1.0,
+      "double_trace": 0.2,
+      "clean_nll": 0.05,
+      "dsm": 1.0
+    },
+    "vp": {
+      "beta_start": 0.1,
+      "beta_end": 20.0,
+      "t_min": 0.015
+    },
+    "loss_scaling": "Normalize source tensor and H losses by positive source statistics at the fit center (with floor 1e-12). Clean likelihood and exact analytic score residual use the union-frame dimension. Frozen data and targets determine common physical per-axis initialization, followed by seed-matched small head starts.",
+    "selection": "One preregistered basis/rank per window and final EMA per arm and seed. Zero tuning choices after training.",
+    "scope": "One source-roster phase generation per center and realization shared across projected windows. Train only on fit rows. Five new validation centers and independently seeded realizations act as a development gate. Prior LC5.8 and 06.5 confirmation streams stay sealed."
+  },
+  "acceptance": {
+    "orthogonality_relative_max": 1e-10,
+    "moment_relative_max": 1e-10,
+    "whitening_covariance_relative_max": 1e-10,
+    "zero_correction_nat_max": 1e-07,
+    "normalized_small_quadrature_abs_max": 1e-08,
+    "tensor_contraction_relative_max": 1e-10,
+    "fixed_y_derivative_abs_nat_per_u_max": 0.001,
+    "toy_derivative_abs_max": 1e-06,
+    "frozen_budget_groups": 2,
+    "required_new_validation_centers": 5,
+    "noninferior_condition": "Both B seeds must show strict mean full tensor squared error improvement against D at every registered window, and positive mean improvement on the pressure-window aggregate. Retain every held-out row; separately report H relative error, marginal Fisher and NLL/scores. E_group/B_noDSM are equal-budget mechanistic comparators.",
+    "strict_solver_gates": "Density, whitening, determinant, mean/covariance, orthogonal ranks, synthetic matched mixture, fixed-raw-y derivatives, and exact complete tensor Gram contractions checked for every declared domain.",
+    "scope": "06.4 development only; independent development holdout and engineering gates. 06.5 confirmation, tail tests, H accuracy under stress and broader production each need their own validation."
+  },
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "held_out_physical_confirmation_opened": false,
+  "production_admitted": false
+}
