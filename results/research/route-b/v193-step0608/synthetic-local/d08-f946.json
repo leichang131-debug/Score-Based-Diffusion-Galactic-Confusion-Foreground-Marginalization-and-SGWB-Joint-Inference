@@ -1,0 +1,258 @@
+{
+  "tier": {
+    "id": "d08-f946",
+    "days": 8,
+    "bin_first": 87,
+    "bin_last": 1032,
+    "frequency_bins_per_day": 946,
+    "complex_dimension": 22704,
+    "real_dimension": 45408,
+    "one_dense_fp64_matrix_bytes": 16495091712
+  },
+  "operator": "Synthesized periodic stationary covariance action A F* S F A^T.",
+  "limitations": "Synthetic spectra and independent numerical vectors. This measures an operator module, excluding the physical foreground, matrix solve, log determinant, normalized D/B call, and chain.",
+  "layout": {
+    "raw_samples_per_day": 17280,
+    "raw_cropped_each_side": 33,
+    "cadence_s": 5.0,
+    "fft_samples_per_day": 17214,
+    "periodic_record_samples": 138240,
+    "global_fft": "ortho",
+    "daily_fft": "unscaled",
+    "daily_window": "symmetric Hann",
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "ordering": "day, bin, Re(stableXYZ), -Im(stableXYZ)",
+    "periodic_spectrum_endpoints": "zero global DC and Nyquist"
+  },
+  "resource_checks": {
+    "host_process_hwm_before_tier_bytes": 56098816,
+    "host_process_hwm_after_tier_bytes": 111230976,
+    "host_available_before_bytes": null,
+    "host_available_after_bytes": null,
+    "device_before": {
+      "execution_device": "cpu"
+    },
+    "device_after": {
+      "execution_device": "cpu"
+    },
+    "host_hwm_scope": "Whole isolated tier process including small dense correctness oracle."
+  },
+  "timing_seconds": {
+    "operator_construction_after_small_reference": 0.0002831670000205122,
+    "first_spectral_build": 0.00048079199996209354,
+    "cold_matvec_after_construction": 0.016903582999930222,
+    "warmup_matvec": [
+      0.014303750000067339,
+      0.014481458000091152,
+      0.014036583999995855,
+      0.014353916999993999,
+      0.01449504100003196
+    ],
+    "same_spectrum_matvec": {
+      "samples": [
+        0.015181374999997388,
+        0.014357958000005056,
+        0.015424750000079257,
+        0.01494375000004311,
+        0.0147887499999797,
+        0.01478862500005107,
+        0.014819666999983383,
+        0.014840665999940938,
+        0.014769333000003826,
+        0.014860166999937974
+      ],
+      "mean": 0.01487750410000217,
+      "median": 0.01483016649996216,
+      "p95": 0.015315231250042416
+    },
+    "distinct_spectrum_calls": [
+      {
+        "theta": -0.8,
+        "spectral_refresh_seconds": 0.00022874999990563083,
+        "matvec_seconds": 0.015002999999978783,
+        "total_seconds": 0.015231749999884414
+      },
+      {
+        "theta": -0.6545454545454545,
+        "spectral_refresh_seconds": 0.0002502500000218788,
+        "matvec_seconds": 0.01447999999993499,
+        "total_seconds": 0.014730249999956868
+      },
+      {
+        "theta": -0.509090909090909,
+        "spectral_refresh_seconds": 0.0002207499999258289,
+        "matvec_seconds": 0.014457708000009006,
+        "total_seconds": 0.014678457999934835
+      },
+      {
+        "theta": -0.36363636363636365,
+        "spectral_refresh_seconds": 0.00022124999998140993,
+        "matvec_seconds": 0.01452174999997169,
+        "total_seconds": 0.0147429999999531
+      },
+      {
+        "theta": -0.21818181818181814,
+        "spectral_refresh_seconds": 0.00022604200000841956,
+        "matvec_seconds": 0.014811125000051106,
+        "total_seconds": 0.015037167000059526
+      },
+      {
+        "theta": -0.07272727272727264,
+        "spectral_refresh_seconds": 0.0002257499999132051,
+        "matvec_seconds": 0.0149991250000312,
+        "total_seconds": 0.015224874999944404
+      },
+      {
+        "theta": 0.07272727272727275,
+        "spectral_refresh_seconds": 0.00022724999996626138,
+        "matvec_seconds": 0.014767375000019456,
+        "total_seconds": 0.014994624999985717
+      },
+      {
+        "theta": 0.21818181818181825,
+        "spectral_refresh_seconds": 0.00022058399997604283,
+        "matvec_seconds": 0.014342791999979454,
+        "total_seconds": 0.014563375999955497
+      },
+      {
+        "theta": 0.36363636363636376,
+        "spectral_refresh_seconds": 0.00021875000004456524,
+        "matvec_seconds": 0.014191916999948262,
+        "total_seconds": 0.014410666999992827
+      },
+      {
+        "theta": 0.5090909090909093,
+        "spectral_refresh_seconds": 0.00022379199992883514,
+        "matvec_seconds": 0.014613708000069892,
+        "total_seconds": 0.014837499999998727
+      },
+      {
+        "theta": 0.6545454545454548,
+        "spectral_refresh_seconds": 0.000221624999994674,
+        "matvec_seconds": 0.014473708999958035,
+        "total_seconds": 0.014695333999952709
+      },
+      {
+        "theta": 0.8,
+        "spectral_refresh_seconds": 0.00021970900002088456,
+        "matvec_seconds": 0.014592874999948435,
+        "total_seconds": 0.01481258399996932
+      }
+    ],
+    "distinct_spectrum_refresh": {
+      "samples": [
+        0.00022874999990563083,
+        0.0002502500000218788,
+        0.0002207499999258289,
+        0.00022124999998140993,
+        0.00022604200000841956,
+        0.0002257499999132051,
+        0.00022724999996626138,
+        0.00022058399997604283,
+        0.00021875000004456524,
+        0.00022379199992883514,
+        0.000221624999994674,
+        0.00021970900002088456
+      ],
+      "mean": 0.00022537516664063636,
+      "median": 0.00022270849996175457,
+      "p95": 0.0002384249999579424
+    },
+    "distinct_spectrum_matvec": {
+      "samples": [
+        0.015002999999978783,
+        0.01447999999993499,
+        0.014457708000009006,
+        0.01452174999997169,
+        0.014811125000051106,
+        0.0149991250000312,
+        0.014767375000019456,
+        0.014342791999979454,
+        0.014191916999948262,
+        0.014613708000069892,
+        0.014473708999958035,
+        0.014592874999948435
+      ],
+      "mean": 0.014604590333325026,
+      "median": 0.014557312499960062,
+      "p95": 0.015000868750007612
+    },
+    "distinct_spectrum_total": {
+      "samples": [
+        0.015231749999884414,
+        0.014730249999956868,
+        0.014678457999934835,
+        0.0147429999999531,
+        0.015037167000059526,
+        0.015224874999944404,
+        0.014994624999985717,
+        0.014563375999955497,
+        0.014410666999992827,
+        0.014837499999998727,
+        0.014695333999952709,
+        0.01481258399996932
+      ],
+      "mean": 0.014829965499965661,
+      "median": 0.01477779199996121,
+      "p95": 0.01522796874991741
+    }
+  },
+  "algebra": {
+    "small_dense": {
+      "dimension": 126,
+      "dense_matrix_relative_error": 2.3463763646091486e-15,
+      "symmetry_relative_error": 1.976405540360826e-16,
+      "normalized_adjoint_error": 1.5396053814395901e-15,
+      "min_eigenvalue": 1.807546279042402
+    },
+    "tier_bilinear_symmetry_relative": 1.9948930867275156e-14,
+    "positive_rayleigh_quotients": [
+      2399.3065915715474,
+      2396.593780205164
+    ],
+    "same_tier_cuda_cpu_max_relative": null
+  },
+  "complete_D_calls": 0,
+  "complete_B_calls": 0,
+  "sampling_transitions": 0,
+  "passed": true,
+  "stage": "v1.9.3 06.0.8 synthetic stationary operator",
+  "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd",
+  "scope": "local",
+  "host_fingerprint": null,
+  "host_receipt_sha256": null,
+  "script_sha256": "963fc48394c916f97a11393b226afa8a015678d9981f87bc4f3b61522b83c8e9",
+  "dtype": "float64 and complex128",
+  "backend": "cpu",
+  "cuda_import_and_context_seconds": null,
+  "hardware": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "model": "arm",
+    "python": "3.11.14",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "blas_thread_settings": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  }
+}

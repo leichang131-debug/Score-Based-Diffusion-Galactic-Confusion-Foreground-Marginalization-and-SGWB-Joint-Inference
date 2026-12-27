@@ -1,0 +1,88 @@
+{
+  "host_fingerprint": "9a9615afcf7ae031b7be01efafa3b107524d47c8d86bd1880afea1a231d73029",
+  "stage": "v1.9.3 06.0.8",
+  "protocol_sha256": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd",
+  "observed_utc_epoch_seconds": 1798336681.144166,
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.11.14",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "torch": "2.14.1",
+    "arviz": "0.21.0",
+    "matplotlib": "3.11.2",
+    "h5py": "3.16.0",
+    "psutil": "7.2.2"
+  },
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": null,
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "gpu_inventory": {
+    "gpu_inventory": {
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=index,name,driver_version,memory.total,memory.free",
+        "--format=csv,noheader,nounits"
+      ],
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'nvidia-smi'"
+    },
+    "gpu_compute_processes": {
+      "argv": [
+        "nvidia-smi",
+        "--query-compute-apps=gpu_uuid,pid,used_memory",
+        "--format=csv,noheader,nounits"
+      ],
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'nvidia-smi'"
+    },
+    "cpu": {
+      "argv": [
+        "lscpu"
+      ],
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'lscpu'"
+    },
+    "memory": {
+      "argv": [
+        "free",
+        "-b"
+      ],
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'free'"
+    },
+    "disk": {
+      "argv": [
+        "df",
+        "-Pk",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity  Mounted on\n/dev/disk3s5   482746452 134000000 319600000    30%    /System/Volumes/Data\n",
+      "stderr": ""
+    }
+  },
+  "cpu_affinity": null,
+  "cgroup": {
+    "/sys/fs/cgroup/memory.max": null,
+    "/sys/fs/cgroup/memory.current": null,
+    "/sys/fs/cgroup/cpu.max": null,
+    "/sys/fs/cgroup/cpuset.cpus.effective": null,
+    "/sys/fs/cgroup/memory/memory.limit_in_bytes": null,
+    "/sys/fs/cgroup/memory/memory.usage_in_bytes": null
+  },
+  "scratch_available_bytes": 327270400000,
+  "missing_pinned_files": [],
+  "mismatched_pinned_files": [],
+  "server_qualified": false,
+  "hardware_custody_complete": false,
+  "ready": false,
+  "status": "local_smoke"
+}
