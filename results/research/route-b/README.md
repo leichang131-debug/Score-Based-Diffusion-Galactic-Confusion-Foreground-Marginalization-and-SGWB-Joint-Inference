@@ -14,6 +14,7 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a missing-only historical Forward replay](v193-step065a-forward-missing-only/README.md). Both replay banks pass the seven covariance planes and all 220 registered weak coordinates. Historical whole-stream SHA remains unmatched.
 - [06.5a repaired whitening](v193-step065a-repaired-whitening/README.md). The two-limb whitening repair qualifies the a-012/A direction gate. The control panel records analytical all-source bounds and independently evaluated contractions. Historical bands 00 and 01 continue to block the 52-center replay.
 
 - [06.5a high precision directional whitening](v193-step065a-high-precision-direction/README.md). The isolated solve and contraction terms pass. The two signed factor comparisons exceed the registered numerical gates on all six a-012/A endpoints. The 52-center replay remains closed.

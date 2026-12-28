@@ -1,0 +1,108 @@
+{
+  "schema": "tdcii-v193-step065a-forward-missing-only-adjudication-v1",
+  "scope": "band-only historical replay",
+  "protocol_sha256": "4a7e8db9c8ff739400f3802b1adf43735b6154fbac561d0bbf29845c4394698c",
+  "wave_pins": {
+    "wave-first.json": "f09600a0faa8f0b6e88c747cfa5c833027dd90697dd35bd68b81e56afabaae7d",
+    "wave-second.json": "2b4ad6b45390d3b2937c17ef95e93018f02d36378f21bb25c28ed0f4d53eec2f",
+    "wave-registration.json": "49f2772e2f5a7c812987a9884372369c024175611ddf6caf420ba1f6ead292fc"
+  },
+  "band_audit": {
+    "band_handoff_sha256": "ae8f49b11088c2c584236dadd9be3e6d73a28c6fd2e33b7d4065a63b40ba5ce2",
+    "repeat_verifier_sha256": "c3edad2991d1ac92b4ab2e0c254b10cb24f6cf4704b0f7bc3849117103316692",
+    "original_corpus_source_count": 218547,
+    "missing_batch_audit": {
+      "replayed": 104,
+      "byte_recovered": 7,
+      "inherited_prior_paths": 3
+    },
+    "weak_coordinate_summary": {
+      "0": {
+        "denominator": 112,
+        "passed": true,
+        "maximum_relative": {
+          "first_vs_forward": 6.262246333027651e-12,
+          "second_vs_forward": 7.26298525516995e-12,
+          "repeat_vs_forward": 1.4287975143568655e-12,
+          "first_vs_retarded": 2.634045006315485e-07,
+          "second_vs_retarded": 2.634030718336578e-07
+        },
+        "failures": {
+          "first_vs_forward": 0,
+          "second_vs_forward": 0,
+          "repeat_vs_forward": 0,
+          "first_vs_retarded": 112,
+          "second_vs_retarded": 112
+        }
+      },
+      "1": {
+        "denominator": 108,
+        "passed": true,
+        "maximum_relative": {
+          "first_vs_forward": 1.9036422012047553e-12,
+          "second_vs_forward": 2.381590505705822e-12,
+          "repeat_vs_forward": 1.3156398428748457e-12,
+          "first_vs_retarded": 8.812934793146587e-09,
+          "second_vs_retarded": 8.813005425165725e-09
+        },
+        "failures": {
+          "first_vs_forward": 0,
+          "second_vs_forward": 0,
+          "repeat_vs_forward": 0,
+          "first_vs_retarded": 104,
+          "second_vs_retarded": 104
+        }
+      }
+    },
+    "pair_covariance_frobenius": [
+      7.842156439742982e-14,
+      3.156686233132515e-15,
+      5.152069798113636e-18,
+      0.0,
+      0.0,
+      8.451850036533068e-19,
+      0.0
+    ],
+    "complete_covariance_passed": true,
+    "historical_weak_forward_passed": true,
+    "historical_stream_identity_00_01": false,
+    "both_source_rosters_and_phase_match": true,
+    "bank_checks": {
+      "first": {
+        "assembly_sha256": "4c83a4f1ba463a8f451995abe63cd18f3f3a4f857d8ef59e9f63dfa6a5864071",
+        "manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+        "historic_byte_exact_batches": 613,
+        "bands_passed": 7
+      },
+      "second": {
+        "assembly_sha256": "e01475fb10d4eaf85619362e8a78cbfceb2170b8f8f1857388a5f65c8a489414",
+        "manifest_sha256": "3ac583a64862d304eab5b3d73bddb21fe3a4249689a2427862664989a177d7e0",
+        "historic_byte_exact_batches": 613,
+        "bands_passed": 7
+      }
+    }
+  },
+  "controls": {},
+  "new_whitening": {
+    "state": "no independent bound registered for the rebuilt bank endpoints"
+  },
+  "old_spatial_whitening_handoff_sha256": "dbd55f7d3bca66605ddc1a9ba0d5e034dba2dd3b898dbfa3bb232219489df556",
+  "original_rejection_sha256": "899eaa2ec4f2afb60b755227c1ba6ecaac69917790462a975aaafb8c4bbd777e",
+  "all_four_historical_control_point_gates_pass": false,
+  "absolute_source_error_at_missing_original_fourth_endpoints_certified": false,
+  "complete_forward_error_budget_certified": false,
+  "may_start_formal_52": false,
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "held_out_physical_confirmation_opened": false,
+  "new_observation_draws": 0,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
