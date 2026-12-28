@@ -1,0 +1,62 @@
+{
+  "case": "deterministic 28-dimensional Cholesky with covariance condition approximately 10^7",
+  "mp_digits": 90,
+  "whitened_rows": 42,
+  "max_relative_action_error": 1.8165506906309753e-15,
+  "max_error_fraction_of_outward_action_guard": 6.733289681805397e-05,
+  "max_relative_action_guard": 2.698566932674421e-11,
+  "action": {
+    "left_inverse_residual_frobenius": 8.442915776885531e-13,
+    "left_inverse_product_rounding_bound_frobenius": 2.604539348416506e-11,
+    "left_inverse_operator_bound_via_frobenius": 2.6889685061853616e-11,
+    "factor_times_inverse_frobenius_condition_upper": 7034.771124889626,
+    "rounding_model": "binary64 round to nearest, finite normal-range products and sums. Propagated against accepted native Cholesky factor."
+  },
+  "true_H": 1.076481609500546e+16,
+  "H_bracket": {
+    "atoms": 84,
+    "retained_atoms": 4,
+    "total_H_interval": [
+      1.0764816093677174e+16,
+      1.0764816096333738e+16
+    ],
+    "omitted_H_upper": 1.0627838778128308e+16,
+    "omitted_phase_max_squared_norm_upper": 123968868.76234008,
+    "omitted_covariance_operator_upper": 202885452.33513227,
+    "omitted_flattened_tensor_operator_upper": 2.515148001432202e+16,
+    "omitted_full_frobenius_upper": 1.0627838778128308e+16,
+    "omitted_coordinate_gram_frobenius_upper": 1.0627838778128308e+16,
+    "omitted_strict_upper_triangle_frobenius_upper": 5313919389064154.0,
+    "covariance_upper_external": false
+  },
+  "coordinate_sheet_observed_diff": 1.0420934018029033,
+  "coordinate_sheet_guard": {
+    "explicit_phase_count": 84,
+    "maximum_source_support": 28,
+    "source_blocks": 3,
+    "maximum_positive_accumulation_path_operations": 34,
+    "input_and_whitening_sheet_error_frobenius_upper": 683036.3376459437,
+    "nonnegative_phase_accumulation_error_frobenius_upper": 40.63457872740516,
+    "all_coordinate_sheet_error_frobenius_upper": 683076.9722246713,
+    "diagonal_error_norm_upper": 683076.9722246713,
+    "strict_upper_triangle_error_norm_upper": 483008.35913244006,
+    "computed_double_trace_magnitude_upper": 1.076481609500578e+16,
+    "guard_scope": "frobenius coordinate-sheet guard for explicit positive phase sum against exact accepted factor; does not estimate data/transfer/training errors"
+  },
+  "mixed_endpoint_interval": {
+    "positive_model_norm_squared_interval": [
+      3.999999999999999e-12,
+      4.000000000000001e-12
+    ],
+    "positive_physical_inner_product_interval": [
+      68.65782312919927,
+      70.58985656572906
+    ],
+    "raw_signed_delta_interval": [
+      -141.17971313145415,
+      -137.3156462583945
+    ],
+    "coordinate_classification": "negative"
+  },
+  "passed": true
+}
