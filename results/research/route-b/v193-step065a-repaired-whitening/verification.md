@@ -8,7 +8,7 @@ python3 "$s/verify-tdcii-v193-step065a-repaired-whitening-handoff.py" \
   --protocol "$p" --priority "$r/priority/receipt.json" \
   --priority-independent "$r/priority/independent-verification.json" \
   --historical "$r/historical-admission.json" --controls "$r/controls" \
-  --allow-partial --verify-report "$r/handoff.json"
+  --verify-report "$r/handoff.json"
 (cd "$r" && shasum -a 256 -c SHA256SUMS)
 shasum -a 256 -c "$r/code-SHA256SUMS"
 ~~~
