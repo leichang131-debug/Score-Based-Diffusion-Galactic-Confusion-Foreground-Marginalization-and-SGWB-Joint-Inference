@@ -28,15 +28,20 @@ def digest(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def validate(receipt, path, freeze, reg_hash, known, hypotheses):
+def validate(receipt, path, freeze, reg_hash, known, hypotheses, variant):
     name = receipt.get("center")
     prefix = str(path)
-    require(receipt.get("schema") == "tdcii-v193-step065a-local-construction-whitening-v1"
+    schema = {"direct":"tdcii-v193-step065a-local-construction-whitening-v1",
+              "moments":"tdcii-v193-step065a-moment-whitening-v1"}[variant]
+    require(receipt.get("schema") == schema
             and receipt["protocol_sha256"] == freeze["protocol_sha256"]
             and receipt["runner_sha256"] == freeze["runner_sha256"]
             and receipt["registration_sha256"] == reg_hash
             and receipt["native"]["c_source_sha256"] == freeze["native_sha256"],
             prefix + " receipt inputs changed")
+    if variant == "moments":
+        require(receipt["direct_source_sha256"] == freeze["direct_source_sha256"],
+                prefix + " direct runner dependency changed")
     require(receipt["pair"] == "spatial-replacement" and receipt["pair"] == freeze["pair"]
             and not receipt["full_absolute_forward_budget_certified"]
             and not receipt["eligible_to_start_52"] and not receipt["formal_52_started"]
@@ -67,8 +72,13 @@ def validate(receipt, path, freeze, reg_hash, known, hypotheses):
                     and all(x >= 0 and isfinite(x) for x in matrix.values()),
                     prefix + " matrix enclosure invalid")
             group = bank["local_endpoint_enclosures"][method]
-            require(0 <= group["maximum_per_source_whitening_coordinate_absolute_upper"] < float("inf"),
-                    prefix + " source enclosure invalid")
+            if variant == "direct":
+                require(0 <= group["maximum_per_source_whitening_coordinate_absolute_upper"] < float("inf"),
+                        prefix + " source enclosure invalid")
+            else:
+                spectral = bank["source_second_moment_enclosure"]
+                require(all(0 <= bound < float("inf") for bound in spectral.values()),
+                        prefix + " Gram enclosure invalid")
             endpoints = group["endpoints"]
             require(set(endpoints) == hypotheses, prefix + " method/seed roster changed")
             for hypothesis, values in endpoints.items():
@@ -84,6 +94,7 @@ def validate(receipt, path, freeze, reg_hash, known, hypotheses):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--variant", choices=("direct", "moments"), default="direct")
     parser.add_argument("--registration", type=Path, required=True)
     parser.add_argument("--known-answer", type=Path, required=True)
     parser.add_argument("--runner", type=Path, required=True)
@@ -95,7 +106,9 @@ def main():
     require(digest(args.runner) == freeze["runner_sha256"] == known["runner_sha256"]
             and digest(args.known_answer) == freeze["known_answer_sha256"]
             and known["native"]["c_source_sha256"] == freeze["native_sha256"]
-            and known["known_answer"]["passed"], "Runner or known-answer enrollment changed")
+            and (known["known_answer"]["passed"] if args.variant == "direct" else
+                 all(known["known_answer"][kind]["passed"] for kind in ("direct_checks", "second_moment_checks"))),
+            "Runner or known-answer enrollment changed")
     protocol = load(Path("configs/research/route-b/v193-step065a/protocol.json"))
     hypotheses = {f"{arm}-{seed}" for arm in protocol["method_arms"] for seed in protocol["seeds"]}
     input_receipts = {load(path)["center"]: path for path in args.receipts}
@@ -105,7 +118,7 @@ def main():
     for center, path in sorted(input_receipts.items()):
         receipt = load(path)
         elapsed[center] = receipt["wall_seconds"]
-        rows.extend(validate(receipt, path, freeze, digest(args.registration), known["known_answer"], hypotheses))
+        rows.extend(validate(receipt, path, freeze, digest(args.registration), known["known_answer"], hypotheses, args.variant))
     expected = len(CENTERS)*2*len(METHODS)*len(hypotheses)*len(FAMILIES)
     require(len(rows) == expected == 384, "Wrong number of endpoint checks")
     fields = ("center", "bank", "target", "hypothesis", "family", "upper_over_q_lower")
@@ -114,7 +127,9 @@ def main():
         return {"checks":len(slab),"passing":sum(row[-1] <= ALLOCATION for row in slab),
                 "worst":dict(zip(fields,max(slab,key=lambda row:row[-1]),strict=True))}
 
-    report = {"schema":"tdcii-v193-step065a-spatial-local-whitening-independent-summary-v1",
+    report_schema = {"direct":"tdcii-v193-step065a-spatial-local-whitening-independent-summary-v1",
+                     "moments":"tdcii-v193-step065a-spatial-moment-whitening-independent-summary-v1"}
+    report = {"schema":report_schema[args.variant],
               "verification":"Independent receipt accounting of frozen denominators and all original per-endpoint margins. Multiprecision known answers cover the implementation. This reducer has not rerun the physical source calculations.",
               "registration_sha256":digest(args.registration),
               "runner_sha256":digest(args.runner),

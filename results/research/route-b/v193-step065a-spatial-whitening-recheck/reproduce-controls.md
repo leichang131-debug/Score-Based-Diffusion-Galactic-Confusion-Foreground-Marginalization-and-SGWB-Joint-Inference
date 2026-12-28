@@ -11,8 +11,8 @@ mkdir "$work/control-rerun"
 
 python "$r/audit-tdcii-v193-step065a-spatial-gram.py" \
   --known-answer --out "$work/gram-known-answer"
-python "$r/audit-tdcii-v193-step065a-endpoint-cholesky.py" \
-  --known-answer --out "$work/endpoint-known-answer.json"
+python "$r/audit-tdcii-v193-step065a-endpoint-cholesky-moments.py" \
+  --known-answer --out "$work/endpoint-moments-known-answer.json"
 python - "$work" "$e" "$p" <<'PY'
 from hashlib import file_digest
 import json
@@ -48,13 +48,13 @@ work, evidence = map(Path, sys.argv[1:])
 def sha(path):
     with path.open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
-row = json.loads((evidence / "endpoint-registration.json").read_text())
+row = json.loads((evidence / "endpoint-moments-v2-registration.json").read_text())
 gram = work / "gram-registration.json"
 row["gram_registration_sha256"] = sha(gram)
 row["bank_manifest_sha256"] = json.loads(gram.read_text())["bank_manifests"]
-row["known_answer_sha256"] = sha(work / "endpoint-known-answer.json")
+row["known_answer_sha256"] = sha(work / "endpoint-moments-known-answer.json")
 row["gram_receipt_sha256"] = {s.upper(): sha(work / f"gram-{s}/receipt.json") for s in "ab"}
-with (work / "endpoint-registration.json").open("x") as stream:
+with (work / "endpoint-moments-registration.json").open("x") as stream:
     json.dump(row, stream, indent=2, allow_nan=False)
     stream.write("\n")
 PY
@@ -66,12 +66,12 @@ for n in 10 12 13 40; do
     --source "$work/bank-a" --reference "$work/bank-b" --ordinal "$n" \
     --manifest-sha-a "$pin_a" --manifest-sha-b "$pin_b" \
     --out "$work/control-rerun/canary-$center.json"
-  python "$r/audit-tdcii-v193-step065a-endpoint-cholesky.py" \
+  python "$r/audit-tdcii-v193-step065a-endpoint-cholesky-moments.py" \
     --source "$work/bank-a" --reference "$work/bank-b" \
     --gram-a "$work/gram-a" --gram-b "$work/gram-b" --ordinal "$n" \
-    --registration "$work/endpoint-registration.json" \
-    --known-answer-receipt "$work/endpoint-known-answer.json" \
-    --out "$work/control-rerun/endpoint-chol-$center.json"
+    --registration "$work/endpoint-moments-registration.json" \
+    --known-answer-receipt "$work/endpoint-moments-known-answer.json" \
+    --out "$work/control-rerun/endpoint-moments-chol-$center.json"
 done
 ```
 
@@ -82,9 +82,10 @@ python "$r/verify-tdcii-v193-step065a-spatial-whitening.py" \
   --evidence "$e" --out "$work/decision-verified.json"
 cmp "$e/decision.json" "$work/decision-verified.json"
 python "$r/verify-tdcii-v193-step065a-endpoint-cholesky.py" \
-  --registration "$e/endpoint-registration.json" --known-answer "$e/endpoint-known-answer.json" \
-  --runner "$r/audit-tdcii-v193-step065a-endpoint-cholesky.py" \
-  --out "$work/endpoint-verification.json" "$e"/endpoint-chol-a-*.json
+  --variant moments --registration "$e/endpoint-moments-v2-registration.json" \
+  --known-answer "$e/endpoint-moments-v2-known-answer.json" \
+  --runner "$r/audit-tdcii-v193-step065a-endpoint-cholesky-moments.py" \
+  --out "$work/endpoint-moments-verification.json" "$e"/endpoint-moments-chol-a-*.json
 (cd "$e" && shasum -a 256 -c SHA256SUMS)
 shasum -a 256 -c "$e/code-SHA256SUMS"
 ```

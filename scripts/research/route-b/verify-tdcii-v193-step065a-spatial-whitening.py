@@ -219,18 +219,29 @@ def collect_bounds(row, key, relative_key, pass_key, threshold):
     return values
 
 
-def control_checks(root, plan, plan_sha, bank_sha):
-    registration_path = root / "endpoint-registration.json"
+def control_checks(root, plan, plan_sha, bank_sha, variant):
+    suffix = "-moments" if variant == "moments" else ""
+    base = "endpoint" + suffix
+    revised = base + ("-v2" if variant == "moments" else "")
+    registration_path = root / f"{revised}-registration.json"
     registration = read(registration_path)
     registration_sha = digest(registration_path)
-    runner_sha = script("audit-tdcii-v193-step065a-endpoint-cholesky")
-    check_path = root / "endpoint-known-answer.json"
+    require(registration["bank_manifest_sha256"] == bank_sha
+            and registration["gram_registration_sha256"] == digest(root / "spatial-gram-registration.json")
+            and {s: digest(root / f"gram-{s.lower()}.json") for s in "AB"}
+            == registration["gram_receipt_sha256"], "Changed compensated Gram custody")
+    runner_sha = script("audit-tdcii-v193-step065a-endpoint-cholesky" + suffix)
+    check_path = root / f"{revised}-known-answer.json"
+    known = read(check_path)["known_answer"]
+    known_passed = (
+        known["direct_checks"]["passed"] and known["second_moment_checks"]["passed"]
+        if variant == "moments" else known["passed"]
+    )
     require(registration["runner_sha256"] == runner_sha
             and registration["pair"] == "spatial-replacement"
             and registration["protocol_sha256"] == plan_sha
             and registration["known_answer_sha256"] == digest(check_path)
-            and read(check_path)["known_answer"]["passed"],
-            "Missing pre-run local Cholesky verification")
+            and known_passed, "Missing pre-run local Cholesky verification")
     controls = {}
     aggregate = Counter()
     threshold = plan["validation"]["absolute_forward_budget"]["covariance_and_whitening_at_endpoint"]
@@ -249,12 +260,16 @@ def control_checks(root, plan, plan_sha, bank_sha):
         require([coordinates[k]["entries"] for k in ("diagonal", "strict_mixed")]
                 == [4740, 11_231_430], "Incomplete all-coordinate comparison")
         all_endpoints = [r for model in canary["candidate_endpoints"].values() for r in model.values()]
+        roster = read(CONFIG.with_name("protocol.json"))
+        expected_models = {f"{arm}-{seed}" for arm in roster["method_arms"] for seed in roster["seeds"]}
+        require(set(canary["candidate_endpoints"]) == expected_models, "Unexpected candidate roster")
         require(len(all_endpoints) == 24 and all(
                 row["all_sources_exact"] for row in all_endpoints),
                 "Missing all-source endpoint contraction")
-        chol = read(root / f"endpoint-chol-{center}.json")
+        chol = read(root / f"{base}-chol-{center}.json")
         sealed(chol)
         require(chol["center"] == center and chol["protocol_sha256"] == plan_sha
+                and chol["known_answer"] == known
                 and chol["runner_sha256"] == runner_sha and chol["registration_sha256"] == registration_sha
                 and chol["pair"] == "spatial-replacement" and chol["sources_each"] == 218_547
                 and chol["coefficient_batches_each"] == 720 and chol["phase_rays_each_source"] == 4
@@ -270,6 +285,13 @@ def control_checks(root, plan, plan_sha, bank_sha):
             for r in model.values()]
         require(len(old) == 48, "Previous broad whitening denominator changed")
         bounds = {}
+        require(len(chol["banks"]) == 2 and set(chol["banks"]) == {"A", "B"},
+                "Missing or extraneous control bank")
+        point_flags = canary["historical_fourth_anchors"].values()
+        point_passes = all(x["passed"] for x in point_flags) and all(
+            x["point_gate_passed"] for x in all_endpoints + list(coordinates.values())
+        ) and canary["gaussian_history"]["fixed_likelihood_gate_passed"]
+        require(point_passes == canary["point_gate_passed"], "Canary gate changed")
         for target in ("factor_only", "combined"):
             values = []
             for side in "AB":
@@ -293,6 +315,8 @@ def control_checks(root, plan, plan_sha, bank_sha):
             "endpoint_point_passes": sum(r["point_gate_passed"] for r in all_endpoints),
             "endpoint_historical_interval_passes": sum(r["old_interval_compatible"] for r in all_endpoints),
             "endpoint_point_total": len(all_endpoints), "point_gate_passed": canary["point_gate_passed"],
+            "all_source_mixed_fallbacks": sum(r["exact_fallback_from_retained_mixed"] for r in all_endpoints),
+            "diagnostic_sign_unresolved": sum(r["diagnostic_sign"] == "unresolved" for r in all_endpoints),
             "canary_seconds": canary["wall_seconds"], "local_whitening_seconds": chol["wall_seconds"],
             "previous_broad_conditional_maximum": max(old),
             "conditional_whitening": bounds,
@@ -306,6 +330,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--whitening", choices=("moments", "direct"), default="moments")
     args = parser.parse_args()
     plan, plan_sha = read(CONFIG), digest(CONFIG)
     require(all(digest(Path(name)) == pin for name, pin in plan["pinned_files"].items()),
@@ -317,7 +342,7 @@ def main():
     root = args.evidence
     sources = source_checks(root, plan_sha)
     bank_sha, bands, weak = bank_checks(root, plan_sha)
-    controls, endpoint_totals = control_checks(root, plan, plan_sha, bank_sha)
+    controls, endpoint_totals = control_checks(root, plan, plan_sha, bank_sha, args.whitening)
     passes = {"historical_covariance_all_seven": all(n == list(range(7)) for n in bands.values()),
               "all_historical_weak_coordinates": not any(
                   any(x["new_historical_failure_counts"]["forward"].values()) for x in weak),
@@ -335,6 +360,7 @@ def main():
             "source_verification": sources, "bank_manifest_sha256": bank_sha,
             "historical_covariance_passing_bands": bands,
             "weak_checks": weak, "controls": controls,
+            "whitening_method": args.whitening,
             "whitening_endpoint_totals": endpoint_totals, "gates": passes,
             "may_start_formal_52": all(passes.values()), "formal_52_started": False,
             "new_observation_draws": 0, "held_out_physical_confirmation_opened": False,

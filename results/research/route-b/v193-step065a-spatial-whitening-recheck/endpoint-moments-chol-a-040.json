@@ -1,0 +1,701 @@
+{
+  "schema": "tdcii-v193-step065a-moment-whitening-v1",
+  "center": "a-040",
+  "protocol_sha256": "89c4b92489bbcbf40e527ad5115b7b0bdbe536d0eee65e18b1c2a42f30e64a07",
+  "runner_sha256": "54be8fef782e4f04d6023991810f83c2f2dd3c47b7613f7a8b46cc54c428b3ee",
+  "registration_sha256": "ed4b77eb14799de8faf36da58fde039c8366ce05d54f3729f9e02ba0984a2550",
+  "native": {
+    "c_source_sha256": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+    "binary_sha256": "dfc194e4ab37f131080fc7417edfd8c8f640fed3f47c4fbf8f408104a56aab98",
+    "compiler_flags": [
+      "-O3",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib"
+    ]
+  },
+  "direct_source_sha256": "956614ffd67b1d4110679db6ab4bf322815b3ff9a931aefaca11e58b5b6f18e3",
+  "known_answer": {
+    "direct_checks": {
+      "passed": true,
+      "synthetic_cases": [
+        {
+          "balanced_factor_parameter": 1.0,
+          "exact_product_checks": 9,
+          "congruence_checks": 9,
+          "whitened_component_checks": 12,
+          "strict_endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        },
+        {
+          "balanced_factor_parameter": 4e-06,
+          "exact_product_checks": 9,
+          "congruence_checks": 9,
+          "whitened_component_checks": 12,
+          "strict_endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        }
+      ]
+    },
+    "second_moment_checks": {
+      "passed": true,
+      "exact_rational_phase_moments": 6,
+      "endpoint_upper_checks": 8
+    }
+  },
+  "pair": "spatial-replacement",
+  "banks": {
+    "A": {
+      "bank_manifest_sha256": "7b9b63e5e6e6ffe851d0595ba613a5aec432a6405a0aa89487df0e0ddb07c724",
+      "gram_receipt_sha256": "b9469ed2d4175b0e2ccc86c345ff77948ae4447431b34a4d8045671d905abc4d",
+      "factor_representation_sha256": "bbdab74d92557dce7d8f70321d1302652c27c59c7f9e5f02a8f42fdd6f61af50",
+      "scale_sha256": "36635e0b8fed983eea5e0a53ea8e0dcbb4ad3065884147c7dd9f4d318ed64a36",
+      "represented_inverse_residual_frobenius": 2.8571533487841364e-09,
+      "source_second_moment_enclosure": {
+        "gram_frobenius_before_exact_inverse_upper": 15.111777237776844,
+        "gram_row_sum_before_exact_inverse_upper": 3.659514760163638,
+        "gram_spectral_in_exact_whitening_chart_upper": 3.659514781075234
+      },
+      "matrix_enclosures": {
+        "factor_only": {
+          "midpoint_frobenius": 2.59700498973533e-08,
+          "certified_congruence_frobenius": 2.5970591020992782e-08,
+          "input_radius_after_congruence_frobenius": 5.409750834395309e-13,
+          "multiplication_radius_after_congruence_frobenius": 3.7553535382650705e-19,
+          "entrywise_cholesky_congruence_radius_frobenius": 5.485096092206941e-13,
+          "nonlinear_action_operator_upper": 1.3489433098161238e-15
+        },
+        "combined": {
+          "midpoint_frobenius": 2.292881657410284e-08,
+          "certified_congruence_frobenius": 2.3692080989407467e-08,
+          "input_radius_after_congruence_frobenius": 7.632642797756514e-10,
+          "multiplication_radius_after_congruence_frobenius": 4.221300057630956e-19,
+          "entrywise_cholesky_congruence_radius_frobenius": 7.632689729072378e-10,
+          "nonlinear_action_operator_upper": 1.1226294896589326e-15
+        }
+      },
+      "local_endpoint_enclosures": {
+        "factor_only": {
+          "endpoints": {
+            "E_group-2612930742": {
+              "full": {
+                "positive_q_lower": 0.3684478515811066,
+                "conditional_whitening_upper_over_q_lower": 5.615566361392886e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0855014014098752e-11,
+                "conditional_whitening_upper_over_q_lower": 0.054950824875526244,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546606706392833,
+                "conditional_whitening_upper_over_q_lower": 2.146736021852683e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005517994413936271,
+                "conditional_whitening_upper_over_q_lower": 1.5106875537748475e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "E_group-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645083496487846,
+                "conditional_whitening_upper_over_q_lower": 5.001366024987911e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3257058836760635e-11,
+                "conditional_whitening_upper_over_q_lower": 0.04969207633675105,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015138551840735322,
+                "conditional_whitening_upper_over_q_lower": 1.9769476268235352e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921786670969562,
+                "conditional_whitening_upper_over_q_lower": 1.3613504287934507e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930742": {
+              "full": {
+                "positive_q_lower": 0.368486277643443,
+                "conditional_whitening_upper_over_q_lower": 5.615182887643271e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.085505819084305e-11,
+                "conditional_whitening_upper_over_q_lower": 0.0549503730417262,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.01254796913462914,
+                "conditional_whitening_upper_over_q_lower": 2.1466724328877266e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518868326871275,
+                "conditional_whitening_upper_over_q_lower": 1.5105776799222062e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930743": {
+              "full": {
+                "positive_q_lower": 0.46450157533602177,
+                "conditional_whitening_upper_over_q_lower": 5.001731236070001e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256610212357399e-11,
+                "conditional_whitening_upper_over_q_lower": 0.049695998269012616,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015130492686372425,
+                "conditional_whitening_upper_over_q_lower": 1.977784185443393e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921041302231434,
+                "conditional_whitening_upper_over_q_lower": 1.3615144207840365e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930742": {
+              "full": {
+                "positive_q_lower": 0.36845004975510876,
+                "conditional_whitening_upper_over_q_lower": 5.615519205585968e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0854838672161535e-11,
+                "conditional_whitening_upper_over_q_lower": 0.05495109833928621,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546319432545304,
+                "conditional_whitening_upper_over_q_lower": 2.1467776818751504e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518052952531719,
+                "conditional_whitening_upper_over_q_lower": 1.5106745570744798e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645070591037295,
+                "conditional_whitening_upper_over_q_lower": 5.001419270872201e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256409186829882e-11,
+                "conditional_whitening_upper_over_q_lower": 0.04969373636726457,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015136419906525398,
+                "conditional_whitening_upper_over_q_lower": 1.9771599207363903e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921760791925436,
+                "conditional_whitening_upper_over_q_lower": 1.3613575727622265e-05,
+                "whitening_allocation_passed": false
+              }
+            }
+          }
+        },
+        "combined": {
+          "endpoints": {
+            "E_group-2612930742": {
+              "full": {
+                "positive_q_lower": 0.3684478515811066,
+                "conditional_whitening_upper_over_q_lower": 6.050678028860081e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0855014014098752e-11,
+                "conditional_whitening_upper_over_q_lower": 0.10163244290268379,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546606706392833,
+                "conditional_whitening_upper_over_q_lower": 1.8795194392260206e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005517994413936271,
+                "conditional_whitening_upper_over_q_lower": 1.3826930140281512e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "E_group-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645083496487846,
+                "conditional_whitening_upper_over_q_lower": 5.384949864246829e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3257058836760635e-11,
+                "conditional_whitening_upper_over_q_lower": 0.09194413930492061,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015138551840735322,
+                "conditional_whitening_upper_over_q_lower": 1.7325773406553211e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921786670969562,
+                "conditional_whitening_upper_over_q_lower": 1.2461082036298324e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930742": {
+              "full": {
+                "positive_q_lower": 0.368486277643443,
+                "conditional_whitening_upper_over_q_lower": 6.050146017019765e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.085505819084305e-11,
+                "conditional_whitening_upper_over_q_lower": 0.10163189132214272,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.01254796913462914,
+                "conditional_whitening_upper_over_q_lower": 1.8794527857654543e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518868326871275,
+                "conditional_whitening_upper_over_q_lower": 1.382574660951184e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930743": {
+              "full": {
+                "positive_q_lower": 0.46450157533602177,
+                "conditional_whitening_upper_over_q_lower": 5.385382369057358e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256610212357399e-11,
+                "conditional_whitening_upper_over_q_lower": 0.09195167649927533,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015130492686372425,
+                "conditional_whitening_upper_over_q_lower": 1.7333664884033376e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921041302231434,
+                "conditional_whitening_upper_over_q_lower": 1.2462694155268407e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930742": {
+              "full": {
+                "positive_q_lower": 0.36845004975510876,
+                "conditional_whitening_upper_over_q_lower": 6.05061462296647e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0854838672161535e-11,
+                "conditional_whitening_upper_over_q_lower": 0.1016329926528114,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546319432545304,
+                "conditional_whitening_upper_over_q_lower": 1.879557673325616e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518052952531719,
+                "conditional_whitening_upper_over_q_lower": 1.3826790738802124e-05,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645070591037295,
+                "conditional_whitening_upper_over_q_lower": 5.385017056905268e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256409186829882e-11,
+                "conditional_whitening_upper_over_q_lower": 0.09194738954565651,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015136419906525398,
+                "conditional_whitening_upper_over_q_lower": 1.7327735256529874e-06,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921760791925436,
+                "conditional_whitening_upper_over_q_lower": 1.2461151045496226e-05,
+                "whitening_allocation_passed": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "bank_manifest_sha256": "6fe70117ee664086940350d02ef69d57fc03bd2a9a0f82870b7bfad34e60b711",
+      "gram_receipt_sha256": "d5c4e8ea85835d56d5190d44f587b987549f84f65ee0938299420262476bbcf5",
+      "factor_representation_sha256": "bc4d50d69a9a5b9764cf858aea3efb1ddb137791853988c93a194f5a6246e866",
+      "scale_sha256": "1f86101f88f8099727ee195e9372a3c944371be8e61697db2233e6a4cdc2f62f",
+      "represented_inverse_residual_frobenius": 2.817891642483045e-09,
+      "source_second_moment_enclosure": {
+        "gram_frobenius_before_exact_inverse_upper": 15.11177723795785,
+        "gram_row_sum_before_exact_inverse_upper": 3.65951476046977,
+        "gram_spectral_in_exact_whitening_chart_upper": 3.6595147810940083
+      },
+      "matrix_enclosures": {
+        "factor_only": {
+          "midpoint_frobenius": 1.3872924562982776e-08,
+          "certified_congruence_frobenius": 1.3873465527764735e-08,
+          "input_radius_after_congruence_frobenius": 5.408864744618708e-13,
+          "multiplication_radius_after_congruence_frobenius": 2.933369584044579e-19,
+          "entrywise_cholesky_congruence_radius_frobenius": 5.448575652506312e-13,
+          "nonlinear_action_operator_upper": 3.8494610885689823e-16
+        },
+        "combined": {
+          "midpoint_frobenius": 1.1351636221197916e-08,
+          "certified_congruence_frobenius": 1.2114900509092549e-08,
+          "input_radius_after_congruence_frobenius": 7.632642194934266e-10,
+          "multiplication_radius_after_congruence_frobenius": 3.4668781532717924e-19,
+          "entrywise_cholesky_congruence_radius_frobenius": 7.632665888605453e-10,
+          "nonlinear_action_operator_upper": 2.935416402481635e-16
+        }
+      },
+      "local_endpoint_enclosures": {
+        "factor_only": {
+          "endpoints": {
+            "E_group-2612930742": {
+              "full": {
+                "positive_q_lower": 0.3684478515811066,
+                "conditional_whitening_upper_over_q_lower": 3.031705376895034e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0855014014098752e-11,
+                "conditional_whitening_upper_over_q_lower": 0.028721663360137085,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546606706392833,
+                "conditional_whitening_upper_over_q_lower": 8.043602747392113e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005517994413936271,
+                "conditional_whitening_upper_over_q_lower": 7.271780361733149e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "E_group-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645083496487846,
+                "conditional_whitening_upper_over_q_lower": 2.695511286349771e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3257058836760635e-11,
+                "conditional_whitening_upper_over_q_lower": 0.02597856712376366,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015138551840735322,
+                "conditional_whitening_upper_over_q_lower": 7.467242035689072e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921786670969562,
+                "conditional_whitening_upper_over_q_lower": 6.5737839948210416e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930742": {
+              "full": {
+                "positive_q_lower": 0.368486277643443,
+                "conditional_whitening_upper_over_q_lower": 3.031432200859523e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.085505819084305e-11,
+                "conditional_whitening_upper_over_q_lower": 0.028721475759601826,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.01254796913462914,
+                "conditional_whitening_upper_over_q_lower": 8.043148052521955e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518868326871275,
+                "conditional_whitening_upper_over_q_lower": 7.271008970350108e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930743": {
+              "full": {
+                "positive_q_lower": 0.46450157533602177,
+                "conditional_whitening_upper_over_q_lower": 2.695726548953042e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256610212357399e-11,
+                "conditional_whitening_upper_over_q_lower": 0.025980646629106607,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015130492686372425,
+                "conditional_whitening_upper_over_q_lower": 7.47045330043454e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921041302231434,
+                "conditional_whitening_upper_over_q_lower": 6.5744579046930975e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930742": {
+              "full": {
+                "positive_q_lower": 0.36845004975510876,
+                "conditional_whitening_upper_over_q_lower": 3.0316720776033967e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0854838672161535e-11,
+                "conditional_whitening_upper_over_q_lower": 0.028721814940278315,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546319432545304,
+                "conditional_whitening_upper_over_q_lower": 8.043712838643517e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518052952531719,
+                "conditional_whitening_upper_over_q_lower": 7.27166288643471e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645070591037295,
+                "conditional_whitening_upper_over_q_lower": 2.6955423238425605e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256409186829882e-11,
+                "conditional_whitening_upper_over_q_lower": 0.025979464206498288,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015136419906525398,
+                "conditional_whitening_upper_over_q_lower": 7.467994562126027e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921760791925436,
+                "conditional_whitening_upper_over_q_lower": 6.573756092719842e-06,
+                "whitening_allocation_passed": false
+              }
+            }
+          }
+        },
+        "combined": {
+          "endpoints": {
+            "E_group-2612930742": {
+              "full": {
+                "positive_q_lower": 0.3684478515811066,
+                "conditional_whitening_upper_over_q_lower": 3.716668193216475e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0855014014098752e-11,
+                "conditional_whitening_upper_over_q_lower": 0.07747505019257091,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546606706392833,
+                "conditional_whitening_upper_over_q_lower": 7.63144270937629e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005517994413936271,
+                "conditional_whitening_upper_over_q_lower": 7.093389105287626e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "E_group-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645083496487846,
+                "conditional_whitening_upper_over_q_lower": 3.302228257487507e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3257058836760635e-11,
+                "conditional_whitening_upper_over_q_lower": 0.07010628164179357,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015138551840735322,
+                "conditional_whitening_upper_over_q_lower": 7.098555327698389e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921786670969562,
+                "conditional_whitening_upper_over_q_lower": 6.41185640309564e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930742": {
+              "full": {
+                "positive_q_lower": 0.368486277643443,
+                "conditional_whitening_upper_over_q_lower": 3.7162367569662735e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.085505819084305e-11,
+                "conditional_whitening_upper_over_q_lower": 0.07747468345920035,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.01254796913462914,
+                "conditional_whitening_upper_over_q_lower": 7.630814564960136e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518868326871275,
+                "conditional_whitening_upper_over_q_lower": 7.092428849316875e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B-2612930743": {
+              "full": {
+                "positive_q_lower": 0.46450157533602177,
+                "conditional_whitening_upper_over_q_lower": 3.3025092237822207e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256610212357399e-11,
+                "conditional_whitening_upper_over_q_lower": 0.07011206317289832,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015130492686372425,
+                "conditional_whitening_upper_over_q_lower": 7.101352600524252e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921041302231434,
+                "conditional_whitening_upper_over_q_lower": 6.412449273242008e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930742": {
+              "full": {
+                "positive_q_lower": 0.36845004975510876,
+                "conditional_whitening_upper_over_q_lower": 3.716614565548732e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.0854838672161535e-11,
+                "conditional_whitening_upper_over_q_lower": 0.0774754997555082,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.012546319432545304,
+                "conditional_whitening_upper_over_q_lower": 7.63150324694457e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.005518052952531719,
+                "conditional_whitening_upper_over_q_lower": 7.093243033433113e-06,
+                "whitening_allocation_passed": false
+              }
+            },
+            "B_noDSM-2612930743": {
+              "full": {
+                "positive_q_lower": 0.4645070591037295,
+                "conditional_whitening_upper_over_q_lower": 3.302266931771934e-07,
+                "whitening_allocation_passed": false
+              },
+              "direction": {
+                "positive_q_lower": 1.3256409186829882e-11,
+                "conditional_whitening_upper_over_q_lower": 0.07010879944182401,
+                "whitening_allocation_passed": false
+              },
+              "diagonal": {
+                "positive_q_lower": 0.015136419906525398,
+                "conditional_whitening_upper_over_q_lower": 7.099203017686798e-07,
+                "whitening_allocation_passed": false
+              },
+              "mixed": {
+                "positive_q_lower": 0.006921760791925436,
+                "conditional_whitening_upper_over_q_lower": 6.411797910182726e-06,
+                "whitening_allocation_passed": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "stationary_sha256": "8b187b33a91e3f30606408c0b3cb07c27533c24d57c4a20125f1965782787591",
+  "represented_weights": [
+    0.2485512187279127,
+    0.15156636347174887,
+    0.017093210377728915,
+    0.0032484513139496153,
+    0.0012322024804154866,
+    0.00020064828798117135,
+    4.3000816771245224e-05
+  ],
+  "sources_each": 218547,
+  "coefficient_batches_each": 720,
+  "phase_rays_each_source": 4,
+  "endpoint_hypotheses": 6,
+  "endpoint_families": [
+    "full",
+    "direction",
+    "diagonal",
+    "mixed"
+  ],
+  "conditional_covariance_should_be_positive": true,
+  "full_absolute_forward_budget_certified": false,
+  "eligible_to_start_52": false,
+  "scope": "Independent endpoint-specific conditional moment envelope with signed first-order whitening and contractive inverse. The seven Gram planes count every decoded source; no raw source phase multiplication. Factor-only and full decoded compensated covariance targets. Historical source provenance, physical stationary generation, waveform/input precision and endpoint summation remain outside scope.",
+  "original_whitening_allocation": 2e-11,
+  "original_total_relative_gate": 1e-10,
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "wall_seconds": 259.6878487920003
+}
