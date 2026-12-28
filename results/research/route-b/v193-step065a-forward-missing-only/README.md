@@ -30,6 +30,12 @@ retarded 归档用于交叉诊断。按同一阈值，两次对照在分带 00 �
 
 严格逐点验收保留原双精度稠密因子和独立分块因子。新双分量白化的条件误差另有收据。完整准入要求缺失历史源系数、协方差与白化、端点运算分别控制在 $4\times10^{-11}$、$2\times10^{-11}$、$4\times10^{-11}$。原始逐源输入的历史四阶误差上界仍未建立，四个控制中心完整逐点验收为 0/4。52 中心未获准入。各保留流继续封存，原 LC5.9 正式采样和 P6.6.6 长链继续暂停。[独立准入判定](adjudication.json) · [新白化方法](whitening/README.md)
 
+
+对本轮四组各自的最差对角项和混合项，另行用同一伴随三角求解接口复算。固定白化因子时，八个坐标的源系数项最大相对差为 $6.926\times10^{-13}$。改变所用协方差和 Cholesky 算法的分项最大值分别为 $1.619\times10^{-7}$ 和 $2.046\times10^{-7}$。这些结果解释了当前超限坐标对白化的敏感性。全部坐标的原验收结果继续有效。[本轮最差坐标复核](selected-cells/current-selected-cell-summary.json)
+
+高精度白化复算针对两套新源库构建了 8 套因子。a-012/A 精细 Gram 目标另用全部 720 批、218,547 个源实算全张量、对角和混合项收缩。18 个端点全部通过，最大白化和算术上界分别为 $8.808\times10^{-13}$ 和 $5.230\times10^{-12}$。这组实测收据与解析证明分别存档。[高精度实测收据](whitening/a-012/A/combined/actual.json) · [独立数值汇总](whitening/independent-audit.json)
+
+
 ## 复现
 
 从仓库根目录运行 `scripts/research/route-b/replay-tdcii-v193-step065a-forward-missing.py` 冻结和两次重放，用 `verify-tdcii-v193-step065a-forward-missing-repeat.py` 核对每批源 ID 和相位系数。用 `build-tdcii-v193-step065a-triangle-forward-hybrid-bank.py` 将每次重放与原匹配批次组装，再用 `verify-tdcii-v193-step065a-historical-forward-bands.py` 独立复算。源系数和稠密矩阵留在本地，公开收据绑定摘要和冻结登记。

@@ -285,8 +285,22 @@ def check_selected_cells(directory, plan_sha, bands):
             and maxima == summary["maxima_absolute_signed_components"]
             and summary["certifies_no_forward_endpoint_budget"],
             "Selected-cell diagnosis does not match its receipts")
+    current_path = base / "current-selected-cell-summary.json"
+    current = read(current_path)
+    check_hold(current)
+    require(current["selected_cells"] == 8
+            and current["independent_source_count_per_cell"] == 218547
+            and current["canary_gate_remains_authoritative"]
+            and not current["constitutes_historical_source_or_whitening_forward_error_certificate"],
+            "Incorrect current worst-coordinate scope")
+    for center, entry in current["centers"].items():
+        require(entry["parent_canary_sha256"] == digest(directory / center / "receipt.json")
+                and entry["selected_cell_receipt_sha256"] == digest(base / f"chart-{center}-new-cells.json"),
+                f"Incorrect new worst-coordinate lineage at {center}")
     return {"summary_sha256": digest(summary_path), "evaluated_cells": len(rows),
-            "maxima_absolute_signed_components": maxima}
+            "maxima_absolute_signed_components": maxima,
+            "current_worst_summary_sha256": digest(current_path),
+            "current_worst_maxima": current["maximum_absolute_relative_components"]}
 
 
 def check_whitening(directory, plan_sha, bands):
