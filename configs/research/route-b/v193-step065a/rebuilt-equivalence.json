@@ -1,0 +1,95 @@
+{
+  "schema": "tdcii-v193-step065a-rebuilt-equivalence-v1",
+  "scope": "Numerical acceptance of rebuilt reference on historical development A only. No recovery or byte-equivalence assertion for absent original files.",
+  "original_sha256_gate": "failed; retain existing protocol and rejection",
+  "pinned_files": {
+    "configs/research/route-b/v193-step065a/numerical-repair.json": "8dbda837ec1118b93efaf81440454431b47ebdaec76c3ce438ae17d47e58d583",
+    "configs/research/route-b/v193-step065a/protocol.json": "8d86c462f20210c3194d44058ff517dcdfb9554ce41b116c47559ed56f331976",
+    "results/research/route-b/v193-step065a/development-a-registry.json": "94deb9c19081e4b340923ab21d2e3682c6f80209255567d6e0685d2a599f8608",
+    "results/research/route-b/v193-step065a/SHA256SUMS": "76d0b3f37a32986a95ec9bdcd9df16ad4bb1ccc59f40f7c0889d613e73849cd3",
+    "results/research/route-b/v193-step0602/population-forward/streamed-actions.npz": "76e9200dc7d4ef5c1f327d46e4bcdcd1c20a890da24671319b131d40d481cf95",
+    "results/research/route-b/v193-step0602/population-retarded/streamed-actions.npz": "4da1bb9a8e6f9811b925acf3b74d1a317ed39c8d86283291f0416ffa99be0355",
+    "results/research/route-b/v193-step063/source-bank.json": "f2cee3affa6c2d90c9bb5f364c3e85fac8143033e309239d79fa4fc088365af0",
+    "results/research/route-b/v193-step063/covariance-bank.json": "49e04c5ba0f438738f83e9b842b53e27e0137c33e56ed944029516ef2f390559",
+    "results/research/route-b/v193-step063/dense-bridge.json": "7bd8d9ab8049116d08f0400cb4792f5a7fb5fcb967c7fb5f41f0e312ff16f180",
+    "results/research/route-b/v193-step063/dense-bridge-witness.npz": "efe8df806550624d1ced4d4d4f56047cc8cca1ce6e84744834eced1588943bd8",
+    "results/research/route-b/v193-step063/tensor-receipt.json": "f7bee71a65eab4bff35ce405ec8ea892de3b6907c949e7c5c66c775e882a715e",
+    "results/research/route-b/v193-step063/tensor-witness.npz": "de67cdb94c92957d20afc6d91c2d9d3124ab85b38b7989ac6358cb6b6324beb5",
+    "results/research/route-b/v193-step065a/controls/coefficient-cache-manifest.json": "85abf287330e5c6054fd8f8b7f20072991deabfa41f9d48775089f48e7bb1194",
+    "results/research/route-b/v193-step065a-numerical-repair/input-rejection.json": "899eaa2ec4f2afb60b755227c1ba6ecaac69917790462a975aaafb8c4bbd777e",
+    "results/research/route-b/v193-step065a-numerical-repair/source-recovery/recovery-inventory.json": "798b64989a004af3aa2a19113b93ac21338330b07338ef6e67bf88e5e5a93b63",
+    "results/research/route-b/v193-step065a-numerical-repair/source-recovery/a800-recheck.json": "33cd4ca458092feae02ce15d9bc37ec33e11498d123a434a8a59c517ffbff45c",
+    "scripts/research/route-b/build-tdcii-v193-step063-source-bank.py": "2ea14d1b7e25588f5f63911192506ea8b250d77849d725ca32bb8b5bfea4b9f7",
+    "scripts/research/route-b/run-tdcii-v193-step065a-numerics.py": "6d414bcd19d5712761d5d6c536cee5f80355d4e3598c9995eeadefad09f984b4"
+  },
+  "freeze_inputs": {
+    "original_source_total": 218547,
+    "batch_total": 720,
+    "original_batches_mandatory": 606,
+    "reconstructed_batches": 114,
+    "bands": 7,
+    "original_planes_mandatory": [
+      3,
+      4,
+      6
+    ],
+    "source_id_file_exact": true,
+    "dimension": 4740,
+    "original_sha_files_status": "pin exact local recovery inventory",
+    "path_a_parent_manifest_sha256": "11c985b496d1e99cd8b73d6125ce433deffa1252be85f3a0e02176a428b97796",
+    "path_a_parent_payload_policy": "freeze selected existing repository builder regeneration before new measurements; choose by manifest only, no selection by error or model sign",
+    "path_b_manifest_binding": "seal full B payload SHA, implementation source SHA, environment and producer receipt before opening A/B comparison; record all failed B implementations under this plan"
+  },
+  "reconstruction": {
+    "A": "Retain all original-hash coefficients. Complete with 114 coefficients from the pinned canonical FP64 06.3 implementation. Recompute missing planes in original order using the final coefficients, never reuse pre-merge planes.",
+    "B": "Keep original-hash coefficients; independently evaluate the same registered finite-arm source fit and finite-window Fourier kernels for the missing 114 using an independently implemented harmonic fitting or geometric summation route, higher precision for sensitive arithmetic, and independent Gram accumulation. Document each shared input/kernel including any shared Triangle strain renderer. Retiming, rephasing, model/data selection and changing the finite response are forbidden.",
+    "independent_physical_canary": "Use archived independently generated or direct-window response witnesses and fixed controls to check shared physical inputs. A larger physical approximation discrepancy cannot be used as equivalence tolerance."
+  },
+  "canaries": [
+    "a-010",
+    "a-012",
+    "a-013",
+    "a-040"
+  ],
+  "acceptance": {
+    "total_relative": 1e-10,
+    "coefficients_raw_max_joint_relative": 1e-10,
+    "positive_scale": "reference nonnegative value for H, q, c and each positive moment; q+2|c| for signed delta; reference norm for nonzero vector/matrix artifacts. Structural zeros use exact equality, other unresolved near-zero terms keep interval. Fixed raw D likelihood checks use historical nat budget, separate from moment tolerance.",
+    "additive_forward_budget": {
+      "source_coefficients_at_endpoint": 4e-11,
+      "covariance_and_whitening_at_endpoint": 2e-11,
+      "arithmetic_and_summation_at_endpoint": 4e-11
+    },
+    "budget_note": "Allocate in endpoint units, not raw vector units. Unaccounted terms or estimates alone do not certify a forward bound. No widening with measured values. Retention intervals may straddle zero; no truncation error may consume the exact fallback budget.",
+    "phase_and_metadata": "all rows exact scientific identities, no per-source fitting or calibrating discrepancies",
+    "planes": "all seven compare Frobenius, symmetry/PSD, signed archive diagonal and probe actions, complete archived 60 dimensional projection covariance. Use both reconstructed banks with independently recomputed Gram matrices. Replay dense D historical solver and observables at registered nodes.",
+    "canaries": "all four must pass positive terms and exact anchors; verify original historical reported full-band intervals for compatibility, conclusive sign collisions block. An exact guarded interval still containing zero remains unresolved. Missing a certification or original primary anchor blocks 52-start.",
+    "fourth_denominator": {
+      "diagonal": 4740,
+      "strict_mixed": 11231430,
+      "model_arms": 6,
+      "historical_directions": 24
+    },
+    "52_start_requires": [
+      "physical_path_a_and_b_content_bound",
+      "114_coefficient_comparison_complete",
+      "7_band_validation_passed",
+      "documented_nonnegative_forward_error_budget",
+      "4_canary_admission_passed"
+    ],
+    "fallback": "case of zero-spanning signed interval compute full source contraction; apply positive guards; if still spans zero keep unresolved. No candidate or center omitted.",
+    "scientific_status": "52 numerical receipts never imply historical SHA passed, superiority to D, rank or retuning admission, or 06.5b admission."
+  },
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "planning_state": "frozen_before_new_acceptance_measurements"
+}
