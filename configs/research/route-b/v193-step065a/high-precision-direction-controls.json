@@ -1,0 +1,61 @@
+{
+  "schema": "tdcii-v193-step065a-high-precision-direction-controls-v1",
+  "parent_commit": "d39831f5d458397ff7957b72a68a79de48140bb5",
+  "center": "a-012",
+  "bank": "A",
+  "coordinate_dim": 4740,
+  "model_hypotheses": 6,
+  "direction_probes": 24,
+  "sources": 218547,
+  "coefficient_batches": 720,
+  "phase_rays": 4,
+  "targets": [
+    "factor_only",
+    "combined"
+  ],
+  "estimands": {
+    "factor_only": "Exact Cholesky of frozen represented covariance compared to exact action of stored original binary64 factor",
+    "combined": "Exact Cholesky of frozen fine decoded covariance interval (exact decoded coefficients with fixed represented stationary data and weights), compared to exact action of stored original binary64 factor",
+    "solve": "Numerical difference between ordinary triangular solve and the exact triangular action of the same represented factor",
+    "contraction": "Roundoff of identical directional fourth functional with fixed decoded projected inputs, separately from factor and solve.",
+    "scale": "Keep original per-model positive q lower for budget checks. Signed point or interval differences should be labelled conditional. The two target families are alternative comparisons, not additive."
+  },
+  "thresholds": {
+    "total_relative": 1e-10,
+    "whitening_relative": 2e-11
+  },
+  "registration": "Freeze exact matrix, source bank, code, model and numerical controls before physical projection. Recreated fine Gram bundles must match archived file digests. Preserve historical gate and raw previous receipts.",
+  "formal_52_started": false,
+  "original_sha256_gate_passed": false,
+  "held_out_physical_confirmation_opened": false,
+  "new_observation_draws": 0,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "pinned_files": {
+    "configs/research/route-b/v193-step065a/legacy-origin-fine-gram.json": "a854d9ab8a30373f261edf5f32ce6eccf844bb2de18799c89a40a3691bed6469",
+    "configs/research/route-b/v193-step065a/spatial-whitening-recheck.json": "89c4b92489bbcbf40e527ad5115b7b0bdbe536d0eee65e18b1c2a42f30e64a07",
+    "configs/research/route-b/v193-step065a/protocol.json": "8d86c462f20210c3194d44058ff517dcdfb9554ce41b116c47559ed56f331976",
+    "configs/research/route-b/v193-step065a/rebuilt-equivalence.json": "96b116c39181c3da19c437a96375c362108d7f925b56843539ad6076e999e778",
+    "results/research/route-b/v193-step065a-legacy-fine-gram/fine-gram-a.json": "189f8cda4f3538f911160652f893d32c7f3b9ae89058dd863492a750e4bd81df",
+    "results/research/route-b/v193-step065a-legacy-fine-gram/fine-gram-registration.json": "e28fdac6ff0291e7a43711b8b5bc33a0272eab2da1088d65ef4090f3c6ec6c7a",
+    "results/research/route-b/v193-step065a-legacy-fine-gram/fine-gram-exact-cells.json": "d9b6c1fb45ee809a62faaa39e75c6b11c824c04cbe9b4a27be6b0e3affa3c4fb",
+    "results/research/route-b/v193-step065a-legacy-fine-gram/a-012-A-fine-gram-direction.json": "37ce1588c7a5c5cba37c9e470ae7aa50b77065aae1984686d4eb806948076d6b",
+    "results/research/route-b/v193-step065a-legacy-fine-gram/decision.json": "b34ff14496aa41d3b88ab579e339960f705522f262fa4c2f1e52741394ab278d",
+    "results/research/route-b/v193-step065a-direct-ray-recovery/recovered-gram-a.json": "74accf887bdfaa790ddbf509fb8c64fe8d61b3d6d8eedc8c1d083e5912bea3db",
+    "results/research/route-b/v193-step065a-direct-ray-recovery/priority-a-012-A.json": "27aaf5af5d6e5b278dd09b8edaf11dc9fc92bc485325eeec2c400d37be3c29c6",
+    "results/research/route-b/v193-step065a-direct-ray-recovery/decision.json": "75ddcf9b768815acd1f2917ccc5f6e7d96accc5829f6c5fe46af471a13e9caee",
+    "results/research/route-b/v193-step065a-numerical-repair/input-rejection.json": "899eaa2ec4f2afb60b755227c1ba6ecaac69917790462a975aaafb8c4bbd777e",
+    "scripts/research/route-b/audit-tdcii-v193-step065a-endpoint-cholesky.py": "956614ffd67b1d4110679db6ab4bf322815b3ff9a931aefaca11e58b5b6f18e3",
+    "scripts/research/route-b/replay-tdcii-v193-step065a-direct-rays.py": "6b5f5a03c8ea6b3af9d5c88f7ea996870c8993d2da58842b5cd1055f61d50fb8",
+    "scripts/research/route-b/tdcii_v193_step065a_projected_rays.py": "bc1d86d2896c1902d9b2741cbd633fd01c253a1ae213fd3e625ef0cbcfa6a147",
+    "scripts/research/route-b/audit-tdcii-v193-step065a-fine-gram.py": "31036f4530713bc4337a9f1755fca2f4d63f678d1107f2ef6dac41b5c492d158",
+    "scripts/research/route-b/tdcii_cov_eft.c": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e"
+  }
+}
