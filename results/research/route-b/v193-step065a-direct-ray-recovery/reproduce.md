@@ -88,3 +88,14 @@ python "$s/verify-tdcii-v193-step065a-ray-recovery.py" \
   --out "$work/decision.json" "$e"/ray-a-{010,012,013,040}.json
 cmp "$work/decision.json" "$e/decision.json"
 ```
+
+额外对照可复核 a-012 的两种计算实现。
+
+```bash
+python "$s/verify-tdcii-v193-step065a-original-ray-control.py" \
+  --original "$e/direct-original-a-012.json" --fast "$e/ray-a-012.json" \
+  --registration "$e/direct-recovery-registration.json" --known "$e/direct-known-answer.json" \
+  --runner "$s/audit-tdcii-v193-step065a-endpoint-cholesky.py" \
+  --out "$work/original-a-012-control.json"
+cmp "$work/original-a-012-control.json" "$e/original-a-012-control.json"
+```
