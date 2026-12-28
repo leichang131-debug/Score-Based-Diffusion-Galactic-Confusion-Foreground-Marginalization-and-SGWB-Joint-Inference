@@ -1,0 +1,125 @@
+{
+  "schema": "tdcii-v193-step065a-shared-two-limb-whitener-v1",
+  "center": "a-040",
+  "bank": "B",
+  "target": "factor_only",
+  "protocol_sha256": "7987139beb2be32b03eefb27e1378a15ce451bec0ca1a225dd4a3b6d67a173bc",
+  "chart_sha256": "f2a53855d2947b5b945e74b0eaef36c2bb241b15579ddbc9d495969d1da6a09a",
+  "factor_sha256": "34c1d3f34aa9ed84c9f1b978aa4ca84c6f8a38e2a029071053c17c3c32f43ab6",
+  "directions_sha256": "d2b4035f80d745ecdea6190610d9d16a151c615a341803e6a5cc9e0d7864208c",
+  "input_arrays_sha256": {
+    "inverse": "28a4b28cafa3756bbd2351bcc6a86e0986bdef8d644c309f8619e8cfea0f1cba",
+    "correction.npy": "caa202bdabbdf77c17b0a1e38e53cf4957dad140f495e07ee160f516660b0929",
+    "factor-hi.npy": "2580e67420e82f2ab455ba71af70ed81ee7a6a340f3ce35864eb3409e3c7f747",
+    "factor-lo.npy": "4546cadd1ad1f5ac278d48d67e0f77b9990afa8ba83ef4259d87c269442c296f"
+  },
+  "implementation_sha256": "b866bfb9d66b3a65c8855db425fd84f10fdb3f84051a9a4d193af733f1c1ff9c",
+  "thresholds": {
+    "total_relative": 1e-10,
+    "whitening_relative": 2e-11,
+    "source_relative_allocation": 4e-11,
+    "arithmetic_relative_allocation": 4e-11
+  },
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "left_defect_frobenius_upper": 7.629828675696988e-17,
+  "left_defect_enclosure_frobenius_upper": 7.629828675696988e-17,
+  "baseline_left_defect_frobenius_upper": 8.734887969793732e-09,
+  "baseline_left_defect_radius_frobenius_upper": 1.8905072102684798e-23,
+  "split_storage_frobenius_upper": 1.0240235892493826e-28,
+  "factor_frobenius_upper": 68.84765791230672,
+  "iterations": [
+    {
+      "left_defect_frobenius_upper": 8.734887969793732e-09
+    },
+    {
+      "left_defect_frobenius_upper": 7.629828675696988e-17
+    }
+  ],
+  "certificate": "analytic Newton residual identity",
+  "verified_against_two_limb_triangular_factor": true,
+  "outputs": {
+    "inverse-hi.npy": "daf9412f341913eb8b328d14a6bfec85a1afd96d216cde7dfa6a495fe1609372",
+    "inverse-lo.npy": "7819c5c291c97ed18e6ec26603b0ee64cdfa9ff43104d815d3080dff3ec1d869"
+  },
+  "known_answer": {
+    "passed": true,
+    "cases": [
+      {
+        "diagonal": 1.0,
+        "mp_digits": 100,
+        "mp_residual_frobenius": 4.759870078133097e-33,
+        "left_defect_frobenius_upper": 6.738694694677227e-33,
+        "left_defect_enclosure_frobenius_upper": 6.738694694677227e-33,
+        "baseline_left_defect_frobenius_upper": 5.542674111197984e-17,
+        "baseline_left_defect_radius_frobenius_upper": 1.5724769333445904e-33,
+        "split_storage_frobenius_upper": 1.0598695614467121e-33,
+        "factor_frobenius_upper": 1.9758036339677159,
+        "iterations": [
+          {
+            "left_defect_frobenius_upper": 5.542674111197984e-17
+          },
+          {
+            "left_defect_frobenius_upper": 6.738694694677227e-33
+          }
+        ],
+        "certificate": "analytic Newton residual identity",
+        "verified_against_two_limb_triangular_factor": true
+      },
+      {
+        "diagonal": 4e-06,
+        "mp_digits": 100,
+        "mp_residual_frobenius": 6.165286461911265e-26,
+        "left_defect_frobenius_upper": 4.447737784878051e-24,
+        "left_defect_enclosure_frobenius_upper": 4.447737784878051e-24,
+        "baseline_left_defect_frobenius_upper": 2.108809235807114e-12,
+        "baseline_left_defect_radius_frobenius_upper": 2.8838659800517234e-28,
+        "split_storage_frobenius_upper": 2.1889286190004436e-28,
+        "factor_frobenius_upper": 1.704053989759721,
+        "iterations": [
+          {
+            "left_defect_frobenius_upper": 2.108809235807114e-12
+          },
+          {
+            "left_defect_frobenius_upper": 4.447737784878051e-24
+          }
+        ],
+        "certificate": "analytic Newton residual identity",
+        "verified_against_two_limb_triangular_factor": true
+      },
+      {
+        "diagonal": 3e-08,
+        "mp_digits": 100,
+        "mp_residual_frobenius": 9.29776681025074e-22,
+        "left_defect_frobenius_upper": 2.355977353197928e-20,
+        "left_defect_enclosure_frobenius_upper": 2.355977353197928e-20,
+        "baseline_left_defect_frobenius_upper": 1.5349177798964544e-10,
+        "baseline_left_defect_radius_frobenius_upper": 3.193356189451536e-26,
+        "split_storage_frobenius_upper": 9.206277979982732e-27,
+        "factor_frobenius_upper": 1.7040539897550266,
+        "iterations": [
+          {
+            "left_defect_frobenius_upper": 1.5349177798964544e-10
+          },
+          {
+            "left_defect_frobenius_upper": 2.355977353197928e-20
+          }
+        ],
+        "certificate": "analytic Newton residual identity",
+        "verified_against_two_limb_triangular_factor": true
+      }
+    ]
+  },
+  "registration_sha256": "d9090b4d0c804d4b5db64604755823a4916fe27528b8fd73dfad2f5dc059f53e"
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "tdcii-v193-step065a-refined-cholesky-factor-receipt-v1",
+  "center": "a-040",
+  "bank": "A",
+  "dimension": 4740,
+  "registration_sha256": "322eaadc804a139048ada27c3a9f8fe503e52068790ad4694486310199cbc9ff",
+  "protocol_sha256": "4a7e8db9c8ff739400f3802b1adf43735b6154fbac561d0bbf29845c4394698c",
+  "runner_sha256": "fcbae5d796e7ee741d3d83934ff9f0f9ad573ab424b2bd45966e175cdf8a44b1",
+  "refiner_sha256": "8fc919c0fac26ad75715ae3de700e4deed3d570aac80f1463cee05b27125f23b",
+  "native": {
+    "c_source_sha256": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+    "binary_sha256": "a309ea70f1de89ae55f61f1b965aacffc7f0455ffd85a8af729f752460247021",
+    "compiler_flags": [
+      "-O3",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib"
+    ]
+  },
+  "known_answer": {
+    "passed": true,
+    "cases": [
+      {
+        "factor_subdiagonal_control": 1.0,
+        "exact_dyadic_product_cells": 9,
+        "multiprecision_digits": 90,
+        "multiprecision_frobenius_checks": 4,
+        "left_inverse_midpoint": 6.063240910236242e-17,
+        "left_inverse_arithmetic_radius": 1.3978e-319
+      },
+      {
+        "factor_subdiagonal_control": 4e-06,
+        "exact_dyadic_product_cells": 9,
+        "multiprecision_digits": 90,
+        "multiprecision_frobenius_checks": 4,
+        "left_inverse_midpoint": 2.890742528326933e-12,
+        "left_inverse_arithmetic_radius": 7.325825602345315e-29
+      }
+    ],
+    "block_product": {
+      "passed": true,
+      "cases": [
+        {
+          "symmetric": true,
+          "exact_cells": 16
+        },
+        {
+          "symmetric": false,
+          "exact_cells": 16
+        }
+      ],
+      "implementation_sha256": "c793bd7908915555e9427f6695a89425b47ec74e84dbf0c4aded476c7652038e"
+    }
+  },
+  "chart_receipt_sha256": "31216fc6204fc3b5152feffa707063ccf9a6c045c05cb77a7b5a2bee6c741d4c",
+  "targets": {
+    "factor_only": {
+      "outputs": {
+        "correction.npy": "33f7c6b9d946b16c92eb09059e45244ec71b25a8db92438afc7629750c8dcba6",
+        "factor-hi.npy": "502195f0ac2e1cbefde906eebb6c505427050b45eebd2fe1c8f101b9adc8a348",
+        "factor-lo.npy": "ae8b3d82a46d12636f69749d5ba1fbfc08584e9a8105d7848b51486ffdd7a3f7"
+      },
+      "factor_refinement": {
+        "raw_covariance_residual_radius_frobenius_upper": 3.9970697274395506e-27,
+        "inverse_congruence_original_factor_residual_frobenius_upper": 2.99779618697203e-08,
+        "inverse_congruence_initial_cholesky_displacement_frobenius_upper": 2.9977963217737684e-08,
+        "old_inverse_congruence_components": {
+          "midpoint_frobenius": 2.99779617013936e-08,
+          "certified_congruence_frobenius": 2.99779618697203e-08,
+          "input_radius_after_congruence_frobenius": 6.007753987770825e-19,
+          "multiplication_radius_after_congruence_frobenius": 3.768580671584033e-19,
+          "entrywise_cholesky_congruence_radius_frobenius": 9.893006869182892e-15
+        },
+        "cholesky_correction_midpoint_frobenius_upper": 2.114902774050038e-08,
+        "fixed_point_iterations": 3,
+        "fixed_point_defect_frobenius_upper": 6.99491054815438e-15,
+        "fixed_point_denominator_lower": 0.9999999488730089,
+        "refined_cholesky_chart_error_frobenius_upper": 6.9949109057831375e-15,
+        "representation_roundoff_raw_frobenius_upper": 3.5950632405583635e-20,
+        "representation_roundoff_chart_frobenius_upper": 1.9214282594742535e-15,
+        "reference_in_old_whitened_chart_delta_frobenius_upper": 2.1149029661928672e-08,
+        "reference_in_old_whitened_chart_error_frobenius_upper": 8.916339165257406e-15,
+        "reference_left_relative_to_exact_factor_error_frobenius_upper": 8.916339353829346e-15,
+        "reference_inverse_preconditioner_residual_frobenius_upper": 2.3942914884308092e-08,
+        "original_factor_frobenius_upper": 68.84765791230663,
+        "original_inverse_frobenius_upper": 53446.299297250356,
+        "factor_approx_error_interpretation": "bound on ||F_ref^-1 F_exact-I||_F for F_ref=(factor_hi+factor_lo) in original scale"
+      },
+      "wall_seconds": 29.11964816699947
+    },
+    "combined": {
+      "outputs": {
+        "correction.npy": "26f898755eb5ec7835c34af7f8cf5d6a994b45644c5431aaed199a4da36645f4",
+        "factor-hi.npy": "ee517e7b878bb3991f55ce7c1173a859430bd0f6d80951d930a3dfbd9f92b887",
+        "factor-lo.npy": "01bc81adb1b2977b567e557e606367ccded50a0631da805cb15d9cc76039d3d6"
+      },
+      "factor_refinement": {
+        "raw_covariance_residual_radius_frobenius_upper": 4.037637255841056e-27,
+        "inverse_congruence_original_factor_residual_frobenius_upper": 2.6286477420078176e-08,
+        "inverse_congruence_initial_cholesky_displacement_frobenius_upper": 2.6286478456546588e-08,
+        "old_inverse_congruence_components": {
+          "midpoint_frobenius": 2.6286477272337644e-08,
+          "certified_congruence_frobenius": 2.6286477420078176e-08,
+          "input_radius_after_congruence_frobenius": 6.00873301020379e-19,
+          "multiplication_radius_after_congruence_frobenius": 4.2184832362380428e-19,
+          "entrywise_cholesky_congruence_radius_frobenius": 8.674885984738563e-15
+        },
+        "cholesky_correction_midpoint_frobenius_upper": 1.8542493603494352e-08,
+        "fixed_point_iterations": 3,
+        "fixed_point_defect_frobenius_upper": 6.133630738402648e-15,
+        "fixed_point_denominator_lower": 0.9999999551710278,
+        "refined_cholesky_chart_error_frobenius_upper": 6.133631013367031e-15,
+        "representation_roundoff_raw_frobenius_upper": 3.148710731216509e-20,
+        "representation_roundoff_chart_frobenius_upper": 1.6828693614106182e-15,
+        "reference_in_old_whitened_chart_delta_frobenius_upper": 1.854249528636374e-08,
+        "reference_in_old_whitened_chart_error_frobenius_upper": 7.816500374777663e-15,
+        "reference_left_relative_to_exact_factor_error_frobenius_upper": 7.8165005197151e-15,
+        "reference_inverse_preconditioner_residual_frobenius_upper": 2.1336380501460798e-08,
+        "original_factor_frobenius_upper": 68.84765791230663,
+        "original_inverse_frobenius_upper": 53446.299297250356,
+        "factor_approx_error_interpretation": "bound on ||F_ref^-1 F_exact-I||_F for F_ref=(factor_hi+factor_lo) in original scale"
+      },
+      "wall_seconds": 24.63010766699881
+    }
+  },
+  "original_inverse_defect_frobenius_upper": 2.7938851632914167e-09,
+  "original_inverse_defect_midpoint_frobenius_upper": 2.793885163289964e-09,
+  "original_inverse_arithmetic_radius_frobenius_upper": 1.7951677873398804e-23,
+  "original_inverse_outputs": {
+    "inverse.npy": "871991ba7a6b12a7b2509fc017651621ce216ab17d1d9eb27726fffc586764b2",
+    "inverse_residual_rows.npy": "964a70c82a72c1993268cc7bfc8077340d1127c654f8773773595ae05c4abdc7"
+  },
+  "original_total_relative_gate": 1e-10,
+  "original_whitening_allocation": 2e-11,
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "wall_seconds": 166.2728057080003
+}

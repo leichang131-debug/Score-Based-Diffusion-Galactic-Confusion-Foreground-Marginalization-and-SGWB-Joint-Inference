@@ -1,0 +1,97 @@
+{
+  "schema": "tdcii-v193-step065a-forward-hybrid-whitening-v1",
+  "parent_protocol_sha256": "4a7e8db9c8ff739400f3802b1adf43735b6154fbac561d0bbf29845c4394698c",
+  "thresholds": {
+    "total_relative": 1e-10,
+    "whitening_relative": 2e-11,
+    "source_relative_allocation": 4e-11,
+    "arithmetic_relative_allocation": 4e-11
+  },
+  "dimension": 4740,
+  "controls": {
+    "centers": [
+      "a-010",
+      "a-012",
+      "a-013",
+      "a-040"
+    ],
+    "banks": [
+      "A",
+      "B"
+    ],
+    "targets": [
+      "factor_only",
+      "combined"
+    ],
+    "hypotheses": [
+      "E_group-2612930742",
+      "E_group-2612930743",
+      "B-2612930742",
+      "B-2612930743",
+      "B_noDSM-2612930742",
+      "B_noDSM-2612930743"
+    ],
+    "expected_endpoint_count": 384
+  },
+  "source_pins": {
+    "A": {
+      "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+      "gram_receipt_sha256": "b87ad8b6e0aaac9f856e197560f1e3a0eff695358e4424f68d2b274d13a56473",
+      "assembly_receipt_sha256": "4c83a4f1ba463a8f451995abe63cd18f3f3a4f857d8ef59e9f63dfa6a5864071",
+      "fine_gram_bundle_sha256": [
+        "297cc0b6c3c8c4f73dfd5ab4a237cc5f59367c8f9b8006bf1e2d81c7681ad935",
+        "f2406e111784da647f1e732713aae5bbf9db645f6fa3f020f82d64cf1ca2bcbd",
+        "ab28f62f76fc3cf30716771ee3ee08a01c0a988909fb4139a8c955c7f4833e69",
+        "70843b1f9847933c2f776ba25d35b12a1f712b42151c3eb4ba48a794d0faaf5a",
+        "71f6f89777cf76d51d96fa6a40eff4d27ddb048170f2f45d7935562031079c7c",
+        "4c060f263cc59cbf527ac11fae25aab7f6a56cdec781cf1d0e7e6d6ac2fda6c6",
+        "75a8258cf034c8d27af99e2933c80e535255e6cb411b2ac6bd13c01950add292"
+      ]
+    },
+    "B": {
+      "bank_manifest_sha256": "3ac583a64862d304eab5b3d73bddb21fe3a4249689a2427862664989a177d7e0",
+      "gram_receipt_sha256": "adebbcb51b7caf8b3ea6b37402d44e764e24e161a09a71e51c3723bf7bf3d2fb",
+      "assembly_receipt_sha256": "e01475fb10d4eaf85619362e8a78cbfceb2170b8f8f1857388a5f65c8a489414",
+      "fine_gram_bundle_sha256": [
+        "9a3497ca875fc36d0d2028f489d9da6a1801b1694050838cbba23f1710dba632",
+        "acda3807462be93edc34fe12a01ee8dde8700fab6cda1e2f7a3161b568b62fe1",
+        "b11c0da1c8209e2ba56523d9896c96ffd5c01f148b2441f8990dc6442951e0ce",
+        "70843b1f9847933c2f776ba25d35b12a1f712b42151c3eb4ba48a794d0faaf5a",
+        "71f6f89777cf76d51d96fa6a40eff4d27ddb048170f2f45d7935562031079c7c",
+        "1b84d6a53b7520806bff02094a1c7c0d7dd4200effb9d8d61f24bd6c39b0cf40",
+        "75a8258cf034c8d27af99e2933c80e535255e6cb411b2ac6bd13c01950add292"
+      ]
+    }
+  },
+  "implementation_sha256": {
+    "verify-tdcii-v193-step065a-forward-whitening.py": "3c996f49f03e54a01dbfdc0abc9a76edf107d03f708377e15785de6acda7f50a",
+    "replay-tdcii-v193-step065a-repaired-whitening.py": "394bf3e99ff71f7a7fc1d9d0f1a0d88cf805e497e1fa8f87597a7c52c6224a17",
+    "build-tdcii-v193-step065a-one-step-inverse.py": "b866bfb9d66b3a65c8855db425fd84f10fdb3f84051a9a4d193af733f1c1ff9c",
+    "build-tdcii-v193-step065a-two-limb-whitener.py": "f834a47c47aee8c3486bd139563f733a62ed12dd57dfc954a5935caa36d7b657",
+    "verify-tdcii-v193-step065a-refined-cholesky.py": "8fc919c0fac26ad75715ae3de700e4deed3d570aac80f1463cee05b27125f23b",
+    "tdcii_v193_step065a_full_proof_tight.py": "bd149895a456229c9564fad4f2c9d3f980dfcc5f59fd42aef52c9a01d72d91ee",
+    "tdcii_v193_step065a_full_proof.py": "b451cb7d39af3a8608cb9931fe2460df5eea2c45b0819024bde086d236dff4fa",
+    "tdcii_v193_step065a_full_family_caps.py": "a763f90a9eee8a63cd7cd680ad9492595f56eabe982ab730f9d58425d169d661",
+    "tdcii_v193_step065a_arithmetic_proof_weighted.py": "367d61b2b36c81400e0778e6c84822d5304bcab63208a2a8710b8a9db90a4e66",
+    "tdcii_v193_step065a_full_contraction_block_split.py": "cc867a25de98dd492fab662ce739e4c246c399d7b6502932513882df8164b994",
+    "tdcii_fine_direction_solve.py": "943c07f416d69fbad06f1b99ad9b65de0776a489ba6d4a42f01079c606acdc06",
+    "tdcii_dd_triangular.c": "57b3291a1981d792adc806ce913d69430d04fc06d6a39cc30036f3366ef932fb",
+    "tdcii_v193_step065a_direction_contract.py": "2b54d4887b990b4f1b9f8069d571e7535c25ad795677635695ae4627a4418b96",
+    "tdcii_direction_eft.c": "9f641b4c0d53aaffd14b30540f51d13c03d1a24b3314dcddc993bd1437c7d65b",
+    "tdcii_coordinate_quartic.c": "e1030120cca8cb7d26b9ddfa5dc1706763ea114f06b1a04ac1317b0a206c6bd5"
+  },
+  "scope": "Re-certify whitening and implemented arithmetic for new hybrid source manifests. Does not certify missing historical-source error.",
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
