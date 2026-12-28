@@ -16,6 +16,7 @@ AUDITOR = SCRIPTS / "audit-tdcii-v193-step065a-forward-whitening.py"
 MEASURED = SCRIPTS / "verify-tdcii-v193-step065a-actual-vs-analytic.py"
 COVARIANCE_SHEET = SCRIPTS / "replay-tdcii-v193-step065a-coordinate-sheet.py"
 CELL_AUDITOR = SCRIPTS / "verify-tdcii-v193-step065a-full-coordinate-intervals.py"
+MOMENT_AUDITOR = SCRIPTS / "verify-tdcii-v193-step065a-sheet-moment-closure.py"
 CENTERS = ("a-010", "a-012", "a-013", "a-040")
 HOLD = {"original_sha256_gate_passed": False, "formal_52_started": False, "new_observation_draws": 0,
         "held_out_physical_confirmation_opened": False,
@@ -129,10 +130,26 @@ def all_cells(evidence, protocol, *, require_exact):
                   and row["phase_rays"] == 4 and row["coefficient_batches"] == 720,
                   "Wrong full coordinate-sheet lineage")
             pins[side] = digest(receipt)
+            closure = folder/"moment-closure.json"
+            if require_exact:
+                observed = read(closure)
+                flags(observed)
+                check(observed["sheet_receipt_sha256"] == pins[side]
+                      and observed["full_contraction_receipt_sha256"] == digest(
+                          evidence/"whitening"/center/side/"combined/actual.json")
+                      and observed["implementation_sha256"] == digest(MOMENT_AUDITOR)
+                      and observed["recomputed_endpoints"] == observed["passes"] == 12
+                      and len(observed["endpoints"]) == 6
+                      and observed["diagonal"] == 4740 and observed["strict_mixed"] == 11231430,
+                      "Independent explicit and compressed fourth moment closures disagreed")
         counts = old["entries"]
         check((counts["diagonal"]["entries"],counts["strict_mixed"]["entries"]) == (4740,11231430),
               "Coordinate-sheet point denominator changed")
         report = {"sheets_sha256": pins, "point_comparison_sha256": digest(physical), "pointwise": counts}
+        closures = {side: digest(base/side/"moment-closure.json") for side in "AB"
+                    if (base/side/"moment-closure.json").is_file()}
+        if closures:
+            report["moment_closure_sha256"] = closures
         if exact.is_file():
             row = read(exact)
             flags(row)
