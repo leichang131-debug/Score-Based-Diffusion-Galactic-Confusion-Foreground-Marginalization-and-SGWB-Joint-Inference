@@ -29,6 +29,8 @@
 
 将归档原 SHA-256 失配收据继续保留。独立界限未获支持，正式 52 中心复算、逐轴权重校准、扩秩和 06.5b 继续等待准入。原 52 个开发 A 中心的结论仍有效。
 
+后续的[高精度复核](../v193-step065a-high-precision/README.md)完成了 19 个登记源行的响应误差归因、222 个弱功率坐标的精确求和和四个中心的条件传播。原 \(10^{-10}\) 门槛下仍无正式准入。
+
 ## 复跑
 
 在仓库根目录启用登记的 Triangle-GB Python 3.11 环境及已有数值依赖，设置 `PYTHONPATH` 含 `src`、`scripts/research/route-b`、`scripts/research/route-a`、`external/triangle-simulator`，将 BLAS 与 OMP 固定为单线程。脚本的 `--help` 显示输入和输出参数。
