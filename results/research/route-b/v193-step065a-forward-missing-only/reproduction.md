@@ -30,6 +30,10 @@ for lane in first second; do
     done
 done
 
+python "$scripts/verify-tdcii-v193-step065a-forward-missing-repeat.py" \
+    "${common[@]}" --first "$RUN/replay/first" --second "$RUN/replay/second" \
+    --out "$RUN/independent-repeat.json"
+
 bands=(--recovered "$ORIGINAL_RECOVERY" --first "$RUN/banks/first" --second "$RUN/banks/second"
        --replay "$RUN/replay" --registration "$RUN/band-registration.json" --out "$RUN/bands")
 python "$scripts/verify-tdcii-v193-step065a-historical-forward-bands.py" "${bands[@]}" --freeze
