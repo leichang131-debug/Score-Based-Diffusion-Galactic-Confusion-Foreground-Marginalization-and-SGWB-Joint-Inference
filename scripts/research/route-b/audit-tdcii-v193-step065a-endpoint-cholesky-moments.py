@@ -2,6 +2,7 @@
 """Four fixed-center, conditional whitening envelopes from phase moments."""
 
 import argparse
+import math
 from pathlib import Path
 import runpy
 from time import perf_counter
@@ -70,6 +71,12 @@ def fast_endpoints(axes,probes,masses,q,phi,phi_rad,nonlinear,source_spectral):
     return upper(2*np.stack((full,direction,diagonal,mixed),axis=1)/q,12)
 
 
+def nonlinear_remainder(eta):
+    lam=down(1-eta)
+    x=upper(up(math.sqrt(up(1+eta)))*eta/lam,12)
+    return upper((1.+up(1./down(math.sqrt(lam))))*x*x,12)
+
+
 def source_spectral_bound(lib, factor, inv, inv_rows, inv_radius, source_parts):
     """Upper spectral radius of decoded source Gram in the exact L chart."""
     zero=np.zeros_like(source_parts[0])
@@ -112,7 +119,10 @@ def verify_fast_known_answer():
     gram=.5*rays.T@rays
     phi=np.asarray([[.003,0.,0.],[.012,-.0012,0.],[-.0041,.002,.0032]])
     g_source=upper(float(np.linalg.norm(gram)),25)
-    mapped=fast_endpoints(axes,probes,masses,dictionary_denominator,phi,np.zeros_like(phi),0.,g_source)
+    mapped=fast_endpoints(axes,probes,masses,dictionary_denominator,phi,np.zeros_like(phi),
+                          nonlinear_remainder(.02),g_source)
+    mapped_strict=fast_endpoints(axes,probes,masses,dictionary_denominator,phi,
+                                 np.zeros_like(phi),0.,g_source)
     positive=lambda w: w**4
     def actual(z,m):
         full=sum(a*positive(axis@z) for a,axis in zip(m,axes,strict=True))
@@ -128,7 +138,8 @@ def verify_fast_known_answer():
             for a,b,alpha in PHASES:
                 phase=a*c+b*s
                 check+=2*alpha*np.abs(actual(phase-phi@phase,m)-actual(phase,m))
-        require(np.all(check<=mapped[j]),"Exact finite-ray checks exceeded spectral moment bound")
+        require(np.all(check<=mapped_strict[j]) and np.all(mapped_strict[j]<=mapped[j]),
+                "Exact finite-ray checks exceeded spectral moment bound")
     return {"passed":True,"exact_rational_phase_moments":len(vectors)*len(powers),"endpoint_upper_checks":8}
 
 
@@ -167,9 +178,7 @@ def run_fast_side(side,lib,args,center,input_row,stationary,weights,model):
         center_r,radius=symmetrize(r,e)
         g,g_r,stats=congruence(inv,inv_rows,inv_radius,center_r,radius)
         eta=stats["certified_congruence_frobenius"]
-        lam=down(1-eta)
-        x=upper(up(math.sqrt(up(1+eta)))*eta/lam,12)
-        nonlinear=upper((1.+up(1./down(math.sqrt(lam))))*x*x,12)
+        nonlinear=nonlinear_remainder(eta)
         scaled=fast_endpoints(axes,probes,masses,q,lower_half(g),lower_half(g_r),nonlinear,spectral)
         metrics[name]={**stats,"nonlinear_action_operator_upper":float(nonlinear)}
         endpoints[name]={"endpoints":{label:{family:{"positive_q_lower":float(q[i,j]),

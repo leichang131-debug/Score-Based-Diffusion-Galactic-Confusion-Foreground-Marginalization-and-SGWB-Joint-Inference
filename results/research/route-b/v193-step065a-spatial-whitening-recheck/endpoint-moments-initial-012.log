@@ -1,0 +1,15 @@
+a-012 A independently verified Gram assembly
+a-012 A source second moments enclosed
+Traceback (most recent call last):
+  File "/private/tmp/065-spatial/chol/audit-tdcii-v193-step065a-endpoint-cholesky-moments.py", line 254, in <module>
+    main()
+  File "/private/tmp/065-spatial/chol/audit-tdcii-v193-step065a-endpoint-cholesky-moments.py", line 249, in main
+    if args.known_answer else run(args,lib,compiled))
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/065-spatial/chol/audit-tdcii-v193-step065a-endpoint-cholesky-moments.py", line 214, in run
+    results[side]=run_fast_side(side,lib,args,center,inputs[side],stationary,weights,model)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/065-spatial/chol/audit-tdcii-v193-step065a-endpoint-cholesky-moments.py", line 171, in run_fast_side
+    x=upper(up(math.sqrt(up(1+eta)))*eta/lam,12)
+               ^^^^
+NameError: name 'math' is not defined. Did you mean: 'Path'?
