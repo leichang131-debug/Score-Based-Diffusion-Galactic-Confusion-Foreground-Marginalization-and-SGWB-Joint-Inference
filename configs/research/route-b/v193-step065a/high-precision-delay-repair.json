@@ -1,0 +1,399 @@
+{
+  "schema": "tdcii-v193-step065a-high-precision-delay-repair-v1",
+  "parent_commit": "b4de4e0af0c4b58512a5749078bef63a15e61bef",
+  "stage": "deterministic_dev_a_numerical_repair_only",
+  "pinned_files": {
+    "configs/research/route-b/v193-step065a/protocol.json": "8d86c462f20210c3194d44058ff517dcdfb9554ce41b116c47559ed56f331976",
+    "configs/research/route-b/v193-step065a/numerical-repair.json": "8dbda837ec1118b93efaf81440454431b47ebdaec76c3ce438ae17d47e58d583",
+    "configs/research/route-b/v193-step065a/rebuilt-equivalence.json": "96b116c39181c3da19c437a96375c362108d7f925b56843539ad6076e999e778",
+    "configs/research/route-b/v193-step065a/high-precision-recheck.json": "9842f4410dffd7b5dc4a1d8bd551efb16f1fba05821d06c43faa7c571f2cb501",
+    "results/research/route-b/v193-step063/source-bank.json": "f2cee3affa6c2d90c9bb5f364c3e85fac8143033e309239d79fa4fc088365af0",
+    "results/research/route-b/v193-step063/dense-bridge-witness.npz": "efe8df806550624d1ced4d4d4f56047cc8cca1ce6e84744834eced1588943bd8",
+    "results/research/route-b/v193-step063/dense-bridge.json": "7bd8d9ab8049116d08f0400cb4792f5a7fb5fcb967c7fb5f41f0e312ff16f180",
+    "results/research/route-b/v193-step063/covariance-bank.json": "49e04c5ba0f438738f83e9b842b53e27e0137c33e56ed944029516ef2f390559",
+    "results/research/route-b/v193-step0602/population-forward/streamed-actions.npz": "76e9200dc7d4ef5c1f327d46e4bcdcd1c20a890da24671319b131d40d481cf95",
+    "results/research/route-b/v193-step0602/population-retarded/streamed-actions.npz": "4da1bb9a8e6f9811b925acf3b74d1a317ed39c8d86283291f0416ffa99be0355",
+    "results/research/route-b/v193-step065a/SHA256SUMS": "76d0b3f37a32986a95ec9bdcd9df16ad4bb1ccc59f40f7c0889d613e73849cd3",
+    "results/research/route-b/v193-step065a/development-a-registry.json": "94deb9c19081e4b340923ab21d2e3682c6f80209255567d6e0685d2a599f8608",
+    "results/research/route-b/v193-step065a-numerical-repair/source-recovery/recovery-inventory.json": "798b64989a004af3aa2a19113b93ac21338330b07338ef6e67bf88e5e5a93b63",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/SHA256SUMS": "7644df881c69b35ad7c658a900dde89a5345345c29a96d68c27c8433889dd98b",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/decision.json": "fb847eb85abb2f0008ced428e04dda073451e00928c4e0b79773f4b9f3b03c69",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/path-a-source-bank.json": "3b4ad9977927800f715e1d146f810093589299cd47383a4cc893e0bbb0175abf",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/path-b-source-bank.json": "d247a92438c6bcb07e1e2887ecb54018f623e382ad711867e5e1e912752d733d",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/independent-coefficients.json": "5519854590d6891a5e4233884641027ca9dad6f90fa2edce19cbc296b0134c5a",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/covariance-bands-pair-diagnostics.json": "f8b0555e0c6e02e04651cee27651731234d333699181b83ad9fe1223fdbe274b",
+    "results/research/route-b/v193-step065a-high-precision/decision.json": "63805e162db54fd7c40b4930731937cdce199520c644241ebb7764e0cf49a247",
+    "results/research/route-b/v193-step065a-high-precision/highprec-batched-response.json": "8382a55b35abbfad8e67026b4de25ce54ba0d919a8ff4e1661dcf6bee41735b9",
+    "results/research/route-b/v193-step065a-high-precision/weak-coordinate-exact.json": "8d38e53527de678f0763e6d5b9c0305ab6a0c407b5db76faed0768f967d94836",
+    "scripts/research/route-b/audit-tdcii-v193-step065a-highprec-batched-response.py": "8c4b9b70237c48fd27efa62e9ac5c1cfcd890feea77bcccfc2c6d79b9f23bff6",
+    "scripts/research/route-b/verify-tdcii-v193-step065a-rebuild-canary.py": "5ccd7613d862e8a56496eabdf10679db0870e598c8ee976af556041ef9316d49",
+    "src/sgwb_diffusion/physics/tdcii_cw_response.py": "ae3b0723127dbd832afc2caaf3904ae543bbb816a83e3d2d175c95339e2c49e0",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/canary-a-010.json": "c46debe122abb738550331e358724bee06359fec69e92bb32529a05600b27c38",
+    "results/research/route-b/v193-step065a-high-precision/white-a-010.json": "7d711f4d54bf98f72303b8ea364708c470bd88811e3a95a34a8a2854013c5fdf",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/canary-a-012.json": "e8fe92f10d0bdeb20dc3b49803d39934100b4cfb0acfb9ba1e671d4e92b490ab",
+    "results/research/route-b/v193-step065a-high-precision/white-a-012.json": "0ec0ab2f8b3bf9bbb6a020a49b61d2beea3aceecee3c93a66e7728b2a4b4a431",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/canary-a-013.json": "8a1a386a023f582cb5ebc431b96a434f80b2a36d0c2202c56c05eff6e43cb5a3",
+    "results/research/route-b/v193-step065a-high-precision/white-a-013.json": "7249cc5d312b9dc011046c90f6e8f0ebea7a2a3ce0b0d65e93a640e0d5871cfa",
+    "results/research/route-b/v193-step065a-rebuilt-equivalence/canary-a-040.json": "f04850f22655f58588e7beae788cb9abcce509e7f5ad9597b597b4aa87c2171c",
+    "results/research/route-b/v193-step065a-high-precision/white-a-040.json": "8fa4911954968a37d5c4d22aa176511b26399ae7e1a2a99ac9308c73efeb7301",
+    "configs/research/route-b/v193-step065a/stable-response-repair.json": "b9b74f74c7ed7fffe959b41ae3cace0531703567d72b0b17a47559bbb50f89b8",
+    "results/research/route-b/v193-step065a-numerical-repair/input-rejection.json": "899eaa2ec4f2afb60b755227c1ba6ecaac69917790462a975aaafb8c4bbd777e",
+    "results/research/route-b/v193-step065a-stable-response/SHA256SUMS": "77146f5f516f0c03825d24132f0b06ffe243c2e176b50fd301b8042beea77eda",
+    "results/research/route-b/v193-step065a-stable-response/code-SHA256SUMS": "d0cadb7e8af74660a71cffdb6d1955d5de518e490c598883eb9e4ff9ff4a13f0",
+    "results/research/route-b/v193-step065a-stable-response/decision.json": "d1b2d983fdbe3611c7347a688991bb11ea4d5ab9d16f51a7f0f7d315104f34f0",
+    "results/research/route-b/v193-step065a-stable-response/stable-delay-spline.json": "9e9f4efb36e2e52af065b271af3e81f54507f1240e01abe1f8c4b37759e9a2b4",
+    "results/research/route-b/v193-step065a-stable-response/coefficient-comparison.json": "eeb3040585897c44b46c3f78961eb58ed6cea3a8ddc70fc1601bc70171bd891e",
+    "results/research/route-b/v193-step065a-stable-response/residual-source-identities.json": "fd34aa0e6273a1a4386c5cb64df84121a21664c9b77b594570fe63e63f48dc4a",
+    "results/research/route-b/v193-step065a-stable-response/weak-and-band-pair.json": "3ea5e20bf678a1349d72ce2f2fbec1e480175d031e50fa8a6024b5122896c569",
+    "results/research/route-b/v193-step065a-stable-response/producers/a-source-bank.json": "6244b62e0091cdfbda90c4e678740077f085b2a227f6f2b942beef77f5d2c539",
+    "results/research/route-b/v193-step065a-stable-response/producers/b-source-bank.json": "0824b8991f2bddac5857a882b8e3143a3e3c9e8a7e304170869d3305e55c5fbf",
+    "results/research/route-b/v193-step065a-stable-response/canary-a-010.json": "293cb38849f1974debc5ab7cee1c8f368b7921707f66e7127a6d0fc5df2b3595",
+    "results/research/route-b/v193-step065a-stable-response/stable-endpoint-a-010.json": "ea33d6f09762a40c327f433966a7f0476014d8551bc4cc4891607cbbdd85a713",
+    "results/research/route-b/v193-step065a-stable-response/canary-a-012.json": "85bea8137e2316bf9858af81237a9f696c30069e0c56fb59bfdfc5b19b165c04",
+    "results/research/route-b/v193-step065a-stable-response/stable-endpoint-a-012.json": "3381213032a2b9d0efe57ae2311c6c1c2a50d49311f5eefcbc3f577d23b81695",
+    "results/research/route-b/v193-step065a-stable-response/canary-a-013.json": "737b8f957c736a64df5f817da7ab832cd5f40ffcee45fb80c54bbc60a5d4d077",
+    "results/research/route-b/v193-step065a-stable-response/stable-endpoint-a-013.json": "005e703303f302b5a15382880a01348a00f352b1f3d648cec847bf504218ed15",
+    "results/research/route-b/v193-step065a-stable-response/canary-a-040.json": "3eec425e29c203b3e3a4ad5649b43c2c4b6bb0852273f97ddb81b74c5ab31694",
+    "results/research/route-b/v193-step065a-stable-response/stable-endpoint-a-040.json": "f47918e2e9a719445166cede19224a16c4143cd98f9a12a4adb373e6d9cdb606",
+    "scripts/research/route-b/build-tdcii-v193-step0604-physical.py": "5e3e1ce04d654a2376c0d5d160c2be2e7fa5ad9ac46023ba5b4e77b62c25ed4d",
+    "scripts/research/route-b/audit-tdcii-v193-step065a-highprec-response.py": "368f2032f2c6d4c6e4d4691c01ddd39a8c90e495dbf4c33f6d7b79627e7dda7e",
+    "scripts/research/route-b/diagnose-tdcii-v193-step065a-delay-spline.py": "74b18a43a654688c0210a3a8622f5c6fa0c129620bc6ecc2ff6601f28dbc9822",
+    "scripts/research/route-b/rebuild-tdcii-v193-step065a-stable-response.py": "75b350a16a3f656a015d04a04a8ecdaba44abd319412614111fb8a2ebae3cf67",
+    "scripts/research/route-b/tdcii_stable_finite_arm.c": "2ec62c02f10ee52b3d7abf3eec34662d52502cdadf7b87876d57a23fb8a955e6",
+    "scripts/research/route-b/tdcii_stable_finite_arm.py": "57f3f83ad5b84e7afa48d6af0fe6cfa918848701b468dea1a4d496118704bb43",
+    "scripts/research/route-b/tdcii_stable_projection.c": "bc1c86f4339cd68992811908bbb8807e6fbf50f1359543d5561f515f60b8f5b9",
+    "scripts/research/route-b/tdcii_dd.h": "6b6bde7d10c9c4ee2f0f7c72c40babb64c357cdafc6491159b55231da241e3f7",
+    "scripts/research/route-b/replay-tdcii-v193-step065a-highprec-endpoints.py": "7390dad7a8029a767a41657cc86a7412955671db7f65228dd26b122074b90929",
+    "scripts/research/route-b/merge-tdcii-v193-step065a-stable-partitions.py": "81e290f183ee06a16783df3c3257e60340eee788a0c2bff477ed83e5edf2fa8e",
+    "scripts/research/route-b/prepare-tdcii-v193-step065a-stable-bank.py": "7cdafc52742ff21bd575b5e063c22b710dbfadd01ca94831d3b8446ac25cabb6",
+    "scripts/research/route-b/verify-tdcii-v193-step065a-stable-weak-bands.py": "b858f8217955f007c48058123927dfcc00e3567ef9e54efef7cb59cc6ab10856",
+    "scripts/research/route-b/verify-tdcii-v193-step065a-rebuilt-dense-anchors.py": "fb0a93a6422cca845c1ab4181628643cc2872f43529b92cd7905e7bdaa29319e"
+  },
+  "original_sha256_gate_passed": false,
+  "source_count": 218547,
+  "refit_batch_count": 114,
+  "refit_source_count": 57251,
+  "batch_count": 720,
+  "frozen_replacement_files": [
+    "coefficients/batch-0000.npz",
+    "coefficients/batch-0001.npz",
+    "coefficients/batch-0002.npz",
+    "coefficients/batch-0003.npz",
+    "coefficients/batch-0004.npz",
+    "coefficients/batch-0005.npz",
+    "coefficients/batch-0006.npz",
+    "coefficients/batch-0007.npz",
+    "coefficients/batch-0021.npz",
+    "coefficients/batch-0022.npz",
+    "coefficients/batch-0023.npz",
+    "coefficients/batch-0024.npz",
+    "coefficients/batch-0025.npz",
+    "coefficients/batch-0026.npz",
+    "coefficients/batch-0027.npz",
+    "coefficients/batch-0028.npz",
+    "coefficients/batch-0029.npz",
+    "coefficients/batch-0030.npz",
+    "coefficients/batch-0031.npz",
+    "coefficients/batch-0044.npz",
+    "coefficients/batch-0045.npz",
+    "coefficients/batch-0046.npz",
+    "coefficients/batch-0047.npz",
+    "coefficients/batch-0048.npz",
+    "coefficients/batch-0050.npz",
+    "coefficients/batch-0051.npz",
+    "coefficients/batch-0052.npz",
+    "coefficients/batch-0058.npz",
+    "coefficients/batch-0064.npz",
+    "coefficients/batch-0065.npz",
+    "coefficients/batch-0066.npz",
+    "coefficients/batch-0067.npz",
+    "coefficients/batch-0068.npz",
+    "coefficients/batch-0069.npz",
+    "coefficients/batch-0070.npz",
+    "coefficients/batch-0071.npz",
+    "coefficients/batch-0082.npz",
+    "coefficients/batch-0083.npz",
+    "coefficients/batch-0084.npz",
+    "coefficients/batch-0085.npz",
+    "coefficients/batch-0086.npz",
+    "coefficients/batch-0087.npz",
+    "coefficients/batch-0088.npz",
+    "coefficients/batch-0089.npz",
+    "coefficients/batch-0099.npz",
+    "coefficients/batch-0100.npz",
+    "coefficients/batch-0101.npz",
+    "coefficients/batch-0102.npz",
+    "coefficients/batch-0103.npz",
+    "coefficients/batch-0104.npz",
+    "coefficients/batch-0105.npz",
+    "coefficients/batch-0115.npz",
+    "coefficients/batch-0116.npz",
+    "coefficients/batch-0117.npz",
+    "coefficients/batch-0118.npz",
+    "coefficients/batch-0119.npz",
+    "coefficients/batch-0120.npz",
+    "coefficients/batch-0121.npz",
+    "coefficients/batch-0130.npz",
+    "coefficients/batch-0131.npz",
+    "coefficients/batch-0132.npz",
+    "coefficients/batch-0133.npz",
+    "coefficients/batch-0134.npz",
+    "coefficients/batch-0135.npz",
+    "coefficients/batch-0144.npz",
+    "coefficients/batch-0145.npz",
+    "coefficients/batch-0146.npz",
+    "coefficients/batch-0147.npz",
+    "coefficients/batch-0148.npz",
+    "coefficients/batch-0149.npz",
+    "coefficients/batch-0158.npz",
+    "coefficients/batch-0159.npz",
+    "coefficients/batch-0160.npz",
+    "coefficients/batch-0161.npz",
+    "coefficients/batch-0162.npz",
+    "coefficients/batch-0163.npz",
+    "coefficients/batch-0171.npz",
+    "coefficients/batch-0172.npz",
+    "coefficients/batch-0173.npz",
+    "coefficients/batch-0174.npz",
+    "coefficients/batch-0175.npz",
+    "coefficients/batch-0181.npz",
+    "coefficients/batch-0183.npz",
+    "coefficients/batch-0184.npz",
+    "coefficients/batch-0185.npz",
+    "coefficients/batch-0186.npz",
+    "coefficients/batch-0187.npz",
+    "coefficients/batch-0189.npz",
+    "coefficients/batch-0195.npz",
+    "coefficients/batch-0196.npz",
+    "coefficients/batch-0197.npz",
+    "coefficients/batch-0198.npz",
+    "coefficients/batch-0199.npz",
+    "coefficients/batch-0206.npz",
+    "coefficients/batch-0207.npz",
+    "coefficients/batch-0208.npz",
+    "coefficients/batch-0209.npz",
+    "coefficients/batch-0210.npz",
+    "coefficients/batch-0217.npz",
+    "coefficients/batch-0218.npz",
+    "coefficients/batch-0219.npz",
+    "coefficients/batch-0220.npz",
+    "coefficients/batch-0227.npz",
+    "coefficients/batch-0228.npz",
+    "coefficients/batch-0229.npz",
+    "coefficients/batch-0230.npz",
+    "coefficients/batch-0237.npz",
+    "coefficients/batch-0238.npz",
+    "coefficients/batch-0239.npz",
+    "coefficients/batch-0240.npz",
+    "coefficients/batch-0364.npz",
+    "coefficients/batch-0422.npz",
+    "coefficients/batch-0686.npz",
+    "coefficients/batch-0691.npz"
+  ],
+  "exact_original_batch_count": 606,
+  "exact_original_plane_indices": [
+    3,
+    4,
+    6
+  ],
+  "phase_epoch_tcb_s": 0,
+  "real_dimension": 4740,
+  "days": 2,
+  "centers": [
+    "a-010",
+    "a-012",
+    "a-013",
+    "a-040"
+  ],
+  "implementation": {
+    "geometry_paths": {
+      "A": "Unchanged original Triangle additive path. Evaluate each link delay at the reception epoch, sum, then evaluate the emitting link at epoch minus the additive advance.",
+      "B": "Unchanged original EqualArmCW sequential path. Evaluate each path segment at epoch minus the delay already accumulated, then evaluate the emitting link at epoch minus the sequential advance."
+    },
+    "stable_response": "portable C double-double real/complex arithmetic using FMA TwoProduct, compensated accumulation, quadrant reduction and polynomial trigonometric evaluation. Use factorized phase polynomial difference and 2i sin(half difference) exp(i midpoint). Evaluate response on both old binary64 geometry snapshots, the snapshots and initial catalogue values are pinned inputs.",
+    "fit": "16 fixed samples, seven frozen harmonics, independent 70/100-decimal complex QR basis operator exported in high/low limbs. Use sum of products in double-double and round only release boundary.",
+    "projection": "Finite-grid geometric/window expression in exact bin units, with stable numerator and denominator angles and mean removal, all accumulated in double-double. Cross-check selected rows against original scalar multiprecision geometric expression. Retain packed XYZ conventions and signed sine. No per-source phase fits or change to support.",
+    "compiled_scope": "No fast-math or contraction of error-free transforms. Check deterministic known answers and test convergence by independent scalar multiprecision, record production executable/source digests and machine environment before evaluation.",
+    "shared_scope": "The same compensated response and projection kernels act on high-precision additive and sequential delays. Conditional conclusions hold on stored spline coefficients and spatial nodes. Joint agreement does not bound those upstream inputs.",
+    "delay_nodes": {
+      "knots_and_coefficients": "Existing quintic FITPACK knots and coefficients interpreted as exact binary64 inputs. Keep the source roster, active bins, spatial snapshots, frozen arm vectors, epoch and relative time unchanged.",
+      "production": "100 decimal digit local de Boor evaluation. Export both high and residual low limbs for both delays at every XYZ2 node. Keep both limbs through the finite-arm difference and projection until the unchanged packed release boundary.",
+      "independent": "Cox\u2013de Boor basis evaluation with independent delayed path sums. Cross-check all nodes at 70 and 100 decimal digits and record absolute agreement, split representation, old-vs-new shifts, A/B separation and the actual input hashes.",
+      "node_packing_limit_s": 1e-26,
+      "basis_crosscheck_limit_s": 1e-55,
+      "registration": "Commit the exact production and validation code, then bind source, compiler flags, constructed delay sets and artifact hashes before each all-source partition renders."
+    }
+  },
+  "binary64_geometry_uncertainty": "Delay arithmetic is replaced. The absolute forward errors of upstream spline construction, original spatial samples and 606 unchanged historical coefficient batches remain separate prerequisites.",
+  "validation": {
+    "independent_source_controls": {
+      "fixed_previous_worst_rows": [
+        {
+          "file": "coefficients/batch-0000.npz",
+          "source_id": 4050407,
+          "A_payload_sha256": "00184c23c2e4d1a9a7e409c32e0839e914045332b2664362047fe9a1fa635857",
+          "B_payload_sha256": "8cbabaf21022d522b65936c68b8b3bbc37547767da83b2d43a0cf988fcfd13f8"
+        },
+        {
+          "file": "coefficients/batch-0001.npz",
+          "source_id": 8874558,
+          "A_payload_sha256": "d0b408962f334cc7936973c299c0b0fd505562697b0b635f91b897c99943428e",
+          "B_payload_sha256": "30700461cbc903cf41b30ded73657b2b6285b88dbe8183f5d75d38f1e6d22862"
+        },
+        {
+          "file": "coefficients/batch-0002.npz",
+          "source_id": 13069192,
+          "A_payload_sha256": "6441dc1949fe577262163e0c33c7a8bc56401935dc6efcee52649352eb36a494",
+          "B_payload_sha256": "4185580e463e31bcca9904e730ce5c08ad67d0b2640234831296acf229789df8"
+        },
+        {
+          "file": "coefficients/batch-0003.npz",
+          "source_id": 16803367,
+          "A_payload_sha256": "e620e7d27bf4a42946f484b9a20da87a6eb15ae2a8ae59c42b920b912360f69f",
+          "B_payload_sha256": "868e8dfaa29f5708a890391bec22168e2549d8f17edd754e7f08be42a6797cca"
+        },
+        {
+          "file": "coefficients/batch-0004.npz",
+          "source_id": 23737704,
+          "A_payload_sha256": "ffb6a73b7f104cfde717d1da84e4a4551cefb472ea557f00079e300e98eea5f7",
+          "B_payload_sha256": "d1e1620ecd3b99343f51d6f66a4f7b705b8127b7f8e91a1dbe60615dea255f78"
+        },
+        {
+          "file": "coefficients/batch-0005.npz",
+          "source_id": 30420538,
+          "A_payload_sha256": "f083310ce08eb6b6ed26d09937e48bfde7efc90d96ddc2ea2a9967c42e40cd83",
+          "B_payload_sha256": "23d22e8aee81c836ada478185f10ba9d3638f7246a25d2399599c744811241d5"
+        },
+        {
+          "file": "coefficients/batch-0006.npz",
+          "source_id": 32293266,
+          "A_payload_sha256": "8af20aa7d8642f3485f845ceeaf8f9c5191b9a7fbfb2b3c4801be382da623b42",
+          "B_payload_sha256": "b56ad05f845ee97b2866ee11f0295c08a3053053b2769d1e89d7b0ca036966dd"
+        },
+        {
+          "file": "coefficients/batch-0007.npz",
+          "source_id": 39228621,
+          "A_payload_sha256": "acca687f1b16b05f653db7f1c2d87e35f412055c61aba31446f5591addb49260",
+          "B_payload_sha256": "0227a43e6e7ff11f81d27b9507530296e2380cefa9856574bec208cf577d84f1"
+        },
+        {
+          "file": "coefficients/batch-0021.npz",
+          "source_id": 2266795,
+          "A_payload_sha256": "971a8b207f0b565efea12511d5cfcf3764d3ea87e963aefc882d91df9490055f",
+          "B_payload_sha256": "80d080aba55621e3e9d15a3fd37375acb350a94a1e7e78083ab9653d0fdb01da"
+        },
+        {
+          "file": "coefficients/batch-0022.npz",
+          "source_id": 5065913,
+          "A_payload_sha256": "3e138c4d6e79d0008ad60f1194bf25504d2d0eb98ed015df98d9bdcdfc6afb26",
+          "B_payload_sha256": "c846aa761fd40f773c32cc1e86f78f1dcdf16657773e2afd500d6c3e1e588608"
+        },
+        {
+          "file": "coefficients/batch-0023.npz",
+          "source_id": 11195347,
+          "A_payload_sha256": "1981486fb986a61bfb68c873d2e4a76bc107f875c894a1dc3109762889fbbce8",
+          "B_payload_sha256": "aaa0e9fc47301c95bc29782346f83c8df897b84b637a261f161dd76a25026e14"
+        },
+        {
+          "file": "coefficients/batch-0024.npz",
+          "source_id": 16546072,
+          "A_payload_sha256": "ef3656f696a8009a2b0dba35e75330c9c2a04e2118fcf6cba9f486eb3d0ff7b6",
+          "B_payload_sha256": "33b9b873ef4a0589d0ed75450fd92ac058dc66a85bf98d73724f19256ae86a06"
+        },
+        {
+          "file": "coefficients/batch-0025.npz",
+          "source_id": 17205130,
+          "A_payload_sha256": "52d39905d172bdbc984183862c97f36b56c44623fb03a70167cbb321b26021de",
+          "B_payload_sha256": "02f00c712223e21b7b61a68b9cf4980c766942810590d001b3479ec038ed988c"
+        },
+        {
+          "file": "coefficients/batch-0026.npz",
+          "source_id": 21324266,
+          "A_payload_sha256": "2d3676347b49793ff5ce8f26d7db7d989fe91d9d2c59fcfa63558e15ea82eac8",
+          "B_payload_sha256": "30815cd9e3b4585ad99948063a1f1a745b842e7511938b6b57265efdafbbe0a3"
+        },
+        {
+          "file": "coefficients/batch-0027.npz",
+          "source_id": 24769398,
+          "A_payload_sha256": "2718b26d9e9da5fb759ff25c846a91b53d63f5629702020c29c3578c907fad42",
+          "B_payload_sha256": "4e55132f4367a0aeab83b7ce43dcab109f90f4dab829c37c25de8c1917f2d5bc"
+        },
+        {
+          "file": "coefficients/batch-0028.npz",
+          "source_id": 32336159,
+          "A_payload_sha256": "a33c822fdd43f7bf2c3be8d5b90dde791e688ad53b01f72edd1bfad00c4812aa",
+          "B_payload_sha256": "5dc2014b29fdbe05f796d25ca20626b31743045181e07e3665970d5c4f76cfcd"
+        },
+        {
+          "file": "coefficients/batch-0029.npz",
+          "source_id": 33265828,
+          "A_payload_sha256": "93859db466222168525f9e477c4ac9829834d4ce6fa965da5ac8c60b19922182",
+          "B_payload_sha256": "fbd38179d8a0bf3019915fc0ba8a894f265f8b71802bdd82b1fb41aeb5601d19"
+        },
+        {
+          "file": "coefficients/batch-0030.npz",
+          "source_id": 37232789,
+          "A_payload_sha256": "55448537be678b3573cb8bf4cb5a9fe9f0d72ce3abcd14edee6c5a94cee2bfde",
+          "B_payload_sha256": "cd54e8861f8185d8e9329f8b73d3430fa1bfcb308ebe366a75e35d583a23bcff"
+        },
+        {
+          "file": "coefficients/batch-0031.npz",
+          "source_id": 41775012,
+          "A_payload_sha256": "90302ae8f46d5b741a22f6b43433c586e9a9d580cae9814b4c88f523d9cf05c9",
+          "B_payload_sha256": "6b79b99208fa7410709ab573357ebc775b1bc8bb59adc2c5a196496ebe79d0d4"
+        }
+      ],
+      "additional_per_batch": "first and last source rows of each missing batch, deduplicated; both days",
+      "scalar_reference_digits": [
+        70,
+        100
+      ]
+    },
+    "source_acceptance": "all 57251 replacement rows compared between geometry A and B with original per-source 1e-10; preserve all rows and failures",
+    "bands": "independently recompute seven phase-averaged positive Gram planes and compare seven historical actions and prior weak coordinates (112,108,2) at original thresholds; 03/04/06 remain original",
+    "center_scope": "At each frozen center compare all positive 4740 diagonal and 11231430 strict mixed coordinates, historical D and K4/K6/H anchors and 24 preexisting model-family endpoints. Independently use conditional componentwise or reconditioned contraction bounds, original budgets, already registered historical worst coordinates, and report any diagnostic bound as conditional unless the full physical provenance and arithmetic are enclosed.",
+    "absolute_forward_budget": {
+      "source_coefficients_at_endpoint": 4e-11,
+      "covariance_and_whitening_at_endpoint": 2e-11,
+      "arithmetic_and_summation_at_endpoint": 4e-11
+    },
+    "positive_scale_and_fallback": {
+      "relative_gate": 1e-10,
+      "signed": "q+2|c|",
+      "denominators": [
+        4740,
+        11231430,
+        6,
+        24
+      ],
+      "zero": "If a coordinate contraction remains close to zero, compute positive full-source contraction, then preserve unresolved if outward arithmetic and input interval spans zero."
+    },
+    "52_gate": "Authorize only when all 114 replacement batches, seven historical bands, four historical control centers and the all-source absolute forward bounds pass separately at their existing values. The old SHA custody failure remains a separate immutable result. If over budget or uncovered, keep all controls and reject 52-center admission.",
+    "weak_coordinate_scope": {
+      "original_counts_band_00_01_02": [
+        112,
+        108,
+        2
+      ],
+      "main_focus": [
+        0,
+        1
+      ],
+      "original_weak_coordinate_relative_gate": 1e-10,
+      "reference": "Replay the original 222 coordinates with exact phase-averaged positive sums and report historical and between-path differences separately."
+    },
+    "all_source_control_count": 988
+  },
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "parent_stable_protocol_sha256": "b9b74f74c7ed7fffe959b41ae3cace0531703567d72b0b17a47559bbb50f89b8"
+}
