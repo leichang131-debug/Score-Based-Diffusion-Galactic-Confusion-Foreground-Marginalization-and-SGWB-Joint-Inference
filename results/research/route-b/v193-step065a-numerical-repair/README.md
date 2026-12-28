@@ -24,6 +24,8 @@
 
 本轮恢复结果、缺失文件及 A800 握手状态见[原始源库恢复记录](source-recovery/README.md)。
 
+另行冻结并完成的[重建源库数值等价性检查](../v193-step065a-rebuilt-equivalence/README.md)已复验全部缺失批次、七个分带和四个控制中心。原始 SHA-256 裁决保留，重建路径尚未取得启动 52 个中心的资格。
+
 ## 复现
 
 在仓库根目录启用现有 Triangle-GB 的 Python 3.11 环境及 NumPy/SciPy。`SOURCE` 指源库目录，`OUT` 指已有的输出目录。
