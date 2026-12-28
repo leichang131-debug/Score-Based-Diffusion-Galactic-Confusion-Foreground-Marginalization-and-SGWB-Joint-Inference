@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a conditional coordinate completion](v193-step065a-forward-coordinate-completion/README.md). Independent certification closes all 252 remaining numerical endpoints on the rebuilt source banks. Historical source uncertainty and the original admission gates keep the 52-center replay closed.
+
 - [06.5a missing-only historical Forward replay](v193-step065a-forward-missing-only/README.md). Both replay banks pass the seven covariance planes and all 220 registered weak coordinates. All four full-coordinate historical controls exceed the original point threshold. The archive hashes and historical source-error allocation still block the 52-center replay.
 - [06.5a repaired whitening](v193-step065a-repaired-whitening/README.md). The two-limb whitening repair qualifies the a-012/A direction gate. The control panel records analytical all-source bounds and independently evaluated contractions. Historical bands 00 and 01 continue to block the 52-center replay.
 
