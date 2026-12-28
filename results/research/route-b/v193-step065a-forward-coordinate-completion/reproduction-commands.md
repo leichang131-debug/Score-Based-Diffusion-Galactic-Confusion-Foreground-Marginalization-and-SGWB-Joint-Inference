@@ -44,6 +44,24 @@ python "$S/replay-tdcii-v193-step065a-coordinate-sheet.py" freeze "${actual[@]}"
 python "$S/replay-tdcii-v193-step065a-coordinate-sheet.py" run "${actual[@]}" --out "$SHEETS/$center/$bank"
 python "$S/replay-tdcii-v193-step065a-coordinate-sheet.py" compare --first "$SHEETS/$center/A" --second "$SHEETS/$center/B" --out "$SHEETS/$center/comparison.json"
 python "$S/verify-tdcii-v193-step065a-full-coordinate-intervals.py" --sheets "$SHEETS" --whitening "$WHITE" --center "$center" --out "$SHEETS/$center/exact-chart-comparison.json"
+python "$S/verify-tdcii-v193-step065a-sheet-moment-closure.py" --sheet "$SHEETS/$center/$bank" \
+  --chart "$chart/chart" --actual "$out/actual.json" --out "$SHEETS/$center/$bank/moment-closure.json"
 ```
 
 条件白化的归档审计在相同目录层级读取已登记的 JSON，可无需大型数组重新生成端点判定。所有 `--out` 使用新路径。对已经完成的组直接读取归档凭证。
+
+以最终公开目录内已登记的小型凭证复验全部端点与原门槛。下列命令需要先设置一个可写的空输出目录 `VERIFY`。逐坐标完整矩阵的校验值见各工作单元的 `receipt.json`，可用上面的步骤重建。
+
+```bash
+E=results/research/route-b/v193-step065a-forward-coordinate-completion
+python "$S/audit-tdcii-v193-step065a-forward-whitening.py" \
+  --protocol "$E/whitening/protocol.json" --charts "$E/whitening/charts" --out "$VERIFY/independent-audit.json"
+python "$S/summarize-tdcii-v193-step065a-forward-coordinate-completion.py" \
+  --evidence "$E" --final --out "$VERIFY/adjudication.json"
+python "$S/audit-tdcii-v193-step065a-historical-source-measured-panel.py" \
+  --protocol "$E/whitening/protocol.json" --charts "$E/whitening/charts" \
+  --numeric-audit "$VERIFY/independent-audit.json" --out "$VERIFY/historical-source-measured-panel.json"
+cmp "$VERIFY/independent-audit.json" "$E/independent-audit.json"
+cmp "$VERIFY/adjudication.json" "$E/adjudication.json"
+cmp "$VERIFY/historical-source-measured-panel.json" "$E/source/historical-source-measured-panel.json"
+```
