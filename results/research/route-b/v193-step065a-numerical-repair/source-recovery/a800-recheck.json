@@ -1,0 +1,77 @@
+{
+  "schema": "tdcii-v193-step065a-a800-backup-recheck-v1",
+  "observed_at": "2026-12-28T09:55:05+08:00",
+  "freeze_sha256": "f2cee3affa6c2d90c9bb5f364c3e85fac8143033e309239d79fa4fc088365af0",
+  "a800": {
+    "user_terminal_login_confirmed": true,
+    "remote_host": "22579e46433e",
+    "remote_working_directory": "/root",
+    "agent_control_socket_available": false,
+    "agent_tcp_established": true,
+    "agent_independent_ssh_closed_before_remote_version_and_authentication": true,
+    "read_only_search_via_user_terminal": {
+      "source": "user-confirmed command result",
+      "roots": [
+        "/root",
+        "/tmp",
+        "/var/tmp",
+        "/data",
+        "/mnt",
+        "/workspace",
+        "/work"
+      ],
+      "maximum_depth": 8,
+      "name_patterns": [
+        "*source*bank*",
+        "batch-0000*",
+        "foreground-00.npy"
+      ],
+      "matches_reported": 0,
+      "limits": "Search output is user-reported; differently named archive contents and omitted directories were not inspected."
+    }
+  },
+  "persisted_local_bank_sha256_replay": {
+    "coefficient_files": {
+      "expected": 720,
+      "sha256_matches": 606
+    },
+    "moments": {
+      "expected": 7,
+      "sha256_matches": 3
+    },
+    "source_ids_file": {
+      "expected": 1,
+      "sha256_matches": 1
+    }
+  },
+  "mismatched_existing_payloads": [],
+  "missing_file_count": 118,
+  "missing_coefficient_count_by_band": {
+    "0": 24,
+    "1": 87,
+    "2": 1,
+    "5": 2
+  },
+  "missing_moments": [
+    "foreground-00.npy",
+    "foreground-01.npy",
+    "foreground-02.npy",
+    "foreground-05.npy"
+  ],
+  "full_source_admitted": false,
+  "formal_centers_completed": 0,
+  "formal_centers_expected": 52,
+  "original_numeric_tolerance": 1e-10,
+  "axis_weight_or_rank_repair_admitted": false,
+  "eligible_for_06_5b": false,
+  "new_observation_draws": 0,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
