@@ -247,8 +247,11 @@ def snapshot_nodes(orbit, paths, builders, times, policy):
         exact_reference.append((ref70,ref100))
         limbs_by_day.append(limbs)
     limbs = np.stack(limbs_by_day,axis=1)
-    require(total_checked == 3072,"Incorrect total node count")
-    receipt = {"nodes":total_checked, "days":per_day,
+    require(total_checked == 6144,"Incorrect total scalar delay count")
+    receipt = {"nodes":total_checked//2, "scalar_delay_values":total_checked,
+               "axes":{"days":len(times),"geometry_paths":len(builders),"terms_per_day":len(order),
+                       "nodes_per_term":len(times[0]),"delays_per_node":2,"limbs_per_delay":2},
+               "days":per_day,
                "spline_table":{link:{"knot_sha256":fingerprint(t),"coefficients_sha256":fingerprint(c),
                                      "degree":d} for link,(t,c,d) in sorted(tabs.items())},
                "packed_delay_sha256":fingerprint(limbs),
