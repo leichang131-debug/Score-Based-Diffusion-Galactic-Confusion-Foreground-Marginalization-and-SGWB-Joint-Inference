@@ -1,0 +1,73 @@
+{
+  "schema": "tdcii-v193-step065a-numerical-repair-v1",
+  "parent_revision": "f76675d6b174ed63a0f251fe1b55ef2d05c7434b",
+  "scope": "All 52 archived development-A centers, 4740-dimensional two-day equal-arm original white chart. Deterministic numerical evaluation only.",
+  "pinned_sha256": {
+    "configs/research/route-b/v193-step065a/protocol.json": "8d86c462f20210c3194d44058ff517dcdfb9554ce41b116c47559ed56f331976",
+    "results/research/route-b/v193-step065a/decision.json": "abe137fb2ce0e5754c098243fddf4cad415c480f378aff921d32e3769b5bb7fd",
+    "results/research/route-b/v193-step065a/development-a-registry.json": "94deb9c19081e4b340923ab21d2e3682c6f80209255567d6e0685d2a599f8608",
+    "results/research/route-b/v193-step065a/SHA256SUMS": "76d0b3f37a32986a95ec9bdcd9df16ad4bb1ccc59f40f7c0889d613e73849cd3",
+    "results/research/route-b/v193-step065a/independent-verification.json": "1c4640d8ebd92f57ec5d8037625e360010064ab3d42ddd44ae54a12c7ab10de8",
+    "results/research/route-b/v193-step063/source-bank.json": "f2cee3affa6c2d90c9bb5f364c3e85fac8143033e309239d79fa4fc088365af0",
+    "results/research/route-b/v193-step063/covariance-bank.json": "49e04c5ba0f438738f83e9b842b53e27e0137c33e56ed944029516ef2f390559",
+    "results/research/route-b/v193-step0603/spectral-tables.npz": "8912e4b41015764240c8d88c8e8b66877939deb82f024c0dc9cca22e3fb63018",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v193-step064/frames.npz": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "results/research/route-b/v193-step064/training-receipt.json": "450a708cb2e80649c5481cafd2b9e29454036a6f358936304d5b47bc7ffde158",
+    "scripts/research/route-b/build-tdcii-v193-step063-source-bank.py": "2ea14d1b7e25588f5f63911192506ea8b250d77849d725ca32bb8b5bfea4b9f7",
+    "scripts/research/route-b/verify-tdcii-v193-step0603-reference.py": "45e7f14d772d2162ae85696fc0e048b574081e33d69ece608ff64aa948c25ef5",
+    "results/research/route-b/v193-step064/model-f395-0-E_group-2612930742.npz": "151eeb82aba592b0ee51869b2fe9f0439440b0a205de4f63767212e14dabe1d1",
+    "results/research/route-b/v193-step064/model-f395-0-B-2612930742.npz": "271a1430885b7c666bd04d012b365be01bc8cdfe56b053ed75b9e384b9372879",
+    "results/research/route-b/v193-step064/model-f395-0-B_noDSM-2612930742.npz": "d18876cfc0d3e48c3a395dcecc1ba8bc29f35d655fff17d42586c2b59affbf71",
+    "results/research/route-b/v193-step064/model-f395-0-E_group-2612930743.npz": "ec38d379ab009079aa513a1803c4727cba9a7af91ae05df06840ff201f638bc9",
+    "results/research/route-b/v193-step064/model-f395-0-B-2612930743.npz": "7c4261469f6f81b21ef0ab42d3d8aea3b7c5988e34f3f09071043126bd7558b1",
+    "results/research/route-b/v193-step064/model-f395-0-B_noDSM-2612930743.npz": "aca9e0c4ff1b1d2ced0623f11690c1bcb541a63fb8beb11955dd495b2afba02a"
+  },
+  "source_count": 218547,
+  "source_ids_sha256": "33b0815f307d86fd6e7d2bc547e2bc2c7a3224b2fb040aad45950c8a17094ca9",
+  "dimension": 4740,
+  "coordinate_counts": {
+    "diagonal": 4740,
+    "mixed": 11231430
+  },
+  "arms": [
+    "E_group",
+    "B",
+    "B_noDSM"
+  ],
+  "seeds": [
+    2612930742,
+    2612930743
+  ],
+  "center_count": 52,
+  "tolerance": 1e-10,
+  "positive_guard_rule": "Audit positive reference quantities at <=1e-10 relative. For signed delta use positive scale q+2*abs(c) and guard both terms separately. Guard from floating-point operations and two implementation residuals, never from signed delta. No certificate when a guard cannot be supported.",
+  "whitening": "Rebuild original finite-window D with identical XYZ packing, moment planes, spectral inputs and original diagonal equilibration; source factor action uses FP64 block triangular solve or equivalent inverse triangular column action. Prohibit explicit inverse covariance quadratics as the primary physical moment computation.",
+  "independent_checks": {
+    "all_source_H": "Independently recompute the all-source fourth-double-trace via a second triangular action and phased or analytic norm closure. Deterministic known answers and exact smaller charts. Record all-source and block denominators, per-center discrepancy and residuals.",
+    "all_coordinates": "Validate all indices by streamed exact contraction or outward certificate, independently replay same denominators and loss terms for all six frozen arms. Fixed analytic full-tensor and 24-direction historical values preserved with numeric cross-checks where computed.",
+    "source_bank": "Regeneration from pinned local assets requires every coefficient, source-ID and moment-plane SHA to match the archived manifests. Run-time fields may vary."
+  },
+  "coordinate_rule": {
+    "diagonal": "Accumulate every squared-coordinate fourth moment using all whitened sources. Compare q-2c in the fixed 4740-coordinate chart.",
+    "mixed": "Use nonnegative phase-atom contributions and include each i<j once. Tightened certificate may use exact phase retention, trace/spectral remainder and positive coordinate contractions. Shared data work may accumulate exact all-source contractions in the same pass.",
+    "retained_phase_atom_counts": [
+      1024,
+      4096
+    ],
+    "fallback": "If a guarded tightened interval contains zero (including either equality), use exact all-source contraction for that endpoint. An exact guarded interval spanning zero stays unresolved. An exact contraction may supersede an already decisive bound, with mode recorded. Never remove a coordinate or center.",
+    "no_sampling_or_approximate_coordinates": true
+  },
+  "disposition": "Numeric development handoff only. Report discovered tensor or coordinate regressions and retain former results. Axis-weight calibration and rank expansion are assessed after this receipt.",
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "held_out_physical_confirmation_opened": false,
+  "new_observation_draws": 0
+}
