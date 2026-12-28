@@ -12,7 +12,7 @@
     "failed": 0,
     "missing": 0
   },
-  "independent_numeric_receipt_sha256": "bcb461e79330a051bd57b561b6112d46b073ad983634305725d56938493b1d5c",
+  "independent_numeric_receipt_sha256": "d7d3f3f57ca4403852262800b4eaac5449dd45d3652178afcc39c2dda7fd60ec",
   "registered_measured_contractions": {
     "a-010-A-factor_only": {
       "independent_receipt_sha256": "bb43f9fa08d0cbe2981acc120d4935c28d384096f07bb6ca3d6c13316c962ee4",
@@ -62,6 +62,14 @@
       "raw_measured_passes": 18,
       "analytic_design_passes": 18
     },
+    "a-013-B-factor_only": {
+      "independent_receipt_sha256": "e0d5d7b8a3215c3129cb21f1a078599831196741317eac0a60a12e1cd6aa39be",
+      "actual_receipt_sha256": "df13be933704c0c76307e7e140cdac04e09994b3fe5d2397976f2a87f33ba08d",
+      "wall_seconds": 740.1777162910003,
+      "model_endpoint_count": 18,
+      "raw_measured_passes": 18,
+      "analytic_design_passes": 18
+    },
     "a-013-B-combined": {
       "independent_receipt_sha256": "dc4223ba82ba6751156a5ba16eea9add921f9e94a02f00e470f3627b7c33ef11",
       "actual_receipt_sha256": "5a9e7eb067a2ce28091115e556adbc943384df679da5e17a838543434ac5fa9c",
@@ -82,6 +90,14 @@
       "independent_receipt_sha256": "fd2f8c95103073d571f6780077cbaf5d75e42b34ecdb4dadf5f6e9badcf2de8d",
       "actual_receipt_sha256": "553786d89a26f28ff18ab2f920f59e36f2b300860c1a5f495d366caedb49864e",
       "wall_seconds": 1635.5744316670007,
+      "model_endpoint_count": 18,
+      "raw_measured_passes": 18,
+      "analytic_design_passes": 18
+    },
+    "a-040-B-combined": {
+      "independent_receipt_sha256": "38885ff493b191c6c0c2644949c1bd27ff1a8ec7bce94d3779a2508a417abe21",
+      "actual_receipt_sha256": "2d86403e5aa7a7eb4a0c091ba76730869816d2d2aef248276b22943869695bce",
+      "wall_seconds": 698.0122324589993,
       "model_endpoint_count": 18,
       "raw_measured_passes": 18,
       "analytic_design_passes": 18
@@ -142,6 +158,67 @@
           "certified_above": 0,
           "unresolved": 10985280,
           "largest_proved_relative_lower_bound": 2.0385041857601276e-12,
+          "row_column_of_largest_proved_lower_bound": [
+            126,
+            2517
+          ]
+        }
+      }
+    },
+    "a-013": {
+      "sheets_sha256": {
+        "A": "0e2dc8a511c0b514d269d8f01283ba8b2b98c2d0e65416ed4ab230dd0893c059",
+        "B": "f5c54eb092fff9f4fb93f647e1ccdab4acfe22c6b29dcaa70115948e0105d8a6"
+      },
+      "point_comparison_sha256": "5425b5a72e73a2d81aaf956351327a9531ab282f0057fef2c8e1210f2656ebc8",
+      "pointwise": {
+        "diagonal": {
+          "entries": 4740,
+          "nonzero_reference": 4740,
+          "structural_or_rounded_zeros": 0,
+          "observed_maximum_relative": 4.717057234967446e-11,
+          "observed_over_total_gate": 0,
+          "proved_represented_gap_over_total_gate": 0,
+          "worst_observed_coordinate": [
+            2480,
+            2480
+          ]
+        },
+        "strict_mixed": {
+          "entries": 11231430,
+          "nonzero_reference": 11231430,
+          "structural_or_rounded_zeros": 0,
+          "observed_maximum_relative": 1.8241859264380963e-08,
+          "observed_over_total_gate": 137668,
+          "proved_represented_gap_over_total_gate": 0,
+          "worst_observed_coordinate": [
+            158,
+            3254
+          ]
+        }
+      },
+      "moment_closure_sha256": {
+        "A": "e9acd5e032787fb52bad78cd64c468a3cd2014e5ed8cfb5c137810f73a41df40",
+        "B": "4525af587edee4114ee8bcf0034d3723abade38ff898e756ef3f273c1fb4c88f"
+      },
+      "exact_chart_comparison_sha256": "f2d548fdfa67a87c0f02240eb8bd96c7869f083e3364f82e7b224864c902b6bf",
+      "interval_verdict": {
+        "diagonal": {
+          "denominator": 4740,
+          "point_at_or_below": 4740,
+          "certified_at_or_below": 3353,
+          "certified_above": 0,
+          "unresolved": 1387,
+          "largest_proved_relative_lower_bound": 0.0,
+          "row_column_of_largest_proved_lower_bound": null
+        },
+        "strict_mixed": {
+          "denominator": 11231430,
+          "point_at_or_below": 11093762,
+          "certified_at_or_below": 253791,
+          "certified_above": 0,
+          "unresolved": 10977639,
+          "largest_proved_relative_lower_bound": 2.1090966033413896e-12,
           "row_column_of_largest_proved_lower_bound": [
             126,
             2517
