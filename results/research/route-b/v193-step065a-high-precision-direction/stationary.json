@@ -1,0 +1,40 @@
+{
+  "schema": "tdcii-v193-step065a-a012-stationary-dominance-v1",
+  "registration_sha256": "7b96978dfa960078db95c16f5f858bdf575fbeaf3a346a1799b127c344254ca5",
+  "native": {
+    "c_source_sha256": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+    "binary_sha256": "1ef6ce4f9a9e0153d60f5c14733855221bfd0824615469d03ffef23d03bcd86f",
+    "compiler_flags": [
+      "-O3",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib"
+    ]
+  },
+  "stationary_array_sha256": "cfd734d705f28bd8494f87eaea3d8d1e57a8166869eeb8ed8d98e4f8c2e0e68e",
+  "known_answer": {
+    "covariance_residual_frobenius_upper": 1.3236438549198932e-16,
+    "inverse_left_defect_frobenius_upper": 1.1559580815851336e-16,
+    "inverse_frobenius_upper": 1.466717595245279,
+    "preconditioned_covariance_residual_frobenius_upper": 2.8475027467189765e-16,
+    "preconditioned_min_eigen_lower": 0.9999999999999996,
+    "positive_definite": true,
+    "dimension": 2
+  },
+  "audit": {
+    "covariance_residual_frobenius_upper": 1.2705633424938186e-14,
+    "inverse_left_defect_frobenius_upper": 2.3053295719467955e-09,
+    "inverse_frobenius_upper": 54940.992515053855,
+    "preconditioned_covariance_residual_frobenius_upper": 3.835211532793479e-05,
+    "preconditioned_min_eigen_lower": 0.9999616478846719,
+    "positive_definite": true,
+    "dimension": 4740
+  },
+  "foreground_cone": "Exact fine foreground is a positive weighted half-Gram of cosine and sine columns.",
+  "consequence": "Exact fine foreground <= exact symmetrized decoded stationary plus exact fine foreground.",
+  "wall_seconds": 30.748170374999972
+}

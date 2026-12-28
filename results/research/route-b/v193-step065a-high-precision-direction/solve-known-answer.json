@@ -1,0 +1,78 @@
+{
+  "schema": "tdcii-v193-step065a-projected-two-limb-triangular-solve-v1",
+  "runner_sha256": "943c07f416d69fbad06f1b99ad9b65de0776a489ba6d4a42f01079c606acdc06",
+  "native": {
+    "native_source_sha256": "57b3291a1981d792adc806ce913d69430d04fc06d6a39cc30036f3366ef932fb",
+    "native_binary_sha256": "34ff1f08f7db9be0723ec8ebfbb1f2c037b29a6c2bfec73bb52f7bf02d969fdc",
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib"
+    ]
+  },
+  "known_answer": {
+    "passed": true,
+    "cases": [
+      {
+        "width": 1.0,
+        "directions": 2,
+        "dimension": 4,
+        "known_exact_comparisons": 24,
+        "precision_digits": 110,
+        "enclosures": {
+          "directions": 2,
+          "dimension": 4,
+          "two_limb_residual_upper_max": 7.05890874331531e-33,
+          "binary64_residual_upper_max": 8.219850806457162e-17,
+          "two_limb_solve_radius_max": 7.168200608422806e-33,
+          "binary64_solve_radius_max": 8.646029201756521e-17,
+          "binary64_minus_two_limb_coefficient_upper": 8.646029201756504e-17,
+          "binary64_lower_matrix_uses_only_high_limb": true,
+          "certified_inverse_left_residual_frobenius": 2.0129244958422886e-17
+        }
+      },
+      {
+        "width": 4e-06,
+        "directions": 2,
+        "dimension": 4,
+        "known_exact_comparisons": 24,
+        "precision_digits": 110,
+        "enclosures": {
+          "directions": 2,
+          "dimension": 4,
+          "two_limb_residual_upper_max": 1.6344817163850462e-25,
+          "binary64_residual_upper_max": 1.9563130046207766e-12,
+          "two_limb_solve_radius_max": 4.086204291616923e-20,
+          "binary64_solve_radius_max": 5.448680003353555e-08,
+          "binary64_minus_two_limb_coefficient_upper": 5.4486800031993036e-08,
+          "binary64_lower_matrix_uses_only_high_limb": true,
+          "certified_inverse_left_residual_frobenius": 3.161552709905523e-12
+        }
+      },
+      {
+        "width": 3e-08,
+        "directions": 2,
+        "dimension": 4,
+        "known_exact_comparisons": 24,
+        "precision_digits": 110,
+        "enclosures": {
+          "directions": 2,
+          "dimension": 4,
+          "two_limb_residual_upper_max": 2.9057621842735573e-21,
+          "binary64_residual_upper_max": 1.2969461849841482e-10,
+          "two_limb_solve_radius_max": 9.685873952540975e-14,
+          "binary64_solve_radius_max": 0.000968588091069079,
+          "binary64_minus_two_limb_coefficient_upper": 0.000968588088896155,
+          "binary64_lower_matrix_uses_only_high_limb": true,
+          "certified_inverse_left_residual_frobenius": 5.034477493901086e-10
+        }
+      }
+    ]
+  },
+  "wall_seconds": 1.1247822079999423
+}
