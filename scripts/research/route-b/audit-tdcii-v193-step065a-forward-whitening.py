@@ -84,6 +84,8 @@ def consider(base, charts, plan_sha, protocol, center, side, target):
         require(actual["inputs_sha256"]["protocol"] == plan_sha and inverse
                 and actual["inputs_sha256"]["inverse"] == digest(phase / "inverse/receipt.json")
                 and actual["inputs_sha256"]["source"] == source_sha
+                and (actual["replay"]["sources"], actual["replay"]["batches"],
+                     actual["replay"]["four_phase_rays"]) == (218547, 720, 4)
                 and (actual["center"], actual["bank"], actual["target"]) == (center, side, target),
                 "Actual coordinate replay uses different source or factor")
     endpoints = []
