@@ -1,0 +1,45 @@
+{
+  "known_answer": {
+    "direct_checks": {
+      "passed": true,
+      "synthetic_cases": [
+        {
+          "balanced_factor_parameter": 1.0,
+          "exact_product_checks": 9,
+          "congruence_checks": 9,
+          "whitened_component_checks": 12,
+          "strict_endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        },
+        {
+          "balanced_factor_parameter": 4e-06,
+          "exact_product_checks": 9,
+          "congruence_checks": 9,
+          "whitened_component_checks": 12,
+          "strict_endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        }
+      ]
+    },
+    "second_moment_checks": {
+      "passed": true,
+      "exact_rational_phase_moments": 6,
+      "endpoint_upper_checks": 8
+    }
+  },
+  "native": {
+    "c_source_sha256": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+    "binary_sha256": "a50159be0fc00c151d4faede9f7c25e39309d9f603f6a31103c9a89bd2a0bd61",
+    "compiler_flags": [
+      "-O3",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib"
+    ]
+  },
+  "runner_sha256": "1312c8858dd12f2490f3686d5ad9810730c7dfffdb4e5d0fc6ba0e7263ed72ba"
+}
