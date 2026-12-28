@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a historical Triangle and fine Gram audit](v193-step065a-legacy-fine-gram/README.md). Two archived-producer replays matched six original controls. Seven distinct missing band 01 payloads had matching file fingerprints across the two runs. Both full streams and the fine-Gram a-012/A directional budget still block 52-center admission.
+
 - [06.5a all-source phase-ray recovery](v193-step065a-direct-ray-recovery/README.md). Four frozen controls completed all 384 endpoint bounds after restart. Six factor-only bounds meet the original budget, and the combined bounds and historical band gates still block admission to the 52-center replay.
 
 - [06.5a spatial and whitening recheck](v193-step065a-spatial-whitening-recheck/README.md). The two diagnostic banks agree on all 222 weak coordinates. Historical bands 00 and 01 and the four full-coordinate control gates fail. The conditional whitening bounds remain above the allocation. The 52-center replay and all reserved streams stay sealed.

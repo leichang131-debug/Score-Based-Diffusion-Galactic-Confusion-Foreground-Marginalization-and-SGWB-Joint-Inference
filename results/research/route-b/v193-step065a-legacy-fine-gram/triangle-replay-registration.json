@@ -1,0 +1,68 @@
+{
+  "schema": "tdcii-v193-065a-triangle-matched-replay-freeze-v1",
+  "runner_sha256": "7eaf51bec1a27a93a55a7904538705809c6d90b207fbc47098bb27c4ccbae3fd",
+  "inputs": {
+    "results/research/route-b/v193-step063/source-bank.json": "f2cee3affa6c2d90c9bb5f364c3e85fac8143033e309239d79fa4fc088365af0",
+    "results/research/route-b/v193-step065a-spatial-whitening-recheck/spatial-matched-weak.json": "2d440deae230ea86e18adf143aab49cb1f7cbc0be285b15b9f53b9af3e0d6a91",
+    "results/research/route-b/v193-step0602/population-forward/streamed-actions.npz": "76e9200dc7d4ef5c1f327d46e4bcdcd1c20a890da24671319b131d40d481cf95",
+    "results/research/route-b/v193-step0602/population-retarded/streamed-actions.npz": "4da1bb9a8e6f9811b925acf3b74d1a317ed39c8d86283291f0416ffa99be0355",
+    "results/research/route-b/v193-step0602/population-forward/streamed-actions.json": "bffbc8b3502b9badaa36132405415a7067134281e27e699c545a0dba0ab20a14",
+    "results/research/route-b/v193-step0602/population-retarded/streamed-actions.json": "b85f7c5f597691d9c8fe59c16c0f74e1a3ac03851aabdd15f5f6bc59cecfe4d9",
+    "results/research/route-b/v193-step065a-historical-common-bias/historical-canonical-replay.json": "958e7c6047a3ba269b77cfa99f6c9a6bbb182d15808e31d2dccdf02255381687",
+    "results/research/route-b/v193-step065a-historical-common-bias/legacy-payload-persistence-rejection.json": "007a4b0008a1162530c430c55e89a2f0803adef2216ee1701d1d38ba1d0c69cd",
+    "results/research/route-b/v193-step065a-numerical-repair/input-rejection.json": "899eaa2ec4f2afb60b755227c1ba6ecaac69917790462a975aaafb8c4bbd777e",
+    "configs/research/route-b/v193-step065a/historical-common-bias.json": "376fa9766880d2615f7a6602a25bb383f6d0c276ea9f3ae649da669945903f5a",
+    "configs/research/route-b/v193-step065a/spatial-whitening-recheck.json": "89c4b92489bbcbf40e527ad5115b7b0bdbe536d0eee65e18b1c2a42f30e64a07",
+    "configs/research/route-b/v193-step065a/legacy-origin-fine-gram.json": "a854d9ab8a30373f261edf5f32ce6eccf844bb2de18799c89a40a3691bed6469",
+    "scripts/research/route-b/audit-tdcii-v193-step065a-historical-replay.py": "8bd72bf5ba793bcbfd370adbe135b98e924b6fbba4def5c2d1df48cdbe981413",
+    "scripts/research/route-b/build-tdcii-v193-step0604-physical.py": "5e3e1ce04d654a2376c0d5d160c2be2e7fa5ad9ac46023ba5b4e77b62c25ed4d",
+    "scripts/research/route-b/audit-tdcii-v193-step0602-population.py": "21f4f72f22f804214cf9b8e092e7d18932c89a28370d25b38a934b2edd1da908",
+    "scripts/research/route-b/verify-tdcii-v19-step02.py": "a0e7fd119162f6a8f4fce7218a9ed32aa602674363738446216860bd61d0778d",
+    "scripts/research/route-b/verify-tdcii-v19-step01.py": "307b8e218241de7faa627999c31ef12c0220d249d416979f018179297ca33c83",
+    "scripts/research/route-b/verify-tdcii-v193-step065a-weak-coordinate-exact.py": "e5626f1d39ea9063245c5fb87a4d514b8a861f8e204010f6995463fee17a9eee",
+    "src/sgwb_diffusion/physics/tdcii_convergence.py": "b45a474d316364f759449f9e48236063acc7a83d55be9b8e1d768d83860b79a7",
+    "external/triangle-simulator/Triangle/TDIFly.py": "57a08754774557db06841cf64532f474580ee97960de2e239847ab0aa493b5ae",
+    "external/triangle-simulator/Triangle/Orbit.py": "af2c4d83a2128cfa9837bcd9a85d7c626aefab4598380bf797ca7f233e94473e",
+    "src/sgwb_diffusion/physics/foreground.py": "09327bf528c753519b59228ad8ab561a1a24cf52ed156e1c9b6cfbc9e42672c1",
+    "src/sgwb_diffusion/physics/tdcii_cw_response.py": "ae3b0723127dbd832afc2caaf3904ae543bbb816a83e3d2d175c95339e2c49e0"
+  },
+  "spatial_banks": {
+    "a": "7b9b63e5e6e6ffe851d0595ba613a5aec432a6405a0aa89487df0e0ddb07c724",
+    "b": "6fe70117ee664086940350d02ef69d57fc03bd2a9a0f82870b7bfad34e60b711"
+  },
+  "control_batches": [
+    "coefficients/batch-0008.npz",
+    "coefficients/batch-0020.npz",
+    "coefficients/batch-0049.npz",
+    "coefficients/batch-0053.npz",
+    "coefficients/batch-0267.npz",
+    "coefficients/batch-0400.npz"
+  ],
+  "bands": {
+    "0": {
+      "batch_count": 50,
+      "source_count": 24501,
+      "weak_coordinates": 112
+    },
+    "1": {
+      "batch_count": 351,
+      "source_count": 155935,
+      "weak_coordinates": 108
+    }
+  },
+  "total_relative_gate": 1e-10,
+  "unchanged_cholesky_budget": 2e-11,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
