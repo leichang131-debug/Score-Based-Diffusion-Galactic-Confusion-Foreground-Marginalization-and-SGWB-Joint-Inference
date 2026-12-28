@@ -1,0 +1,61 @@
+{
+  "schema": "tdcii-v193-step065a-shared-two-limb-whitener-v1",
+  "center": "a-012",
+  "bank": "B",
+  "target": "factor_only",
+  "protocol_sha256": "cbf7c2a9dd72f91c2509143012cec17bc735b9ed845ebfbc2598ab0d173c082d",
+  "chart_sha256": "fdbb51286aa17ee8f12634cc6bce2271dc1ca9b6727744b8f49bc14dd1940063",
+  "factor_sha256": "0a249c1570899a1ade3f7316456ece1fc92c2fb73fe75f949e8a70619c2ce35d",
+  "priority_sha256": "27c62f9af89c7ee697492999a37b9fc1c9a17f63933683c5a1bcf758441bccf9",
+  "implementation_sha256": "b866bfb9d66b3a65c8855db425fd84f10fdb3f84051a9a4d193af733f1c1ff9c",
+  "arithmetic_kernel_sha256": "8fc919c0fac26ad75715ae3de700e4deed3d570aac80f1463cee05b27125f23b",
+  "inputs": {
+    "inverse": "12ec94d6145e8fdfe5c30c81238be1aaa907c9eb048c3fcc4ab8bb1092a0ecb5",
+    "correction.npy": "ee4e394c78f09a3061c4919edf71f3f46b6a04bc2c12e15674430080434b102d",
+    "factor-hi.npy": "620056876b89267242c5c76a0875d24bb7abb826d06e0f40e9501b397a585a3d",
+    "factor-lo.npy": "39c4ad292bd2131858b5356279c1e00d39ee6c0f9cfb97bf722e763b4bfc7758"
+  },
+  "thresholds": {
+    "total_relative": 1e-10,
+    "whitening_relative": 2e-11,
+    "source_relative_allocation": 4e-11,
+    "arithmetic_relative_allocation": 4e-11
+  },
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "initial_inverse_implementation_sha256": "f834a47c47aee8c3486bd139563f733a62ed12dd57dfc954a5935caa36d7b657",
+  "one_step_algorithm": "compensated Dyson/Newton residual with exact leading product",
+  "registration_sha256": "7ec2ba69a96deb117314cc4b63806e7244f88b5f5b80899dc5cd0e31862866ff",
+  "outputs": {
+    "inverse-hi.npy": "8e20361706fffe0b756613315c807ed58d9dc7ee4fd1969042b018b414474133",
+    "inverse-lo.npy": "dcd50a913a857ac9ced7cf8c5c6b2c5865b31ee8ea0c8124183f79daac383297"
+  },
+  "left_defect_frobenius_upper": 3.026039423445288e-17,
+  "left_defect_enclosure_frobenius_upper": 3.026039423445288e-17,
+  "baseline_left_defect_frobenius_upper": 5.500943506063179e-09,
+  "baseline_left_defect_radius_frobenius_upper": 1.4771655900219202e-23,
+  "split_storage_frobenius_upper": 8.56697069209994e-29,
+  "factor_frobenius_upper": 68.84765791230672,
+  "iterations": [
+    {
+      "left_defect_frobenius_upper": 5.500943506063179e-09
+    },
+    {
+      "left_defect_frobenius_upper": 3.026039423445288e-17
+    }
+  ],
+  "certificate": "analytic Newton residual identity",
+  "verified_against_two_limb_triangular_factor": true,
+  "wall_seconds": 200.50785804099996
+}
