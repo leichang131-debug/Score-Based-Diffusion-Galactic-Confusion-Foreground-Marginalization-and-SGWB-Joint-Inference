@@ -1,0 +1,89 @@
+{
+  "known_answer": {
+    "original": {
+      "passed": true,
+      "synthetic_cases": [
+        {
+          "balanced_factor_parameter": 1.0,
+          "exact_product_checks": 9,
+          "congruence_checks": 9,
+          "whitened_component_checks": 12,
+          "strict_endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        },
+        {
+          "balanced_factor_parameter": 4e-06,
+          "exact_product_checks": 9,
+          "congruence_checks": 9,
+          "whitened_component_checks": 12,
+          "strict_endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        }
+      ]
+    },
+    "projected": {
+      "passed": true,
+      "synthetic_cases": [
+        {
+          "balanced_factor_parameter": 1.0,
+          "rays": 4,
+          "exact_projected_components": 120,
+          "exact_signed_quartics": 60,
+          "exact_family_contractions": 4,
+          "multiprecision_dps": 90
+        },
+        {
+          "balanced_factor_parameter": 4e-06,
+          "rays": 4,
+          "exact_projected_components": 120,
+          "exact_signed_quartics": 60,
+          "exact_family_contractions": 4,
+          "multiprecision_dps": 90
+        }
+      ]
+    },
+    "coordinate": {
+      "passed": true,
+      "exact_rational_phase_identities": 2,
+      "cases": [
+        {
+          "balanced_factor_parameter": 1.0,
+          "phase_rays_per_source": 4,
+          "sources": 2,
+          "covariance_targets": 2,
+          "coordinate_maximum_checks": 16,
+          "endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        },
+        {
+          "balanced_factor_parameter": 4e-06,
+          "phase_rays_per_source": 4,
+          "sources": 2,
+          "covariance_targets": 2,
+          "coordinate_maximum_checks": 16,
+          "endpoint_upper_checks": 8,
+          "multiprecision_dps": 90
+        }
+      ]
+    }
+  },
+  "native": {
+    "c_source_sha256": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+    "binary_sha256": "6cbe490c21202df580289f3d07fb360e97c0ded38ab774683eaecd033848a0d5",
+    "compiler_flags": [
+      "-O3",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib"
+    ]
+  },
+  "runner_sha256": "6b5f5a03c8ea6b3af9d5c88f7ea996870c8993d2da58842b5cd1055f61d50fb8",
+  "modules": {
+    "projected": "bc1d86d2896c1902d9b2741cbd633fd01c253a1ae213fd3e625ef0cbcfa6a147",
+    "coordinate": "b1251ec265a78a7c8da702782a21d052b8acd2099b36fd53d62ba833cccd3b50"
+  }
+}
