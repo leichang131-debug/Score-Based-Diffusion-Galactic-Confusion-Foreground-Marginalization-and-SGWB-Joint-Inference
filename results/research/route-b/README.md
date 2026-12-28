@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a all-source phase-ray recovery](v193-step065a-direct-ray-recovery/README.md). Four frozen controls completed all 384 endpoint bounds after restart. Six factor-only bounds meet the original budget, and the combined bounds and historical band gates still block admission to the 52-center replay.
+
 - [06.5a spatial and whitening recheck](v193-step065a-spatial-whitening-recheck/README.md). The two diagnostic banks agree on all 222 weak coordinates. Historical bands 00 and 01 and the four full-coordinate control gates fail. The conditional whitening bounds remain above the allocation. The 52-center replay and all reserved streams stay sealed.
 
 - [06.5a stratified likelihood development](v193-step065a/README.md). All 52 development-A centers and 832 G/P pairs were replayed. No 4,740-coordinate stratum meets both moment-gate families. The 99.9% tail count and full-band numerical budget also block formal admission to 06.5b.
