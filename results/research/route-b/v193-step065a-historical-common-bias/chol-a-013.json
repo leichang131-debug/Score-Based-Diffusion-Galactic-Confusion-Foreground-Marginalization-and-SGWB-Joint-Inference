@@ -1,0 +1,711 @@
+{
+  "schema": "tdcii-v193-step065a-history-covariance-cholesky-enclosures-v1",
+  "protocol_sha256": "376fa9766880d2615f7a6602a25bb383f6d0c276ea9f3ae649da669945903f5a",
+  "runner_sha256": "eebb0dc84481d291420dde7f660fb7d7c087c7822425aaa18836da308dddf066",
+  "registration_sha256": "4cf95153e5fa0a2c858caaa509b77dc1166277b207862a0d53053c64905ae7d4",
+  "center": "a-013",
+  "native": {
+    "c_source_sha256": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+    "binary_sha256": "aa9f414b5f93ec4928a843241fd06a8da24352d775be066f2f99e1d604264bac",
+    "compiler_flags": [
+      "-O3",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib"
+    ]
+  },
+  "banks": {
+    "A": {
+      "bank": "A",
+      "bank_manifest_sha256": "a0889b3651e9c8349e1ef8f4c4bcdf763d21fbced32c1a91c0ecbd86214e2c9f",
+      "compensated_Gram_evidence_sha256": "eabd1ab7f6f12b65890494abc677c8a328d364ccf9a660e5159b7ee8dbc039df",
+      "factor_style": "native Cholesky",
+      "factor_sha256": "8205f4400e1d9500c1ac1867ccf198ac315d34e04aa200028cd695d6304089b9",
+      "scale_sha256": "b0c4d3fcab4ab12aa79951ad6d88218058450623dab3f92579399a484e5b6089",
+      "factor_min_diag": 0.15818349215430444,
+      "weighted_covariance_change_frobenius_upper_in_equilibrated_chart": 1.1152088578526962e-13,
+      "covariance_and_factor_rounding": {
+        "factor_against_represented_covariance": {
+          "scaled_residual_frobenius_upper": 1.8524398890496422e-14,
+          "signed_inverse_scaled_observed_frobenius": 1.2123232050485177e-08,
+          "inverse_scaled_maximum_absolute_point": 1.1704685825655956e-10,
+          "inverse_scaled_multiply_enclosure_frobenius": 2.3737862575047811e-07,
+          "inverse_scaled_frobenius_upper": 2.495018934507318e-07,
+          "symmetry_rounding_enclosure_frobenius": 4.747573193360668e-07,
+          "inverse_residual_frobenius_upper": 7.144188148340046e-08,
+          "forward": {
+            "minimum_relative_covariance_eigenvalue_lower": 0.9999997504981064,
+            "cholesky_difference_from_identity_frobenius_upper": 2.4950198682754585e-07,
+            "relative_whitening_action_norm_upper": 2.4950201795316106e-07
+          },
+          "tensor_bound": {
+            "tensor_frobenius_absolute_upper": 0.00014800351059143845,
+            "directional_map_operator_upper": 4.898979485587002
+          }
+        },
+        "full_compensated_foreground_plus_represented_stationary": {
+          "scaled_residual_frobenius_upper": 2.811300829444727e-14,
+          "signed_inverse_scaled_observed_frobenius": 1.4684006545220146e-08,
+          "inverse_scaled_maximum_absolute_point": 1.2660539242471536e-10,
+          "inverse_scaled_multiply_enclosure_frobenius": 2.3847021222710273e-07,
+          "inverse_scaled_frobenius_upper": 2.531542549439545e-07,
+          "symmetry_rounding_enclosure_frobenius": 4.769404926012561e-07,
+          "inverse_residual_frobenius_upper": 7.144188148340046e-08,
+          "forward": {
+            "minimum_relative_covariance_eigenvalue_lower": 0.999999746845745,
+            "cholesky_difference_from_identity_frobenius_upper": 2.531543510745925e-07,
+            "relative_whitening_action_norm_upper": 2.531543831181495e-07
+          },
+          "tensor_bound": {
+            "tensor_frobenius_absolute_upper": 0.00015017007852577243,
+            "directional_map_operator_upper": 4.898979485587002
+          }
+        }
+      },
+      "independent_all_source_H": {
+        "source_actions": 218547,
+        "four_phase_rays_per_source": 4,
+        "H_upper_decoded_source_chart": 148.2988558718515,
+        "maximum_phase_ray_norm_upper": 1.8487335208545363
+      },
+      "all_source_endpoint_whitening_upper": {
+        "factor_against_represented_covariance": {
+          "E_group-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.0001709249438580263,
+              "q_model_norm_squared_lower": 2.9991150980202717,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 130.4275717795227,
+              "q_model_norm_squared_lower": 1.2361650164021983e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011301651868808168,
+              "q_model_norm_squared_lower": 0.06859937742726561,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015294464926009377,
+              "q_model_norm_squared_lower": 0.037457212019488685,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "E_group-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016159733251069178,
+              "q_model_norm_squared_lower": 3.35533316692321,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 125.86041834383997,
+              "q_model_norm_squared_lower": 1.3275073209083065e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010514884000850583,
+              "q_model_norm_squared_lower": 0.07924923033787994,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014390351201845916,
+              "q_model_norm_squared_lower": 0.042311774419181526,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00017090321542322933,
+              "q_model_norm_squared_lower": 2.9998777544660733,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 130.40197758504456,
+              "q_model_norm_squared_lower": 1.2366503119982564e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011299719300794067,
+              "q_model_norm_squared_lower": 0.06862284425788608,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.001529217378855131,
+              "q_model_norm_squared_lower": 0.03746843685274612,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016158879943530108,
+              "q_model_norm_squared_lower": 3.3556875487485107,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 125.85397496329941,
+              "q_model_norm_squared_lower": 1.3276432539021255e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.001052077250962917,
+              "q_model_norm_squared_lower": 0.07916054308746112,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014390788961350614,
+              "q_model_norm_squared_lower": 0.04230920025875956,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00017092226728233147,
+              "q_model_norm_squared_lower": 2.9992090286889623,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 130.44215181745383,
+              "q_model_norm_squared_lower": 1.2358886896886722e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011301676597695045,
+              "q_model_norm_squared_lower": 0.0685990772267823,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015294144265908362,
+              "q_model_norm_squared_lower": 0.03745878270681763,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016161195323824865,
+              "q_model_norm_squared_lower": 3.3547260931016565,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 125.87476044802516,
+              "q_model_norm_squared_lower": 1.3272048271665219e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010517250978628386,
+              "q_model_norm_squared_lower": 0.07921356321168889,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014391678577310935,
+              "q_model_norm_squared_lower": 0.04230396976722263,
+              "within_original_whitening_allocation": false
+            }
+          }
+        },
+        "full_compensated_foreground_plus_represented_stationary": {
+          "E_group-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00017342705006524257,
+              "q_model_norm_squared_lower": 2.9991150980202717,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 132.33685213132878,
+              "q_model_norm_squared_lower": 1.2361650164021983e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.001146709251576389,
+              "q_model_norm_squared_lower": 0.06859937742726561,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015518354867194357,
+              "q_model_norm_squared_lower": 0.037457212019488685,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "E_group-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.0001639628953104692,
+              "q_model_norm_squared_lower": 3.35533316692321,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 127.7028418478227,
+              "q_model_norm_squared_lower": 1.3275073209083065e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010668807447790781,
+              "q_model_norm_squared_lower": 0.07924923033787994,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014601006160996103,
+              "q_model_norm_squared_lower": 0.042311774419181526,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00017340500355603026,
+              "q_model_norm_squared_lower": 2.9998777544660733,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 132.31088327302788,
+              "q_model_norm_squared_lower": 1.2366503119982564e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011465131657610766,
+              "q_model_norm_squared_lower": 0.06862284425788608,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015516030190633532,
+              "q_model_norm_squared_lower": 0.03746843685274612,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.0001639542373225852,
+              "q_model_norm_squared_lower": 3.3556875487485107,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 127.69630414504876,
+              "q_model_norm_squared_lower": 1.3276432539021255e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.001067478215624294,
+              "q_model_norm_squared_lower": 0.07916054308746112,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014601450328698162,
+              "q_model_norm_squared_lower": 0.04230920025875956,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00017342433430815905,
+              "q_model_norm_squared_lower": 2.9992090286889623,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 132.35164560097203,
+              "q_model_norm_squared_lower": 1.2358886896886722e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011467117606647674,
+              "q_model_norm_squared_lower": 0.0685990772267823,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015518029513070276,
+              "q_model_norm_squared_lower": 0.03745878270681763,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016397773006537837,
+              "q_model_norm_squared_lower": 3.3547260931016565,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 127.71739390069705,
+              "q_model_norm_squared_lower": 1.3272048271665219e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010671209074869363,
+              "q_model_norm_squared_lower": 0.07921356321168889,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014602352967413184,
+              "q_model_norm_squared_lower": 0.04230396976722263,
+              "within_original_whitening_allocation": false
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "bank": "B",
+      "bank_manifest_sha256": "070584c846c9e272c5f7a69163e41947c8cd5b353e203018b44a9055a8836c9b",
+      "compensated_Gram_evidence_sha256": "a43bbd64d2cdff7594973f6f12507eff79224ccd5168fba19310ee66c6af3041",
+      "factor_style": "blocked upper panel Cholesky",
+      "factor_sha256": "04b763a2538128b4638d7d8ef920aee209a4e8a99d0feb78a603d17c4d22ed0d",
+      "scale_sha256": "d0c172db290f755880e17ce52a340529b532d992afd487a705d8a84f491bc608",
+      "factor_min_diag": 0.1581834921545323,
+      "weighted_covariance_change_frobenius_upper_in_equilibrated_chart": 1.1151929334393602e-13,
+      "covariance_and_factor_rounding": {
+        "factor_against_represented_covariance": {
+          "scaled_residual_frobenius_upper": 1.526231245070998e-14,
+          "signed_inverse_scaled_observed_frobenius": 9.585426159112512e-09,
+          "inverse_scaled_maximum_absolute_point": 6.06640078704518e-11,
+          "inverse_scaled_multiply_enclosure_frobenius": 2.3737844867706563e-07,
+          "inverse_scaled_frobenius_upper": 2.4696391011744533e-07,
+          "symmetry_rounding_enclosure_frobenius": 4.747569651779171e-07,
+          "inverse_residual_frobenius_upper": 7.143000796059755e-08,
+          "forward": {
+            "minimum_relative_covariance_eigenvalue_lower": 0.9999997530360898,
+            "cholesky_difference_from_identity_frobenius_upper": 2.4696400160422586e-07,
+            "relative_whitening_action_norm_upper": 2.4696403209982955e-07
+          },
+          "tensor_bound": {
+            "tensor_frobenius_absolute_upper": 0.00014649798787106006,
+            "directional_map_operator_upper": 4.898979485587002
+          }
+        },
+        "full_compensated_foreground_plus_represented_stationary": {
+          "scaled_residual_frobenius_upper": 2.6198093824871557e-14,
+          "signed_inverse_scaled_observed_frobenius": 1.2228340132106155e-08,
+          "inverse_scaled_maximum_absolute_point": 6.838096955917332e-11,
+          "inverse_scaled_multiply_enclosure_frobenius": 2.3847003527342913e-07,
+          "inverse_scaled_frobenius_upper": 2.506984112203133e-07,
+          "symmetry_rounding_enclosure_frobenius": 4.769401386825323e-07,
+          "inverse_residual_frobenius_upper": 7.143000796059755e-08,
+          "forward": {
+            "minimum_relative_covariance_eigenvalue_lower": 0.9999997493015886,
+            "cholesky_difference_from_identity_frobenius_upper": 2.506985054948756e-07,
+            "relative_whitening_action_norm_upper": 2.506985369197403e-07
+          },
+          "tensor_bound": {
+            "tensor_frobenius_absolute_upper": 0.0001487132806928315,
+            "directional_map_operator_upper": 4.898979485587002
+          }
+        }
+      },
+      "independent_all_source_H": {
+        "source_actions": 218547,
+        "four_phase_rays_per_source": 4,
+        "H_upper_decoded_source_chart": 148.2988558656304,
+        "maximum_phase_ray_norm_upper": 1.8487335208326476
+      },
+      "all_source_endpoint_whitening_upper": {
+        "factor_against_represented_covariance": {
+          "E_group-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.0001691862595158149,
+              "q_model_norm_squared_lower": 2.9991150980202717,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 129.10083519136228,
+              "q_model_norm_squared_lower": 1.2361650164021983e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.001118668909800426,
+              "q_model_norm_squared_lower": 0.06859937742726561,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015138886424187884,
+              "q_model_norm_squared_lower": 0.037457212019488685,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "E_group-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00015995353058548622,
+              "q_model_norm_squared_lower": 3.35533316692321,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 124.58013979736648,
+              "q_model_norm_squared_lower": 1.3275073209083065e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010407924397648175,
+              "q_model_norm_squared_lower": 0.07924923033787994,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014243969534262306,
+              "q_model_norm_squared_lower": 0.042311774419181526,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016916475210720933,
+              "q_model_norm_squared_lower": 2.9998777544660733,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 129.075501346393,
+              "q_model_norm_squared_lower": 1.2366503119982564e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011184776188476922,
+              "q_model_norm_squared_lower": 0.06862284425788608,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015136618592660092,
+              "q_model_norm_squared_lower": 0.03746843685274612,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00015994508431032629,
+              "q_model_norm_squared_lower": 3.3556875487485107,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 124.57376196024285,
+              "q_model_norm_squared_lower": 1.3276432539021255e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010413753007281667,
+              "q_model_norm_squared_lower": 0.07916054308746112,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.00142444028407856,
+              "q_model_norm_squared_lower": 0.04230920025875956,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016918361016680884,
+              "q_model_norm_squared_lower": 2.9992090286889623,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 129.11526691809266,
+              "q_model_norm_squared_lower": 1.2358886896886722e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011186713575343718,
+              "q_model_norm_squared_lower": 0.0685990772267823,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015138569025908604,
+              "q_model_norm_squared_lower": 0.03745878270681763,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00015996800258793895,
+              "q_model_norm_squared_lower": 3.3547260931016565,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 124.59433601066287,
+              "q_model_norm_squared_lower": 1.3272048271665219e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.001041026729803208,
+              "q_model_norm_squared_lower": 0.07921356321168889,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014245283407385973,
+              "q_model_norm_squared_lower": 0.04230396976722263,
+              "within_original_whitening_allocation": false
+            }
+          }
+        },
+        "full_compensated_foreground_plus_represented_stationary": {
+          "E_group-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00017174463667644606,
+              "q_model_norm_squared_lower": 2.9991150980202717,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 131.053054178396,
+              "q_model_norm_squared_lower": 1.2361650164021983e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011355850411537173,
+              "q_model_norm_squared_lower": 0.06859937742726561,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015367811523518493,
+              "q_model_norm_squared_lower": 0.037457212019488685,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "E_group-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.0001623722935546739,
+              "q_model_norm_squared_lower": 3.35533316692321,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 126.46399836388339,
+              "q_model_norm_squared_lower": 1.3275073209083065e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010565309495851318,
+              "q_model_norm_squared_lower": 0.07924923033787994,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014459362004297831,
+              "q_model_norm_squared_lower": 0.042311774419181526,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.0001717228040401115,
+              "q_model_norm_squared_lower": 2.9998777544660733,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 131.0273372436265,
+              "q_model_norm_squared_lower": 1.2366503119982564e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.001135390857564159,
+              "q_model_norm_squared_lower": 0.06862284425788608,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0015365509398612494,
+              "q_model_norm_squared_lower": 0.03746843685274612,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016236371955780936,
+              "q_model_norm_squared_lower": 3.3556875487485107,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 126.45752408327269,
+              "q_model_norm_squared_lower": 1.3276432539021255e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.001057122624374029,
+              "q_model_norm_squared_lower": 0.07916054308746112,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.001445980186313522,
+              "q_model_norm_squared_lower": 0.04230920025875956,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930742": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00017174194726488407,
+              "q_model_norm_squared_lower": 2.9992090286889623,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 131.067704136797,
+              "q_model_norm_squared_lower": 1.2358886896886722e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0011355875259014647,
+              "q_model_norm_squared_lower": 0.0685990772267823,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.001536748932565022,
+              "q_model_norm_squared_lower": 0.03745878270681763,
+              "within_original_whitening_allocation": false
+            }
+          },
+          "B_noDSM-2612930743": {
+            "full": {
+              "whitening_relative_upper_over_positive_q": 0.00016238698439783304,
+              "q_model_norm_squared_lower": 3.3547260931016565,
+              "within_original_whitening_allocation": false
+            },
+            "direction": {
+              "whitening_relative_upper_over_positive_q": 126.4784092474962,
+              "q_model_norm_squared_lower": 1.3272048271665219e-10,
+              "within_original_whitening_allocation": false
+            },
+            "diagonal": {
+              "whitening_relative_upper_over_positive_q": 0.0010567687824779178,
+              "q_model_norm_squared_lower": 0.07921356321168889,
+              "within_original_whitening_allocation": false
+            },
+            "mixed": {
+              "whitening_relative_upper_over_positive_q": 0.0014460695745364684,
+              "q_model_norm_squared_lower": 0.04230396976722263,
+              "within_original_whitening_allocation": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "weights": [
+    1.4999405305399542,
+    0.6007514644090206,
+    0.03231247960874761,
+    0.005445805287511335,
+    0.0019768374976057534,
+    0.00030291917778255676,
+    6.055323247806157e-05
+  ],
+  "represented_stationary_sha256": "a333501c9e3b80a3c904bb6dbc29bc5207dc26033f0698f8f54e5454bf18e64b",
+  "known_answer": {
+    "rational_signed_residual_checks": 144,
+    "decimal_cholesky_dps": 90,
+    "outward_enclosure_passed": true,
+    "synthetic_forward_enclosure": {
+      "minimum_relative_covariance_eigenvalue_lower": 0.9999999999999993,
+      "cholesky_difference_from_identity_frobenius_upper": 5.014096544786861e-16,
+      "relative_whitening_action_norm_upper": 5.014096544786869e-16
+    }
+  },
+  "matrix_dimension": 4740,
+  "original_whitening_relative_allocation": 2e-11,
+  "original_total_relative_gate": 1e-10,
+  "conditional_estimand": "Symmetrized fixed decoded stationary matrix and represented band weights plus exact Gram of decoded sparse coefficients. Cholesky in same positive represented diagonal scale.",
+  "scope": "Bounds decoded covariance accumulation, band weighting, binary64 equilibration and Cholesky factor construction separately. The conditional whitening effect is propagated to every frozen model endpoint via all represented source phase norms. No generation/uncertainty enclosure for the stationary FFT or spectral coefficients, catalogue, spatial response, upstream source production or missing historical coefficients. Endpoint and density arithmetic outside this whitening term is separately uncertified.",
+  "complete_forward_budget_certified": false,
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "wall_seconds": 87.22296958299921
+}

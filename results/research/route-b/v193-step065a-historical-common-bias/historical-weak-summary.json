@@ -1,0 +1,461 @@
+{
+  "schema": "tdcii-v193-step065a-historical-weak-dyadic-summary-v1",
+  "runner_sha256": "906424b9484c3aaff47ca9a4910fced12293330409c344f20638443555f049d7",
+  "source_receipt_sha256": "683d0d0a9b814a688648398939b9b94b14e0ecc9ed8467a18cd6908ba46a70cf",
+  "protocol_sha256": "376fa9766880d2615f7a6602a25bb383f6d0c276ea9f3ae649da669945903f5a",
+  "frozen_relative_gate": 1e-10,
+  "original_sha256_gate_passed": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "bands": [
+    {
+      "band_index": 0,
+      "coordinate_count": 112,
+      "source_counts": {
+        "sha_matching_batches": 26,
+        "replacement_batches": 24,
+        "sha_matching_sources": 12213,
+        "replacement_sources": 12288
+      },
+      "coordinate_components": {
+        "Re(X+Y+Z)": 56,
+        "-Im(X+Y+Z)": 56
+      },
+      "failure_counts": {
+        "precise_A": {
+          "archive_forward": 112,
+          "archive_forward_reverse_order": 112,
+          "archive_retarded": 112,
+          "archive_retarded_reverse_order": 112
+        },
+        "precise_B": {
+          "archive_forward": 112,
+          "archive_forward_reverse_order": 112,
+          "archive_retarded": 112,
+          "archive_retarded_reverse_order": 112
+        },
+        "legacy_forward_reproduction": {
+          "archive_forward": 0,
+          "archive_forward_reverse_order": 0,
+          "archive_retarded": 112,
+          "archive_retarded_reverse_order": 112
+        },
+        "legacy_retarded_reproduction": {
+          "archive_forward": 112,
+          "archive_forward_reverse_order": 112,
+          "archive_retarded": 81,
+          "archive_retarded_reverse_order": 81
+        }
+      },
+      "max_archive_traversal_forward": {
+        "packed_coordinate": 2378,
+        "signed_relative": -6.822199980251482e-12
+      },
+      "max_archive_traversal_retarded": {
+        "packed_coordinate": 140,
+        "signed_relative": 6.637653323517529e-16
+      },
+      "max_archive_retarded_minus_forward": {
+        "packed_coordinate": 2378,
+        "signed_relative": -2.6341026543583986e-07
+      },
+      "max_forward_reproduction_against_archive": {
+        "packed_coordinate": 2378,
+        "signed_relative": -7.712002595381848e-12
+      },
+      "max_precise_A_against_archive_forward": {
+        "packed_coordinate": 2378,
+        "signed_relative": -1.1546147587348112e-07
+      },
+      "max_precise_A_against_archive_retarded": {
+        "packed_coordinate": 2378,
+        "signed_relative": 1.4794882853359895e-07
+      },
+      "max_precise_B_against_archive_forward": {
+        "packed_coordinate": 2378,
+        "signed_relative": -1.1546179040837465e-07
+      },
+      "max_precise_A_B_full_relative_using_B": 2.322923626543542e-12,
+      "retained_source_power_fraction_range_over_archived_forward": [
+        0.16119091590519943,
+        0.7025929570716826
+      ],
+      "max_magnitude_replacement_step_distance_stratum_counts": {
+        "over_one_at_most_four_bins": 12,
+        "over_four_bins": 100
+      },
+      "panel": [
+        {
+          "packed_coordinate": 8,
+          "day_zero_based": 0,
+          "fft_bin": 88,
+          "component": "Re(X+Y+Z)",
+          "precise_A_vs_archive_forward_relative": 2.547183324430489e-09,
+          "legacy_forward_replay_residual_relative": 1.1771569719832962e-13,
+          "replacement_coefficients_step_relative": 2.547065608733291e-09,
+          "replacement_step_by_carrier_distance_over_archive": [
+            0.0,
+            3.7117242049170897e-09,
+            -1.1646585961837987e-09
+          ],
+          "max_power_source_by_custody": [
+            {
+              "source_id": 29178689,
+              "coefficient_file": "coefficients/batch-0039.npz",
+              "variance_relative_to_historical_forward": 0.033556047600186725
+            },
+            {
+              "source_id": 36553802,
+              "coefficient_file": "coefficients/batch-0048.npz",
+              "variance_relative_to_historical_forward": 0.009759338706939957
+            }
+          ],
+          "max_A_vs_legacy_replay_perturbation_by_custody": [
+            null,
+            {
+              "source_id": 36553802,
+              "coefficient_file": "coefficients/batch-0048.npz",
+              "absolute_precise_minus_legacy_replay_difference_over_archive_forward": 2.1190546208275345e-08
+            }
+          ]
+        },
+        {
+          "packed_coordinate": 2378,
+          "day_zero_based": 1,
+          "fft_bin": 88,
+          "component": "Re(X+Y+Z)",
+          "precise_A_vs_archive_forward_relative": -1.1546147587348112e-07,
+          "legacy_forward_replay_residual_relative": -7.712002595381848e-12,
+          "replacement_coefficients_step_relative": -1.1545376387088574e-07,
+          "replacement_step_by_carrier_distance_over_archive": [
+            0.0,
+            -1.1657848813267368e-07,
+            1.1247242617879438e-09
+          ],
+          "max_power_source_by_custody": [
+            {
+              "source_id": 29178689,
+              "coefficient_file": "coefficients/batch-0039.npz",
+              "variance_relative_to_historical_forward": 0.03435166980735144
+            },
+            {
+              "source_id": 36553802,
+              "coefficient_file": "coefficients/batch-0048.npz",
+              "variance_relative_to_historical_forward": 0.010400079473320337
+            }
+          ],
+          "max_A_vs_legacy_replay_perturbation_by_custody": [
+            null,
+            {
+              "source_id": 37003879,
+              "coefficient_file": "coefficients/batch-0048.npz",
+              "absolute_precise_minus_legacy_replay_difference_over_archive_forward": 2.655678666071018e-08
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "band_index": 1,
+      "coordinate_count": 108,
+      "source_counts": {
+        "sha_matching_batches": 264,
+        "replacement_batches": 87,
+        "sha_matching_sources": 111391,
+        "replacement_sources": 44544
+      },
+      "coordinate_components": {
+        "Re(X+Y+Z)": 54,
+        "-Im(X+Y+Z)": 54
+      },
+      "failure_counts": {
+        "precise_A": {
+          "archive_forward": 98,
+          "archive_forward_reverse_order": 98,
+          "archive_retarded": 104,
+          "archive_retarded_reverse_order": 104
+        },
+        "precise_B": {
+          "archive_forward": 98,
+          "archive_forward_reverse_order": 98,
+          "archive_retarded": 104,
+          "archive_retarded_reverse_order": 104
+        },
+        "legacy_forward_reproduction": {
+          "archive_forward": 0,
+          "archive_forward_reverse_order": 0,
+          "archive_retarded": 104,
+          "archive_retarded_reverse_order": 104
+        },
+        "legacy_retarded_reproduction": {
+          "archive_forward": 108,
+          "archive_forward_reverse_order": 108,
+          "archive_retarded": 108,
+          "archive_retarded_reverse_order": 108
+        }
+      },
+      "max_archive_traversal_forward": {
+        "packed_coordinate": 2378,
+        "signed_relative": 2.7361318976448365e-12
+      },
+      "max_archive_traversal_retarded": {
+        "packed_coordinate": 77,
+        "signed_relative": -2.48418357287528e-11
+      },
+      "max_archive_retarded_minus_forward": {
+        "packed_coordinate": 2381,
+        "signed_relative": -8.811031073294339e-09
+      },
+      "max_forward_reproduction_against_archive": {
+        "packed_coordinate": 2378,
+        "signed_relative": 3.0945930145072965e-12
+      },
+      "max_precise_A_against_archive_forward": {
+        "packed_coordinate": 71,
+        "signed_relative": -2.1977219164896246e-09
+      },
+      "max_precise_A_against_archive_retarded": {
+        "packed_coordinate": 2381,
+        "signed_relative": 7.959767734403597e-09
+      },
+      "max_precise_B_against_archive_forward": {
+        "packed_coordinate": 71,
+        "signed_relative": -2.1970783368874013e-09
+      },
+      "max_precise_A_B_full_relative_using_B": 1.1871477873951282e-12,
+      "retained_source_power_fraction_range_over_archived_forward": [
+        0.34544452807980947,
+        0.9004462929131428
+      ],
+      "max_magnitude_replacement_step_distance_stratum_counts": {
+        "over_one_at_most_four_bins": 18,
+        "at_most_one_bin": 90
+      },
+      "panel": [
+        {
+          "packed_coordinate": 71,
+          "day_zero_based": 0,
+          "fft_bin": 98,
+          "component": "-Im(X+Y+Z)",
+          "precise_A_vs_archive_forward_relative": -2.1977219164896246e-09,
+          "legacy_forward_replay_residual_relative": 1.8619236659201944e-13,
+          "replacement_coefficients_step_relative": -2.1979081088562164e-09,
+          "replacement_step_by_carrier_distance_over_archive": [
+            -2.234680784976921e-09,
+            3.6511250567412654e-11,
+            2.6142555329186373e-13
+          ],
+          "max_power_source_by_custody": [
+            {
+              "source_id": 7711678,
+              "coefficient_file": "coefficients/batch-0152.npz",
+              "variance_relative_to_historical_forward": 0.015180655609649988
+            },
+            {
+              "source_id": 34024846,
+              "coefficient_file": "coefficients/batch-0148.npz",
+              "variance_relative_to_historical_forward": 0.07655966775940382
+            }
+          ],
+          "max_A_vs_legacy_replay_perturbation_by_custody": [
+            null,
+            {
+              "source_id": 34024846,
+              "coefficient_file": "coefficients/batch-0148.npz",
+              "absolute_precise_minus_legacy_replay_difference_over_archive_forward": 1.592342365551391e-09
+            }
+          ]
+        },
+        {
+          "packed_coordinate": 2441,
+          "day_zero_based": 1,
+          "fft_bin": 98,
+          "component": "-Im(X+Y+Z)",
+          "precise_A_vs_archive_forward_relative": 4.983773688485002e-10,
+          "legacy_forward_replay_residual_relative": 6.421185132735603e-14,
+          "replacement_coefficients_step_relative": 4.983131569971729e-10,
+          "replacement_step_by_carrier_distance_over_archive": [
+            4.4141058438147554e-10,
+            5.6958824156681155e-11,
+            -5.6251540983790285e-14
+          ],
+          "max_power_source_by_custody": [
+            {
+              "source_id": 7711678,
+              "coefficient_file": "coefficients/batch-0152.npz",
+              "variance_relative_to_historical_forward": 0.015348224594626878
+            },
+            {
+              "source_id": 34024846,
+              "coefficient_file": "coefficients/batch-0148.npz",
+              "variance_relative_to_historical_forward": 0.07801347748116302
+            }
+          ],
+          "max_A_vs_legacy_replay_perturbation_by_custody": [
+            null,
+            {
+              "source_id": 34024846,
+              "coefficient_file": "coefficients/batch-0148.npz",
+              "absolute_precise_minus_legacy_replay_difference_over_archive_forward": 8.47339905952096e-10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "band_index": 2,
+      "coordinate_count": 2,
+      "source_counts": {
+        "sha_matching_batches": 69,
+        "replacement_batches": 1,
+        "sha_matching_sources": 22109,
+        "replacement_sources": 371
+      },
+      "coordinate_components": {
+        "Re(X+Y+Z)": 1,
+        "-Im(X+Y+Z)": 1
+      },
+      "failure_counts": {
+        "precise_A": {
+          "archive_forward": 0,
+          "archive_forward_reverse_order": 0,
+          "archive_retarded": 0,
+          "archive_retarded_reverse_order": 0
+        },
+        "precise_B": {
+          "archive_forward": 0,
+          "archive_forward_reverse_order": 0,
+          "archive_retarded": 0,
+          "archive_retarded_reverse_order": 0
+        },
+        "legacy_forward_reproduction": {
+          "archive_forward": 0,
+          "archive_forward_reverse_order": 0,
+          "archive_retarded": 0,
+          "archive_retarded_reverse_order": 0
+        },
+        "legacy_retarded_reproduction": {
+          "archive_forward": 2,
+          "archive_forward_reverse_order": 2,
+          "archive_retarded": 0,
+          "archive_retarded_reverse_order": 0
+        }
+      },
+      "max_archive_traversal_forward": {
+        "packed_coordinate": 3011,
+        "signed_relative": 2.47621487005082e-16
+      },
+      "max_archive_traversal_retarded": {
+        "packed_coordinate": 3008,
+        "signed_relative": 1.238107435212133e-16
+      },
+      "max_archive_retarded_minus_forward": {
+        "packed_coordinate": 3011,
+        "signed_relative": -8.798102862959714e-11
+      },
+      "max_forward_reproduction_against_archive": {
+        "packed_coordinate": 3011,
+        "signed_relative": 3.813068186519826e-16
+      },
+      "max_precise_A_against_archive_forward": {
+        "packed_coordinate": 3008,
+        "signed_relative": -6.456627127671107e-11
+      },
+      "max_precise_A_against_archive_retarded": {
+        "packed_coordinate": 3011,
+        "signed_relative": 2.3477661169192504e-11
+      },
+      "max_precise_B_against_archive_forward": {
+        "packed_coordinate": 3008,
+        "signed_relative": -6.459678209345059e-11
+      },
+      "max_precise_A_B_full_relative_using_B": 3.051081674148625e-14,
+      "retained_source_power_fraction_range_over_archived_forward": [
+        0.5412457040432366,
+        0.54124570414563
+      ],
+      "max_magnitude_replacement_step_distance_stratum_counts": {
+        "at_most_one_bin": 2
+      },
+      "panel": [
+        {
+          "packed_coordinate": 3008,
+          "day_zero_based": 1,
+          "fft_bin": 193,
+          "component": "Re(X+Y+Z)",
+          "precise_A_vs_archive_forward_relative": -6.456627127671107e-11,
+          "legacy_forward_replay_residual_relative": 1.9413191212923378e-16,
+          "replacement_coefficients_step_relative": -6.45664654086232e-11,
+          "replacement_step_by_carrier_distance_over_archive": [
+            -6.45664654086232e-11,
+            0.0,
+            0.0
+          ],
+          "max_power_source_by_custody": [
+            {
+              "source_id": 24881400,
+              "coefficient_file": "coefficients/batch-0421.npz",
+              "variance_relative_to_historical_forward": 0.12446142430732207
+            },
+            {
+              "source_id": 30175945,
+              "coefficient_file": "coefficients/batch-0422.npz",
+              "variance_relative_to_historical_forward": 0.019513257578014295
+            }
+          ],
+          "max_A_vs_legacy_replay_perturbation_by_custody": [
+            null,
+            {
+              "source_id": 41378919,
+              "coefficient_file": "coefficients/batch-0422.npz",
+              "absolute_precise_minus_legacy_replay_difference_over_archive_forward": 6.668976797549671e-12
+            }
+          ]
+        },
+        {
+          "packed_coordinate": 3011,
+          "day_zero_based": 1,
+          "fft_bin": 193,
+          "component": "-Im(X+Y+Z)",
+          "precise_A_vs_archive_forward_relative": -6.450336746247023e-11,
+          "legacy_forward_replay_residual_relative": 3.813068186519826e-16,
+          "replacement_coefficients_step_relative": -6.450374876928888e-11,
+          "replacement_step_by_carrier_distance_over_archive": [
+            -6.450374876928888e-11,
+            0.0,
+            0.0
+          ],
+          "max_power_source_by_custody": [
+            {
+              "source_id": 24881400,
+              "coefficient_file": "coefficients/batch-0421.npz",
+              "variance_relative_to_historical_forward": 0.1244614210320984
+            },
+            {
+              "source_id": 30175945,
+              "coefficient_file": "coefficients/batch-0422.npz",
+              "variance_relative_to_historical_forward": 0.019513257164700138
+            }
+          ],
+          "max_A_vs_legacy_replay_perturbation_by_custody": [
+            null,
+            {
+              "source_id": 41378919,
+              "coefficient_file": "coefficients/batch-0422.npz",
+              "absolute_precise_minus_legacy_replay_difference_over_archive_forward": 6.642110125438788e-12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "tdcii-v193-step065a-compensated-coordinate-registration-v1",
+  "implementation_commit": "b40021b",
+  "compiler": "clang",
+  "compiler_flags": [
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-dynamiclib"
+  ],
+  "inputs_and_implementation_sha256": {
+    "historical-common-bias.json": "376fa9766880d2615f7a6602a25bb383f6d0c276ea9f3ae649da669945903f5a",
+    "replay-tdcii-v193-step065a-historical-coordinates.py": "eef52b89f1c1514196f4af4886cf95349d67236b7c2f4c7421fa703f36b0aba3",
+    "tdcii_step065a_compensated_dot.c": "01948912a8d26d2c27f4a526a9fbe4109a3a816efe4ad831ca5c45653d671598",
+    "tdcii_step065a_compensated_dot.dylib": "34c028bb474ecb31499daa48a6c941fa87a3c2eb709a8e37ef669862a43f1605"
+  },
+  "selection": "Two existing maximum-error positive coordinates per each of four frozen precise-delay canaries, as stored before the historical investigation. No new coordinate is substituted.",
+  "denominator": [
+    4,
+    2,
+    720,
+    218547,
+    4
+  ],
+  "estimated_interval_scope": "Exact decoded new source and stored Cholesky inputs only. Absolute history bias is tested separately.",
+  "held_out_physical_confirmation_opened": false
+}
