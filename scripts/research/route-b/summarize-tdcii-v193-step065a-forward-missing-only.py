@@ -11,6 +11,7 @@ ROOT = Path("results/research/route-b")
 PLAN = Path("configs/research/route-b/v193-step065a/triangle-forward-missing-only.json")
 REJECTION = ROOT / "v193-step065a-numerical-repair/input-rejection.json"
 OLD = ROOT / "v193-step065a-repaired-whitening"
+ORIGINAL_CANARY_NAME = "verify-tdcii-v193-step065a-rebuild-canary.py"
 CENTERS = ("a-010", "a-012", "a-013", "a-040")
 HOLD = {"original_sha256_gate_passed": False, "formal_52_started": False,
         "held_out_physical_confirmation_opened": False, "new_observation_draws": 0,
@@ -73,6 +74,29 @@ def check_centers(directory, plan_sha):
         registered, row = read(freeze_path), read(receipt_path)
         check_hold(registered)
         check_hold(row)
+        for lane, source, side in (("first", "1", "A"), ("second", "2", "B")):
+            entry = registered["inputs"]["banks"][source]
+            assembly = directory / f"bank-{lane}-assembly.json"
+            waves = directory / f"wave-{lane}.json"
+            require(entry["manifest_sha256"] == row[f"{side}_manifest_sha256"] == read(assembly)["bank_manifest_sha256"]
+                    and entry["independent_wave_receipt_sha256"] == digest(waves)
+                    and entry["hybrid_bank_receipt_sha256"] == digest(assembly)
+                    and entry["retained_original_in_scope"] == 297
+                    and entry["original_sha_matched_coefficients"] == 613
+                    and entry["all_archived_rows_checked_by_replay"] == 727,
+                    f"Source bank receipt changed at {center}")
+        history = ROOT / "v193-step065a/development-a" / f"center-{center[-3:]}"
+        inputs = registered["inputs"]
+        require(inputs["raw_observation_sha256"] == digest(history.with_suffix(".npz"))
+                and inputs["historical_receipt_sha256"] == digest(history.with_suffix(".json")),
+                f"Original observation or historical approval changed for {center}")
+        require(registered["implementation_sha256"][ORIGINAL_CANARY_NAME] == row["runner_sha256"]
+                and row["maximum_required_relative_error"] == 1e-10
+                and row["frozen_additive_forward_budget"] == {
+                    "source_coefficients_at_endpoint": 4e-11,
+                    "covariance_and_whitening_at_endpoint": 2e-11,
+                    "arithmetic_and_summation_at_endpoint": 4e-11,
+                }, f"Original control calculation or budget changed for {center}")
         require(registered["center"] == row["center"] == center
                 and row["forward_missing_only_protocol_sha256"] == registered["protocol_sha256"] == plan_sha
                 and row["forward_missing_only_registration_sha256"] == digest(freeze_path)
@@ -232,6 +256,77 @@ def check_bands(directory, plan_sha):
     }
 
 
+def check_selected_cells(directory, plan_sha, bands):
+    base = directory / "selected-cells"
+    summary_path = base / "selected-cell-summary.json"
+    summary = read(summary_path)
+    manifest = [bands["bank_checks"][lane]["manifest_sha256"] for lane in ("first", "second")]
+    rows = []
+    for center in CENTERS:
+        path = base / f"chart-{center}-prior-cells.json"
+        result = read(path)
+        check_hold(result)
+        require(summary["receipts_sha256"][path.name] == digest(path)
+                and result["protocol_sha256"] == plan_sha
+                and result["source_bank_manifest_sha256"] == manifest
+                and result["implementation_sha256"] == summary["implementation_sha256"]
+                and len(result["centers"]) == 1,
+                "Selected-cell diagnosis uses a different bank or frozen protocol")
+        entry = result["centers"][0]
+        require(entry["id"] == center and entry["source_count"] == 218547
+                and len(entry["coordinates"]) == 2, "Wrong selected-cell denominator")
+        rows.extend(entry["coordinates"])
+    names = {"total": "signed_total_legacy_relative_difference",
+             "source": "signed_source_factor_difference_same_chart",
+             "covariance_whitening": "signed_covariance_chart_difference_same_cholesky",
+             "algorithm": "signed_cholesky_algorithm_difference_same_sources_and_covariance"}
+    maxima = {k: max(abs(row[name]) for row in rows) for k, name in names.items()}
+    require(len(rows) == summary["selected_cells_evaluated"] == 8
+            and maxima == summary["maxima_absolute_signed_components"]
+            and summary["certifies_no_forward_endpoint_budget"],
+            "Selected-cell diagnosis does not match its receipts")
+    return {"summary_sha256": digest(summary_path), "evaluated_cells": len(rows),
+            "maxima_absolute_signed_components": maxima}
+
+
+def check_whitening(directory, plan_sha, bands):
+    evidence = directory / "whitening"
+    protocol_path = evidence / "protocol.json"
+    receipt = evidence / "independent-audit.json"
+    if not receipt.exists():
+        return {"state": "No independent whitening adjudication available"}
+    protocol, audit = map(read, (protocol_path, receipt))
+    check_hold(protocol)
+    check_hold(audit)
+    require(protocol["parent_protocol_sha256"] == plan_sha
+            and audit["frozen_protocol_sha256"] == digest(protocol_path)
+            and audit["denominator"] == 384 and len(audit["endpoints"]) == 384,
+            "Unbound or incomplete numerical endpoint roster")
+    require(protocol["thresholds"] == {"total_relative": 1e-10, "whitening_relative": 2e-11,
+                                        "source_relative_allocation": 4e-11,
+                                        "arithmetic_relative_allocation": 4e-11},
+            "Numerical proof widened the frozen budget")
+    for side, lane in (("A", "first"), ("B", "second")):
+        gram = directory / f"bank-{lane}-fine.json"
+        pins = protocol["source_pins"][side]
+        require(pins["bank_manifest_sha256"] == bands["bank_checks"][lane]["manifest_sha256"]
+                and pins["assembly_receipt_sha256"] == bands["bank_checks"][lane]["assembly_sha256"]
+                and pins["gram_receipt_sha256"] == digest(gram)
+                and pins["fine_gram_bundle_sha256"] == [row["bundle_sha256"] for row in read(gram)["bands"]],
+                "Numerical proof uses a different reconstructed source bank")
+    formula = audit["statuses"]
+    for flag, counts in formula.items():
+        recomputed = {name: sum(row[flag] is state for row in audit["endpoints"])
+                      for name, state in (("passed", True), ("failed", False), ("missing", None))}
+        require(recomputed == counts, f"Invalid numerical count for {flag}")
+    require(not audit["historical_source_forward_error_certified"]
+            and all(r["historical_source_upper_over_q"] is None for r in audit["endpoints"]),
+            "Unestablished historical source bounds were credited")
+    return {"protocol_sha256": digest(protocol_path), "receipt_sha256": digest(receipt),
+            "statuses": formula, "denominator": audit["denominator"],
+            "conditional_numerical_certificate_complete": audit["conditional_numerical_certificate_complete"]}
+
+
 def build(directory, *, bands_only=False):
     plan = read(PLAN)
     check_hold(plan)
@@ -242,16 +337,15 @@ def build(directory, *, bands_only=False):
     waves = check_wave(directory, plan_sha)
     bands = check_bands(directory, plan_sha)
     controls = {} if bands_only else check_centers(directory, plan_sha)
-    certificate = directory / "new-whitening.json"
-    whitening = {"state": "no independent bound registered for the rebuilt bank endpoints"}
-    if certificate.exists():
-        whitening_path = directory / "new-whitening.json"
-        whitening = {"state": "see separately bound receipts", "receipt_sha256": digest(whitening_path)}
+    whitening = check_whitening(directory, plan_sha, bands) if not bands_only else {
+        "state": "no independent bound registered for the rebuilt bank endpoints"
+    }
     return {
         "schema": "tdcii-v193-step065a-forward-missing-only-adjudication-v1",
         "scope": "band-only historical replay" if bands_only else "historical replay and four original controls",
         "protocol_sha256": plan_sha, "wave_pins": waves, "band_audit": bands, "controls": controls,
         "new_whitening": whitening,
+        **({} if bands_only else {"selected_cell_attribution": check_selected_cells(directory, plan_sha, bands)}),
         "old_spatial_whitening_handoff_sha256": digest(OLD / "handoff.json"),
         "original_rejection_sha256": digest(REJECTION),
         "all_four_historical_control_point_gates_pass": bool(controls) and all(
