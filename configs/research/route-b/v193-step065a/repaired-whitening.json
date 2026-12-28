@@ -1,0 +1,112 @@
+{
+  "schema": "tdcii-v193-step065a-repaired-whitening-v1",
+  "parent_commit": "9769a26080d0b75e299209a4abe312818a39a242",
+  "scope": "Deterministic control replay with decoded coefficients and fixed stationary covariance, no reserved samples.",
+  "thresholds": {
+    "total_relative": 1e-10,
+    "whitening_relative": 2e-11,
+    "source_relative_allocation": 4e-11,
+    "arithmetic_relative_allocation": 4e-11
+  },
+  "priority": {
+    "center": "a-012",
+    "bank": "A",
+    "family": "direction",
+    "endpoint_count_per_target": 6
+  },
+  "controls": {
+    "centers": [
+      "a-010",
+      "a-012",
+      "a-013",
+      "a-040"
+    ],
+    "banks": [
+      "A",
+      "B"
+    ],
+    "targets": [
+      "factor_only",
+      "combined"
+    ],
+    "families": [
+      "full",
+      "direction",
+      "diagonal",
+      "mixed"
+    ],
+    "hypotheses": [
+      "E_group-2612930742",
+      "E_group-2612930743",
+      "B-2612930742",
+      "B-2612930743",
+      "B_noDSM-2612930742",
+      "B_noDSM-2612930743"
+    ],
+    "expected_endpoint_count": 384
+  },
+  "dimension": 4740,
+  "direction_probes": 24,
+  "sources": 218547,
+  "batches": 720,
+  "phase_rays": 4,
+  "bank_manifest_sha256": {
+    "A": "7b9b63e5e6e6ffe851d0595ba613a5aec432a6405a0aa89487df0e0ddb07c724",
+    "B": "6fe70117ee664086940350d02ef69d57fc03bd2a9a0f82870b7bfad34e60b711"
+  },
+  "priority_gram_bundle_sha256": [
+    "06195d54e1ea503cd58296722c0174d735ba0200ac358af4c8c1508bcb894023",
+    "78226443001290524ca61552c30c545c9c764fea88eeb379a2580196b4f36f4b",
+    "ab28f62f76fc3cf30716771ee3ee08a01c0a988909fb4139a8c955c7f4833e69",
+    "70843b1f9847933c2f776ba25d35b12a1f712b42151c3eb4ba48a794d0faaf5a",
+    "71f6f89777cf76d51d96fa6a40eff4d27ddb048170f2f45d7935562031079c7c",
+    "4c060f263cc59cbf527ac11fae25aab7f6a56cdec781cf1d0e7e6d6ac2fda6c6",
+    "75a8258cf034c8d27af99e2933c80e535255e6cb411b2ac6bd13c01950add292"
+  ],
+  "rules": {
+    "isolated": "Repaired high precision whitening versus the exact Cholesky target of each frozen covariance chart, with original positive q lower normalizers.",
+    "combined": "Repaired two-limb factor formed from the decoded fine Gram plus frozen stationary term.",
+    "factor_only": "Repaired two-limb factor formed from the frozen represented covariance.",
+    "sequence": "Freeze physical inputs and implementation. Only a passed priority receipt admits the four control centers, both A and B.",
+    "decision": "The 52-centre scope requires accepted historical comparisons for every band, complete all four controls, numerical allocation gates, and source/overall checks. Preserve historical SHA failure regardless of isolated numerical improvements.",
+    "zero": "Preserve exact fallback rule and unresolved coordinates. No filtering by positive sample size or failure size."
+  },
+  "pinned_files": {
+    "configs/research/route-b/v193-step065a/spatial-whitening-recheck.json": "89c4b92489bbcbf40e527ad5115b7b0bdbe536d0eee65e18b1c2a42f30e64a07",
+    "configs/research/route-b/v193-step065a/high-precision-direction-controls.json": "0a5d1016f5cd6b74aa564a9f2b246edf5daad4195bd56f613ab1ef6e0960acc6",
+    "configs/research/route-b/v193-step065a/numerical-repair.json": "8dbda837ec1118b93efaf81440454431b47ebdaec76c3ce438ae17d47e58d583",
+    "configs/research/route-b/v193-step065a/rebuilt-equivalence.json": "96b116c39181c3da19c437a96375c362108d7f925b56843539ad6076e999e778",
+    "results/research/route-b/v193-step065a-high-precision-direction/chart.json": "d5b6bfa90d47502abfe35534cb316af0d0278c70e8c4f4d3646dfae71c711464",
+    "results/research/route-b/v193-step065a-high-precision-direction/factor.json": "0f889adfd5630bc8f4c6a742cc0f923a3591faa2fc56cd59900feed7ab72e521",
+    "results/research/route-b/v193-step065a-high-precision-direction/foreground-dominance.json": "d15250a2c0a5848149f44f5b928078635852331715c65bfd967f234b9ba1e2ce",
+    "results/research/route-b/v193-step065a-high-precision-direction/weighted-adjudication.json": "93a83fe4f06caeca69bb45b49b86a62d8af308a686b638442ac157f893bd7362",
+    "results/research/route-b/v193-step065a-high-precision-direction/fine-gram.json": "39b526ec84ed82ab8396b4e44bc3530c517daf92ff759901b3f6fa230c9f7d92",
+    "results/research/route-b/v193-step065a-high-precision-direction/stationary.json": "e8a3ad6f26258399c8c02d16c27704ff13c968af6e6ea78fdd760af52c8c0bd3",
+    "results/research/route-b/v193-step065a-direct-ray-recovery/decision.json": "75ddcf9b768815acd1f2917ccc5f6e7d96accc5829f6c5fe46af471a13e9caee",
+    "results/research/route-b/v193-step065a-legacy-fine-gram/decision.json": "b34ff14496aa41d3b88ab579e339960f705522f262fa4c2f1e52741394ab278d",
+    "results/research/route-b/v193-step065a-numerical-repair/input-rejection.json": "899eaa2ec4f2afb60b755227c1ba6ecaac69917790462a975aaafb8c4bbd777e",
+    "scripts/research/route-b/tdcii_fine_direction_solve.py": "943c07f416d69fbad06f1b99ad9b65de0776a489ba6d4a42f01079c606acdc06",
+    "scripts/research/route-b/tdcii_dd_triangular.c": "57b3291a1981d792adc806ce913d69430d04fc06d6a39cc30036f3366ef932fb",
+    "scripts/research/route-b/tdcii_v193_step065a_direction_contract.py": "2b54d4887b990b4f1b9f8069d571e7535c25ad795677635695ae4627a4418b96",
+    "scripts/research/route-b/tdcii_direction_eft.c": "9f641b4c0d53aaffd14b30540f51d13c03d1a24b3314dcddc993bd1437c7d65b",
+    "scripts/research/route-b/verify-tdcii-v193-step065a-weighted-direction.py": "127c71ca496d64ab3b4ac0276de64828672f940af255e9fb8fa9bfba21d78b27",
+    "scripts/research/route-b/verify-tdcii-v193-step065a-refined-cholesky.py": "8fc919c0fac26ad75715ae3de700e4deed3d570aac80f1463cee05b27125f23b",
+    "results/research/route-b/v193-step065a-spatial-whitening-recheck/endpoint-moments-chol-a-010.json": "9c22bd1665fb9ddb132433dcfcfc1d4e9fff9f880bd774d7c6f00f34deb72de4",
+    "results/research/route-b/v193-step065a-spatial-whitening-recheck/endpoint-moments-chol-a-012.json": "5c660707e0c39ec268c9125f3b15ba04a462ac8cb1a15dcd276d402177144f9b",
+    "results/research/route-b/v193-step065a-spatial-whitening-recheck/endpoint-moments-chol-a-013.json": "95de5d094220cd82bc083b1b6c4e4b225317ff6839f8572c4ab8ed5f1933feb2",
+    "results/research/route-b/v193-step065a-spatial-whitening-recheck/endpoint-moments-chol-a-040.json": "efdfceaef80731f2b2b6b3ef64daf7c60169df0acc4aa2c97dd547a8797311a8"
+  },
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
