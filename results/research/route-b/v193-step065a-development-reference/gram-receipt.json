@@ -1,0 +1,332 @@
+{
+  "schema": "tdcii-v193-step065a-new-baseline-gram-audit-v1",
+  "protocol_sha256": "acd0f4569dea60161f9790792d49958bf6e572e734f11e292046d9b4673ac1e6",
+  "registration_sha256": "400f439bb4fa185ed3678b44e5b80a13b8f9139ffb4028c8a5f061e332684307",
+  "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+  "fine_receipt_sha256": "b87ad8b6e0aaac9f856e197560f1e3a0eff695358e4424f68d2b274d13a56473",
+  "implementation_sha256": "219dfe1ed0ce084bc9f7d7296890624c22a5d99af389470c9f025a98482a87f3",
+  "dimension": 4740,
+  "batches": 720,
+  "sources": 218547,
+  "phase_epoch_tcb_s": 0,
+  "row_block": 64,
+  "method": "Separate cosine and sine binary64 block products and independent masked accumulation from every authenticated batch; high-precision fine planes compared through their stored outward enclosures.",
+  "entry_normalization": "Per entry absolute error divided by a lower bound on the exact geometric mean of its two marginal variances. Zero-variance rows and columns require structural zeros. Diagonal uses its own positive variance.",
+  "applicable_to": "Frozen coefficient bytes and their exact decoded-input Gram, with no claim about lost historical source coefficients.",
+  "known_answer": {
+    "cells": 16,
+    "rounding_operations_upper": 288,
+    "passed": true
+  },
+  "bands": [
+    {
+      "band": 0,
+      "batches": 50,
+      "sources": 24501,
+      "chunks": 385,
+      "stored_plane_sha256": "432904331263ae59cbb911fa889c50f17f525441550874e39f69fd01e882f7e6",
+      "fine_bundle_sha256": "297cc0b6c3c8c4f73dfd5ab4a237cc5f59367c8f9b8006bf1e2d81c7681ad935",
+      "independent_plane_sha256": "0680bc01cb79f34c4bc042876a29be68850422756b93f4dbeb8e66e971493e7e",
+      "seconds": 1.4922269999999571,
+      "rounding_operations_upper": 3352,
+      "rounding_underflow_pad_absolute": 9.344598182095525e-303,
+      "independent_frobenius_radius_upper": 3.138061581585675e-52,
+      "exact_frobenius_lower": 3.8517036027824396e-40,
+      "active_variance_coordinates": 336,
+      "structural_zero_cells_in_full_plane": 22354704,
+      "entry_denominator": 22467600,
+      "exact_gram_psd_by_nonnegative_phase_factor_sum": true,
+      "comparisons": {
+        "stored": {
+          "entry_cauchy_scaled_upper": 3.7366460267119493e-13,
+          "diagonal_relative_upper": 3.7360704156777887e-13,
+          "observed_entry_cauchy_scaled_max": 1.5178448164259607e-15,
+          "symmetry_cauchy_scaled_upper": 3.993690776666227e-264,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 8.148432842515521e-13,
+          "negative_eigenvalue_absolute_upper": 3.1385348136547785e-52,
+          "passed": true
+        },
+        "fine": {
+          "entry_cauchy_scaled_upper": 3.741016404964021e-13,
+          "diagonal_relative_upper": 3.737324950634287e-13,
+          "observed_entry_cauchy_scaled_max": 1.6225108467908606e-15,
+          "symmetry_cauchy_scaled_upper": 3.993690776666227e-264,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 8.150062870884501e-13,
+          "negative_eigenvalue_absolute_upper": 3.139162652268922e-52,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "band": 1,
+      "batches": 351,
+      "sources": 155935,
+      "chunks": 2478,
+      "stored_plane_sha256": "97ab5688a90b6ef157325923d94714526ae7ac69231cedaac1390e560b26db16",
+      "fine_bundle_sha256": "f2406e111784da647f1e732713aae5bbf9db645f6fa3f020f82d64cf1ca2bcbd",
+      "independent_plane_sha256": "065ce85382adba3534d1a258577bce9bf10755b60d37655f16db2e8425ee6fb5",
+      "seconds": 7.2863646670000435,
+      "rounding_operations_upper": 20096,
+      "rounding_underflow_pad_absolute": 6.001362407620416e-302,
+      "independent_frobenius_radius_upper": 2.0594019341323601e-47,
+      "exact_frobenius_lower": 6.582132299608153e-37,
+      "active_variance_coordinates": 1368,
+      "structural_zero_cells_in_full_plane": 20596176,
+      "entry_denominator": 22467600,
+      "exact_gram_psd_by_nonnegative_phase_factor_sum": true,
+      "comparisons": {
+        "stored": {
+          "entry_cauchy_scaled_upper": 2.236759063744202e-12,
+          "diagonal_relative_upper": 2.236759063744202e-12,
+          "observed_entry_cauchy_scaled_max": 5.654873442547526e-15,
+          "symmetry_cauchy_scaled_upper": 4.042999599548708e-267,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 3.128782292373391e-11,
+          "negative_eigenvalue_absolute_upper": 2.0594058985072932e-47,
+          "passed": true
+        },
+        "fine": {
+          "entry_cauchy_scaled_upper": 2.2360879445173686e-12,
+          "diagonal_relative_upper": 2.2360879445173686e-12,
+          "observed_entry_cauchy_scaled_max": 4.65068730832438e-15,
+          "symmetry_cauchy_scaled_upper": 4.042999599548708e-267,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 3.1287856235900226e-11,
+          "negative_eigenvalue_absolute_upper": 2.059408091158152e-47,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "band": 2,
+      "batches": 70,
+      "sources": 22480,
+      "chunks": 381,
+      "stored_plane_sha256": "c69f75dbfd78d96f3886c9fc62b5a0b0e9c51532f48f90034d95446b19e85b4c",
+      "fine_bundle_sha256": "ab28f62f76fc3cf30716771ee3ee08a01c0a988909fb4139a8c955c7f4833e69",
+      "independent_plane_sha256": "62ae37e4257e046528b59a1343dd21f50e88e8ea93f1600069114916eaceaa36",
+      "seconds": 2.377857959000039,
+      "rounding_operations_upper": 3320,
+      "rounding_underflow_pad_absolute": 9.247762967773291e-303,
+      "independent_frobenius_radius_upper": 1.5555036516568167e-47,
+      "exact_frobenius_lower": 3.045096995447932e-36,
+      "active_variance_coordinates": 1512,
+      "structural_zero_cells_in_full_plane": 20181456,
+      "entry_denominator": 22467600,
+      "exact_gram_psd_by_nonnegative_phase_factor_sum": true,
+      "comparisons": {
+        "stored": {
+          "entry_cauchy_scaled_upper": 3.705543940103506e-13,
+          "diagonal_relative_upper": 3.705543940103506e-13,
+          "observed_entry_cauchy_scaled_max": 1.9603498343898713e-15,
+          "symmetry_cauchy_scaled_upper": 2.358417374262254e-267,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 5.108271078589846e-12,
+          "negative_eigenvalue_absolute_upper": 1.5555180913347505e-47,
+          "passed": true
+        },
+        "fine": {
+          "entry_cauchy_scaled_upper": 3.7104859570200717e-13,
+          "diagonal_relative_upper": 3.7104859570200717e-13,
+          "observed_entry_cauchy_scaled_max": 2.121484618658803e-15,
+          "symmetry_cauchy_scaled_upper": 2.358417374262254e-267,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 5.108306823186593e-12,
+          "negative_eigenvalue_absolute_upper": 1.5555289759111661e-47,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "band": 3,
+      "batches": 35,
+      "sources": 5137,
+      "chunks": 97,
+      "stored_plane_sha256": "ae8c5add9def14a60c4f01cc82c8b74a947d1273337fa52ed6e4df0ee3447197",
+      "fine_bundle_sha256": "70843b1f9847933c2f776ba25d35b12a1f712b42151c3eb4ba48a794d0faaf5a",
+      "independent_plane_sha256": "bd0ce67d2d88fa5715bf1293a6b1a0ffa90bd10e15e37b69ece05812f1446e3d",
+      "seconds": 1.5953564579999693,
+      "rounding_operations_upper": 1048,
+      "rounding_underflow_pad_absolute": 2.3724627508947187e-303,
+      "independent_frobenius_radius_upper": 5.884624902253408e-48,
+      "exact_frobenius_lower": 5.1753042093502954e-36,
+      "active_variance_coordinates": 1092,
+      "structural_zero_cells_in_full_plane": 21275136,
+      "entry_denominator": 22467600,
+      "exact_gram_psd_by_nonnegative_phase_factor_sum": true,
+      "comparisons": {
+        "stored": {
+          "entry_cauchy_scaled_upper": 1.1776318687471292e-13,
+          "diagonal_relative_upper": 1.176431948956446e-13,
+          "observed_entry_cauchy_scaled_max": 1.4118138939555316e-15,
+          "symmetry_cauchy_scaled_upper": 2.2506260590229225e-268,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 1.1371122148307553e-12,
+          "negative_eigenvalue_absolute_upper": 5.884901631917244e-48,
+          "passed": true
+        },
+        "fine": {
+          "entry_cauchy_scaled_upper": 1.179762618030322e-13,
+          "diagonal_relative_upper": 1.179762618030322e-13,
+          "observed_entry_cauchy_scaled_max": 1.2918219148872422e-15,
+          "symmetry_cauchy_scaled_upper": 2.2506260590229225e-268,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 1.1371637719350225e-12,
+          "negative_eigenvalue_absolute_upper": 5.885168455615981e-48,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "band": 4,
+      "batches": 70,
+      "sources": 5708,
+      "chunks": 127,
+      "stored_plane_sha256": "623c6733fcbff14251c95d7f15d79ed117d9437e67f747c7204703130354489c",
+      "fine_bundle_sha256": "71f6f89777cf76d51d96fa6a40eff4d27ddb048170f2f45d7935562031079c7c",
+      "independent_plane_sha256": "897473cd113db1348a4322ba76da17641d7e146d964d2c3956b6d7f537537595",
+      "seconds": 1.7878819579999572,
+      "rounding_operations_upper": 1288,
+      "rounding_underflow_pad_absolute": 3.0987268583114696e-303,
+      "independent_frobenius_radius_upper": 2.898446766268369e-47,
+      "exact_frobenius_lower": 1.6805913107980085e-35,
+      "active_variance_coordinates": 1512,
+      "structural_zero_cells_in_full_plane": 20181456,
+      "entry_denominator": 22467600,
+      "exact_gram_psd_by_nonnegative_phase_factor_sum": true,
+      "comparisons": {
+        "stored": {
+          "entry_cauchy_scaled_upper": 1.4475264247212707e-13,
+          "diagonal_relative_upper": 1.4475264247212707e-13,
+          "observed_entry_cauchy_scaled_max": 1.7559169003450907e-15,
+          "symmetry_cauchy_scaled_upper": 1.1018561705780569e-268,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 1.7246878217778891e-12,
+          "negative_eigenvalue_absolute_upper": 2.8984953671190642e-47,
+          "passed": true
+        },
+        "fine": {
+          "entry_cauchy_scaled_upper": 1.4464673015442839e-13,
+          "diagonal_relative_upper": 1.4464673015442839e-13,
+          "observed_entry_cauchy_scaled_max": 1.316937675258818e-15,
+          "symmetry_cauchy_scaled_upper": 1.1018561705780569e-268,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 1.724751388110673e-12,
+          "negative_eigenvalue_absolute_upper": 2.8986021961456003e-47,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "band": 5,
+      "batches": 139,
+      "sources": 4699,
+      "chunks": 141,
+      "stored_plane_sha256": "30dc878e0e0d20084a820bb50651c4619dc5d377165d40fd03a5a072b92ef55d",
+      "fine_bundle_sha256": "4c060f263cc59cbf527ac11fae25aab7f6a56cdec781cf1d0e7e6d6ac2fda6c6",
+      "independent_plane_sha256": "d6cf492bdf7c8080a6af745c644ec243009456f27a71e7c7698e98fbb9ac51ad",
+      "seconds": 1.941006583000103,
+      "rounding_operations_upper": 1400,
+      "rounding_underflow_pad_absolute": 3.4376501084392865e-303,
+      "independent_frobenius_radius_upper": 2.3668812606463805e-46,
+      "exact_frobenius_lower": 1.832926536496086e-34,
+      "active_variance_coordinates": 1992,
+      "structural_zero_cells_in_full_plane": 18499536,
+      "entry_denominator": 22467600,
+      "exact_gram_psd_by_nonnegative_phase_factor_sum": true,
+      "comparisons": {
+        "stored": {
+          "entry_cauchy_scaled_upper": 1.5586710171021277e-13,
+          "diagonal_relative_upper": 1.5586710171021277e-13,
+          "observed_entry_cauchy_scaled_max": 4.3587826261788906e-16,
+          "symmetry_cauchy_scaled_upper": 1.0622015031227658e-269,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 1.2913127787438102e-12,
+          "negative_eigenvalue_absolute_upper": 2.3668814590760282e-46,
+          "passed": true
+        },
+        "fine": {
+          "entry_cauchy_scaled_upper": 1.568305580143882e-13,
+          "diagonal_relative_upper": 1.568305580143882e-13,
+          "observed_entry_cauchy_scaled_max": 1.066267659405706e-15,
+          "symmetry_cauchy_scaled_upper": 1.0622015031227658e-269,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 1.2913999955155416e-12,
+          "negative_eigenvalue_absolute_upper": 2.367041321011362e-46,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "band": 6,
+      "batches": 5,
+      "sources": 87,
+      "chunks": 5,
+      "stored_plane_sha256": "39bf8ad6d85b6a6f12eaabf5c43e2bf1806bcaa733433a97145f87f1ede50a40",
+      "fine_bundle_sha256": "75a8258cf034c8d27af99e2933c80e535255e6cb411b2ac6bd13c01950add292",
+      "independent_plane_sha256": "39bf8ad6d85b6a6f12eaabf5c43e2bf1806bcaa733433a97145f87f1ede50a40",
+      "seconds": 1.300983292000069,
+      "rounding_operations_upper": 312,
+      "rounding_underflow_pad_absolute": 1.4525282148335013e-304,
+      "independent_frobenius_radius_upper": 1.308151924038131e-50,
+      "exact_frobenius_lower": 1.7052614283672457e-37,
+      "active_variance_coordinates": 336,
+      "structural_zero_cells_in_full_plane": 22354704,
+      "entry_denominator": 22467600,
+      "exact_gram_psd_by_nonnegative_phase_factor_sum": true,
+      "comparisons": {
+        "stored": {
+          "entry_cauchy_scaled_upper": 3.463895836830862e-14,
+          "diagonal_relative_upper": 3.463895836830862e-14,
+          "observed_entry_cauchy_scaled_max": 5e-324,
+          "symmetry_cauchy_scaled_upper": 2.1487961389121072e-271,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 7.671269063363859e-14,
+          "negative_eigenvalue_absolute_upper": 1.3081519240381316e-50,
+          "passed": true
+        },
+        "fine": {
+          "entry_cauchy_scaled_upper": 3.5334394396298435e-14,
+          "diagonal_relative_upper": 3.525413898303855e-14,
+          "observed_entry_cauchy_scaled_max": 3.625277909483611e-16,
+          "symmetry_cauchy_scaled_upper": 2.1487961389121072e-271,
+          "row_zero_hits": 0,
+          "frobenius_relative_upper": 7.700278061572659e-14,
+          "negative_eigenvalue_absolute_upper": 1.3130987166102356e-50,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "seven_bands_passed": 7,
+  "passed": true,
+  "wall_seconds": 17.808246833,
+  "thresholds": {
+    "total_relative": 1e-10,
+    "whitening_relative": 2e-11,
+    "arithmetic_relative_allocation": 4e-11,
+    "source_relative_allocation": 4e-11
+  },
+  "original_sha256_gate_passed": false,
+  "formal_52_started": false,
+  "held_out_physical_confirmation_opened": false,
+  "new_observation_draws": 0,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
