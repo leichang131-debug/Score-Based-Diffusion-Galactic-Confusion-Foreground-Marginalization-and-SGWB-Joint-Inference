@@ -68,14 +68,16 @@ def audit_runs(args, spec, interruption):
     center = spec["pilot_center"]
     stage_paths = {}
     stage_receipts = {}
+    numerical = {}
     for name in ("continuous", "resumed"):
         root = base/name
         record = read(root/center/"receipt.json")
-        require(record["center"] == center and record["passed"], f"Pilot {name} gate failed")
+        require(record["center"] == center and isinstance(record["passed"], bool), "Missing pilot numerical gate")
         paths = {stage: root/center/stage/"checkpoint.json" for stage in spec["stages"]}
         require(all(digest(paths[k]) == v for k, v in record["stage_checkpoint_sha256"].items()),
                 "Incomplete stage fingerprint chain")
         stage_paths[name] = paths
+        numerical[name] = record["passed"]
         stage_receipts[name] = {"receipt_sha256": digest(root/center/"receipt.json"),
                                 "run_registration_sha256": digest(root/"run-registration.json"),
                                 "timings_sha256": digest(root/"timings.jsonl"),
@@ -100,7 +102,7 @@ def audit_runs(args, spec, interruption):
             "executor_plan_sha256":digest(args.plan), "center":center, "runs":stage_receipts,
             "interruption":interruption, "termination_log_sha256":digest(base/"interruption.json"),
             "final_scientific_payload_sha256":a, "completed_prefix_reused":reused,
-            "continuous_resumed_science_equal":equal, "passed":True,
+            "continuous_resumed_science_equal":equal, "passed":all(numerical.values()),
             **{k:spec[k] for k in ("original_sha256_gate_passed","historical_source_forward_error_certified",
                                   "held_out_physical_confirmation_opened","new_observation_draws",
                                   "sealed_streams","legacy_sampling")}}
@@ -137,8 +139,14 @@ def main():
                         "marker":relative,"marker_sha256":marker_sha,"seconds_to_interrupt":elapsed}
         write(base/"interruption.json",interruption)
         restarted = launch(spec,args,resumed_output,resumed_output/"worker.log")
-        require(plain.wait()==0 and restarted.wait()==0,"Continuous or resumed execution failed")
-        write(base/"resume-test.json",audit_runs(args,spec,interruption))
+        codes = plain.wait(), restarted.wait()
+        require(all(code in (0, 2) for code in codes), f"Pilot process did not finish all numerical checks: {codes}")
+        result = audit_runs(args,spec,interruption)
+        if result["passed"]:
+            write(base/"resume-test.json", result)
+        else:
+            write(base/"resume-test-failure.json", result)
+            raise ValueError("Recovery replay matched, but the frozen numerical checks failed")
     finally:
         for proc in (plain,partial,restarted):
             if proc is not None and proc.poll() is None:

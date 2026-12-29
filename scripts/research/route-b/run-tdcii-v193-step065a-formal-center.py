@@ -2,6 +2,7 @@
 """Recompute one registered development-A center on the rebuilt source bank."""
 
 import argparse
+from ctypes import c_double
 from fractions import Fraction
 from hashlib import file_digest
 import json
@@ -330,11 +331,102 @@ def contraction_stage(args, parent, source, fine, job, identity):
     write(args.out / "timing.json", {"wall_seconds": perf_counter() - start})
 
 
+def batch_rank_update(group, matrix, cut, product, alpha=1., syrk=None):
+    """Evaluate one BLAS dot block, then explicitly add it once to the sheet.
+
+    Accelerate may fuse the old C into every term of a beta=1 rank update.
+    The per-batch reduction envelope requires beta=0 followed by one separate
+    addition. A reusable array avoids an extra large allocation per ray family.
+    """
+    n, count = matrix.shape
+    require(matrix.flags.f_contiguous and product.flags.f_contiguous
+            and product.shape == group.upper.shape
+            and group.upper.shape[0] - cut == n, "Invalid batch rank-update layout")
+    target = group.upper[cut:, cut:]
+    tile = product[:n, :n]
+    native = group.syrk if syrk is None else syrk
+    if native:
+        native(102, 121, 111, n, count, alpha, matrix.ctypes.data, n, 0.,
+               tile.ctypes.data, len(product))
+    else:
+        tile[:] = np.triu((matrix @ matrix.T)*alpha)
+    # Only the upper triangle of the BLAS tile is used or read.
+    for start in range(0, n, 64):
+        stop = min(start+64,n)
+        block = target[start:stop, start:]
+        scratch = tile[start:stop, start:]
+        np.add(block, scratch, out=block,
+               where=np.arange(start,stop)[:,None]<=np.arange(start,n)[None,:])
+
+
+def proved_rank_update(implementation, dimension):
+    intervals = implementation(dimension)
+    intervals.product = np.empty((dimension,dimension), dtype=np.float64, order="F")
+
+    def hook(group, syrk):
+        def split_syrk(layout, uplo, trans, width, depth, alpha, matrix, matrix_ld,
+                       beta, destination, destination_ld):
+            cut = dimension-width
+            expected = group.upper[cut:,cut:].ctypes.data
+            require((layout,uplo,trans,matrix_ld,beta,destination,destination_ld)
+                    == (102,121,111,width,1.,expected,dimension),
+                    "Unexpected frozen upper-rank update request")
+            vector = np.ctypeslib.as_array((c_double*(width*depth)).from_address(matrix))
+            batch_rank_update(group,vector.reshape((width,depth),order="F"),
+                              cut,intervals.product,alpha,syrk)
+        return split_syrk
+
+    for group in intervals.arrays:
+        if group.syrk:
+            group.syrk=hook(group,group.syrk)
+    return intervals
+
+
+def batch_rank_update_known_answer(proof):
+    n,count=128,2048
+    cut=13
+    array=np.asfortranarray(np.full((n,count),2.**-27))
+    product=np.empty((n+cut,n+cut),dtype=np.float64,order="F")
+    chart=proof["SHEET"]["PhaseGram"](n+cut)
+    chart.upper.fill(1.)
+    expected=1.+count*2.**-54
+    lost=None
+    if chart.syrk:
+        old=np.ones((n,n),order="F")
+        chart.syrk(102,121,111,n,count,1.,array.ctypes.data,n,1.,old.ctypes.data,n)
+        lost=int(np.sum(np.triu(old!=expected)))
+    batch_rank_update(chart,array,cut,product)
+    i,j=np.triu_indices(n)
+    require(np.all(chart.upper[i+cut,j+cut]==expected),"Split rank-update lost an exact increment")
+    require(np.all(chart.upper[:cut]==1.) and np.all(chart.upper[:,:cut]==1.),
+            "Split rank-update modified structural prefix")
+    require(np.all(np.tril(chart.upper[cut:,cut:],-1)[np.tril_indices(n,k=-1)]==1.),
+            "Split rank-update touched unused lower triangle")
+    all_rays = proved_rank_update(proof["QuarticIntervals"], n+cut)
+    for gram in all_rays.arrays:
+        gram.upper.fill(1.)
+    # Four independent certificate accumulators traverse this same hook. An
+    # exact positive increment must survive each independently encoded input.
+    padding = np.zeros((count,n),dtype=np.float64)
+    all_rays.add(((array.T,padding,padding),),cut)
+    require(all(np.all(np.abs(gram.upper[i+cut,j+cut]-expected)<=4*np.spacing(expected))
+                for gram in all_rays.arrays),"A certificate envelope missed the positive increment")
+    require(all_rays.rows==count and all_rays.groups==1,"Changed rank-update denominator")
+    mid,ar,total,white = all_rays.products(i+cut,j+cut)
+    require(np.all(mid==expected) and np.all(ar[0]<=expected) and np.all(ar[1]>=expected)
+            and np.all(total[0]<=expected) and np.all(total[1]>=expected) and np.all(white>0.),
+            "Batchwise intervals missed an exactly representable positive update")
+    return {"passed":True,"exact_upper_cells":len(i),"matrix_width":n,"dot_depth":count,
+            "nonzero_prefix_columns":cut,"separate_update_increment":expected-1.,
+            "backend_beta_one_wrong_upper_cells":lost,"validated_certificate_matrices":4}
+
+
 class IndependentCells:
     """Integrate phase using its constant, cosine and sine coefficients."""
 
-    def __init__(self, sheet, dimension):
+    def __init__(self, sheet, dimension, product=None):
         self.mat = sheet["PhaseGram"](dimension)
+        self.product = np.empty_like(self.mat.upper,order="F") if product is None else product
 
     def add(self, cosine, sine, cut, weight):
         cc, ss = cosine * cosine, sine * sine
@@ -344,14 +436,8 @@ class IndependentCells:
         # -kappa_ij=(2 A_i A_j+B_i B_j+C_i C_j)/8. |BB+CC| <= AA.
         # This independent point is compared to a rigorous exact interval.
         values = np.asfortranarray(np.concatenate((math.sqrt(2.) * a, b, c)).T)
-        n, count = values.shape
-        upper = self.mat.upper
-        if self.mat.syrk:
-            self.mat.syrk(102, 121, 111, n, count, .125, values.ctypes.data, n, 1.,
-                          upper[cut:, cut:].ctypes.data, len(upper))
-        else:
-            upper[cut:, cut:] += np.triu((values @ values.T) * .125)
-        self.mat.rows += count
+        batch_rank_update(self.mat, values, cut, self.product, .125)
+        self.mat.rows += values.shape[1]
         self.mat.groups += 1
 
     def known_answer(self):
@@ -407,9 +493,10 @@ def sheet_for_control(args, parent):
 def tight_quartics(args, arrays, manifest, epsilon, rho):
     proof = module("verify-tdcii-v193-step065a-canonical-cells-tight.py")
     method, outward, tiny = (proof[k] for k in ("METHOD", "outward", "TINY"))
-    gram = proof["QuarticIntervals"](N)
-    witness = IndependentCells(proof["SHEET"], N)
+    gram = proved_rank_update(proof["QuarticIntervals"], N)
+    witness = IndependentCells(proof["SHEET"], N, gram.product)
     harmonic_check = IndependentCells(proof["SHEET"], 2).known_answer()
+    backend_check = batch_rank_update_known_answer(proof)
     e = outward(epsilon + rho + epsilon*rho + 16*tiny, 12)
     scalar = float(outward(e / np.nextafter(1.-e, -np.inf), 12))
     with TemporaryDirectory(prefix="tdcii-065a-center-quartic-") as folder:
@@ -447,7 +534,7 @@ def tight_quartics(args, arrays, manifest, epsilon, rho):
                 print(args.center, f"{ordinal}/{BATCHES} source quartic batches", flush=True)
     require((gram.rows, gram.groups, witness.mat.rows, witness.mat.groups) ==
             (4*SOURCES, BATCHES, 3*SOURCES, BATCHES), "Incomplete quartic arithmetic cohorts")
-    return gram, witness.mat.upper, {**answer, "alternate_harmonic": harmonic_check}, white_proof, native, proof
+    return gram, witness.mat.upper, {**answer, "alternate_harmonic": harmonic_check, "stable_rank_update": backend_check}, white_proof, native, proof
 
 
 def outward_interval(lo, hi, unit):
