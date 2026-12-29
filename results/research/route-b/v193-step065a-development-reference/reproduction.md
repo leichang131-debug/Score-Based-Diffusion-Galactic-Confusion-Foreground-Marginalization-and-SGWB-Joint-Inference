@@ -65,3 +65,19 @@ done
 ```
 
 六模型端点使用[原全源收缩复现命令](../v193-step065a-forward-coordinate-completion/reproduction-commands.md)中的解析界、实际收缩和独立核对部分。该协议使用 `combined` 目标，沿用原白化和算术额度，另对六模型的 $q$ 正尺度做独立复算。上述命令的输出目录必须新建，或执行保留原注册的已登记续验。
+
+## 逐坐标高精度回退
+
+保留初始协议和初始逐坐标收据。在同一中心的协方差、因子、逆、旧首重放矩阵和源系数上，回退代码将投影的首两个 20 位分量分开精确累加，再统一处理较小余项。白化项采用正值乘积的上界，原算术、白化和总门槛保持。回退登记和输出使用另一个目录，不覆盖初始结果。
+
+~~~bash
+mkdir -p "$LOCAL/cells-tight/$center"
+tight=(--protocol "$P" --parent-protocol "$W" --source "$LOCAL/primary" --chart "$chart/chart"
+       --factor "$chart/factor/receipt.json" --inverse "$actual/inverse"
+       --reference-sheet "$REFERENCE_SHEETS/$center/A" --center "$center"
+       --out "$LOCAL/cells-tight/$center/coordinates.json")
+python "$S/verify-tdcii-v193-step065a-canonical-cells-tight.py" "${tight[@]}" --register
+python "$S/verify-tdcii-v193-step065a-canonical-cells-tight.py" "${tight[@]}"
+~~~
+
+发布目录中回退记录位于 `canaries/<center>/coordinates-tight`；原验收程序逐一重核各自的实施校验值和通过分母。
