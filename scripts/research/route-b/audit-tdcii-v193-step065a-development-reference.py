@@ -30,6 +30,7 @@ GRAMPATH = SCRIPTS / "verify-tdcii-v193-step065a-new-baseline-gram.py"
 STAGEPATH = SCRIPTS / "stage-tdcii-v193-step065a-development-reference.py"
 DENSITYPATH = SCRIPTS / "verify-tdcii-v193-step065a-canonical-fixed-y-d.py"
 CELLSPATH = SCRIPTS / "verify-tdcii-v193-step065a-canonical-cells.py"
+TIGHTPATH = SCRIPTS / "verify-tdcii-v193-step065a-canonical-cells-tight.py"
 QPATH = SCRIPTS / "verify-tdcii-v193-step065a-canonical-model-geometry.py"
 ARITHPATH = SCRIPTS / "verify-tdcii-v193-step065a-actual-vs-analytic.py"
 
@@ -351,7 +352,7 @@ def model_geometry(path,center,plan,plan_sha,chart,chart_sha):
     return row["passed"],fields
 
 
-def coordinate_panel(path, center, plan, plan_sha, chart, chart_sha, factor_sha, inv_sha):
+def coordinate_panel(path, center, plan, plan_sha, chart, chart_sha, factor_sha, inv_sha, *, tight=False):
     row = verified(path,schema="tdcii-v193-step065a-canonical-all-cell-receipt-v1", center=center,
                    new_protocol_sha256=plan_sha, chart_sha256=chart_sha,
                    fixed_covariance_sha256=chart["array_sha256"]["combined"],
@@ -360,9 +361,16 @@ def coordinate_panel(path, center, plan, plan_sha, chart, chart_sha, factor_sha,
                    reference_sheet_receipt_sha256=plan["reference_sheet_receipts_sha256"][center],
                    thresholds=BUDGETS,source_count=218547,coefficient_batches=720,phase_rays=4)
     pin_claim(path,row,"coordinates-registration.json")
-    if CELLSPATH.is_file():
-        check(row["runner_sha256"]==digest(CELLSPATH),"Independent coordinate certificate implementation changed")
-    check(row["known_answer"]["passed"],"Independent cell known answer failed")
+    registered=path.with_name("coordinates-registration.json")
+    runner = TIGHTPATH if tight else CELLSPATH
+    check(runner.is_file() and row["runner_sha256"]==digest(runner)
+          and read(registered)["implementation_sha256"]==row["runner_sha256"],
+          "Independent coordinate certificate implementation changed")
+    known=row["known_answer"]
+    check(known["passed"] is True and (not tight or (
+          known["exact_second_limb_projection_tests"] > 0
+          and row["white_radius_excludes_arithmetic_projection_and_uses_outward_positive_product_difference"] is True)),
+          "Independent cell known answer or isolated whitening enclosure missing")
     counts = row["counts"]
     check(set(counts)=={"diagonal","strict_mixed"},"Wrong full-coordinate denominator")
     results={}
@@ -434,10 +442,22 @@ def report(plan_path,evidence):
                 fixed,max_old=validate_fixed_y(unit/"fixed-y.json",center,plan,plan_sha,
                                                chart,chart_sha,factor_sha,inv_sha)
                 panels["fixed_y"]={"sha256":digest(unit/"fixed-y.json"),"max_old_vs_new_upper_nat":max_old}
-            cell_path=unit/"coordinates.json"
-            if cell_path.is_file():
-                cells,counts,trace=coordinate_panel(cell_path,center,plan,plan_sha,chart,chart_sha,factor_sha,inv_sha)
-                panels["coordinates"]={"sha256":digest(cell_path),"qualified":counts,"all_source_double_trace":trace}
+            original_cells=unit/"coordinates.json"
+            fallback_cells=unit/"coordinates-tight"/"coordinates.json"
+            if original_cells.is_file():
+                cells,counts,trace=coordinate_panel(original_cells,center,plan,plan_sha,chart,chart_sha,factor_sha,inv_sha)
+                panels["coordinates"]={"sha256":digest(original_cells),"qualified":counts,"all_source_double_trace":trace,
+                                      "passed":cells}
+                panels["coordinate_gate_path"]="original"
+            if fallback_cells.is_file():
+                check(original_cells.is_file(),"Fallback has no traceable original completed coordinate result")
+                exact,counts,trace=coordinate_panel(fallback_cells,center,plan,plan_sha,chart,chart_sha,factor_sha,inv_sha,
+                                                    tight=True)
+                panels["coordinates_tight_fallback"]={"sha256":digest(fallback_cells),"qualified":counts,
+                                                     "all_source_double_trace":trace,"passed":exact}
+                if cells is not True:
+                    panels["coordinate_gate_path"]="tight fallback"
+                    cells=exact
             geometry=unit/"model-q.json"
             independently_computed_q=None
             if geometry.is_file():
