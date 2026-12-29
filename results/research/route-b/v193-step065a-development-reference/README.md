@@ -1,3 +1,30 @@
 # 06.5a 重建源库开发基准
 
-新版协议选择首套预登记的 Triangle forward 组合重放，选定依据为登记顺序及原批次留存。源库的固定二进制系数定义新版数值输入。历史 SHA-256 拒绝与历史源误差未认证仍按原裁决留档。当前工作范围是原开发 A 的四个控制中心。第 52 中心任务本轮不启动，各保留流继续封存，原 LC5.9 和 P6.6.6 长链继续暂停。[冻结协议](../../../../configs/research/route-b/v193-step065a/development-reference.json) · [历史裁决](../v193-step065a-forward-coordinate-completion/adjudication.json)
+本轮冻结首套预登记的 Triangle forward 组合重放。第一套的登记顺序和原始匹配批次留存规则在新端点复算前固定。两个数值实现共享同一套系数、协方差、白化坐标、权重和观测窗。固定二进制数据定义新版数值基准，历史源误差仍独立留账。[冻结协议](../../../../configs/research/route-b/v193-step065a/development-reference.json) · [白化尺度勘误](scale-clarification.json)
+
+## 数据与 Gram
+
+主副本和独立本机备份均核验全部 720 批，共 218,547 个源。每份包含七带协方差、七带精细 Gram、源 ID 和清单。613 个系数批次与历史 SHA-256 一致，104 个来自本次选定的 Triangle forward 重放，另 3 个沿用有来源记录的空间重建。再次从磁盘打开后，凭证逐字节相同。[备份校验](bank-custody.json) · [逐源来源清单](../v193-step065a-forward-missing-only/bank-first-assembly.json)
+
+独立分块 Gram 重算 7/7 通过，最大相对 Frobenius 误差上界 3.1288e-11。149,208,192 个结构零经源支持检查，全部闭合。[分带复算](gram-receipt.json) · [结构零](gram-structural-support.json)
+
+## 四中心复验
+
+| 中心 | 对角项通过 | 严格混合项通过 | 全源双迹 | 固定 G/P | 模型端点 | 准入 |
+| --- | ---: | ---: | :---: | ---: | ---: | :---: |
+| [a-010](canaries/a-010/coordinates-tight/coordinates.json) | 4,740/4,740 | 11,231,430/11,231,430 | 通过 | 32/32 | 24/24 | 通过 |
+| [a-012](canaries/a-012/coordinates-tight/coordinates.json) | 4,740/4,740 | 11,231,430/11,231,430 | 通过 | 32/32 | 24/24 | 通过 |
+| [a-013](canaries/a-013/coordinates-tight/coordinates.json) | 4,740/4,740 | 11,231,430/11,231,430 | 通过 | 32/32 | 24/24 | 通过 |
+| [a-040](canaries/a-040/coordinates-tight/coordinates.json) | 4,740/4,740 | 11,231,430/11,231,430 | 通过 | 32/32 | 24/24 | 通过 |
+
+固定观测检查覆盖 128 条原 G/P 数据。最大旧对数似然差认证上界为 9.6129e-08 nat，门槛为 0.01 nat。96 个模型端点最大白化与算术相对上界分别为 1.3008e-11 和 5.2295e-12。
+
+逐坐标使用原相对总门槛 $10^{-10}$，分别保留白化 $2\times10^{-11}$ 与算术 $4\times10^{-11}$ 分项。所有混合项均在严格上三角计数。四中心合计 18,960 个对角和 44,925,720 个混合项通过。四组高精度回退的最大全坐标相对误差上界为 $2.1494\times10^{-12}$，与同坐标存档点比较的最大上界为 $1.9281\times10^{-11}$。科学差值的正、负及未决列入独立审计。
+
+## 准入裁决
+
+新版数值基准通过 4/4 个控制中心。当前已满足四中心数值准入条件。52 中心的开发 A 文件登记已通过只读预检。正式复算限于另行授权后的新版开发 A，执行器仍须完成实际恢复核验。
+
+本轮未启动 52 中心。原 SHA-256 拒绝和四中心旧裁决继续留档。开发 B、确认 A/B 仍封存。原 LC5.9 正式采样与 P6.6.6 长链继续暂停。
+
+[最终独立验收](adjudication.json) · [52 中心只读预检](inventory-52-preflight.json) · [数值方法](coordinate-method.md) · [固定观测与模型归一](canary-verification-method.md) · [复现命令](reproduction.md)

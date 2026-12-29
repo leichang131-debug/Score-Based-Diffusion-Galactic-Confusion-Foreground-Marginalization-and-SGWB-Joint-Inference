@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a rebuilt development reference](v193-step065a-development-reference/README.md). Verified the canonical bank backup and seven Gram bands. All four independent same-covariance coordinate and model controls pass the original numerical thresholds. The 52-center development replay remains unstarted. The historical SHA-256 and source-error rulings remain in the previous record.
+
 - [06.5a conditional coordinate completion](v193-step065a-forward-coordinate-completion/README.md). Independent certification closes all 252 remaining numerical endpoints on the rebuilt source banks. All four control centers have complete diagonal and mixed-coordinate replays. The original admission gates and the unverified historical source error budget keep the 52-center replay closed.
 
 - [06.5a missing-only historical Forward replay](v193-step065a-forward-missing-only/README.md). Both replay banks pass the seven covariance planes and all 220 registered weak coordinates. All four full-coordinate historical controls exceed the original point threshold. The archive hashes and historical source-error allocation still block the 52-center replay.
