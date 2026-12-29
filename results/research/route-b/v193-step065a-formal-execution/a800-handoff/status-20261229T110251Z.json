@@ -1,0 +1,84 @@
+{
+  "scope": "v1.9.3 06.5a reconstructed development A, two-day equal-arm, 4740 real coordinates",
+  "plan_sha256": "2c7586a99f361c690f2582f4288707fa0d0b361e5e4cdb608f2775e93bc0d54b",
+  "observed_utc": "2026-12-29T11:02:51+00:00",
+  "historical_sha256_recovery_passed": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "paused_sampling": [
+    "LC5.9 formal",
+    "P6.6.6 original"
+  ],
+  "counts": {
+    "registered": 52,
+    "passed": 5,
+    "failed": 1,
+    "running": 2,
+    "not_started": 44
+  },
+  "lanes": {
+    "worker-0": {
+      "passed": [
+        "a-000",
+        "a-002",
+        "a-006"
+      ],
+      "failed": [
+        "a-004"
+      ],
+      "not_started": 21,
+      "active": {
+        "id": "a-008",
+        "stage": "full_band_quartic",
+        "last_reported_batches": 630,
+        "total_batches": 720,
+        "chart_seconds": 476.19843813800253,
+        "contraction_seconds": 1564.7173207050655,
+        "quartic_started_utc": "2026-12-29T09:54:22.339139+00:00",
+        "terminal_receipt_seen": false
+      }
+    },
+    "worker-1": {
+      "passed": [
+        "a-001",
+        "a-003"
+      ],
+      "failed": [],
+      "not_started": 23,
+      "active": {
+        "id": "a-005",
+        "stage": "full_band_quartic",
+        "chart_seconds": 539.061961814994,
+        "contraction_seconds": 1636.8816681799944,
+        "quartic_started_utc": "2026-12-29T10:56:22+00:00",
+        "terminal_receipt_seen": false
+      }
+    }
+  },
+  "eta": {
+    "measurement": {
+      "center": "a-003",
+      "reused_chart": true,
+      "contraction_seconds": 1612.831294808071,
+      "quartic_seconds": 4028.849964309018,
+      "server_compute_seconds": 5641.681259117089
+    },
+    "method": "Use a-005 chart and contraction and a-003 quartic as the cold-center proxy for the slower lane. Apply the proxy to the 23 untouched centers and add only the estimated remainder of the active quartic stage.",
+    "cold_center_proxy_seconds": 6204.793594303007,
+    "remaining_seconds": 146350.10263330117,
+    "projected_compute_complete_utc": "2026-12-31T03:42:01+00:00",
+    "planning_range_hours": [
+      36,
+      47
+    ],
+    "assumptions": [
+      "Both lanes remain active.",
+      "Per-center computational cost stays near the measured proxy.",
+      "No final audit or transfer time included."
+    ]
+  },
+  "evidence_type": "A800 live status and append-only timing observations"
+}
