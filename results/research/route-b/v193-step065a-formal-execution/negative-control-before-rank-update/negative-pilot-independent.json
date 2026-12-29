@@ -1,0 +1,121 @@
+{
+  "schema": "tdcii-v193-step065a-formal-negative-pilot-independent-v1",
+  "plan_sha256": "ec84e8fc95e61fa872d319e5e1549eab3f594093abd044c6ff65bdbfb218a55c",
+  "interruption_sha256": "9ca4bf3915a5985ddba061c1ef3fc106cf56b07bad7d4f87f6def94f0493402a",
+  "implementation_sha256": "645c7140cc5a5705870d7693a771c7f7bf6859265bd3d85b9191adca92c859ef",
+  "continuous_pilot_qualifies": false,
+  "production_admission": false,
+  "production_examined": false,
+  "pilot_runs": {
+    "continuous": {
+      "stages": [
+        "chart",
+        "contraction",
+        "coordinates"
+      ],
+      "numerics": {
+        "chart": {
+          "dimension": 4740,
+          "bands": 7
+        },
+        "contraction": {
+          "fixed_y_upper_nat": 6.229996918696222e-08,
+          "directional_endpoints_passed": 6,
+          "model_contractions_passed": 18,
+          "model_positive_norms_passed": 24
+        },
+        "coordinates": {
+          "qualified_coordinates": {
+            "diagonal": 4740,
+            "strict_mixed": 11231430
+          },
+          "double_trace_upper": 7.692162843635724e-12,
+          "model_endpoints_passed": 12,
+          "independent_model_cross_passed": 0
+        }
+      },
+      "numeric_passed": false,
+      "center_receipt_sha256": "3cb5718c5a19a3ba7bf1987743ea6b2ed2fd8fc8cba2904a9a78ba2556798e93",
+      "completed_stage_sha256": {
+        "chart": "c380ddd221b29ff696ef7d1d7735c67f361860afea87d43e33c965c2a8e5721b",
+        "contraction": "543fcc8d343c59bea101caaa1eaac8b92d3bd824ccd052efb2749508a95dfe88",
+        "coordinates": "f9c72da9fc92597c4314c2c162fa7ba33538ffd3dea4e94da26eee9a3e8e7093"
+      },
+      "omitted_binary_artifacts": 0,
+      "timing": {
+        "compute_wall_seconds": 2008.6367455420004,
+        "reuse_validation_wall_seconds": 0.0,
+        "interrupted_wall_seconds": 0.0
+      },
+      "recovery_events": {
+        "chart": [
+          "computed"
+        ],
+        "contraction": [
+          "computed"
+        ],
+        "coordinates": [
+          "computed"
+        ]
+      }
+    },
+    "resumed": {
+      "stages": [
+        "chart",
+        "contraction"
+      ],
+      "numerics": {
+        "chart": {
+          "dimension": 4740,
+          "bands": 7
+        },
+        "contraction": {
+          "fixed_y_upper_nat": 6.229996918696222e-08,
+          "directional_endpoints_passed": 6,
+          "model_contractions_passed": 18,
+          "model_positive_norms_passed": 24
+        }
+      },
+      "numeric_passed": null,
+      "center_receipt_sha256": null,
+      "completed_stage_sha256": {
+        "chart": "1ac10d6857109382391bec0047c9c5e261538b99ea1cb0b1f1c5568d6b80ceeb",
+        "contraction": "4681d93222100a914be2ca8fcbca0ba38c477229a5a124931e650602e66a5a76"
+      },
+      "omitted_binary_artifacts": 0,
+      "timing": {
+        "compute_wall_seconds": 518.7285243340002,
+        "reuse_validation_wall_seconds": 1.3113441659997989,
+        "interrupted_wall_seconds": 1484.4350429589995
+      },
+      "recovery_events": {
+        "chart": [
+          "computed",
+          "reused"
+        ],
+        "contraction": [
+          "computed",
+          "reused"
+        ],
+        "coordinates": [
+          "interrupted",
+          "recovered_partial",
+          "interrupted"
+        ]
+      }
+    }
+  },
+  "original_sha256_gate_passed": false,
+  "historical_source_forward_error_certified": false,
+  "new_observation_draws": 0,
+  "held_out_physical_confirmation_opened": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
