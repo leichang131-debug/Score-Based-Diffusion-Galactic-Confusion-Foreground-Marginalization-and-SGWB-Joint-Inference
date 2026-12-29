@@ -192,7 +192,8 @@ class Snapshot:
                     f"Evidence files changed during snapshot at {path}. Retry after the next checkpoint.")
 
 
-def package(source, out, plan_path, allow_incomplete):
+def package(source, out, plan_path, allow_incomplete, *, pilot_only=False):
+    require(not pilot_only or allow_incomplete, "A pilot-only snapshot requires --allow-incomplete")
     plan = parse(plan_path.read_bytes(), plan_path)
     fields(plan, {"schema": "tdcii-v193-step065a-formal-executor-plan-v1", "centers": list(CENTERS),
                   "stages": list(STAGES), "pilot_center": "a-012",
@@ -210,14 +211,15 @@ def package(source, out, plan_path, allow_incomplete):
         pilot = Path("pilot")
         pilot_root = frozen_path(source, pilot)
         production = Path("production")
-        production_root = frozen_path(source, production)
         if pilot_root.exists():
             require(set(snapshot.inventory(pilot_root)) <=
                     {"continuous", "resumed", "resume-test.json", "interruption.json"},
                     f"Unregistered pilot root entries at {pilot_root}")
-        if production_root.exists():
-            require(set(snapshot.inventory(production_root)) <= {"worker-0", "worker-1"},
-                    f"Unregistered production root entries at {production_root}")
+        if not pilot_only:
+            production_root = frozen_path(source, production)
+            if production_root.exists():
+                require(set(snapshot.inventory(production_root)) <= {"worker-0", "worker-1"},
+                        f"Unregistered production root entries at {production_root}")
         resume, resume_sha = snapshot.copy(pilot / "resume-test.json", required=False)
         interruption, interruption_sha = snapshot.copy(pilot / "interruption.json", required=False)
         if resume is not None:
@@ -250,8 +252,9 @@ def package(source, out, plan_path, allow_incomplete):
                                  "receipt_sha256":
                                      snapshot.text[str(directory / plan["pilot_center"] / "receipt.json")]}, directory)
         production_rows = {}
-        all_lanes_closed = True
-        for index, centers in enumerate(plan["production_lanes"]):
+        all_lanes_closed = not pilot_only
+        lanes = [] if pilot_only else plan["production_lanes"]
+        for index, centers in enumerate(lanes):
             lane = production / f"worker-{index}"
             rows, complete = snapshot.lane(lane, centers, "production", plan_sha, bank, resume_sha)
             require(str(lane / "run-registration.json") not in snapshot.text or resume_sha is not None,
@@ -261,9 +264,13 @@ def package(source, out, plan_path, allow_incomplete):
         require(snapshot.text, "No run evidence exists to package")
         production_counts = {name: sum(row["passed_in_worker_receipt"] is verdict for row in production_rows.values())
                              for name, verdict in (("reported_pass", True), ("reported_fail", False), ("unfinished", None))}
-        production_counts["not_started"] = len(CENTERS) - len(production_rows)
+        if pilot_only:
+            production_counts = None
+        else:
+            production_counts["not_started"] = len(CENTERS) - len(production_rows)
         pilot_complete = resume_sha is not None and all(row["registered_run_complete"] for row in pilot_rows.values())
-        reported_complete = all_lanes_closed and production_counts["reported_pass"] == len(CENTERS)
+        all_centers_report_passed = not pilot_only and production_counts["reported_pass"] == len(CENTERS)
+        reported_complete = all_lanes_closed and all_centers_report_passed
         require(allow_incomplete or pilot_complete and reported_complete,
                 "Run evidence is incomplete or negative. Use --allow-incomplete to archive this state explicitly.")
         snapshot.stable()
@@ -272,8 +279,9 @@ def package(source, out, plan_path, allow_incomplete):
                   "pilot_test_receipt_present": resume_sha is not None, "pilot_run_directories_complete": pilot_complete,
                   "pilot_runs": pilot_rows, "expected_production_centers": len(CENTERS),
                   "production_counts": production_counts, "production_centers": production_rows,
-                  "all_production_worker_receipts_report_passed": production_counts["reported_pass"] == len(CENTERS),
-                  "all_production_run_evidence_present": all_lanes_closed,
+                  "pilot_only": pilot_only, "production_examined": not pilot_only,
+                  "all_production_worker_receipts_report_passed": None if pilot_only else all_centers_report_passed,
+                  "all_production_run_evidence_present": None if pilot_only else all_lanes_closed,
                   "independent_audit_required_for_acceptance": True,
                   "filename_sha256": dict(sorted(snapshot.text.items())),
                   "local_binary_sha256_checked_but_files_not_packaged": dict(sorted(snapshot.binaries.items())),
@@ -291,9 +299,13 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--allow-incomplete", action="store_true",
                         help="Archive partial or failed runs with an explicit verdict and missing denominator.")
+    parser.add_argument("--pilot-only", action="store_true",
+                        help="Archive only the authenticated recovery run. Requires --allow-incomplete.")
     args = parser.parse_args()
+    if args.pilot_only and not args.allow_incomplete:
+        parser.error("--pilot-only requires --allow-incomplete")
     require(args.root.resolve().is_relative_to(RUNTIME.resolve()), "Run root is outside approved runtime custody")
-    package(args.root, args.out, args.plan, args.allow_incomplete)
+    package(args.root, args.out, args.plan, args.allow_incomplete, pilot_only=args.pilot_only)
 
 
 if __name__ == "__main__":
