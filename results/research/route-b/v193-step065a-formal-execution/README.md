@@ -30,3 +30,5 @@ zsh scripts/research/route-b/launch-tdcii-v193-step065a-formal.sh \
 修复后的连续运行与真实中断后续跑均通过原门槛。续跑复用两个已提交阶段，最终科学结果逐字节一致。连续执行器累计运行 1,668.37 秒，续跑两次调用累计 1,703.33 秒，其中中断前未提交的逐坐标阶段消耗 72.28 秒。两路均验收 11,236,170 个坐标及 24 个模型端点。[完整本地工件独立验收](control-checkpoint/independent-audit.json) · [可复核文本归档](control-checkpoint/compact-independent-audit.json)
 
 开发 A 的两个分组在北京时间 15:24:27 登记启动，共 52 个中心。[正式启动记录](production-launch.json)
+
+首对正式中心 a-000 和 a-001 完整通过，截至首轮快照为 2/52 通过、0 失败。两中心各完成全部 11,236,170 个坐标和 24 个模型端点，完整阶段耗时分别为 1,923.60 和 1,927.80 秒。其他中心继续计算。[首对完整收据与耗时](first-two-centers/independent-audit.json)
