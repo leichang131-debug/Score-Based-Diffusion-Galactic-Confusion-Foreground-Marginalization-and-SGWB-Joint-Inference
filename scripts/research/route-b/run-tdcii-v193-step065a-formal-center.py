@@ -503,7 +503,7 @@ def close_coordinates(gram, independent, archived, axes, masses, proof):
             item["unresolved_first"].extend([[int(i[k]), int(j[k])] for k in failed])
             mult = 1 if family=="diagonal" else 2
             trace_low.append(mult * math.fsum(tlo))
-            trace_high.append(mult * float(method["sum_up"](thi, 0)))
+            trace_high.append(mult * math.fsum(thi))
             # The model-cell map uses only positive products and a 256-term dot.
             lower_row, upper_row = [], []
             for matrix in weighted:
@@ -515,7 +515,7 @@ def close_coordinates(gram, independent, archived, axes, masses, proof):
                 low_weights = np.maximum(0., np.nextafter(weight-weight_error, -np.inf))
                 high_weights = out(weight + weight_error + 16*tiny, 12)
                 lower_row.append(math.fsum(np.maximum(0., np.nextafter(low_weights*tlo, -np.inf))))
-                upper_row.append(float(method["sum_up"](out(high_weights*thi + 16*tiny, 12),0)))
+                upper_row.append(math.fsum(out(high_weights*thi + 16*tiny, 12)))
             model_lows[family].append(lower_row)
             model_highs[family].append(upper_row)
     require(counts["diagonal"]["checked"]==N and counts["strict_mixed"]["checked"]==MIXED,
