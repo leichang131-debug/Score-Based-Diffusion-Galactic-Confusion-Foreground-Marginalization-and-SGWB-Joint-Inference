@@ -1,0 +1,65 @@
+{
+  "schema": "tdcii-v193-step065a-formal-preflight-amendment-v1",
+  "retained_attempts": [
+    {
+      "directory": "pilot-superseded-before-interruption",
+      "previous_repo_commit": "9334711",
+      "plan_sha256": "8577273658f16bd4510f2c3b69854c526902d5d71e09ef15cc87e4300efb3243",
+      "reason": "Preflight caught mixed model reduction counting i<j twice.",
+      "control": "a-012",
+      "formal_development_a_started": false,
+      "pilot_admission_issued": false,
+      "launched_production_centers": 0,
+      "logs": {
+        "continuous": {
+          "run-registration.json": "7eb2184431542ac2cb0509dfa2ffd4d703f9530ea9d7861a229528feb2c82f3e",
+          "timings.jsonl": "f21ab9522416b0888845b4ed2cc407dce87b6fb19cb596bfb0c3173bdaa858c0",
+          "invocations.jsonl": "5dca136fa856bcc375b4e9c5358be95aabce88dd76036bff5f97110b3f2b9b64",
+          "worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "resumed": {
+          "run-registration.json": "7eb2184431542ac2cb0509dfa2ffd4d703f9530ea9d7861a229528feb2c82f3e",
+          "timings.jsonl": "ad6548c36b7bc619d6a5661d2a90a5b3459f2101281dab8b7a521409fe620f1a",
+          "invocations.jsonl": "309025ec1c0f79632306c123f34f5af1c2c92180995f21865389e4fa15ede6b7",
+          "worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "directory": "pilot-superseded-enclosure-precheck",
+      "previous_repo_commit": "1b17390",
+      "plan_sha256": "3a50d142ee974a12c31b764a1199c5a7b97bf8bd198b53bc3c4155546a800ad4",
+      "reason": "Preflight identified over-wide generic positive summation; the new exact-control fixture qualified the tighter outward sum.",
+      "control": "a-012",
+      "formal_development_a_started": false,
+      "pilot_admission_issued": false,
+      "launched_production_centers": 0,
+      "logs": {
+        "continuous": {
+          "run-registration.json": "5e0fd2e855dca5919355707dbc55235454c2bc9d97b2f4143fa4e6beef3b64fd",
+          "timings.jsonl": "ad039eed4d88d243ad00e2b3f8fd6e7aa7b2fda50529a5cb38ab2231e0e2e33e",
+          "invocations.jsonl": "f817a2fcf1259ad769b726e63cf239a19b4eb26ff48518ad7e24e412e33b6314",
+          "worker.log": "ec30876728e0cfa28850e040ac20a22f8b969ce5ab1fa7618c4ce402c40e21d0"
+        },
+        "resumed": {
+          "run-registration.json": "5e0fd2e855dca5919355707dbc55235454c2bc9d97b2f4143fa4e6beef3b64fd",
+          "timings.jsonl": "ff0877ac648c46bab2b3732b3dccba284c9e6d7a6e45973b5310b4af71b54bbf",
+          "invocations.jsonl": "9c3a3fc15257c979a793685f148cf56a06505190b6a8bd5db7f214554cd05d14",
+          "worker.log": "ec30876728e0cfa28850e040ac20a22f8b969ce5ab1fa7618c4ce402c40e21d0"
+        }
+      }
+    }
+  ],
+  "unchanged_allocation": {
+    "total": 1e-10,
+    "source": 4e-11,
+    "whitening": 2e-11,
+    "arithmetic": 4e-11
+  },
+  "changed_scientific_inputs": false,
+  "changes": [
+    "strict upper triangle counted once in the model contraction, twice in the double trace",
+    "two levels of compensated nonnegative sums with outward certified padding"
+  ],
+  "historical_sha256_failure_preserved": true
+}
