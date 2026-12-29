@@ -1,0 +1,222 @@
+{
+  "estimate_remaining_hours": 43.94613341901298,
+  "historical_source_forward_error_certified": false,
+  "independent_counts": {
+    "failed": 2,
+    "in_progress": 2,
+    "not_started": 42,
+    "passed": 6
+  },
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "live": {
+    "lanes": {
+      "worker-0": {
+        "active": {
+          "a-010": {
+            "committed_timing_rows": [
+              {
+                "action": "computed",
+                "center": "a-010",
+                "checkpoint_sha256": "8f0c6fe4e54f799d081951d395cb8028300ce9405fdb9978063838cba28b3311",
+                "stage": "chart",
+                "utc": "2026-12-29T11:05:26.214632+00:00",
+                "wall_seconds": 16.480774122988805
+              },
+              {
+                "action": "computed",
+                "center": "a-010",
+                "checkpoint_sha256": "891819c4e44091e310d5c3c2417cf1e84ced491bc60bdd5f45acdd065a9343e5",
+                "stage": "contraction",
+                "utc": "2026-12-29T11:30:30.066515+00:00",
+                "wall_seconds": 1503.8516537519172
+              }
+            ],
+            "last_logged_quartic_batches": 450
+          }
+        },
+        "counts": {
+          "failed": 2,
+          "in_progress": 1,
+          "not_started": 20,
+          "passed": 3
+        },
+        "log_last_modified_utc": "2026-12-29T12:19:12.168387+00:00",
+        "still_unused_cache": [
+          "a-012",
+          "a-040"
+        ]
+      },
+      "worker-1": {
+        "active": {
+          "a-007": {
+            "committed_timing_rows": [],
+            "last_logged_quartic_batches": null
+          }
+        },
+        "counts": {
+          "in_progress": 1,
+          "not_started": 22,
+          "passed": 3
+        },
+        "log_last_modified_utc": "2026-12-29T12:27:08.130772+00:00",
+        "still_unused_cache": [
+          "a-013"
+        ]
+      }
+    },
+    "observed_finished": {
+      "a-005": true,
+      "a-007": false,
+      "a-010": false,
+      "a-012": false
+    },
+    "observed_utc": "2026-12-29T12:28:05.550729+00:00",
+    "total": {
+      "failed": 2,
+      "in_progress": 2,
+      "not_started": 42,
+      "passed": 6
+    }
+  },
+  "new_terminal_centers": {
+    "a-005": {
+      "accepted": true,
+      "chart_passed": true,
+      "completed_utc": "2026-12-29T12:27:08.119406+00:00",
+      "contraction_passed": true,
+      "coordinate_families": {
+        "diagonal": {
+          "arithmetic_max": 6.267628347029837e-13,
+          "arithmetic_qualified": 4740,
+          "checked": 4740,
+          "independent_point_max": 1.8653070788200503e-12,
+          "independent_point_qualified": 4740,
+          "joint_passed": 4740,
+          "total_max": 1.862386440782146e-12,
+          "total_qualified": 4740,
+          "unresolved_first": [],
+          "white_max": 1.2396070069719022e-12,
+          "white_qualified": 4740
+        },
+        "strict_mixed": {
+          "arithmetic_max": 8.348784518418134e-13,
+          "arithmetic_qualified": 11231430,
+          "checked": 11231430,
+          "independent_point_max": 1.1858928233065673e-11,
+          "independent_point_qualified": 11231430,
+          "joint_passed": 11231430,
+          "total_max": 2.080334257024382e-12,
+          "total_qualified": 11231430,
+          "unresolved_first": [],
+          "white_max": 1.251397972644544e-12,
+          "white_qualified": 11231430
+        }
+      },
+      "failed_model_endpoints": {},
+      "lane": "worker-1",
+      "max_direction_white_upper": 2.6151526834091223e-12,
+      "receipt_sha256": "ddca72aad16288fb790ad6733520919a43e6f020eb6d8de43fe6c1f3705ad38c",
+      "recomputed": {
+        "chart": {
+          "bands": 7,
+          "dimension": 4740
+        },
+        "contraction": {
+          "directional_endpoints_passed": 6,
+          "fixed_y_upper_nat": 2.262732655135146e-07,
+          "model_contractions_passed": 18,
+          "model_positive_norms_passed": 24
+        },
+        "coordinates": {
+          "double_trace_upper": 5.854340964646877e-12,
+          "independent_model_cross_passed": 12,
+          "model_endpoints_passed": 24,
+          "qualified_coordinates": {
+            "diagonal": 4740,
+            "strict_mixed": 11231430
+          }
+        }
+      },
+      "rehashed_artifacts_on_a800": 46,
+      "server_stage_seconds": {
+        "chart": 539.061961814994,
+        "contraction": 1636.8816681799944,
+        "coordinates": 5445.805453084991
+      },
+      "server_stage_total_seconds": 7621.74908307998
+    }
+  },
+  "origin_cutoff_utc": "2026-12-29T12:27:10.295402+00:00",
+  "origin_report_sha256": "d2dff337cb0ae8af35034139e3eaa7e64a59f8a9b95965be1ed96569fa7f22ae",
+  "original_sha256_gate_passed": false,
+  "planning_scenarios": {
+    "finish_utc_from_measured_extrema": [
+      "2026-12-31T04:00:40.566554+00:00",
+      "2026-12-31T12:49:02.695521+00:00"
+    ],
+    "measured_fast_and_slow_hours": [
+      39.54305995133885,
+      48.34920688668711
+    ],
+    "note": "Stage extrema give conditional planning scenarios. They do not give a statistical interval."
+  },
+  "projected_compute_complete_utc": "2026-12-31T08:24:51.631037+00:00",
+  "received_archive_bytes": 1297245,
+  "received_archive_sha256": "3071d76e890fd86ac10d76a5ae2da3ab1b7fec0555ec188348a432290d9b01bf",
+  "runtime_anchors_seconds": {
+    "cached_chart": {
+      "a-010": 16.480774122988805
+    },
+    "cold_chart": {
+      "a-005": 539.061961814994,
+      "a-008": 476.19843813800253
+    },
+    "contraction": {
+      "a-003": 1612.831294808071,
+      "a-005": 1636.8816681799944,
+      "a-008": 1564.7173207050655,
+      "a-010": 1503.8516537519172
+    },
+    "quartic": {
+      "a-003": 4028.849964309018,
+      "a-005": 5445.805453084991,
+      "a-008": 4247.388521214016
+    }
+  },
+  "schedule": {
+    "worker-0": {
+      "active_stage_proxy_seconds": 2336.0636866677087,
+      "cached_center_proxy_seconds": 5798.153782565496,
+      "cold_center_proxy_seconds": 6257.87144658051,
+      "range_using_measured_stage_extrema_seconds": [
+        125965.40062071639,
+        127182.71395977936
+      ],
+      "remaining_seconds": 126574.05729024787,
+      "unstarted_cached_centers": 2,
+      "unstarted_cold_centers": 18
+    },
+    "worker-1": {
+      "active_stage_proxy_seconds": 6901.2461520060315,
+      "cached_center_proxy_seconds": 6378.664964314026,
+      "cold_center_proxy_seconds": 6901.2461520060315,
+      "range_using_measured_stage_extrema_seconds": [
+        142355.01582481986,
+        174057.14479207358
+      ],
+      "remaining_seconds": 158206.08030844672,
+      "unstarted_cached_centers": 1,
+      "unstarted_cold_centers": 21
+    }
+  },
+  "scheduling_limit": "Lane-specific stage averages and observed extrema are runtime estimates. The dates exclude final audit and transfer and assume both existing lanes keep running. Live quartic remainders account for the variation in coordinate supports across source batches.",
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "slower_lane": "worker-1"
+}
