@@ -1,0 +1,139 @@
+{
+  "schema": "tdcii-v193-step065a-development-reference-v1",
+  "purpose": "New deterministic development A numerical reference. Cumulative scientific and historical acceptance decisions are separate.",
+  "parent_revision": "f11275e0e7c90bd1a2fc6f882c7c3f2b44fd1325",
+  "reference_label": "triangle-forward-first-binary64",
+  "selection_rule": "Freeze the first pre-registered Triangle-forward hybrid replay. Its enumeration and original-hash retention were established before any new numerical or model endpoint checks. The second replay remains a sensitivity witness.",
+  "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+  "assembly_receipt_sha256": "4c83a4f1ba463a8f451995abe63cd18f3f3a4f857d8ef59e9f63dfa6a5864071",
+  "fine_receipt_sha256": "b87ad8b6e0aaac9f856e197560f1e3a0eff695358e4424f68d2b274d13a56473",
+  "pinned_predecessors": {
+    "results/research/route-b/v193-step063/source-bank.json": "f2cee3affa6c2d90c9bb5f364c3e85fac8143033e309239d79fa4fc088365af0",
+    "results/research/route-b/v193-step065a-numerical-repair/input-rejection.json": "899eaa2ec4f2afb60b755227c1ba6ecaac69917790462a975aaafb8c4bbd777e",
+    "results/research/route-b/v193-step065a/development-a-registry.json": "94deb9c19081e4b340923ab21d2e3682c6f80209255567d6e0685d2a599f8608",
+    "results/research/route-b/v193-step065a/decision.json": "abe137fb2ce0e5754c098243fddf4cad415c480f378aff921d32e3769b5bb7fd",
+    "results/research/route-b/v193-step065a-forward-missing-only/bank-first-assembly.json": "4c83a4f1ba463a8f451995abe63cd18f3f3a4f857d8ef59e9f63dfa6a5864071",
+    "results/research/route-b/v193-step065a-forward-missing-only/band-adjudication.json": "dbff8f4b4983e057770d36431a6bbb038c5b8701328fd55e5224ffcec4327175",
+    "results/research/route-b/v193-step065a-forward-missing-only/adjudication.json": "6c16059b67e89f5631ac37efff2dc07efd9990973e301519025c1ef8b885a1ee",
+    "results/research/route-b/v193-step065a-forward-coordinate-completion/adjudication.json": "387f31d3307b6eb569a225d9ede00827735d834841c46070dfa00781f3a73567",
+    "results/research/route-b/v193-step065a-forward-coordinate-completion/source/historical-source-measured-panel.json": "48bfc2de41dbb22c3745efed763c80c378b2c3a5f8991c4d5bbbba43472fc8dc",
+    "results/research/route-b/v193-step065a-forward-coordinate-completion/whitening/protocol.json": "7987139beb2be32b03eefb27e1378a15ce451bec0ca1a225dd4a3b6d67a173bc"
+  },
+  "denominators": {
+    "sources": 218547,
+    "batches": 720,
+    "bands": 7,
+    "dimensions": 4740,
+    "diagonal": 4740,
+    "strict_mixed": 11231430,
+    "directions": 24,
+    "models": 6,
+    "centers": 4
+  },
+  "historical_retention": {
+    "matched_batches": 613,
+    "matched_binary64_covariance_files": 3,
+    "first_triangle_forward_batches": 104,
+    "prior_spatial_batches": [
+      "coefficients/batch-0422.npz",
+      "coefficients/batch-0686.npz",
+      "coefficients/batch-0691.npz"
+    ]
+  },
+  "coordinate": {
+    "case": "two-day equal-arm XYZ2",
+    "phase_epoch_tcb_s": 0,
+    "frequency_bins_inclusive": [
+      87,
+      481
+    ],
+    "cadence_s": 5,
+    "window": "registered Hann and DC removal",
+    "raw_chart": "fixed registered packed real/imaginary XYZ2",
+    "white_chart": "positive-diagonal Cholesky of each center exact fine-Gram D, with registered power-of-two scaling"
+  },
+  "centers": [
+    "a-010",
+    "a-012",
+    "a-013",
+    "a-040"
+  ],
+  "reference_sheet_receipts_sha256": {
+    "a-010": "47cd3ddaadc680b9124d7ab7f110dd121e556cbc7c10c765ebafb626b8b79fbb",
+    "a-012": "ebc0a83a61cd96eabe3bc52d0459c3857def9ea5be5767c4d66698adfb8b14be",
+    "a-013": "0e2dc8a511c0b514d269d8f01283ba8b2b98c2d0e65416ed4ab230dd0893c059",
+    "a-040": "4cf26c87f9d2ee506497be804c40c18a9218a6d5fa6c83698880508ccfe01eb0"
+  },
+  "models": [
+    "E_group-2612930742",
+    "E_group-2612930743",
+    "B-2612930742",
+    "B-2612930743",
+    "B_noDSM-2612930742",
+    "B_noDSM-2612930743"
+  ],
+  "thresholds": {
+    "total_relative": 1e-10,
+    "whitening_relative": 2e-11,
+    "source_relative_allocation": 4e-11,
+    "arithmetic_relative_allocation": 4e-11
+  },
+  "gram": {
+    "block_rows": 64,
+    "relative_max": 1e-10,
+    "positive_diagonal_scale": "own positive reference diagonal",
+    "off_diagonal_scale": "geometric mean of the two reference diagonals",
+    "checks": [
+      "full Frobenius",
+      "all standardized cells",
+      "symmetry",
+      "PSD by construction",
+      "seven-band source closure",
+      "exact support for structural zeros"
+    ]
+  },
+  "canary": {
+    "fixed_observation_nat": 0.01,
+    "positive_scale": "original positive value for positive raw endpoints; frozen q_lower for the endpoint certificate and q+2*abs(c) for signed loss diagnostics",
+    "scope": "use same binary64 source coefficients, same covariance and the same positive-definite whitening chart in all within-center comparisons",
+    "source_error_new_reference": 0.0,
+    "source_error_interpretation": "Exactly the pinned binary64 bytes define the new development numerical input. No independent historical-source or physical-producer accuracy is inferred. No redistribution of the 4e-11 source allocation.",
+    "families": [
+      "all-source fourth double trace",
+      "all diagonal",
+      "all strict mixed",
+      "24 registered directions",
+      "six-model direction/full/diagonal/mixed"
+    ],
+    "independence": "Compare independently certified action and contraction with archive-pinned identical-chart sheets, independent triangular solver/factor checks, all explicit coordinate cells and separately preserved model endpoint receipts.",
+    "fallback": "Use outward local/block bounds and exact or independently higher-precision evaluation of unresolved cells when available. Unsupported numerical bounds block canary certification. Any still-sign-inconclusive scientific effects retain that label."
+  },
+  "registry_52": {
+    "centers": 52,
+    "layers": 13,
+    "pairs": 832,
+    "scope": "development A deterministic numerical replay only",
+    "start_requirements": [
+      "byte-verified durable backup and bank custody",
+      "seven independent Gram passes",
+      "four independent same-reference canary passes",
+      "reject wrong/missing bytes, paths and stale receipts; safe verified resume",
+      "separate execution authorization"
+    ],
+    "launch_this_round": false
+  },
+  "original_sha256_gate_passed": false,
+  "historical_source_forward_error_certified": false,
+  "formal_52_started": false,
+  "held_out_physical_confirmation_opened": false,
+  "new_observation_draws": 0,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
