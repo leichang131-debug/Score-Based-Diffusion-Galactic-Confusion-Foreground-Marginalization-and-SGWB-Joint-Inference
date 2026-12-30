@@ -1,0 +1,56 @@
+{
+  "schema": "tdcii-v194-step065a-bc-readiness-v1",
+  "parent_commit": "79159c4e88ce9f8b39282fd1b9662424122c86ca",
+  "scope": "isolated_engineering_and_read_only_committed_controls",
+  "input_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.4.tex": "dd08a6b03ba61e04f8ceec713dac71ac2504e061a597e525fc24a308cae24c9a",
+    "configs/research/route-b/v194-step065a-joint-whitening/protocol.json": "518ef647af12dc0e6f6f9bca738e26293a9c1e9adb96b9ca383f5f259c2f5240",
+    "configs/research/route-b/v193-step065a/formal-executor.json": "2c7586a99f361c690f2582f4288707fa0d0b361e5e4cdb608f2775e93bc0d54b",
+    "docs/research-plan/route-ab/v1.9.4-audit/evidence/batch_profile.csv": "6f59dcd061a14d13c1b7ae282bffc526bfbdfcc0fb5693b5e8b2bb93d91b70e8",
+    "results/research/route-b/v194-step065a-joint-whitening-progress/20261230-1527/latest-status.json": "18f5f3f2d7942fcb460d9cee1ef8780c3a5c19f589abae6dc4cc3472856a63bf",
+    "results/research/route-b/v194-step065a-joint-whitening-progress/20261230-1527/latest-joint.json": "18bbacdf21790359bc7b23bfbfea2d1f8f8d686c4918edaeb47a61f59e01595b",
+    "results/research/route-b/v194-step065a-joint-whitening-progress/20261230-1527/snapshot-prefix.json": "39b8693adedaca562e33e3301c0bc8295c79c3fdcaddc2d5443e1928d5783edc"
+  },
+  "thresholds": {"source_relative": "4e-11", "whitening_relative": "2e-11", "arithmetic_relative": "4e-11", "total_relative": "1e-10"},
+  "b": {
+    "centers": 52,
+    "directions": 312,
+    "model_endpoints": 1248,
+    "diagonal_coordinates": 4740,
+    "strict_upper_coordinates": 11231430,
+    "source_batches": 720,
+    "covariance_bands": 7,
+    "stages": ["chart", "contraction", "coordinates"],
+    "original_failure_controls": ["a-004", "a-008", "a-022"],
+    "independent_proof_controls": ["a-004", "a-008", "a-010", "a-012", "a-013", "a-022", "a-040"],
+    "sign_rule": "Strict sign from the recomputed enclosure, otherwise require a registered full-source exact contraction witness; unresolved sign rejects admission.",
+    "readiness": "Synthetic complete panel and partial real snapshot rejection. A production decision needs complete independently verified artifacts and registered adjudication. No live or final receipt issued this round."
+  },
+  "c": {
+    "synthetic_root": 991940735,
+    "dimension": 4740,
+    "source_batches": 720,
+    "geometry_controls": ["a-012", "a-010", "a-040"],
+    "microincrement_count": 8256,
+    "microincrement_depth": 2048,
+    "backends": ["production_platform", "split_numpy", "portable_dsyrk", "tiled_dsyrk_dgemm"],
+    "tile_width": 512,
+    "timing_shapes": [[2514,72],[3756,448],[4740,2048]],
+    "minimum_timed_trials": 5,
+    "max_threads": 1,
+    "triangle_rule": "Upper triangle and registered batch order. Each dot block uses beta=0 then one separate addition to each upper cell. Retain all four envelope accumulators and independent harmonic path.",
+    "restart_rule": "Fresh process resumes a committed synthetic candidate checkpoint, exact values and counts compared to uninterrupted execution. Dirty or mismatched checkpoints cannot be reused.",
+    "physical_scope": "Use only existing immutable committed controls and pin original receipts. Distinguish weak-coordinate and selected real-batch tests from candidate end-to-end all-source certification. Candidate adoption needs the original full physical gate and measured end-to-end cost."
+  },
+  "held": {
+    "A800_intervention": false,
+    "new_physical_draws": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "formal_handoff_issued": false,
+    "production_backend_changed": false
+  }
+}
