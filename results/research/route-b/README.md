@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a D1/D2 mismatch attribution and fixed-axis controls](v194-step065a-d1-d2/README.md). Archived results distinguish amplitude and capacity limits. Synthetic per-axis, normalization and derivative checks passed. Physical fitting and two-seed training await numerical handoff.
+
 - [06.5a B5/B6 and C1–C5 readiness](v194-step065a-bc-readiness/README.md). Complete synthetic B gate, actual compact preflight, and FP64 candidate checks on the archived weak coordinates. Formal handoff and backend adoption remain pending.
 
 - [06.5a.7 Workline E engineering follow-up](v194-step065a-tail-engineering/README.md). Full-shape synthetic direct projection, matched-key and restart checks, streamed whole-center intervals and a measured 48 core-hour sensitivity are recorded. Physical direct-projection acceptance and sample-size signature remain pending.

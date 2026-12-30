@@ -1,0 +1,2129 @@
+{
+  "scope": "synthetic_fixed_axes_only_no_training",
+  "protocol_sha256": "9b6545e01f80d06d103e5a4aac39a517b1e2b5885d90d68f41b2784a2e9c1802",
+  "implementation_sha256": "abdc98ac92b0acdfa609f41c9213ddb60fe7a7c3e1f69e6124af900a0963a6e5",
+  "fixture_implementation_sha256": "09b7a1e93923d9b4b4e416f873221b83f96aa8cc4504dd4a56fd58c3ffe37126",
+  "ordered_geometry": [
+    2,
+    128,
+    256
+  ],
+  "mixture_weights_frozen_only_for_amplitude_oracle": [
+    0.45,
+    0.55
+  ],
+  "objective": "full Gram fourth-tensor risk difference + axis_loss_weight * sum((Gm-b)^2/max(b^2,floor)) + regularization*sum(m^2)",
+  "axis_scale_squared_floor": 1e-12,
+  "oracle": "At fixed pi each fixture is decomposable into 128 independent two-axis boxes; Decimal precision 90 with interval feasible-face enumeration and projected first-order check. All recovered masses are compared against independent direct tensor contractions in each two-coordinate support.",
+  "trace_cap_supremum": 113.31747967999999,
+  "trace_at_maximum_representable_delta_strictly_below_cap": 113.31747967999993,
+  "strict_cap_delta": 0.9699999999999999,
+  "fixtures": {
+    "exact_zero": {
+      "case": "zero_or_near_zero_signal",
+      "geometry": {
+        "axes_sha256": "549f63ce11d6d34c5910e93d6350a2a3d7079105ff76ba516dbdf84169b31c73",
+        "targets_sha256": "549f63ce11d6d34c5910e93d6350a2a3d7079105ff76ba516dbdf84169b31c73",
+        "physical_projections_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+        "axis_weights_sha256": "945e7835bf3c174e633bdd71f0464427f6ca575903df38e87a31e63700a05c77",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 1.0,
+        "maximum_gram_eigenvalue": 1.0,
+        "gram_numeric_rank": 256,
+        "gram_condition_2": 1.0
+      },
+      "target_representable": true,
+      "reference_target_tensor_norm_squared": 0.0,
+      "weights_min_max": [
+        1000000000000.0,
+        1000000000000.0
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.0,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.0,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.0,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.0,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.0,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.0,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": 0.0
+        }
+      ]
+    },
+    "zero_or_near_zero_signal": {
+      "case": "zero_or_near_zero_signal",
+      "geometry": {
+        "axes_sha256": "ac169646f8243e7b2ac27cc82509919d51ed0a67365e373a38d91af52fb19611",
+        "targets_sha256": "ac169646f8243e7b2ac27cc82509919d51ed0a67365e373a38d91af52fb19611",
+        "physical_projections_sha256": "1ccb19035335262ba00e6af712ae081dc3e5e20c0102d3c534094209cb376000",
+        "axis_weights_sha256": "945e7835bf3c174e633bdd71f0464427f6ca575903df38e87a31e63700a05c77",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 0.5983616798588244,
+        "maximum_gram_eigenvalue": 1.4016383201411753,
+        "gram_numeric_rank": 256,
+        "gram_condition_2": 2.3424600326542864
+      },
+      "target_representable": true,
+      "reference_target_tensor_norm_squared": 2.497648967982776e-12,
+      "weights_min_max": [
+        1000000000000.0,
+        1000000000000.0
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5d1328bc4cb1b816a3a1b1e2df53e1952120eaab6a9771048c5b1dc21a428d7",
+            "nonzero": [
+              [
+                0,
+                4.0866442754243267e-07
+              ],
+              [
+                1,
+                6.453287326646873e-07
+              ],
+              [
+                2,
+                6.345286866454593e-07
+              ],
+              [
+                3,
+                3.5739481021966797e-07
+              ],
+              [
+                128,
+                2.216411275154869e-07
+              ],
+              [
+                129,
+                6.293891834213766e-07
+              ],
+              [
+                130,
+                4.884714072172799e-07
+              ],
+              [
+                131,
+                1.2587445545347387e-07
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 3.5112928306798644e-06,
+          "target_negative_double_trace": 3.5112928306798644e-06,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 8.79095833478772e-45,
+          "full_tensor_risk_difference_vs_Gaussian": -2.4976489679827762e-12,
+          "reference_mass_linf_gap": 1.0587911840678754e-22,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -2.4976489679827762e-12
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e1ad40c9fd3bf44a4afb82925f789d2571427b1c71cc7a0757bdee3139dcc4bc",
+            "nonzero": [
+              [
+                0,
+                4.086644237311779e-07
+              ],
+              [
+                1,
+                6.453287279842514e-07
+              ],
+              [
+                2,
+                6.345286814189561e-07
+              ],
+              [
+                3,
+                3.57394806561105e-07
+              ],
+              [
+                128,
+                2.2164112682982158e-07
+              ],
+              [
+                129,
+                6.293891790073271e-07
+              ],
+              [
+                130,
+                4.884714044317298e-07
+              ],
+              [
+                131,
+                1.258744556641484e-07
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 3.5112928056285173e-06,
+          "target_negative_double_trace": 3.5112928306798644e-06,
+          "unweighted_axis_residual_linf": 6.453287268268378e-15,
+          "weighted_axis_square_residual": 1.8135177141801781e-16,
+          "full_tensor_residual_squared": 1.3466131190424064e-28,
+          "full_tensor_risk_difference_vs_Gaussian": -2.4976489679827762e-12,
+          "reference_mass_linf_gap": 5.22650319273861e-15,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -2.4976489498475994e-12
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "6b6e76f1f8a7d0d3aedcdb5a528641816e0709182d269c836d34d8d58ee73d7f",
+            "nonzero": [
+              [
+                0,
+                4.0862631920964273e-07
+              ],
+              [
+                1,
+                6.452819317718694e-07
+              ],
+              [
+                2,
+                6.344764265107035e-07
+              ],
+              [
+                3,
+                3.5735822905132744e-07
+              ],
+              [
+                128,
+                2.216342698552665e-07
+              ],
+              [
+                129,
+                6.293450459487542e-07
+              ],
+              [
+                130,
+                4.8844355253476e-07
+              ],
+              [
+                131,
+                1.2587656019645532e-07
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 3.511042335078779e-06,
+          "target_negative_double_trace": 3.5112928306798644e-06,
+          "unweighted_axis_residual_linf": 6.452819317716887e-11,
+          "weighted_axis_square_residual": 1.8132484287477085e-08,
+          "full_tensor_residual_squared": 1.3464033789876061e-20,
+          "full_tensor_risk_difference_vs_Gaussian": -2.4976489545187424e-12,
+          "reference_mass_linf_gap": 5.226013475579133e-11,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -2.497467629675868e-12
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5d1328bc4cb1b816a3a1b1e2df53e1952120eaab6a9771048c5b1dc21a428d7",
+            "nonzero": [
+              [
+                0,
+                4.0866442754243267e-07
+              ],
+              [
+                1,
+                6.453287326646873e-07
+              ],
+              [
+                2,
+                6.345286866454593e-07
+              ],
+              [
+                3,
+                3.5739481021966797e-07
+              ],
+              [
+                128,
+                2.216411275154869e-07
+              ],
+              [
+                129,
+                6.293891834213766e-07
+              ],
+              [
+                130,
+                4.884714072172799e-07
+              ],
+              [
+                131,
+                1.2587445545347387e-07
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 3.5112928306798644e-06,
+          "target_negative_double_trace": 3.5112928306798644e-06,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 8.79095833478772e-45,
+          "full_tensor_risk_difference_vs_Gaussian": -2.4976489679827762e-12,
+          "reference_mass_linf_gap": 1.0587911840678754e-22,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -2.4976489679827762e-12
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5d1328bc4cb1b816a3a1b1e2df53e1952120eaab6a9771048c5b1dc21a428d7",
+            "nonzero": [
+              [
+                0,
+                4.0866442754243267e-07
+              ],
+              [
+                1,
+                6.453287326646873e-07
+              ],
+              [
+                2,
+                6.345286866454593e-07
+              ],
+              [
+                3,
+                3.5739481021966797e-07
+              ],
+              [
+                128,
+                2.216411275154869e-07
+              ],
+              [
+                129,
+                6.293891834213766e-07
+              ],
+              [
+                130,
+                4.884714072172799e-07
+              ],
+              [
+                131,
+                1.2587445545347387e-07
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 3.5112928306798644e-06,
+          "target_negative_double_trace": 3.5112928306798644e-06,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 8.79095833478772e-45,
+          "full_tensor_risk_difference_vs_Gaussian": -2.4976489679827762e-12,
+          "reference_mass_linf_gap": 1.0587911840678754e-22,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -2.497648949847599e-12
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "893c43608b53b5db3e0a12e199f3e2d2d73bcb06bb20a8a333ab88bd53968d85",
+            "nonzero": [
+              [
+                0,
+                4.0866442754243267e-07
+              ],
+              [
+                1,
+                6.453287326646872e-07
+              ],
+              [
+                2,
+                6.345286866454592e-07
+              ],
+              [
+                3,
+                3.5739481021966797e-07
+              ],
+              [
+                128,
+                2.216411275154869e-07
+              ],
+              [
+                129,
+                6.293891834213766e-07
+              ],
+              [
+                130,
+                4.884714072172798e-07
+              ],
+              [
+                131,
+                1.258744554534739e-07
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 3.5112928306798644e-06,
+          "target_negative_double_trace": 3.5112928306798644e-06,
+          "unweighted_axis_residual_linf": 1.0587911840678754e-22,
+          "weighted_axis_square_residual": 3.363116314379561e-32,
+          "full_tensor_residual_squared": 2.285868119929858e-44,
+          "full_tensor_risk_difference_vs_Gaussian": -2.497648967982776e-12,
+          "reference_mass_linf_gap": 1.0587911840678754e-22,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -2.4974676162107852e-12
+        }
+      ]
+    },
+    "well_conditioned": {
+      "case": "well_conditioned",
+      "geometry": {
+        "axes_sha256": "549f63ce11d6d34c5910e93d6350a2a3d7079105ff76ba516dbdf84169b31c73",
+        "targets_sha256": "549f63ce11d6d34c5910e93d6350a2a3d7079105ff76ba516dbdf84169b31c73",
+        "physical_projections_sha256": "d9804d1093990f6b23d6666b0c5261def470917e9b073142775f70fcc50e4e13",
+        "axis_weights_sha256": "97e0a3695ce58f112f5f5f549bffc32554445a91e7672df24b5db7493abf87dd",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 1.0,
+        "maximum_gram_eigenvalue": 1.0,
+        "gram_numeric_rank": 256,
+        "gram_condition_2": 1.0
+      },
+      "target_representable": true,
+      "reference_target_tensor_norm_squared": 0.01813517719907861,
+      "weights_min_max": [
+        240.12534166167706,
+        1000000000000.0
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "d9804d1093990f6b23d6666b0c5261def470917e9b073142775f70fcc50e4e13",
+            "nonzero": [
+              [
+                0,
+                0.04086644275424327
+              ],
+              [
+                1,
+                0.06453287326646873
+              ],
+              [
+                2,
+                0.06345286866454593
+              ],
+              [
+                3,
+                0.03573948102196679
+              ],
+              [
+                128,
+                0.022164112751548684
+              ],
+              [
+                129,
+                0.06293891834213765
+              ],
+              [
+                130,
+                0.04884714072172798
+              ],
+              [
+                131,
+                0.01258744554534739
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": -0.01813517719907861,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.01813517719907861
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "331486646336e471635ba0e5c14b0d168bd154202ddf59a31924492fe2183d67",
+            "nonzero": [
+              [
+                0,
+                0.040866442345578846
+              ],
+              [
+                1,
+                0.06453287262114
+              ],
+              [
+                2,
+                0.06345286803001725
+              ],
+              [
+                3,
+                0.035739480664571985
+              ],
+              [
+                128,
+                0.02216411252990756
+              ],
+              [
+                129,
+                0.06293891771274847
+              ],
+              [
+                130,
+                0.04884714023325658
+              ],
+              [
+                131,
+                0.012587445419472935
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292795566936,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.453287210161918e-10,
+          "weighted_axis_square_residual": 7.99999984430662e-16,
+          "full_tensor_residual_squared": 1.81351767915081e-18,
+          "full_tensor_risk_difference_vs_Gaussian": -0.018135177199078607,
+          "reference_mass_linf_gap": 6.453287210161918e-10,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.01813517701772684
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e886876ccd5b8baf19fcb1da8bd7de8a18d586f7bf084ee1fefcf30a764b3766",
+            "nonzero": [
+              [
+                0,
+                0.04086235651859141
+              ],
+              [
+                1,
+                0.06452642062440629
+              ],
+              [
+                2,
+                0.06344652401214472
+              ],
+              [
+                3,
+                0.03573590743122367
+              ],
+              [
+                128,
+                0.022161896561892495
+              ],
+              [
+                129,
+                0.06293262507962968
+              ],
+              [
+                130,
+                0.04884225649607837
+              ],
+              [
+                131,
+                0.012586186926654724
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.35109417365062134,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.45264206243501e-06,
+          "weighted_axis_square_residual": 7.99840023996336e-08,
+          "full_tensor_residual_squared": 1.8131550707605742e-10,
+          "full_tensor_risk_difference_vs_Gaussian": -0.018135177017763106,
+          "reference_mass_linf_gap": 6.45264206243501e-06,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.018133363862692344
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "d9804d1093990f6b23d6666b0c5261def470917e9b073142775f70fcc50e4e13",
+            "nonzero": [
+              [
+                0,
+                0.04086644275424327
+              ],
+              [
+                1,
+                0.06453287326646873
+              ],
+              [
+                2,
+                0.06345286866454593
+              ],
+              [
+                3,
+                0.03573948102196679
+              ],
+              [
+                128,
+                0.022164112751548684
+              ],
+              [
+                129,
+                0.06293891834213765
+              ],
+              [
+                130,
+                0.04884714072172798
+              ],
+              [
+                131,
+                0.01258744554534739
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": -0.01813517719907861,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.01813517719907861
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "bf30bd44cf768da6ad98747dbabac065fa139c99a0007af28b6006e2c759a38f",
+            "nonzero": [
+              [
+                0,
+                0.04086644275356191
+              ],
+              [
+                1,
+                0.06453287326379241
+              ],
+              [
+                2,
+                0.0634528686620014
+              ],
+              [
+                3,
+                0.03573948102151087
+              ],
+              [
+                128,
+                0.022164112751439858
+              ],
+              [
+                129,
+                0.06293891833965429
+              ],
+              [
+                130,
+                0.048847140720565244
+              ],
+              [
+                131,
+                0.012587445545327449
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830578534,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 2.67631750094921e-12,
+          "weighted_axis_square_residual": 5.918817978897531e-21,
+          "full_tensor_residual_squared": 2.1840717893983924e-23,
+          "full_tensor_risk_difference_vs_Gaussian": -0.01813517719907861,
+          "reference_mass_linf_gap": 2.67631750094921e-12,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.01813517701772684
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "69f972ddc077d7de02cfe1daabe75b8d511adcc08ffac3ac478a563b264754b6",
+            "nonzero": [
+              [
+                0,
+                0.0408664359406573
+              ],
+              [
+                1,
+                0.06453284650327326
+              ],
+              [
+                2,
+                0.06345284321918974
+              ],
+              [
+                3,
+                0.03573947646274946
+              ],
+              [
+                128,
+                0.02216411166327598
+              ],
+              [
+                129,
+                0.06293889350848067
+              ],
+              [
+                130,
+                0.04884712909433563
+              ],
+              [
+                131,
+                0.012587445345938735
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511291817379008,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 2.676319546535133e-08,
+          "weighted_axis_square_residual": 5.918833896265175e-13,
+          "full_tensor_residual_squared": 2.1840770721868375e-15,
+          "full_tensor_risk_difference_vs_Gaussian": -0.018135177199076428,
+          "reference_mass_linf_gap": 2.676319546535133e-08,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.01813336368195277
+        }
+      ]
+    },
+    "cross_group_overlap": {
+      "case": "cross_group_overlap",
+      "geometry": {
+        "axes_sha256": "ac169646f8243e7b2ac27cc82509919d51ed0a67365e373a38d91af52fb19611",
+        "targets_sha256": "ac169646f8243e7b2ac27cc82509919d51ed0a67365e373a38d91af52fb19611",
+        "physical_projections_sha256": "21d5a009f2d044584ecec1cbde7c297782a8c19aebfacb56a0d0cd2f0c9d35c8",
+        "axis_weights_sha256": "7f128cd3dc9ab42ef0a42c16c2ac8925cef94cce350e10a860cac1682910108c",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 0.5983616798588244,
+        "maximum_gram_eigenvalue": 1.4016383201411753,
+        "gram_numeric_rank": 256,
+        "gram_condition_2": 2.3424600326542864
+      },
+      "target_representable": true,
+      "reference_target_tensor_norm_squared": 0.024976489679827754,
+      "weights_min_max": [
+        123.97541513384422,
+        1000000000000.0
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "4e2dc6979842a6e56dff61a33c7e221c4474aedc3b338714ff209129d26c3096",
+            "nonzero": [
+              [
+                0,
+                0.040866442754243275
+              ],
+              [
+                1,
+                0.06453287326646873
+              ],
+              [
+                2,
+                0.06345286866454593
+              ],
+              [
+                3,
+                0.0357394810219668
+              ],
+              [
+                128,
+                0.02216411275154868
+              ],
+              [
+                129,
+                0.06293891834213765
+              ],
+              [
+                130,
+                0.04884714072172799
+              ],
+              [
+                131,
+                0.012587445545347386
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 1.2380306502860332e-34,
+          "full_tensor_risk_difference_vs_Gaussian": -0.024976489679827754,
+          "reference_mass_linf_gap": 6.938893903907228e-18,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.024976489679827754
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "d749d1295b97a8af05e868f0363daa79f8d527f6c9aa178df102132957ede930",
+            "nonzero": [
+              [
+                0,
+                0.040866442373117796
+              ],
+              [
+                1,
+                0.06453287279842514
+              ],
+              [
+                2,
+                0.0634528681418956
+              ],
+              [
+                3,
+                0.03573948065611049
+              ],
+              [
+                128,
+                0.02216411268298215
+              ],
+              [
+                129,
+                0.06293891790073271
+              ],
+              [
+                130,
+                0.048847140443172975
+              ],
+              [
+                131,
+                0.012587445566414843
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292805628517,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.453287210161918e-10,
+          "weighted_axis_square_residual": 4.0234134487349265e-16,
+          "full_tensor_residual_squared": 1.3466131105355333e-18,
+          "full_tensor_risk_difference_vs_Gaussian": -0.02497648967982775,
+          "reference_mass_linf_gap": 5.226503257960147e-10,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.02497648949847598
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "07eedc4154c934116415ba767e373abaae214cc94ea1c2c3e759054875de40a0",
+            "nonzero": [
+              [
+                0,
+                0.040862631920964274
+              ],
+              [
+                1,
+                0.06452819317718694
+              ],
+              [
+                2,
+                0.06344764265107035
+              ],
+              [
+                3,
+                0.03573582290513275
+              ],
+              [
+                128,
+                0.022163426985526643
+              ],
+              [
+                129,
+                0.0629345045948754
+              ],
+              [
+                130,
+                0.048844355253476
+              ],
+              [
+                131,
+                0.012587656019645531
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511042335078779,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.4528193177149085e-06,
+          "weighted_axis_square_residual": 4.022826933490135e-08,
+          "full_tensor_residual_squared": 1.34640337898548e-10,
+          "full_tensor_risk_difference_vs_Gaussian": -0.024976489545187414,
+          "reference_mass_linf_gap": 5.226013475578828e-06,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.024974676296758667
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "4e2dc6979842a6e56dff61a33c7e221c4474aedc3b338714ff209129d26c3096",
+            "nonzero": [
+              [
+                0,
+                0.040866442754243275
+              ],
+              [
+                1,
+                0.06453287326646873
+              ],
+              [
+                2,
+                0.06345286866454593
+              ],
+              [
+                3,
+                0.0357394810219668
+              ],
+              [
+                128,
+                0.02216411275154868
+              ],
+              [
+                129,
+                0.06293891834213765
+              ],
+              [
+                130,
+                0.04884714072172799
+              ],
+              [
+                131,
+                0.012587445545347386
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 1.2380306502860332e-34,
+          "full_tensor_risk_difference_vs_Gaussian": -0.024976489679827754,
+          "reference_mass_linf_gap": 6.938893903907228e-18,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.024976489679827754
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "300fe9841ebf46ebe11462e99a36755209d2dae6b115a060ffe5c926d2356100",
+            "nonzero": [
+              [
+                0,
+                0.04086644275316997
+              ],
+              [
+                1,
+                0.06453287326365455
+              ],
+              [
+                2,
+                0.06345286866101126
+              ],
+              [
+                3,
+                0.03573948102123505
+              ],
+              [
+                128,
+                0.02216411275187723
+              ],
+              [
+                129,
+                0.06293891833980117
+              ],
+              [
+                130,
+                0.0488471407216092
+              ],
+              [
+                131,
+                0.012587445545656353
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830580148,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 3.7525954565964526e-12,
+          "weighted_axis_square_residual": 6.142982048305043e-21,
+          "full_tensor_residual_squared": 3.293165509245118e-23,
+          "full_tensor_risk_difference_vs_Gaussian": -0.02497648967982775,
+          "reference_mass_linf_gap": 3.534672554650342e-12,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.02497648949847598
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "f92b8c62bb603bb6e7ad8c777d94dd1a771ca9ee7609dba08be0333bbfd59984",
+            "nonzero": [
+              [
+                0,
+                0.040866432021181114
+              ],
+              [
+                1,
+                0.06453284512472263
+              ],
+              [
+                2,
+                0.06345283331792008
+              ],
+              [
+                3,
+                0.03573947370450193
+              ],
+              [
+                128,
+                0.022164116037036087
+              ],
+              [
+                129,
+                0.06293889497739125
+              ],
+              [
+                130,
+                0.0488471395338906
+              ],
+              [
+                131,
+                0.012587448634998775
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.35112918335164245,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 3.752592359074214e-08,
+          "weighted_axis_square_residual": 6.142986202357666e-13,
+          "full_tensor_residual_squared": 3.2931621108107254e-15,
+          "full_tensor_risk_difference_vs_Gaussian": -0.024976489679824465,
+          "reference_mass_linf_gap": 3.534662584847581e-08,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.024974676162725442
+        }
+      ]
+    },
+    "near_singular": {
+      "case": "near_singular",
+      "geometry": {
+        "axes_sha256": "68537a686359e5ba2355d8ca18194b9edc3e0c52adc7a251fb8e6e7936de9a93",
+        "targets_sha256": "68537a686359e5ba2355d8ca18194b9edc3e0c52adc7a251fb8e6e7936de9a93",
+        "physical_projections_sha256": "be11cfadf222f3a8b2b78abb2a11dc053eb8eb03d6e5644cb9bb4038c56680df",
+        "axis_weights_sha256": "f3064d2c629ecc489e05b5c56cf3b04077e0c215dce7d5ecddedb88e3415ad11",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 1.9999999533364583e-08,
+        "maximum_gram_eigenvalue": 1.9999999800000001,
+        "gram_numeric_rank": 256,
+        "gram_condition_2": 100000001.33317712
+      },
+      "target_representable": true,
+      "reference_target_tensor_norm_squared": 0.035168692182206175,
+      "weights_min_max": [
+        61.54203160121866,
+        1000000000000.0
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "6f0372879ffb6a354dba3ef9267831ceba7ecf1c20d3259bff094d9e5c65b07b",
+            "nonzero": [
+              [
+                0,
+                0.04086644284287847
+              ],
+              [
+                1,
+                0.06453287357513442
+              ],
+              [
+                2,
+                0.06345286864724416
+              ],
+              [
+                3,
+                0.035739480993335467
+              ],
+              [
+                128,
+                0.022164112662913484
+              ],
+              [
+                129,
+                0.06293891803347196
+              ],
+              [
+                130,
+                0.04884714073902975
+              ],
+              [
+                131,
+                0.012587445573978718
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 4.169992484223759e-27,
+          "full_tensor_risk_difference_vs_Gaussian": -0.035168692182206175,
+          "reference_mass_linf_gap": 3.0866569022958146e-10,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.035168692182206175
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "25c98a58c272c54a2a195dfbf6b448ec6c19c8e1fd1bd3a91abe22359f49a75b",
+            "nonzero": [
+              [
+                0,
+                0.03774938763114329
+              ],
+              [
+                1,
+                0.06426721399745171
+              ],
+              [
+                2,
+                0.061018580362920176
+              ],
+              [
+                3,
+                0.03188080827271142
+              ],
+              [
+                128,
+                0.025281167559495887
+              ],
+              [
+                129,
+                0.06320457697379571
+              ],
+              [
+                130,
+                0.051281428461853684
+              ],
+              [
+                131,
+                0.01644611805296813
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.35112928131234,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.426721377295053e-10,
+          "weighted_axis_square_residual": 2.074360647441797e-16,
+          "full_tensor_residual_squared": 1.2240696273377583e-12,
+          "full_tensor_risk_difference_vs_Gaussian": -0.03516869218098211,
+          "reference_mass_linf_gap": 0.0038586727492553735,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.035168692002690516
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "c444f7f77b26619fc4142ba99d5cc815f784ece5c6e2a4167f5b6f4b068aaf53",
+            "nonzero": [
+              [
+                0,
+                0.03151557192680128
+              ],
+              [
+                1,
+                0.06373286853249245
+              ],
+              [
+                2,
+                0.056148657613959915
+              ],
+              [
+                3,
+                0.02416456991145337
+              ],
+              [
+                128,
+                0.03151183220875239
+              ],
+              [
+                129,
+                0.0637325498051333
+              ],
+              [
+                130,
+                0.05614573705252452
+              ],
+              [
+                131,
+                0.024159940430319563
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511117274814368,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.373286853239568e-06,
+          "weighted_axis_square_residual": 1.999800061677492e-08,
+          "full_tensor_residual_squared": 9.892515400801451e-11,
+          "full_tensor_risk_difference_vs_Gaussian": -0.035168692083281015,
+          "reference_mass_linf_gap": 0.011574911110513422,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.035166933824482945
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "6f0372879ffb6a354dba3ef9267831ceba7ecf1c20d3259bff094d9e5c65b07b",
+            "nonzero": [
+              [
+                0,
+                0.04086644284287847
+              ],
+              [
+                1,
+                0.06453287357513442
+              ],
+              [
+                2,
+                0.06345286864724416
+              ],
+              [
+                3,
+                0.035739480993335467
+              ],
+              [
+                128,
+                0.022164112662913484
+              ],
+              [
+                129,
+                0.06293891803347196
+              ],
+              [
+                130,
+                0.04884714073902975
+              ],
+              [
+                131,
+                0.012587445573978718
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 4.169992484223759e-27,
+          "full_tensor_risk_difference_vs_Gaussian": -0.035168692182206175,
+          "reference_mass_linf_gap": 3.0866569022958146e-10,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.035168692182206175
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "361f7bf4fe0d39a1eb93ed451d16580de08cbf7a3b2a7ebcc0b89cc3e3640a4a",
+            "nonzero": [
+              [
+                0,
+                0.03774939824955861
+              ],
+              [
+                1,
+                0.06426721453155222
+              ],
+              [
+                2,
+                0.061018583215567905
+              ],
+              [
+                3,
+                0.03188083042244132
+              ],
+              [
+                128,
+                0.025281157255608554
+              ],
+              [
+                129,
+                0.06320457707191765
+              ],
+              [
+                130,
+                0.05128142616718757
+              ],
+              [
+                131,
+                0.016446096144591027
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.35112928305842483,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 7.745484809085212e-11,
+          "weighted_axis_square_residual": 7.441468371782771e-18,
+          "full_tensor_residual_squared": 1.2240588334780333e-12,
+          "full_tensor_risk_difference_vs_Gaussian": -0.035168692180982127,
+          "reference_mass_linf_gap": 0.003858650599525476,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.03516869200269051
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "a0d84b7b598e7c6259a21b7f42dfcc8d4ef296e151c191c30e73511a921b9516",
+            "nonzero": [
+              [
+                0,
+                0.03151714449739998
+              ],
+              [
+                1,
+                0.06373602948564168
+              ],
+              [
+                2,
+                0.05615144738400277
+              ],
+              [
+                3,
+                0.02416577663484871
+              ],
+              [
+                128,
+                0.03151340476052848
+              ],
+              [
+                129,
+                0.06373571075789031
+              ],
+              [
+                130,
+                0.05614852681793664
+              ],
+              [
+                131,
+                0.02416114711407824
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511291874523268,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 5.138101025203845e-08,
+          "weighted_axis_square_residual": 5.475838868727933e-13,
+          "full_tensor_residual_squared": 1.1016136595792587e-11,
+          "full_tensor_risk_difference_vs_Gaussian": -0.03516869217119005,
+          "reference_mass_linf_gap": 0.011573704387118081,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.035166933737117004
+        }
+      ]
+    },
+    "duplicated_groups": {
+      "case": "duplicated_groups",
+      "geometry": {
+        "axes_sha256": "2223315dde80af3dda7a73a628c8f4345c2d4d8795d5d8c0d89c6fe07db6f42e",
+        "targets_sha256": "2223315dde80af3dda7a73a628c8f4345c2d4d8795d5d8c0d89c6fe07db6f42e",
+        "physical_projections_sha256": "4d063de22954dcb3b32ca3f3776b38f70ff2cfd85df1c7ba879a3bd3d740f8f3",
+        "axis_weights_sha256": "49ed863031782d0ce788606e387c9ecae9b1d8fb164866a890f85e54d07a5a83",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 0.0,
+        "maximum_gram_eigenvalue": 2.0,
+        "gram_numeric_rank": 128,
+        "gram_condition_2": null
+      },
+      "target_representable": true,
+      "reference_target_tensor_norm_squared": 0.03516869252287648,
+      "weights_min_max": [
+        61.54203038576894,
+        1000000000000.0
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "30048a910eb85c4fe677c148e800e2a5d5e61b80facaf9f2cb9fe1cbb58115e8",
+            "nonzero": [
+              [
+                128,
+                0.06303055550579195
+              ],
+              [
+                129,
+                0.1274717916086064
+              ],
+              [
+                130,
+                0.11230000938627391
+              ],
+              [
+                131,
+                0.04832692656731418
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 4,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": -0.03516869252287648,
+          "reference_mass_linf_gap": 0.06453287326646874,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.03516869252287648
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "6208be17d1d7e0c8ca78587add8490f9adee87f4d2a93d6a56e26e142bafa358",
+            "nonzero": [
+              [
+                0,
+                0.03151527759531959
+              ],
+              [
+                1,
+                0.06373589548562372
+              ],
+              [
+                2,
+                0.056150004412386934
+              ],
+              [
+                3,
+                0.024163463162839776
+              ],
+              [
+                128,
+                0.03151527759531959
+              ],
+              [
+                129,
+                0.06373589548562372
+              ],
+              [
+                130,
+                0.056150004412386934
+              ],
+              [
+                131,
+                0.024163463162839776
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.35112928131234006,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.373589434005567e-10,
+          "weighted_axis_square_residual": 1.9999999545733168e-16,
+          "full_tensor_residual_squared": 8.792172866223165e-19,
+          "full_tensor_risk_difference_vs_Gaussian": -0.03516869252287647,
+          "reference_mass_linf_gap": 0.011576017859127017,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.035168692347033015
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "ad4caa00547b99dd9b16fa7d2726d2b52a03c122db7cec96e17a7e75df5f7502",
+            "nonzero": [
+              [
+                0,
+                0.03151370206779259
+              ],
+              [
+                1,
+                0.06373270916884476
+              ],
+              [
+                2,
+                0.05614719733327029
+              ],
+              [
+                3,
+                0.024162255170898546
+              ],
+              [
+                128,
+                0.03151370206779259
+              ],
+              [
+                129,
+                0.06373270916884476
+              ],
+              [
+                130,
+                0.05614719733327029
+              ],
+              [
+                131,
+                0.024162255170898546
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.35111172748161235,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 6.373270916876228e-06,
+          "weighted_axis_square_residual": 1.999800014996485e-08,
+          "full_tensor_residual_squared": 8.791293979332116e-11,
+          "full_tensor_risk_difference_vs_Gaussian": -0.035168692434963546,
+          "reference_mass_linf_gap": 0.011577225851068247,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.035166934176167675
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "30048a910eb85c4fe677c148e800e2a5d5e61b80facaf9f2cb9fe1cbb58115e8",
+            "nonzero": [
+              [
+                128,
+                0.06303055550579195
+              ],
+              [
+                129,
+                0.1274717916086064
+              ],
+              [
+                130,
+                0.11230000938627391
+              ],
+              [
+                131,
+                0.04832692656731418
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 4,
+          "model_negative_double_trace": 0.3511292830679864,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.0,
+          "full_tensor_risk_difference_vs_Gaussian": -0.03516869252287648,
+          "reference_mass_linf_gap": 0.06453287326646874,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -0.03516869252287648
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "35697be309311f4bef32105c92de8f64d2efac4cea2ec6e9cd0ea42975e8dbf8",
+            "nonzero": [
+              [
+                0,
+                0.03151527775258358
+              ],
+              [
+                1,
+                0.06373589580173494
+              ],
+              [
+                2,
+                0.056150004691377736
+              ],
+              [
+                3,
+                0.024163463283516172
+              ],
+              [
+                128,
+                0.03151527775258358
+              ],
+              [
+                129,
+                0.06373589580173494
+              ],
+              [
+                130,
+                0.056150004691377736
+              ],
+              [
+                131,
+                0.024163463283516172
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.35112928305842483,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 5.136502334579518e-12,
+          "weighted_axis_square_residual": 5.4751684489449136e-21,
+          "full_tensor_residual_squared": 3.9232841927056705e-23,
+          "full_tensor_risk_difference_vs_Gaussian": -0.03516869252287648,
+          "reference_mass_linf_gap": 0.011576017738450621,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -0.035168692347033015
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "502897c27ee93cf133753b39136f7fc76ca06ba53efd4dd0803f5af9a3a25184",
+            "nonzero": [
+              [
+                0,
+                0.03151527462896423
+              ],
+              [
+                1,
+                0.063735870121766
+              ],
+              [
+                2,
+                0.0561499871009697
+              ],
+              [
+                3,
+                0.024163461874463475
+              ],
+              [
+                128,
+                0.03151527462896423
+              ],
+              [
+                129,
+                0.063735870121766
+              ],
+              [
+                130,
+                0.0561499871009697
+              ],
+              [
+                131,
+                0.024163461874463475
+              ]
+            ]
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 8,
+          "model_negative_double_trace": 0.3511291874523268,
+          "target_negative_double_trace": 0.3511292830679864,
+          "unweighted_axis_residual_linf": 5.136507438829874e-08,
+          "weighted_axis_square_residual": 5.475169891026808e-13,
+          "full_tensor_residual_squared": 3.923287366009775e-15,
+          "full_tensor_risk_difference_vs_Gaussian": -0.035168692522872566,
+          "reference_mass_linf_gap": 0.011576019147503318,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -0.03516693408880178
+        }
+      ]
+    },
+    "outside_fixed_span_or_capacity": {
+      "case": "outside_fixed_span_or_capacity",
+      "geometry": {
+        "axes_sha256": "2223315dde80af3dda7a73a628c8f4345c2d4d8795d5d8c0d89c6fe07db6f42e",
+        "targets_sha256": "56cb86d6215aceca02bbd08aa51eb5fc50c555863a4c450b1a89c48d3406f79c",
+        "physical_projections_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+        "axis_weights_sha256": "945e7835bf3c174e633bdd71f0464427f6ca575903df38e87a31e63700a05c77",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 0.0,
+        "maximum_gram_eigenvalue": 2.0,
+        "gram_numeric_rank": 128,
+        "gram_condition_2": null
+      },
+      "target_representable": false,
+      "reference_target_tensor_norm_squared": 0.004900000000000001,
+      "weights_min_max": [
+        1000000000000.0,
+        1000000000000.0
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.07,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.004900000000000001,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.07,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.004900000000000001,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.07,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.004900000000000001,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.07,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.004900000000000001,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.07,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.004900000000000001,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": 0.0
+        },
+        {
+          "constrained_masses": {
+            "representation": "index_value_nonzero_else_zero",
+            "masses_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "nonzero": []
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 0,
+          "model_negative_double_trace": 0.0,
+          "target_negative_double_trace": 0.07,
+          "unweighted_axis_residual_linf": 0.0,
+          "weighted_axis_square_residual": 0.0,
+          "full_tensor_residual_squared": 0.004900000000000001,
+          "full_tensor_risk_difference_vs_Gaussian": 0.0,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": 0.0
+        }
+      ]
+    },
+    "capacity_limited": {
+      "case": "outside_fixed_span_or_capacity",
+      "geometry": {
+        "axes_sha256": "549f63ce11d6d34c5910e93d6350a2a3d7079105ff76ba516dbdf84169b31c73",
+        "targets_sha256": "549f63ce11d6d34c5910e93d6350a2a3d7079105ff76ba516dbdf84169b31c73",
+        "physical_projections_sha256": "d6a51da686e52261f524c47fc7eacd3f1abb45cd02fc7d0b87d15df9e7d60d95",
+        "axis_weights_sha256": "6b90f07207fce4973ebdde1f04630973245e7ac8ddbb35c81f88f98f3c066af7",
+        "maximum_within_group_orthogonality_error": 0.0,
+        "minimum_gram_eigenvalue": 1.0,
+        "maximum_gram_eigenvalue": 1.0,
+        "gram_numeric_rank": 256,
+        "gram_condition_2": 1.0
+      },
+      "target_representable": false,
+      "reference_target_tensor_norm_squared": 61.30001661240385,
+      "weights_min_max": [
+        3.48590362975505,
+        5.207337520992114
+      ],
+      "grid_fits": [
+        {
+          "constrained_masses": {
+            "representation": "all_upper_bounds",
+            "masses_sha256": "3ec40cac2e1613ef788dbd460041a73b6157c0b81b6c8794a37415065e363bc5"
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 256,
+          "model_negative_double_trace": 113.31747967999999,
+          "target_negative_double_trace": 124.64922764800002,
+          "unweighted_axis_residual_linf": 0.048691104550000086,
+          "weighted_axis_square_residual": 2.115702479338842,
+          "full_tensor_residual_squared": 0.5066117075405283,
+          "full_tensor_risk_difference_vs_Gaussian": -60.79340490486322,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -60.79340490486322
+        },
+        {
+          "constrained_masses": {
+            "representation": "all_upper_bounds",
+            "masses_sha256": "3ec40cac2e1613ef788dbd460041a73b6157c0b81b6c8794a37415065e363bc5"
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 256,
+          "model_negative_double_trace": 113.31747967999999,
+          "target_negative_double_trace": 124.64922764800002,
+          "unweighted_axis_residual_linf": 0.048691104550000086,
+          "weighted_axis_square_residual": 2.115702479338842,
+          "full_tensor_residual_squared": 0.5066117075405283,
+          "full_tensor_risk_difference_vs_Gaussian": -60.79340490486322,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -60.79340439825152
+        },
+        {
+          "constrained_masses": {
+            "representation": "all_upper_bounds",
+            "masses_sha256": "3ec40cac2e1613ef788dbd460041a73b6157c0b81b6c8794a37415065e363bc5"
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 256,
+          "model_negative_double_trace": 113.31747967999999,
+          "target_negative_double_trace": 124.64922764800002,
+          "unweighted_axis_residual_linf": 0.048691104550000086,
+          "weighted_axis_square_residual": 2.115702479338842,
+          "full_tensor_residual_squared": 0.5066117075405283,
+          "full_tensor_risk_difference_vs_Gaussian": -60.79340490486322,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 0.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -60.788338787787815
+        },
+        {
+          "constrained_masses": {
+            "representation": "all_upper_bounds",
+            "masses_sha256": "3ec40cac2e1613ef788dbd460041a73b6157c0b81b6c8794a37415065e363bc5"
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 256,
+          "model_negative_double_trace": 113.31747967999999,
+          "target_negative_double_trace": 124.64922764800002,
+          "unweighted_axis_residual_linf": 0.048691104550000086,
+          "weighted_axis_square_residual": 2.115702479338842,
+          "full_tensor_residual_squared": 0.5066117075405283,
+          "full_tensor_risk_difference_vs_Gaussian": -60.79340490486322,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0,
+          "objective_from_independent_tensor": -58.67770242552438
+        },
+        {
+          "constrained_masses": {
+            "representation": "all_upper_bounds",
+            "masses_sha256": "3ec40cac2e1613ef788dbd460041a73b6157c0b81b6c8794a37415065e363bc5"
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 256,
+          "model_negative_double_trace": 113.31747967999999,
+          "target_negative_double_trace": 124.64922764800002,
+          "unweighted_axis_residual_linf": 0.048691104550000086,
+          "weighted_axis_square_residual": 2.115702479338842,
+          "full_tensor_residual_squared": 0.5066117075405283,
+          "full_tensor_risk_difference_vs_Gaussian": -60.79340490486322,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 1e-08,
+          "objective_from_independent_tensor": -58.677701918912675
+        },
+        {
+          "constrained_masses": {
+            "representation": "all_upper_bounds",
+            "masses_sha256": "3ec40cac2e1613ef788dbd460041a73b6157c0b81b6c8794a37415065e363bc5"
+          },
+          "maximum_mass_over_cap": 0.0,
+          "active_masses": 256,
+          "model_negative_double_trace": 113.31747967999999,
+          "target_negative_double_trace": 124.64922764800002,
+          "unweighted_axis_residual_linf": 0.048691104550000086,
+          "weighted_axis_square_residual": 2.115702479338842,
+          "full_tensor_residual_squared": 0.5066117075405283,
+          "full_tensor_risk_difference_vs_Gaussian": -60.79340490486322,
+          "reference_mass_linf_gap": 0.0,
+          "axis_loss_weight": 1.0,
+          "regularization": 0.0001,
+          "objective_from_independent_tensor": -58.67263630844897
+        }
+      ]
+    }
+  },
+  "near_singular_b_perturbation": {
+    "scope": "Synthetic target sensitivity only. Alternating perturbation on the first group pair leaves original W fixed.",
+    "magnitude": 4.999999999999999e-10,
+    "fits": [
+      {
+        "axis_loss_weight": 0.0,
+        "regularization": 0.0,
+        "mass_shift_linf": 0.022164112719631236,
+        "predicted_projection_shift_linf": 5.000000001262852e-10
+      },
+      {
+        "axis_loss_weight": 0.0,
+        "regularization": 1e-08,
+        "mass_shift_linf": 0.016666666787100583,
+        "predicted_projection_shift_linf": 3.333333400967753e-10
+      },
+      {
+        "axis_loss_weight": 0.0,
+        "regularization": 0.0001,
+        "mass_shift_linf": 4.9990001973407305e-06,
+        "predicted_projection_shift_linf": 9.998000318541412e-14
+      },
+      {
+        "axis_loss_weight": 1.0,
+        "regularization": 0.0,
+        "mass_shift_linf": 0.022164112663025932,
+        "predicted_projection_shift_linf": 4.433946963486836e-10
+      },
+      {
+        "axis_loss_weight": 1.0,
+        "regularization": 1e-08,
+        "mass_shift_linf": 0.01666669475460876,
+        "predicted_projection_shift_linf": 3.3333389173884065e-10
+      },
+      {
+        "axis_loss_weight": 1.0,
+        "regularization": 0.0001,
+        "mass_shift_linf": 4.999025358116971e-06,
+        "predicted_projection_shift_linf": 9.998050632298479e-14
+      }
+    ]
+  },
+  "counterexamples": {
+    "unshrunk_weak_signal_risk_vs_Gaussian": 0.02497599015003416,
+    "matched_weak_signal_risk_vs_Gaussian": -2.4976489679827762e-12,
+    "naive_overlap_m_equals_b_axis_residual_linf": 0.03607176195933977,
+    "matched_overlap_axis_residual_linf": 0.0,
+    "duplicate_groups_non_identifiable_mass_linf_gap": 0.06453287326646874,
+    "missing_direction_axis_residual_linf": 0.0,
+    "missing_direction_full_tensor_residual_squared": 0.004900000000000001,
+    "capacity_target_double_trace": 124.64922764800002,
+    "capacity_upper_double_trace": 113.31747967999999,
+    "capacity_full_tensor_residual_squared": 0.5066117075405283
+  },
+  "all_frozen_controls_passed": true,
+  "held": {
+    "A800_intervention": false,
+    "new_physical_draws": 0,
+    "physical_fits_started": false,
+    "two_seed_training_started": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}

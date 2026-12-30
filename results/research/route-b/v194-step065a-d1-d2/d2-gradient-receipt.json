@@ -1,0 +1,790 @@
+{
+  "scope": "fixed_axis_calculus_only",
+  "protocol_sha256": "9b6545e01f80d06d103e5a4aac39a517b1e2b5885d90d68f41b2784a2e9c1802",
+  "implementation_sha256": "1369c5111ea98afcf7399a746a0aa70db622bbc3a0c9467a11954c2abbdd058e",
+  "axis_loss_sha256": "33a5f75f2fa2aaf1151bfd0e50d892e1424e45c975c54bcf448a21793baa5bac",
+  "synthetic_fixtures_sha256": "09b7a1e93923d9b4b4e416f873221b83f96aa8cc4504dd4a56fd58c3ffe37126",
+  "torch_version": "2.14.1",
+  "gradient_check_frozen_claims": {
+    "exact_zero": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 31.35999999999994,
+        "axis_term": 0.1224999999999998,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.4210854715202004e-14,
+        "max_directional_fd_abs_by_step": [
+          1.2198253518391766e-10,
+          2.524183570495886e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 31.35999999999994,
+        "axis_term": 0.1224999999999998,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.4210854715202004e-14,
+        "max_directional_fd_abs_by_step": [
+          1.2198253518391766e-10,
+          2.524183570495886e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 31.35999999999994,
+        "axis_term": 0.1224999999999998,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.4210854715202004e-14,
+        "max_directional_fd_abs_by_step": [
+          1.2198253518391766e-10,
+          2.524183570495886e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 31.35999999999994,
+        "axis_term": 0.1224999999999998,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.7763568394002505e-14,
+        "max_directional_fd_abs_by_step": [
+          1.125963766668292e-10,
+          2.781621599723394e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 31.35999999999994,
+        "axis_term": 0.1224999999999998,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.7763568394002505e-14,
+        "max_directional_fd_abs_by_step": [
+          1.125963766668292e-10,
+          2.781621599723394e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 31.35999999999994,
+        "axis_term": 0.1224999999999998,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.7763568394002505e-14,
+        "max_directional_fd_abs_by_step": [
+          1.125963766668292e-10,
+          2.781621599723394e-10
+        ]
+      }
+    ],
+    "zero_or_near_zero_signal": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 11.556158332684896,
+        "axis_term": 0.23341142822581407,
+        "max_mass_abs_error": 2.117582368135751e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.7763568394002505e-15,
+        "max_directional_fd_abs_by_step": [
+          6.705475064094912e-11,
+          8.904676995769023e-11
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 11.556158332684896,
+        "axis_term": 0.23341142822581407,
+        "max_mass_abs_error": 2.117582368135751e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.7763568394002505e-15,
+        "max_directional_fd_abs_by_step": [
+          6.705475064094912e-11,
+          8.904676995769023e-11
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 11.556158332684896,
+        "axis_term": 0.23341142822581407,
+        "max_mass_abs_error": 2.117582368135751e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.7763568394002505e-15,
+        "max_directional_fd_abs_by_step": [
+          6.705475064094912e-11,
+          8.904676995769023e-11
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 11.556158332684896,
+        "axis_term": 0.23341142822581407,
+        "max_mass_abs_error": 2.117582368135751e-22,
+        "max_torch_vs_analytic_gradient_abs": 7.105427357601002e-15,
+        "max_directional_fd_abs_by_step": [
+          7.102213261944712e-11,
+          9.539119494306192e-11
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 11.556158332684896,
+        "axis_term": 0.23341142822581407,
+        "max_mass_abs_error": 2.117582368135751e-22,
+        "max_torch_vs_analytic_gradient_abs": 7.105427357601002e-15,
+        "max_directional_fd_abs_by_step": [
+          7.102213261944712e-11,
+          9.539119494306192e-11
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 11.556158332684896,
+        "axis_term": 0.23341142822581407,
+        "max_mass_abs_error": 2.117582368135751e-22,
+        "max_torch_vs_analytic_gradient_abs": 7.105427357601002e-15,
+        "max_directional_fd_abs_by_step": [
+          7.102213261944712e-11,
+          9.539119494306192e-11
+        ]
+      }
+    ],
+    "well_conditioned": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9099999983248022,
+        "axis_term": 0.12148437499999981,
+        "max_mass_abs_error": 1.734723475976807e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.3877787807814457e-16,
+        "max_directional_fd_abs_by_step": [
+          5.891524030784967e-12,
+          4.5445724006915045e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9099999983248022,
+        "axis_term": 0.12148437499999981,
+        "max_mass_abs_error": 1.734723475976807e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.3877787807814457e-16,
+        "max_directional_fd_abs_by_step": [
+          5.815315460080961e-12,
+          4.6947957674237095e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9099999983248022,
+        "axis_term": 0.12148437499999981,
+        "max_mass_abs_error": 1.734723475976807e-17,
+        "max_torch_vs_analytic_gradient_abs": 9.71445146547012e-17,
+        "max_directional_fd_abs_by_step": [
+          5.325562907332326e-12,
+          3.7042510985657584e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9099999983248022,
+        "axis_term": 0.12148437499999981,
+        "max_mass_abs_error": 1.734723475976807e-17,
+        "max_torch_vs_analytic_gradient_abs": 9.71445146547012e-17,
+        "max_directional_fd_abs_by_step": [
+          5.623402188782017e-12,
+          3.4064117629059587e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9099999983248022,
+        "axis_term": 0.12148437499999981,
+        "max_mass_abs_error": 1.734723475976807e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.5265566588595902e-16,
+        "max_directional_fd_abs_by_step": [
+          5.547192913346599e-12,
+          3.5566358885796845e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9099999983248022,
+        "axis_term": 0.12148437499999981,
+        "max_mass_abs_error": 1.734723475976807e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.8041124150158794e-16,
+        "max_directional_fd_abs_by_step": [
+          5.428673136020912e-12,
+          3.7503286609043285e-12
+        ]
+      }
+    ],
+    "cross_group_overlap": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.715431497127387,
+        "axis_term": 0.2333088258288884,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.4311468676808659e-16,
+        "max_directional_fd_abs_by_step": [
+          1.1701217252080287e-12,
+          4.258483322916451e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.715431497127387,
+        "axis_term": 0.2333088258288884,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.474514954580286e-16,
+        "max_directional_fd_abs_by_step": [
+          1.049747962167391e-12,
+          4.591072747667235e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.715431497127387,
+        "axis_term": 0.2333088258288884,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.3097162243624894e-16,
+        "max_directional_fd_abs_by_step": [
+          9.634966435800862e-13,
+          4.513603900357932e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.715431497127387,
+        "axis_term": 0.2333088258288884,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.457167719820518e-16,
+        "max_directional_fd_abs_by_step": [
+          1.7675017265766924e-12,
+          3.5440099206002218e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.715431497127387,
+        "axis_term": 0.2333088258288884,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.491862189340054e-16,
+        "max_directional_fd_abs_by_step": [
+          1.647125903551927e-12,
+          3.2844779413593317e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.715431497127387,
+        "axis_term": 0.2333088258288884,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.3270634591222574e-16,
+        "max_directional_fd_abs_by_step": [
+          1.810598220831905e-12,
+          3.207011479294808e-12
+        ]
+      }
+    ],
+    "near_singular": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.4200000089361633,
+        "axis_term": 0.4796874901562494,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.3877787807814457e-16,
+        "max_directional_fd_abs_by_step": [
+          3.2894336126493284e-13,
+          2.944025231932379e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.4200000089361633,
+        "axis_term": 0.4796874901562494,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.3877787807814457e-16,
+        "max_directional_fd_abs_by_step": [
+          5.166546444140829e-13,
+          2.7770070314472872e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.4200000089361633,
+        "axis_term": 0.4796874901562494,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.5265566588595902e-16,
+        "max_directional_fd_abs_by_step": [
+          2.6808297335506603e-13,
+          3.0995936069547203e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.4200000089361633,
+        "axis_term": 0.4796874901562494,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 2.220446049250313e-16,
+        "max_directional_fd_abs_by_step": [
+          5.936258429262153e-13,
+          2.700034640312765e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.4200000089361633,
+        "axis_term": 0.4796874901562494,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 2.220446049250313e-16,
+        "max_directional_fd_abs_by_step": [
+          5.645067746584687e-13,
+          2.6828955723701142e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.4200000089361633,
+        "axis_term": 0.4796874901562494,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 2.220446049250313e-16,
+        "max_directional_fd_abs_by_step": [
+          5.732879448938633e-13,
+          2.7018699777503485e-12
+        ]
+      }
+    ],
+    "duplicated_groups": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.41999999913616337,
+        "axis_term": 0.47968749999999916,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.1102230246251565e-16,
+        "max_directional_fd_abs_by_step": [
+          1.2211299679765197e-12,
+          2.0352933748080115e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.41999999913616337,
+        "axis_term": 0.47968749999999916,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.249000902703301e-16,
+        "max_directional_fd_abs_by_step": [
+          1.345119328421962e-12,
+          2.2703050377159695e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.41999999913616337,
+        "axis_term": 0.47968749999999916,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.1102230246251565e-16,
+        "max_directional_fd_abs_by_step": [
+          1.425600956728168e-12,
+          2.8318835991469893e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.41999999913616337,
+        "axis_term": 0.47968749999999916,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.249000902703301e-16,
+        "max_directional_fd_abs_by_step": [
+          1.2204872529286703e-12,
+          3.6994261820577634e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.41999999913616337,
+        "axis_term": 0.47968749999999916,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.3877787807814457e-16,
+        "max_directional_fd_abs_by_step": [
+          1.2056935311255401e-12,
+          3.76981779126595e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.41999999913616337,
+        "axis_term": 0.47968749999999916,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.249000902703301e-16,
+        "max_directional_fd_abs_by_step": [
+          1.2399300336474184e-12,
+          3.681716390091516e-12
+        ]
+      }
+    ],
+    "outside_fixed_span_or_capacity": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 62.71999999999988,
+        "axis_term": 0.48999999999999916,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.4210854715202004e-14,
+        "max_directional_fd_abs_by_step": [
+          2.266106260973011e-10,
+          5.71716229913477e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 62.71999999999988,
+        "axis_term": 0.48999999999999916,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.4210854715202004e-14,
+        "max_directional_fd_abs_by_step": [
+          2.266106260973011e-10,
+          5.71716229913477e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 62.71999999999988,
+        "axis_term": 0.48999999999999916,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 1.4210854715202004e-14,
+        "max_directional_fd_abs_by_step": [
+          2.266106260973011e-10,
+          5.71716229913477e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 62.71999999999988,
+        "axis_term": 0.48999999999999916,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 2.1316282072803006e-14,
+        "max_directional_fd_abs_by_step": [
+          2.5088149960272865e-10,
+          5.530903512962482e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 62.71999999999988,
+        "axis_term": 0.48999999999999916,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 2.1316282072803006e-14,
+        "max_directional_fd_abs_by_step": [
+          2.5088149960272865e-10,
+          5.530903512962482e-10
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": 62.71999999999988,
+        "axis_term": 0.48999999999999916,
+        "max_mass_abs_error": 1.5881867761018131e-22,
+        "max_torch_vs_analytic_gradient_abs": 2.1316282072803006e-14,
+        "max_directional_fd_abs_by_step": [
+          2.5088149960272865e-10,
+          5.530903512962482e-10
+        ]
+      }
+    ],
+    "capacity_limited": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9089720808444478,
+        "axis_term": 0.09128172635445371,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.1102230246251565e-16,
+        "max_directional_fd_abs_by_step": [
+          5.000726124426008e-13,
+          3.185153096135762e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9089720808444478,
+        "axis_term": 0.09128172635445371,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 2.7755575615628914e-17,
+        "max_directional_fd_abs_by_step": [
+          9.042386793760987e-13,
+          4.228764257166451e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9089720808444478,
+        "axis_term": 0.09128172635445371,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.0842021724855044e-19,
+        "max_directional_fd_abs_by_step": [
+          6.238518816120697e-13,
+          3.8805061594593404e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9089720808444478,
+        "axis_term": 0.09128172635445371,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 5.421010862427522e-19,
+        "max_directional_fd_abs_by_step": [
+          9.854790594676643e-13,
+          4.125357173923039e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9089720808444478,
+        "axis_term": 0.09128172635445371,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.1102230246251565e-16,
+        "max_directional_fd_abs_by_step": [
+          7.975269750160052e-13,
+          5.168964214985472e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.9089720808444478,
+        "axis_term": 0.09128172635445371,
+        "max_mass_abs_error": 5.551115123125783e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.1102230246251565e-16,
+        "max_directional_fd_abs_by_step": [
+          5.617581053107834e-13,
+          4.820699395224892e-12
+        ]
+      }
+    ]
+  },
+  "existing_trainer_connection": {
+    "existing_original_loss_labels": [
+      "tensor",
+      "double_trace",
+      "clean_nll",
+      "dsm"
+    ],
+    "unchanged_original_density_implementation": true,
+    "zero_coefficient_objective_and_gradient_bitwise_equal": true,
+    "axis_gradient_additivity_max_abs_error": 5.2800645800044066e-17,
+    "baseline_gradient_norm": 26.043569238580037,
+    "axis_gradient_norm": 185356282.07363117,
+    "mass_rows_checked": 4,
+    "optimizer_updates": 0
+  },
+  "archived_full_band_frame": {
+    "axis_shape": [
+      2,
+      128,
+      4740
+    ],
+    "axis_sha256": "1105e62a3d85f0b14838b678071b994a60fc4e269cdc3d17b5127307c4370f1d",
+    "original_frame_file_sha256": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "frame_receipt_sha256": "af9f19271e6d9d4c431788bf7ebd27a42b09af0dc54f0615a6547058a5f65403",
+    "within_group_orthogonality_abs": 5.551115123125783e-15,
+    "synthetic_observations_and_labels_only": true,
+    "gradient_checks": [
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.5251858543924273,
+        "axis_term": 0.26704458492332706,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.249000902703301e-16,
+        "max_directional_fd_abs_by_step": [
+          3.585605770628497e-12,
+          4.206419934593697e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.5251858543924273,
+        "axis_term": 0.26704458492332706,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.1102230246251565e-16,
+        "max_directional_fd_abs_by_step": [
+          3.523540834104999e-12,
+          4.149522739305134e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 0.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.5251858543924273,
+        "axis_term": 0.26704458492332706,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.249000902703301e-16,
+        "max_directional_fd_abs_by_step": [
+          3.9766055032197656e-12,
+          3.663253728136695e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.5251858543924273,
+        "axis_term": 0.26704458492332706,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.5265566588595902e-16,
+        "max_directional_fd_abs_by_step": [
+          3.213818100533672e-12,
+          3.800893627614599e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 1e-08,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.5251858543924273,
+        "axis_term": 0.26704458492332706,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.249000902703301e-16,
+        "max_directional_fd_abs_by_step": [
+          3.1517739806918854e-12,
+          3.7439946976025595e-12
+        ]
+      },
+      {
+        "axis_loss_coefficient": 1.0,
+        "regularizer_coefficient": 0.0001,
+        "differentiated_logits": 258,
+        "original_normalized_tensor_term": -0.5251858543924273,
+        "axis_term": 0.26704458492332706,
+        "max_mass_abs_error": 2.7755575615628914e-17,
+        "max_torch_vs_analytic_gradient_abs": 1.5265566588595902e-16,
+        "max_directional_fd_abs_by_step": [
+          3.271775211866057e-12,
+          3.627799449734681e-12
+        ]
+      }
+    ],
+    "original_loss_connection": {
+      "existing_original_loss_labels": [
+        "tensor",
+        "double_trace",
+        "clean_nll",
+        "dsm"
+      ],
+      "unchanged_original_density_implementation": true,
+      "zero_coefficient_objective_and_gradient_bitwise_equal": true,
+      "axis_gradient_additivity_max_abs_error": 8.881784197001252e-16,
+      "baseline_gradient_norm": 40.74645709901022,
+      "axis_gradient_norm": 129506696.97251806,
+      "mass_rows_checked": 4,
+      "optimizer_updates": 0
+    }
+  },
+  "refusals": {
+    "wrong_denominator": true,
+    "zero_weight": true,
+    "nonfinite_label": true,
+    "invalid_floor": true,
+    "physical_labels_weights_and_gram_detached": true
+  },
+  "held": {
+    "A800_intervention": false,
+    "new_physical_draws": 0,
+    "physical_fits_started": false,
+    "two_seed_training_started": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
