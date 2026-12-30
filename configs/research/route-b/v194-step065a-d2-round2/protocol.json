@@ -1,0 +1,191 @@
+{
+  "schema": "tdcii-v194-d2-round2-synthetic-v1",
+  "parent_commit": "f761bc61188c3271fdf7d3585ed7d0777ccbf856",
+  "scope": "D2 synthetic only, sequential advance; prior receipts immutable",
+  "input_sha256": {
+    "configs/research/route-b/v194-step065a-d2-stability/protocol.json": "7b37b3ae3941fc495f651afeab241baee0679bb19449c03a3c30bc5ff6ac2412",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.4.tex": "dd08a6b03ba61e04f8ceec713dac71ac2504e061a597e525fc24a308cae24c9a",
+    "configs/research/route-b/v193-step064/protocol.json": "ff14179e11fad550fe51995c7cb9dadbb7314cdfdf001c187cd82999a53a24ad",
+    "scripts/research/route-b/train-tdcii-v193-step064-grouped.py": "1d08f34ea65618d90737abe921f2c9395c13885bc264249c3c06c9f884caaed5",
+    "scripts/research/route-b/verify-tdcii-v194-d2-stability-optimizer.py": "cb0a82518c40ea2d6255b6dce0b204a005115d88c5b9098260b32be7b333124e",
+    "scripts/research/route-b/verify-tdcii-v194-d2-axis-oracle.py": "abdc98ac92b0acdfa609f41c9213ddb60fe7a7c3e1f69e6124af900a0963a6e5",
+    "scripts/research/route-b/verify-tdcii-v194-step065a-d2-density.py": "629e2da53b8e6b59f44eaada5a65065e095b00b8ed53055a4a93930bd1b35728",
+    "scripts/research/route-b/tdcii_v194_d2_stability_common.py": "593c121fb3489708a5300effa4e21398ecbd0a151df977e58aa5417c9eb7401d",
+    "scripts/research/route-b/tdcii_v194_d2_axis_loss.py": "33a5f75f2fa2aaf1151bfd0e50d892e1424e45c975c54bcf448a21793baa5bac",
+    "src/sgwb_diffusion/likelihoods/tdcii_grouped_normalized.py": "fbca2c03eb6b5c231a9d1d1086d4fd3b24dbf4bddd9a8003422352bb5accfc33",
+    "results/research/route-b/v194-step065a-d2-stability/closeout.json": "53b3cb05ca0eed4c9781d31e60b9e00eeb5cd80b89755b7889abc8dd1d3199b6",
+    "results/research/route-b/v194-step065a-d2-stability/optimizer-development.json": "9a64c65ec6ba7d0d2d67a093ebbba6df1ed12623fd7a468fb9c876741dd62008",
+    "results/research/route-b/v194-step065a-d2-stability/gram-confirmation.json": "821a7d4d587ecf5c67f09d5f67eb206b2792815c249ed3a350972d496f523004",
+    "results/research/route-b/v193-step064/frames.npz": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "results/research/route-b/v194-step065a-bc-readiness/b-actual-preflight.json": "c2a23078fee67b61069c9429b4fd14ba199e71cadd6d10a743571fa26028e352"
+  },
+  "d2": {
+    "root": 991940736,
+    "rank_per_group": 128,
+    "groups": 2,
+    "synthetic_dimension": 256,
+    "lambda": 0.5,
+    "delta_cap": 0.97,
+    "axis_policy": "Use deterministic ordered fixed signed axes per fixture. No axes changes, rank changes, stochastic training schedule or model artifact promotion.",
+    "fixtures": [
+      "zero_or_near_zero_signal",
+      "well_conditioned",
+      "cross_group_overlap",
+      "near_singular",
+      "duplicated_groups",
+      "outside_fixed_span_or_capacity"
+    ],
+    "overlap_rotation_radians": [
+      0.65,
+      0.0001
+    ],
+    "axis_loss_weights": [
+      0.0,
+      1.0
+    ],
+    "regularization_grid": [
+      0.0,
+      1e-08,
+      0.0001
+    ],
+    "axis_scale_squared_floor": 1e-12,
+    "normalization_and_moments": "Reuse original normalized density, analytic groupwise mean/covariance closure and an independent low-dimensional quadrature or exact mixture oracle. Include VP zero correction.",
+    "orthogonality_abs": 1e-10,
+    "normalization_abs": 1e-08,
+    "mean_covariance_abs": 1e-10,
+    "tensor_relative": 1e-10,
+    "zero_correction_abs_nat": 1e-07,
+    "gradient_abs": 1e-06,
+    "gradient_steps": [
+      0.000125,
+      6.25e-05
+    ],
+    "fit_residual_abs": 1e-07,
+    "weak_negative_control": "Compare unreduced amplitude and constrained oracle on synthetic weak targets; require correct sign and a finite, non-overcorrected feasible known answer. For rank degeneracy do not claim individual coefficients identifiable.",
+    "max_threads": 1
+  },
+  "adam": {
+    "learning_rate": 0.008,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "ema_decay": 0.95,
+    "updates": 24,
+    "interrupt_after": 11,
+    "batch_size": 16,
+    "dtype": "float64",
+    "device": "cpu",
+    "weight_decay": 0.0,
+    "amsgrad": false,
+    "maximize": false,
+    "foreach": false,
+    "fused": false,
+    "roundoff_multiplier": 64,
+    "reference_diff_fp64_multiplier": 256,
+    "gradient_abs_norm_max": 1000000000000.0,
+    "coherent_ratio_max": 0.25,
+    "former_hard_limit_diagnostic_only": 0.00800000001
+  },
+  "gram": {
+    "reference_budget_fraction": 0.5,
+    "subspace_roundoff_fraction": 0.01,
+    "abs_limit": 1e-09,
+    "relative_limit": 0.0001,
+    "historical_antisymmetric_per_axis": 5e-10,
+    "moderate_angle": 0.49,
+    "near_angle": 0.00016,
+    "angles": [
+      1.5707963267948966,
+      0.49,
+      0.00016,
+      0.0
+    ],
+    "normal_equation_modes": [
+      "fixed_W",
+      "recomputed_W"
+    ],
+    "eta_grid": [
+      0,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "ridge": 0.0,
+    "scope": "shared perturbation of an independently checked synthetic fourth tensor, project to labels and bound joint displacement; higher-precision witness and support required, with the original arbitrary box stress retained as out-of-envelope. No physical certification."
+  },
+  "weak": {
+    "eta_grid": [
+      0,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "ridge": 0.0,
+    "families": [
+      "exact_zero",
+      "sparse_weak",
+      "mixed_weak",
+      "strong"
+    ],
+    "primary_families": [
+      "sparse_weak",
+      "mixed_weak"
+    ],
+    "episodes_per_family": 12,
+    "fit_centers_per_episode": 6,
+    "test_centers_per_episode": 4,
+    "draws_per_fit_center": 16,
+    "models": "Paired original 06.4 B, capped relative eta and eta-matched uniform supervision with fit-only initial gradient matching. Fixed two-group 128 axes and full original weighted objective. Synthetic observations only.",
+    "train_weights": [
+      1,
+      0.2,
+      0.05,
+      1
+    ],
+    "weak_improvement_min": 0.01,
+    "strong_relative_margin": 0.01,
+    "strong_absolute_margin": 0.0001,
+    "zero_absolute_caps": {
+      "tensor": 2e-06,
+      "trace": 3e-05,
+      "probe": 2e-06
+    },
+    "zero_relative_margin": 0.01,
+    "zero_absolute_margins": {
+      "tensor": 1e-09,
+      "trace": 1e-08,
+      "probe": 1e-09
+    },
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "planned_effect_fraction": 0.02,
+    "confirmation_episode_grid": [
+      12,
+      24,
+      48,
+      72,
+      96
+    ],
+    "primary_rule": "Common scale paired positive weak-axis excess squared at each test center, then per independent episode mean depending on fit. Equal weight sparse_weak and mixed_weak means of (R0-Reta-0.01*R0); one-sided 95% stratified Welch lower bound >=0, and both family point improvements >=1%. Report each family. Check weak undershoot and full tensor plus unchanged independent probes by prior max(1%,1e-4) per applicable family. Separate exact zero raw norm, trace, and independent probe guards by comparing each outcome to original with fixed absolute increments. Also require positive pooled point advantage against matched uniform. Rank candidates by lowest eligible eta.",
+    "phase_rule": "Both signed engineering checks and their original failure flags are required before generating development key. Confirmation role disabled unless one positive candidate and sample size locked. Disabled means do not instantiate the RNG. Confirmation tests the locked candidate and shared references only, no tuning."
+  },
+  "streams": {
+    "root": 194065521,
+    "gram": 52011,
+    "weak_development": 52191,
+    "weak_confirmation": 52817
+  },
+  "held": {
+    "A800_intervention": false,
+    "new_physical_draws": 0,
+    "physical_fits_started": false,
+    "two_seed_training_started": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
