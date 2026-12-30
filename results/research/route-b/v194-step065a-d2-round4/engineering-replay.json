@@ -1,0 +1,33 @@
+{
+  "scope": "Already executed archived shadow and synthetic Gram stages only",
+  "replays": {
+    "original.json": {
+      "sha256": "7c1f30e631ae9ba150efd24a8e07a29bc80adc5d432cbaa288bbe68ea01c8810",
+      "byte_identical": true
+    },
+    "gram.json": {
+      "sha256": "058c027b9fe12f877ac25d9d1ca076b562a2b4711b43b616a7ade9123089ca5e",
+      "byte_identical": true
+    },
+    "anisotropic.json": {
+      "sha256": "63dd8012ab49ea3c774698816134d5388d6ae591e4cc0f5bd2b757c5af919e7a",
+      "byte_identical": true
+    },
+    "advance.json": {
+      "sha256": "b2d81ca4d1ac21046cc2e3574b2e103a0c6e6651ed516fcc174fabb67a02503a",
+      "byte_identical": true
+    }
+  },
+  "refusals": {
+    "fake_development_budget": {
+      "exit_code": 1,
+      "receipt_created": false,
+      "reason": "ValueError: Changed D2 round four development advance"
+    },
+    "missing_gram": {
+      "exit_code": 1,
+      "receipt_created": false,
+      "reason": "ValueError: Anisotropic stage requires signed Gram receipt"
+    }
+  }
+}
