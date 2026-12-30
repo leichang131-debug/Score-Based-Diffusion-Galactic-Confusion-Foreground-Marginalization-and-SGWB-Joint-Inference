@@ -1,0 +1,140 @@
+{
+  "schema": "tdcii-v194-step065a-workline-e-v1",
+  "repository_revision": "88c91902199e1869bc4bab4bd8d26afaa3b7f70f",
+  "authorization": "synthetic_and_read_only_design",
+  "thresholds": {
+    "minimum_events_for_certification": 40,
+    "minimum_centers_with_event": 12,
+    "max_probability_halfwidth": {
+      "0.99": 0.005,
+      "0.999": 0.0005
+    }
+  },
+  "windows": {
+    "five-scattered": 60,
+    "f16-0": 192,
+    "f395-0": 4740
+  },
+  "layers": [
+    "acc_prior_face",
+    "ast_slope_prior_face",
+    "acc_ast_overlap",
+    "low_acc_only",
+    "high_shallow_ast_only",
+    "high_acc_extreme_low_ast",
+    "extreme_low_ast_only",
+    "interior_control",
+    "low_sound_peak",
+    "sound_peak_neighbor",
+    "in_band_peak",
+    "out_of_band_peak",
+    "low_acc_in_band"
+  ],
+  "laws": [
+    "G",
+    "P"
+  ],
+  "projections": 24,
+  "probabilities": [
+    0.99,
+    0.999
+  ],
+  "thresholds_gaussian_absolute": {
+    "0.99": 2.5758293035489004,
+    "0.999": 3.2905267314919255
+  },
+  "comparison": {
+    "alpha": 0.05,
+    "percentile_interval": "two-sided Bonferroni, per-center weight equal, whole-center multinomial bootstrap shared across endpoints of a stratum",
+    "tail_family_endpoints": 3822,
+    "probability_halfwidth": "half distance between endpoints",
+    "quantile": "inverse empirical CDF in absolute standardized amplitude",
+    "quantile_intervals": "reported on amplitude scale; Bonferroni protection in separate equal-size applicable quantile family",
+    "joint_projections": [
+      0,
+      1
+    ],
+    "joint_threshold_probability": 0.99,
+    "joint_probability_halfwidth": 0.0005,
+    "bootstrap_draws": 4194304,
+    "minimum_expected_draws_per_adjusted_tail": 24,
+    "statistical_calibration_required": true
+  },
+  "synthetic": {
+    "root": 991940731,
+    "layers": [
+      "synthetic-regular",
+      "synthetic-pressure"
+    ],
+    "windows": [
+      "five-scattered",
+      "f16-0",
+      "f395-0"
+    ],
+    "centers_per_layer": 16,
+    "draws_per_center": 64,
+    "bootstrap_draws": 131072,
+    "known_answer_scope": "synthetic_known_answer"
+  },
+  "projection": {
+    "root": 991940732,
+    "pairs": 64,
+    "window_dimensions": [
+      60,
+      192,
+      4740
+    ],
+    "source_count": 64,
+    "channels": 3,
+    "days": 2,
+    "output_projections": 24,
+    "rounding_guard": "binary64 forward error guard around fixed thresholds with independent full-y reference; synthetic adversarial exact fallback uses dyadic rational arithmetic",
+    "cross_day_invariant": "same source phase key across both days, same instrumental/background Gaussian noise keys for G/P; preserve G foreground half-Gram covariance",
+    "absolute_numeric_oracle_tolerance": 2e-12
+  },
+  "planning": {
+    "rates": [
+      0.01,
+      0.001,
+      0.0001
+    ],
+    "icc_scenarios": [
+      0,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "count_power_target": 0.8,
+    "family_alpha": 0.05,
+    "development_proxy_pairs_per_center": 16,
+    "grid_centers_per_layer": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "grid_pairs_per_center": [
+      16,
+      32,
+      64
+    ],
+    "full_band_cpu_core_hours": 48
+  },
+  "held": {
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "new_physical_draws": 0,
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  },
+  "inputs_sha256": {
+    "configs/research/route-b/v193-step065a/protocol.json": "8d86c462f20210c3194d44058ff517dcdfb9554ce41b116c47559ed56f331976",
+    "results/research/route-b/v193-step065a/independent-verification.json": "1c4640d8ebd92f57ec5d8037625e360010064ab3d42ddd44ae54a12c7ab10de8",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.4.tex": "dd08a6b03ba61e04f8ceec713dac71ac2504e061a597e525fc24a308cae24c9a",
+    "configs/research/route-b/v194-step065a-joint-whitening/protocol.json": "518ef647af12dc0e6f6f9bca738e26293a9c1e9adb96b9ca383f5f259c2f5240"
+  }
+}

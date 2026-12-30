@@ -1,0 +1,283 @@
+{
+  "authorization": "synthetic_and_read_only_design",
+  "scope": "synthetic_known_answer",
+  "formal_handoff_ready": false,
+  "strong_fixture": {
+    "num_endpoints": 588,
+    "passed": true,
+    "events_per_endpoint": 64,
+    "contributing_centers_per_endpoint": 16,
+    "probability_interval": [
+      0.0625,
+      0.0625
+    ],
+    "quantile_interval": [
+      8.0,
+      8.0
+    ]
+  },
+  "paired_permutation_invariance": true,
+  "event_guard_cases": [
+    {
+      "layer": "synthetic-regular",
+      "window": "five-scattered",
+      "law": "P",
+      "projection": 4,
+      "probability": 0.999,
+      "events": 40,
+      "contributing_centers": 10,
+      "probability_interval": [
+        0.01171875,
+        0.0625
+      ],
+      "probability_halfwidth": 0.025390625,
+      "quantile_interval": [
+        8.0,
+        8.0
+      ],
+      "passed": false
+    },
+    {
+      "layer": "synthetic-regular",
+      "window": "five-scattered",
+      "law": "P",
+      "projection": 5,
+      "probability": 0.999,
+      "events": 0,
+      "contributing_centers": 0,
+      "probability_interval": [
+        0.0,
+        0.0
+      ],
+      "probability_halfwidth": 0.0,
+      "quantile_interval": [
+        0.25,
+        0.25
+      ],
+      "passed": false
+    }
+  ],
+  "binomial_cluster_oracle": {
+    "centers_in_each_event_count": 8,
+    "events_per_center_by_group": [
+      4,
+      12
+    ],
+    "expected_rate_interval": [
+      0.0703125,
+      0.1796875
+    ],
+    "expected_bootstrap_group_counts": [
+      1,
+      15
+    ],
+    "endpoints": [
+      {
+        "layer": "synthetic-regular",
+        "window": "five-scattered",
+        "law": "P",
+        "projection": 6,
+        "probability": 0.99,
+        "events": 128,
+        "contributing_centers": 16,
+        "probability_interval": [
+          0.0703125,
+          0.1796875
+        ],
+        "probability_halfwidth": 0.0546875,
+        "quantile_interval": [
+          8.0,
+          12.0
+        ],
+        "passed": false
+      },
+      {
+        "layer": "synthetic-regular",
+        "window": "five-scattered",
+        "law": "P",
+        "projection": 6,
+        "probability": 0.999,
+        "events": 128,
+        "contributing_centers": 16,
+        "probability_interval": [
+          0.0703125,
+          0.1796875
+        ],
+        "probability_halfwidth": 0.0546875,
+        "quantile_interval": [
+          12.0,
+          12.0
+        ],
+        "passed": false
+      }
+    ]
+  },
+  "precision_boundaries": [
+    {
+      "events": 40,
+      "contributing_centers": 12,
+      "halfwidth": 0.0005,
+      "limit": 0.0005,
+      "passed": true
+    },
+    {
+      "events": 40,
+      "contributing_centers": 12,
+      "halfwidth": 0.0005000000000000001,
+      "limit": 0.0005,
+      "passed": false
+    },
+    {
+      "events": 39,
+      "contributing_centers": 12,
+      "halfwidth": 0.0,
+      "limit": 0.0005,
+      "passed": false
+    },
+    {
+      "events": 40,
+      "contributing_centers": 11,
+      "halfwidth": 0.0,
+      "limit": 0.0005,
+      "passed": false
+    },
+    {
+      "events": 40,
+      "contributing_centers": 12,
+      "halfwidth": 0.005,
+      "limit": 0.005,
+      "passed": true
+    },
+    {
+      "events": 40,
+      "contributing_centers": 12,
+      "halfwidth": 0.005000000000000001,
+      "limit": 0.005,
+      "passed": false
+    },
+    {
+      "events": 39,
+      "contributing_centers": 12,
+      "halfwidth": 0.0,
+      "limit": 0.005,
+      "passed": false
+    },
+    {
+      "events": 40,
+      "contributing_centers": 11,
+      "halfwidth": 0.0,
+      "limit": 0.005,
+      "passed": false
+    }
+  ],
+  "structural_rejections": [
+    {
+      "case": "duplicate_center_id",
+      "rejected": true,
+      "reason": "duplicate center ID"
+    },
+    {
+      "case": "duplicate_center_key_under_distinct_id",
+      "rejected": true,
+      "reason": "duplicate center key"
+    },
+    {
+      "case": "duplicate_theta_across_layers",
+      "rejected": true,
+      "reason": "duplicate parameter key"
+    },
+    {
+      "case": "duplicate_realization_within_center",
+      "rejected": true,
+      "reason": "duplicate pair key"
+    },
+    {
+      "case": "duplicate_realization_across_centers",
+      "rejected": true,
+      "reason": "duplicate pair key"
+    },
+    {
+      "case": "missing_registered_center",
+      "rejected": true,
+      "reason": "incomplete panel denominator"
+    },
+    {
+      "case": "missing_registered_layer",
+      "rejected": true,
+      "reason": "registered layers has missing or unexpected fields"
+    },
+    {
+      "case": "missing_window",
+      "rejected": true,
+      "reason": "center windows has missing or unexpected fields"
+    },
+    {
+      "case": "missing_law",
+      "rejected": true,
+      "reason": "observation laws has missing or unexpected fields"
+    },
+    {
+      "case": "wrong_per_center_draw_count",
+      "rejected": true,
+      "reason": "expected finite real repeats by projection matrix"
+    },
+    {
+      "case": "wrong_number_of_projections",
+      "rejected": true,
+      "reason": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (64,) + inhomogeneous part."
+    },
+    {
+      "case": "changed_registered_window_order",
+      "rejected": true,
+      "reason": "registration has different windows or repeat count"
+    },
+    {
+      "case": "changed_random_stream",
+      "rejected": true,
+      "reason": "unauthorized scope or random stream"
+    },
+    {
+      "case": "sealed_scope",
+      "rejected": true,
+      "reason": "unauthorized scope or random stream"
+    },
+    {
+      "case": "malformed_fingerprint",
+      "rejected": true,
+      "reason": "invalid center key"
+    },
+    {
+      "case": "unregistered_center_replacement",
+      "rejected": true,
+      "reason": "unregistered center or inconsistent layer"
+    },
+    {
+      "case": "changed_pair_alignment",
+      "rejected": true,
+      "reason": "center identity or ordered pair list does not match registration"
+    },
+    {
+      "case": "nonfinite_amplitude",
+      "rejected": true,
+      "reason": "expected finite real repeats by projection matrix"
+    },
+    {
+      "case": "changed_registration_digest",
+      "rejected": true,
+      "reason": "registration fingerprint mismatch"
+    }
+  ],
+  "cli_rejections": [
+    {
+      "case": "modified_protocol_bytes",
+      "rejected": true,
+      "reason": "frozen protocol SHA-256 mismatch"
+    },
+    {
+      "case": "duplicate_json_field",
+      "rejected": true,
+      "reason": "duplicate JSON field: scope"
+    }
+  ],
+  "protocol_sha256": "4677823e1a13cc5d9f336cf35ed054aadd1b93752798e2a65384d12b9e3170fc"
+}
