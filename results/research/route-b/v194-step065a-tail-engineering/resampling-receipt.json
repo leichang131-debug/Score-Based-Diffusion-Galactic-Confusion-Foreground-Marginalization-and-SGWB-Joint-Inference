@@ -1,0 +1,308 @@
+{
+  "schema": "tdcii-v194-step065a-tail-engineering-v1",
+  "protocol_sha256": "cb53bc59bfaa49fa53a13756bc59c9ead34317b617658cee1504341120b138a0",
+  "implementation_sha256": "48cdcdee236914167b1525744f5b6a6887d2970b9386865e10e3bd16cb64028f",
+  "reproduction": "From repository root, set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and VECLIB_MAXIMUM_THREADS to 1, then run script --protocol <frozen-engineering-protocol> --out <new-json> (optionally --phase validation or --phase scale).",
+  "phase": "all",
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  },
+  "physical_coverage_or_budget_certified": false,
+  "scope": "full_shape_synthetic_and_read_only_archive",
+  "method": "Shared PCG64 multinomial center weights and exact empirical percentile ranks",
+  "timing_limit": "The scaled probes time two full weight streams with six endpoint profiles each. Continuous physical amplitudes, all endpoints, all 13 layers and independent audit still require separate cost bounds.",
+  "parent_agreement": {
+    "scope": "synthetic registered center panels",
+    "memory_envelope": {
+      "max_rows_per_chunk": 4096,
+      "max_amplitude_nodes_per_endpoint": 4096,
+      "max_joint_dot_profiles": 4096
+    },
+    "comparison": {
+      "synthetic-regular": {
+        "end_state_sha256": "f21051fb41782ecf7a721a8a3ac54d7d1152f23d8bd469f978b93ffcd9560984",
+        "initial_chunk_rows": 4096,
+        "resumed_chunk_rows": 3989,
+        "interrupted_after_draws": 12288,
+        "endpoints_compared": 294,
+        "raw_index_rows_compared": 131072
+      },
+      "synthetic-pressure": {
+        "end_state_sha256": "c3aa1dfbce8c0f2f181a5ee1dadfdb50a8e3729d6036aaca02ccbd67a0adf288",
+        "initial_chunk_rows": 4096,
+        "resumed_chunk_rows": 3989,
+        "interrupted_after_draws": 12288,
+        "endpoints_compared": 294,
+        "raw_index_rows_compared": 131072
+      }
+    },
+    "interval_mismatches": 0,
+    "matched_endpoint_count": 588,
+    "parent_membership_rejections": [
+      {
+        "case": "duplicate_center_id",
+        "rejected": true,
+        "reason": "duplicate center ID"
+      },
+      {
+        "case": "duplicate_center_key_under_distinct_id",
+        "rejected": true,
+        "reason": "duplicate center key"
+      },
+      {
+        "case": "duplicate_theta_across_layers",
+        "rejected": true,
+        "reason": "duplicate parameter key"
+      },
+      {
+        "case": "duplicate_realization_within_center",
+        "rejected": true,
+        "reason": "duplicate pair key"
+      },
+      {
+        "case": "duplicate_realization_across_centers",
+        "rejected": true,
+        "reason": "duplicate pair key"
+      },
+      {
+        "case": "missing_registered_center",
+        "rejected": true,
+        "reason": "incomplete panel denominator"
+      },
+      {
+        "case": "missing_registered_layer",
+        "rejected": true,
+        "reason": "registered layers has missing or unexpected fields"
+      },
+      {
+        "case": "missing_window",
+        "rejected": true,
+        "reason": "center windows has missing or unexpected fields"
+      },
+      {
+        "case": "missing_law",
+        "rejected": true,
+        "reason": "observation laws has missing or unexpected fields"
+      },
+      {
+        "case": "wrong_per_center_draw_count",
+        "rejected": true,
+        "reason": "expected finite real repeats by projection matrix"
+      },
+      {
+        "case": "wrong_number_of_projections",
+        "rejected": true,
+        "reason": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (64,) + inhomogeneous part."
+      },
+      {
+        "case": "changed_registered_window_order",
+        "rejected": true,
+        "reason": "registration has different windows or repeat count"
+      },
+      {
+        "case": "changed_random_stream",
+        "rejected": true,
+        "reason": "unauthorized scope or random stream"
+      },
+      {
+        "case": "sealed_scope",
+        "rejected": true,
+        "reason": "unauthorized scope or random stream"
+      },
+      {
+        "case": "malformed_fingerprint",
+        "rejected": true,
+        "reason": "invalid center key"
+      },
+      {
+        "case": "unregistered_center_replacement",
+        "rejected": true,
+        "reason": "unregistered center or inconsistent layer"
+      },
+      {
+        "case": "changed_pair_alignment",
+        "rejected": true,
+        "reason": "center identity or ordered pair list does not match registration"
+      },
+      {
+        "case": "nonfinite_amplitude",
+        "rejected": true,
+        "reason": "expected finite real repeats by projection matrix"
+      },
+      {
+        "case": "changed_registration_digest",
+        "rejected": true,
+        "reason": "registration fingerprint mismatch"
+      }
+    ],
+    "checkpoint_negative_checks": {
+      "modified_checkpoint_body": true,
+      "self_hashed_inconsistent_histogram": true,
+      "changed_registration": true,
+      "missing_checkpoint": true,
+      "missing_denominator_at_close": true,
+      "allocation_above_memory_limit": true,
+      "continuous_support_over_prototype_limit": true
+    }
+  },
+  "archive_agreement": {
+    "scope": "archived development-A standardized-amplitude tables, no physical simulation",
+    "archive_sha256sums": "76d0b3f37a32986a95ec9bdcd9df16ad4bb1ccc59f40f7c0889d613e73849cd3",
+    "centers": 52,
+    "centers_per_layer": 4,
+    "pairs_per_center": 16,
+    "layers": 13,
+    "endpoints_matched": 78,
+    "representative_endpoints_per_layer": 6,
+    "interval_mismatches": 0,
+    "archive_certification_passed": false,
+    "read_only_interval_comparison_cpu_seconds": 0.8734059999999999
+  },
+  "scale_runs": [
+    {
+      "centers": 512,
+      "pairs_per_center": 64,
+      "bootstrap_draws": 4194304,
+      "chunk_rows": 4096,
+      "endpoints": [
+        [
+          "five-scattered",
+          "G",
+          0,
+          0.99
+        ],
+        [
+          "f16-0",
+          "P",
+          1,
+          0.999
+        ],
+        [
+          "f395-0",
+          "G",
+          1,
+          0.999
+        ],
+        [
+          "f395-0",
+          "P",
+          1,
+          0.999
+        ],
+        [
+          "f395-0",
+          "G",
+          null,
+          null
+        ],
+        [
+          "f395-0",
+          "P",
+          null,
+          null
+        ]
+      ],
+      "endpoint_count": 6,
+      "matched_distinct_dot_product_profiles": 33,
+      "amplitude_cdf_requirements": 34,
+      "rate_family_assumed": 3822,
+      "amplitude_family_assumed": 3744,
+      "cpu_seconds": 57.116144000000006,
+      "wall_seconds": 57.21808354099994,
+      "setup_cpu_seconds": 0.004593999999999987,
+      "generation_cpu_seconds": 53.009856000000084,
+      "accumulation_cpu_seconds": 4.092640000000047,
+      "checkpoint_cpu_seconds": 0.0,
+      "checkpoint_wall_seconds": 0.0,
+      "max_integer_weight_bytes": 16777216,
+      "max_block_working_bytes": 35717120,
+      "peak_weight_block_bytes": 16777216,
+      "full_weight_matrix_bytes_avoided": 17179869184,
+      "result_sha256": "f4908d260cd1278fb483e8a7da51136bebd601ae9d88f28bd8df651eccf2616d",
+      "scope": "full independent-center multinomial weights, six representative synthetic endpoints with at most 15 distinct amplitudes per endpoint"
+    },
+    {
+      "centers": 1058,
+      "pairs_per_center": 512,
+      "bootstrap_draws": 4194304,
+      "chunk_rows": 4096,
+      "endpoints": [
+        [
+          "five-scattered",
+          "G",
+          0,
+          0.99
+        ],
+        [
+          "f16-0",
+          "P",
+          1,
+          0.999
+        ],
+        [
+          "f395-0",
+          "G",
+          1,
+          0.999
+        ],
+        [
+          "f395-0",
+          "P",
+          1,
+          0.999
+        ],
+        [
+          "f395-0",
+          "G",
+          null,
+          null
+        ],
+        [
+          "f395-0",
+          "P",
+          null,
+          null
+        ]
+      ],
+      "endpoint_count": 6,
+      "matched_distinct_dot_product_profiles": 34,
+      "amplitude_cdf_requirements": 35,
+      "rate_family_assumed": 3822,
+      "amplitude_family_assumed": 3744,
+      "cpu_seconds": 117.795265,
+      "wall_seconds": 117.93462054200063,
+      "setup_cpu_seconds": 0.07808200000000198,
+      "generation_cpu_seconds": 108.66584299999985,
+      "accumulation_cpu_seconds": 9.039869000000508,
+      "checkpoint_cpu_seconds": 0.0,
+      "checkpoint_wall_seconds": 0.0,
+      "max_integer_weight_bytes": 34668544,
+      "max_block_working_bytes": 71565312,
+      "peak_weight_block_bytes": 34668544,
+      "full_weight_matrix_bytes_avoided": 35500589056,
+      "result_sha256": "2031b9184c8d934b51ddd27f084cd918774665cb8b237612464085c1adb5bb04",
+      "scope": "full independent-center multinomial weights, six representative synthetic endpoints with at most 15 distinct amplitudes per endpoint"
+    }
+  ],
+  "environment": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "architecture": "arm64",
+    "numpy": "1.26.4",
+    "python": "3.11.14",
+    "blas_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "peak_process_RSS_bytes": 230277120
+  },
+  "process_cpu_seconds": 177.12055800000002
+}

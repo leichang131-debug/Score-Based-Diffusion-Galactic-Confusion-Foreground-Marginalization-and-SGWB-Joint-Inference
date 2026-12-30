@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a.7 Workline E engineering follow-up](v194-step065a-tail-engineering/README.md). Full-shape synthetic direct projection, matched-key and restart checks, streamed whole-center intervals and a measured 48 core-hour sensitivity are recorded. Physical direct-projection acceptance and sample-size signature remain pending.
+
 - [06.5a.7 Workline E tail design](v194-step065a-tail-design/README.md). Whole-center verification, same-key projection checks and archived indicator replay passed in their documented scopes. The original 48 CPU core-hour design has no signed sample size.
 
 - [06.5a.4 joint whitening supplement](v194-step065a-joint-whitening/README.md). Replayed 132 registered directions and verified 30 directions from five original matrix panels. The [A800 follow-up](v194-step065a-joint-whitening-followup/README.md) verifies a-008 and a-022 from their original matrices and audits the latest compact snapshot. The [15:27 progress audit](v194-step065a-joint-whitening-progress/20261230-1527/README.md) covers 174 direction endpoints and 672 terminal model intervals. Full 52-center reconciliation is pending.

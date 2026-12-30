@@ -1,0 +1,407 @@
+{
+  "protocol_sha256": "cb53bc59bfaa49fa53a13756bc59c9ead34317b617658cee1504341120b138a0",
+  "projection_receipt_sha256": "1181285801cefbec6002d0be4761a2331c669a11ca8b54d5507c6d4349fc7c04",
+  "resampling_receipt_sha256": "2799c8678cae80e004b3a08838120fccfe3ea827df762c351077a8964c55d30d",
+  "budget_cpu_core_hours": 48,
+  "physical_feasibility_certified": false,
+  "formal_sample_size_nominated": false,
+  "measured_synthetic_setup_cpu_seconds_per_center": {
+    "minimum": 1.8565570000000022,
+    "median": 1.9664350000000006,
+    "maximum": 2.0004560000000007
+  },
+  "measured_synthetic_hot_cpu_seconds_per_pair_by_repeats": {
+    "minimum": {
+      "16": 0.010467000000000004,
+      "32": 0.010630437499999978,
+      "64": 0.010671859375000009,
+      "128": 0.010674031249999993
+    },
+    "median": {
+      "16": 0.010827375000000083,
+      "32": 0.010637937499999972,
+      "64": 0.010696937499999976,
+      "128": 0.010738031250000002
+    },
+    "maximum": {
+      "16": 0.011428562499999906,
+      "32": 0.010740593749999972,
+      "64": 0.010736562500000019,
+      "128": 0.010757781249999987
+    }
+  },
+  "measured_bootstrap_subset_cpu_seconds_per_layer_by_centers": {
+    "512": 57.116144000000006,
+    "1058": 117.795265
+  },
+  "measured_single_forced_full_reference_fallback_cpu_seconds": 0.3437749999999973,
+  "analytic_matched_gaussian_reference": {
+    "five-scattered": {
+      "dimension": 60,
+      "probe_correlation": -0.06930550783431294,
+      "joint_probability": 0.00011339716914780451,
+      "reported_quadrature_absolute_error_estimate": 4.416894264976481e-16
+    },
+    "f16-0": {
+      "dimension": 192,
+      "probe_correlation": -0.03758428904277023,
+      "joint_probability": 0.0001039253017525767,
+      "reported_quadrature_absolute_error_estimate": 3.6307603625356023e-16
+    },
+    "f395-0": {
+      "dimension": 4740,
+      "probe_correlation": -0.016764165223396073,
+      "joint_probability": 0.00010077998012970127,
+      "reported_quadrature_absolute_error_estimate": 3.360208610050089e-16
+    }
+  },
+  "analytic_reference_scope": "Matched Gaussian, certified whitened chart and frozen original unit probes. Analytic rates and count power do not certify physical replay or replace empirical gates.",
+  "full_band_minimum_pairs_per_layer_for_single_count_power_0_80": 448526,
+  "full_band_minimum_pairs_per_layer_for_equal_independent_13_layer_count_power_0_80": 541217,
+  "full_band_original_grid_max_single_count_power": 2.7215234775465533e-29,
+  "projections": [
+    {
+      "centers_per_layer": 512,
+      "pairs_per_center": 64,
+      "total_centers": 6656,
+      "total_paired_observations": 425984,
+      "gaussian_per_layer_count_probability": 2.721523477546471e-29,
+      "gaussian_13_layer_count_probability_if_independent": 0.0,
+      "pressure_scenarios_not_physical_P_estimates": [
+        {
+          "icc": 0,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 2.721523477546471e-29,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0007610573463337542
+        },
+        {
+          "icc": 0.01,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 3.3642278808093624e-13,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0009716529748763077
+        },
+        {
+          "icc": 0.05,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 3.017252271375186e-09,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0015503916860895473
+        },
+        {
+          "icc": 0.1,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 3.2507729113334756e-10,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.002056263717567035
+        }
+      ],
+      "hot_batch_size_measured": 64,
+      "reuse_measured_hot_blocks_at_larger_r": false,
+      "measured_bootstrap_subset_cpu_seconds_per_layer": 57.116144000000006,
+      "included_measured_bootstrap_subset_cpu_core_hours": 0.20625274222222226,
+      "theoretical_pair_only_cpu_milliseconds": 405.64903846153845,
+      "theoretical_center_only_cpu_seconds": 25.96153846153846,
+      "at_measured_synthetic_minima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 4.9016096133333384,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 25.166984492788462,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 374.8972889498197,
+        "residual_cpu_core_hours_for_other_work": 43.09839038666666,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 14964613,
+        "fits_measured_components": true
+      },
+      "at_measured_synthetic_medians": {
+        "measured_synthetic_component_projection_cpu_core_hours": 5.107729293333331,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 25.165379492788468,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 373.1804451998197,
+        "residual_cpu_core_hours_for_other_work": 42.89227070666667,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 14861159,
+        "fits_measured_components": true
+      },
+      "fallback_fraction_ceiling_if_all_positive_remaining_budget_paid_for_forced_fixture_fallback": 1.0,
+      "at_measured_synthetic_maxima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 5.175319124444448,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 25.16284349278846,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 372.64886707481975,
+        "residual_cpu_core_hours_for_other_work": 42.82468087555555,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 14785221,
+        "fits_measured_components": true
+      }
+    },
+    {
+      "centers_per_layer": 8457,
+      "pairs_per_center": 64,
+      "total_centers": 109941,
+      "total_paired_observations": 7036224,
+      "gaussian_per_layer_count_probability": 0.9829991003294145,
+      "gaussian_13_layer_count_probability_if_independent": 0.8001852922316006,
+      "pressure_scenarios_not_physical_P_estimates": [
+        {
+          "icc": 0,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.9829991003294145,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.00018725964583350777
+        },
+        {
+          "icc": 0.01,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.952589761572402,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0002390771113700263
+        },
+        {
+          "icc": 0.05,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.843649546527664,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0003814769011020414
+        },
+        {
+          "icc": 0.1,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.7344089189476513,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0005059477020316849
+        }
+      ],
+      "hot_batch_size_measured": 64,
+      "reuse_measured_hot_blocks_at_larger_r": false,
+      "measured_bootstrap_subset_cpu_seconds_per_layer": null,
+      "included_measured_bootstrap_subset_cpu_core_hours": 0.0,
+      "theoretical_pair_only_cpu_milliseconds": 24.558626899882665,
+      "theoretical_center_only_cpu_seconds": 1.5717521215924906,
+      "at_measured_synthetic_minima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 77.55592394333343,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 0.88875312159249,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": -4.450076225117369,
+        "residual_cpu_core_hours_for_other_work": -29.555923943333426,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 0,
+        "fits_measured_components": false
+      },
+      "at_measured_synthetic_medians": {
+        "measured_synthetic_component_projection_cpu_core_hours": 80.9605218608333,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 0.8871481215924921,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": -6.166919975117345,
+        "residual_cpu_core_hours_for_other_work": -32.960521860833296,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 0,
+        "fits_measured_components": false
+      },
+      "fallback_fraction_ceiling_if_all_positive_remaining_budget_paid_for_forced_fixture_fallback": 0.0,
+      "at_measured_synthetic_maxima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 82.07694217666672,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 0.8846121215924894,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": -6.6984981001173445,
+        "residual_cpu_core_hours_for_other_work": -34.07694217666671,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 0,
+        "fits_measured_components": false
+      }
+    },
+    {
+      "centers_per_layer": 2115,
+      "pairs_per_center": 256,
+      "total_centers": 27495,
+      "total_paired_observations": 7038720,
+      "gaussian_per_layer_count_probability": 0.9831039157744144,
+      "gaussian_13_layer_count_probability_if_independent": 0.8012951924761142,
+      "pressure_scenarios_not_physical_P_estimates": [
+        {
+          "icc": 0,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.9831039157744144,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0001872264408246762
+        },
+        {
+          "icc": 0.01,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.8658918566847154,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0003527616440470247
+        },
+        {
+          "icc": 0.05,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.3681482387880672,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0006942542235941347
+        },
+        {
+          "icc": 0.1,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.03559576597073756,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0009638070936721277
+        }
+      ],
+      "hot_batch_size_measured": 128,
+      "reuse_measured_hot_blocks_at_larger_r": true,
+      "measured_bootstrap_subset_cpu_seconds_per_layer": null,
+      "included_measured_bootstrap_subset_cpu_core_hours": 0.0,
+      "theoretical_pair_only_cpu_milliseconds": 24.549918166939445,
+      "theoretical_center_only_cpu_seconds": 6.284779050736497,
+      "at_measured_synthetic_minima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 35.049319987500006,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 3.5522270507364992,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 17.297742385689435,
+        "residual_cpu_core_hours_for_other_work": 12.950680012499996,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 11406558,
+        "fits_measured_components": true
+      },
+      "at_measured_synthetic_medians": {
+        "measured_synthetic_component_projection_cpu_core_hours": 36.01364601250001,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 3.535843050736497,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 16.86853144818944,
+        "residual_cpu_core_hours_for_other_work": 11.98635398749999,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 11057228,
+        "fits_measured_components": true
+      },
+      "fallback_fraction_ceiling_if_all_positive_remaining_budget_paid_for_forced_fixture_fallback": 0.017832885457608864,
+      "at_measured_synthetic_maxima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 36.31209659999998,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 3.530787050736501,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 16.73563691693944,
+        "residual_cpu_core_hours_for_other_work": 11.68790340000002,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 10949977,
+        "fits_measured_components": true
+      }
+    },
+    {
+      "centers_per_layer": 1058,
+      "pairs_per_center": 512,
+      "total_centers": 13754,
+      "total_paired_observations": 7042048,
+      "gaussian_per_layer_count_probability": 0.9832427725548413,
+      "gaussian_13_layer_count_probability_if_independent": 0.8027677478551024,
+      "pressure_scenarios_not_physical_P_estimates": [
+        {
+          "icc": 0,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.9832427725548413,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0001871821949441518
+        },
+        {
+          "icc": 0.01,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.7845442714086434,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0004626847023363911
+        },
+        {
+          "icc": 0.05,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.04215973685550942,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0009644879327726876
+        },
+        {
+          "icc": 0.1,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.0007801232011288186,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0013510872550742807
+        }
+      ],
+      "hot_batch_size_measured": 128,
+      "reuse_measured_hot_blocks_at_larger_r": true,
+      "measured_bootstrap_subset_cpu_seconds_per_layer": 117.795265,
+      "included_measured_bootstrap_subset_cpu_core_hours": 0.42537179027777783,
+      "theoretical_pair_only_cpu_milliseconds": 24.53831612621783,
+      "theoretical_center_only_cpu_seconds": 12.563617856623528,
+      "at_measured_synthetic_minima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 28.39818439972222,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 6.98717617703941,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 20.694771830155087,
+        "residual_cpu_core_hours_for_other_work": 19.60181560027778,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 13653096,
+        "fits_measured_components": true
+      },
+      "at_measured_synthetic_medians": {
+        "measured_synthetic_component_projection_cpu_core_hours": 28.943171367500007,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 6.954408177039405,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 20.480166361405086,
+        "residual_cpu_core_hours_for_other_work": 19.056828632499993,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 13430982,
+        "fits_measured_components": true
+      },
+      "fallback_fraction_ceiling_if_all_positive_remaining_budget_paid_for_forced_fixture_fallback": 0.02833869569167381,
+      "at_measured_synthetic_maxima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 29.111783945833313,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 6.944296177039413,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 20.413719095780092,
+        "residual_cpu_core_hours_for_other_work": 18.888216054166687,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 13362828,
+        "fits_measured_components": true
+      }
+    },
+    {
+      "centers_per_layer": 529,
+      "pairs_per_center": 1024,
+      "total_centers": 6877,
+      "total_paired_observations": 7042048,
+      "gaussian_per_layer_count_probability": 0.983242772554841,
+      "gaussian_13_layer_count_probability_if_independent": 0.8027677478551,
+      "pressure_scenarios_not_physical_P_estimates": [
+        {
+          "icc": 0,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.983242772554841,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0001871821949441518
+        },
+        {
+          "icc": 0.01,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.5321781610131356,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0006272698503747492
+        },
+        {
+          "icc": 0.05,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 0.0009909603450001011,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.001351735414025008
+        },
+        {
+          "icc": 0.1,
+          "g_rate_used_as_hypothetical_clustered_joint_rate": 0.00010077998012970127,
+          "per_layer_joint_count_probability": 5.059810012602765e-06,
+          "marginal_p_0_001_bonferroni_normal_halfwidth": 0.0019024563293160263
+        }
+      ],
+      "hot_batch_size_measured": 128,
+      "reuse_measured_hot_blocks_at_larger_r": true,
+      "measured_bootstrap_subset_cpu_seconds_per_layer": null,
+      "included_measured_bootstrap_subset_cpu_core_hours": 0.0,
+      "theoretical_pair_only_cpu_milliseconds": 24.53831612621783,
+      "theoretical_center_only_cpu_seconds": 25.127235713247057,
+      "at_measured_synthetic_minima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 24.42627302916666,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 14.197027713247062,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 22.725272180905325,
+        "residual_cpu_core_hours_for_other_work": 23.57372697083334,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 14992691,
+        "fits_measured_components": true
+      },
+      "at_measured_synthetic_medians": {
+        "measured_synthetic_component_projection_cpu_core_hours": 24.761362495277787,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 14.131491713247053,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 22.617969446530328,
+        "residual_cpu_core_hours_for_other_work": 23.238637504722213,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 14832963,
+        "fits_measured_components": true
+      },
+      "fallback_fraction_ceiling_if_all_positive_remaining_budget_paid_for_forced_fixture_fallback": 0.034557306949401255,
+      "at_measured_synthetic_maxima": {
+        "measured_synthetic_component_projection_cpu_core_hours": 24.864985513333313,
+        "maximum_cpu_seconds_per_center_at_measured_hot_rate": 14.111267713247068,
+        "maximum_cpu_milliseconds_per_pair_at_measured_setup_rate": 22.584745813717827,
+        "residual_cpu_core_hours_for_other_work": 23.135014486666687,
+        "paired_draws_remaining_after_measured_setup_if_no_other_cost": 14783983,
+        "fits_measured_components": true
+      }
+    }
+  ],
+  "accounting": "Charges synthetic chart plus projection cache once per center and measured hot path once per paired realization. Subtracts one measured resampling subset per stratum only at matched center counts. Summed stage extrema describe observed trial ranges, not confidence bounds. r beyond the timing grid reuses 128-pair timing. Fallback ceilings are optimistic CPU accounting, without estimating its physical rate.",
+  "unmeasured": [
+    "Rebuilt physical chart, coefficients and per-stratum fallback distribution",
+    "Full-family resampling including all windows and both laws",
+    "Full fourth tensor, fixed-observation scores and independent physical review",
+    "Production cold input custody and contention"
+  ],
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  }
+}

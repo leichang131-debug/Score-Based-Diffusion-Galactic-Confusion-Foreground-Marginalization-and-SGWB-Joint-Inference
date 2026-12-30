@@ -1,0 +1,70 @@
+{
+  "schema": "tdcii-v194-step065a-tail-engineering-v1",
+  "scope": "full_shape_synthetic_and_read_only_archive",
+  "parent_commit": "e366e6c61e251ecd7ad7facd18c13edfd86b0f19",
+  "pinned_inputs_sha256": {
+    "configs/research/route-b/v194-step065a-tail-design/protocol.json": "4677823e1a13cc5d9f336cf35ed054aadd1b93752798e2a65384d12b9e3170fc",
+    "scripts/research/route-b/tdcii_v194_clustered_tail.py": "057187db89b52c9f9a7a832d6000d4260e49821c045ac28f97f5a81cee3d90fc",
+    "scripts/research/route-b/verify-tdcii-v194-step065a-tail-projections.py": "253a8e9231495f30ba4dab64aa31a72b5ccdcc68955f2f56c3f3fa276d768c15",
+    "results/research/route-b/v194-step065a-tail-design/tail-feasibility.json": "55a7ca02601e5287740537927158042f8d2112ee07c3183563f8424fb4fe6ede",
+    "results/research/route-b/v194-step065a-tail-design/projection-receipt.json": "4fe824a9d2643819b0fc0e00d686456f482c74d4ca598ab2d1c3b98c21409b64"
+  },
+  "projection": {
+    "synthetic_root": 991940733,
+    "dimension": 4740,
+    "window_dimensions": [60, 192, 4740],
+    "probes_per_window": 24,
+    "source_count": 218547,
+    "source_batches": 720,
+    "covariance_bands": 7,
+    "archive_control_ids": ["a-000", "a-012", "a-024", "a-048"],
+    "benchmark_repeats": [16, 32, 64, 128],
+    "max_full_oracle_repeats": 16,
+    "minimum_timing_trials": 3,
+    "max_threads": 1,
+    "synthetic_absolute_oracle_limit": 2e-10,
+    "same_key_indicator_mismatches_allowed": 0,
+    "unresolved_final_cells_allowed": 0,
+    "required_near_threshold_cases": "positive, negative, equality and adjacent binary64 endpoints at both levels, including an explicit joint positive",
+    "checkpoint_replay": "compare logical per-source-batch or per-draw state and outputs bitwise; reject changed or missing input or bad state",
+    "required_timing_parts": ["factor_or_chart_setup", "source_projection_cache", "keyed_draws_and_projection", "threshold_classification", "full_reference_or_fallback", "checkpoint_io_or_archive_read"],
+    "synthetic_geometry_note": "Frozen coordinate masks and full source/batch counts; report coefficient support footprints and chart complexity. This is no substitute for profiling rebuilt-physics factors."
+  },
+  "resampling": {
+    "synthetic_root": 991940734,
+    "original_fixture_root": 991940731,
+    "comparison_fixture_centers": 16,
+    "comparison_fixture_bootstrap_draws": 131072,
+    "scale_centers": [512, 1058],
+    "scale_bootstrap_draws": 4194304,
+    "scale_endpoints": "a documented representative endpoint subset; full-family cost must be bounded separately",
+    "chunk_rows": 4096,
+    "restart_after_completed_chunks": 3,
+    "memory_guard": "no draws-by-centers matrix allocation in production-sized probes",
+    "required_checks": ["exact_same_weight_counts_and_probability_interval", "exact_same_weight_amplitude_interval", "chunk_boundary_and_resume_invariance", "fingerprint_and_corrupt_state_rejection", "registered_center_pair_and_stream_checks_inherited"],
+    "max_threads": 1
+  },
+  "cost": {
+    "budget_cpu_core_hours": 48,
+    "layers": 13,
+    "family_alpha": 0.05,
+    "physical_cost_bound_certified": false,
+    "candidate_allocations_per_layer": [[512,64], [8457,64], [2115,256], [1058,512], [529,1024]],
+    "allocations_outside_original_grid": "conditional sensitivity only",
+    "full_g_joint_scenario_probability": 0.00010077998012970127,
+    "target_joint_g_count_power": 0.8,
+    "use_measured_cpu_seconds_not_wall_seconds": true,
+    "unmeasured_cost_and_physical_scope": "Keep chart/setup, all-source projection, repeated pair statistics, cold custody, fallback, full tensor, fixed-y score, resampling and independent audit distinct; label unmeasured items and conditional frontiers."
+  },
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  }
+}
