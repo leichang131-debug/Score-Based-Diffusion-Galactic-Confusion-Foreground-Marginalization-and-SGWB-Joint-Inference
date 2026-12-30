@@ -1,15 +1,32 @@
 # Route A and Route B implementation plan
 
-**[v1.9.3 is the active plan](route-ab-implementation-plan-v1.9.3.pdf).** [Item 05](../../../results/research/route-b/v191-step05-acc-confirmations/README.md) passed four quartets and 76 comparisons on one fixed G/P pair. Item 06 is eligible for development. LC5.9 production and the original P6.6.6 long chains remain paused.
+**[v1.9.4 is the active plan](route-ab-implementation-plan-v1.9.4.pdf).** This cumulative edition adds a 06.5a execution supplement to v1.9.3. The [original screen](../../../results/research/route-b/v193-step065a/README.md) missed the full-band moment criteria. The [rebuilt reference](../../../results/research/route-b/v193-step065a-development-reference/README.md) defines a new development baseline. Preserve the [historical SHA-256 failure](../../../results/research/route-b/v193-step065a-numerical-repair/input-rejection.json) and the original failed center receipts. Development B and confirmations A and B remain sealed. LC5.9 production and the original P6.6.6 long chains remain paused.
 
-[Editable LaTeX source](route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](v1.9.3-evidence.md) · [Development replay](v1.9.3-audit/README.md) · [Build verification](v1.9.3-verification.json)
+[Editable LaTeX source](route-ab-implementation-plan-v1.9.4.tex) · [Evidence register](v1.9.4-evidence.md) · [Diagnostic replay](v1.9.4-audit/README.md) · [Build verification](v1.9.4-verification.json)
+
+## Parallel work in 06.5a
+
+| Work | Scope until numerical handoff |
+| --- | --- |
+| Frozen replay | Keep both [execution groups](../../../results/research/route-b/v193-step065a-formal-execution/README.md) on the original 52 centers and 832 G/P pairs. Retain every outcome and audit all 52 centers. |
+| Whitening | Test the shared-factor bound separately. Keep the original relative limits of 2 × 10⁻¹¹ for whitening and 10⁻¹⁰ overall. Apply a registered rule to every center before issuing any supplemental decision. |
+| Computation | Benchmark fourth-moment kernels separately from the full Gaussian likelihood. Check numerical equivalence and restart behavior before adopting changes. |
+| Model calibration | Prepare per-axis amplitude and rank comparisons on synthetic examples. Physical screening of revised candidates follows the numerical handoff. |
+| Statistical design | Plan independent centers, paired realizations and tail-event precision. Validate false-approval and power bounds on independent development B before locking confirmation A. |
+
+The numerical handoff covers the two-day, 4,740-coordinate calculation. A separate stratified confirmation must pass before 06.5b can begin. Score learning's contribution to inference and 90-day feasibility remain open.
+
+## Research sequence
+
+[Item 05](../../../results/research/route-b/v191-step05-acc-confirmations/README.md) passed four quartets and 76 comparisons on one fixed G/P pair at 60 real coordinates.
 
 | Item | Work and decision |
 | --- | --- |
 | 06.0.1–06.0.2 | Freeze the computational protocol. Track each binary's source ID and phase across daily transforms and overlapping frequency bands. |
 | 06.0.3–06.0.5 | Check the stationary FFT operator and invertible window prewhitening. Compare a frequency-first hierarchical solver against the dense Gaussian D, including the determinant, likelihood differences and derivatives. |
 | 06.0.6–06.0.8 | Reuse D solves for normalized B projections. Test delayed acceptance against a fixed target and measure end-to-end cost on the A800. |
-| 06.1–06.6 | Validate overlapping frequency supports, fourth-order capacity and the joint 395-bin likelihood. Check posterior sampling and independent confirmations. |
+| 06.1–06.4 | Validate overlapping frequency supports, the dense Gaussian reference, fourth-order capacity and normalized grouped densities. |
+| 06.5a–06.6 | Complete the stratified moment checks, then confirm the likelihood in 06.5b before posterior sampling and independent confirmations in 06.6. |
 | 07 | Test unseen injections with the full Gaussian, linear, explicit and no-DSM controls. Separate score attribution from covariance improvements. |
 | 08 | Qualify longer windows and the 90-day candidate. Run equal-arm TD, static equal-arm FD and unequal-arm TD in sequence. Keep both full ten-parameter corner plots in the paper body. |
 
@@ -28,13 +45,12 @@ The ten-parameter TDC II study asks whether score learning improves inference be
 | Projected confirmation | [LC3](../../../results/research/route-b/p66-tdcii-lc58-lc3/README.md) passed 46 of 48 directional tests. An [independent repeat](../../../results/research/route-b/p66-tdcii-lc58-lc3-precision/README.md) resolved the two precision misses. The [LC4 grids](../../../results/research/route-b/p66-tdcii-lc58-lc4/README.md) use both receipts. |
 | Sampling | The [G retry and original P pilot](../../../results/research/route-b/p66-tdcii-lc59-g-retry/README.md) passed short-chain and restart checks. The replacement item 05 target has separate receipts. Keep the [original P6.6.6 results](../../../results/research/route-b/p66-tdcii-first-fit/slot-outcomes.json) separate. Those chains remain paused. |
 
-[06.4 grouped normalization and double-seed comparison](../../../results/research/route-b/v193-step064/README.md) passed the development gate. Both seeds can enter 06.5 independent screening with the grouped explicit control and the same-structure no-DSM comparison. The 4,740-coordinate resource overrun and the updated candidate’s pressure-layer residuals remain open.
-
-[06.5a independent development A](../../../results/research/route-b/v193-step065a/README.md) completed the frozen cohort. The full-band moment gates, the precision cross-check and rare-event design require further work. The next confirmatory streams remain sealed.
+[06.4 grouped normalization and double-seed comparison](../../../results/research/route-b/v193-step064/README.md) passed the development gate. The 06.5a comparison retains both seeds, the grouped explicit control and the same-structure no-DSM control. The 4,740-coordinate resource overrun and the updated candidate’s pressure-layer residuals remain open.
 
 ## Versions
 
-- [v1.9.3 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.9.3.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](v1.9.3-evidence.md) · [Development replay](v1.9.3-audit/README.md) · [Build verification](v1.9.3-verification.json)
+- [v1.9.4 cumulative plan and 06.5a supplement (PDF)](route-ab-implementation-plan-v1.9.4.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.4.tex) · [Evidence register](v1.9.4-evidence.md) · [Diagnostic replay](v1.9.4-audit/README.md) · [Build verification](v1.9.4-verification.json)
+- [v1.9.3 archived plan (PDF)](route-ab-implementation-plan-v1.9.3.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](v1.9.3-evidence.md) · [Development replay](v1.9.3-audit/README.md) · [Build verification](v1.9.3-verification.json)
 - [v1.9.2 archived plan (PDF)](route-ab-implementation-plan-v1.9.2.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.2.tex) · [Evidence register](v1.9.2-evidence.md) · [Development replay](v1.9.2-audit/README.md) · [Build verification](v1.9.2-verification.json)
 - [v1.9.1 execution and acceptance plan (PDF)](route-ab-implementation-plan-v1.9.1.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.1.tex) · [Evidence register](v1.9.1-evidence.md) · [Audit replay](v1.9.1-audit/README.md) · [Build verification](v1.9.1-verification.json)
 - [v1.9 historical plan (PDF)](route-ab-implementation-plan-v1.9.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.tex) · [Evidence register](v1.9-evidence.md) · [Audit replay](v1.9-audit/README.md) · [Build verification](v1.9-verification.json)
@@ -55,7 +71,7 @@ The [P2.8 handoff](../../../results/research/route-a/p2-tdcii-handoff/README.md)
 
 The [TDC II P1 acceptance and P2 handoff](../../../results/research/shared/p1-tdcii-acceptance/README.md) registers the equal-arm short pilot, unequal-arm response control and catalogue-selection checks.
 
-| Area | Action under v1.9.3 |
+| Area | Action under v1.9.4 |
 | --- | --- |
 | Data and catalogue | Retain the verified official `2.8_EQ` inputs, catalogue fields, short-window grid and response contract. Revalidate support and closure when extending the observation domain. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |
 | Route A | Reuse the [P3.8 frozen A-matched reference](../../../results/research/route-b/p3-tdcii-handoff/README.md) and the [A1–A5 pilot evidence](../../../results/research/route-a/p3-tdcii-figures/README.md). Compare the [finite-window reference](../../../results/research/route-a/p3-tdcii-correlated/README.md) with contiguous frequency blocks on new observations. |
@@ -77,10 +93,14 @@ plan=docs/research-plan/route-ab
   cd "$plan" || exit 1
   for pass in 1 2 3; do
     xelatex -interaction=nonstopmode -halt-on-error -output-directory="$build" \
-      route-ab-implementation-plan-v1.9.3.tex || exit 1
+      route-ab-implementation-plan-v1.9.4.tex || exit 1
   done
 )
 ```
+
+## Replay v1.9.4
+
+Follow the [diagnostic instructions](v1.9.4-audit/README.md) to check the [30 December snapshot](../../../results/research/route-b/v193-step065a-formal-execution/a800-handoff/20261230-morning-evidence/README.md). The snapshot contains 20 terminal outcomes, including failures at `a-004`, `a-008` and `a-022`. Two further centers have direction records. The exploratory joint bound covers 132 direction endpoints across those 22 centers. It leaves the original decisions unchanged.
 
 ## Replay v1.9.3
 
