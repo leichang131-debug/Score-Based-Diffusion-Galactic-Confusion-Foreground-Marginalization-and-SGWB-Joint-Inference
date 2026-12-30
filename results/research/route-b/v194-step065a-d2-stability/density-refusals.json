@@ -1,0 +1,31 @@
+{
+  "script_sha256": "8f88a438e61ffbdb72ec9b86f6bd771131059ed2dba8fa0eeef9f7da957bd3fc",
+  "scope": "local_synthetic_fail_closed_qa",
+  "protocol_sha256": "7b37b3ae3941fc495f651afeab241baee0679bb19449c03a3c30bc5ff6ac2412",
+  "selection_sha256": "7cbc184c10b1b7c953f5f2d50e9f8dd32d86596eb07926f32698b34f10f1bb4b",
+  "cases": {
+    "mutated_protocol": {
+      "exit_code": 1,
+      "output_written": false,
+      "exception": "ValueError",
+      "reason": "D2 stability protocol fingerprint differs"
+    },
+    "mutated_locked_candidate": {
+      "exit_code": 1,
+      "output_written": false,
+      "exception": "ValueError",
+      "reason": "Synthetic confirmation lock or bound development receipts differ"
+    },
+    "mutated_bound_receipt_bytes": {
+      "exit_code": 1,
+      "output_written": false,
+      "exception": "ValueError",
+      "reason": "Synthetic confirmation lock or bound development receipts differ"
+    },
+    "missing_bound_receipt": {
+      "exit_code": 1,
+      "output_written": false,
+      "exception": "FileNotFoundError"
+    }
+  }
+}

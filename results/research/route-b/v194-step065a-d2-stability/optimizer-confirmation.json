@@ -1,0 +1,2180 @@
+{
+  "scope": "synthetic_optimizer_only",
+  "phase": "confirmation",
+  "implementation_sha256": "cb0a82518c40ea2d6255b6dce0b204a005115d88c5b9098260b32be7b333124e",
+  "protocol_sha256": "7b37b3ae3941fc495f651afeab241baee0679bb19449c03a3c30bc5ff6ac2412",
+  "selection_sha256": "7cbc184c10b1b7c953f5f2d50e9f8dd32d86596eb07926f32698b34f10f1bb4b",
+  "optimizer_stream_key": [
+    194065520,
+    84011,
+    410
+  ],
+  "frozen_adam": {
+    "learning_rate": 0.008,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "ema_decay": 0.95,
+    "updates": 24,
+    "interrupt_after": 11,
+    "batch_size": 16
+  },
+  "original_train_weights": {
+    "E_group": [
+      1,
+      0.2,
+      0,
+      0
+    ],
+    "B": [
+      1,
+      0.2,
+      0.05,
+      1
+    ],
+    "B_noDSM": [
+      1,
+      0.2,
+      0.05,
+      0
+    ]
+  },
+  "recovery_restarts_fresh_process": true,
+  "recovery_refusals": {
+    "wrong_schedule_or_scope": true,
+    "wrong_cursor": true,
+    "malformed_checkpoint": true
+  },
+  "gradient_checks": [
+    {
+      "fixture": "exact_zero",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 1.6263032587282567e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 1.3010426069826053e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 9.740878893424454e-21,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 10.82277671165973,
+      "legacy_axis_gradient_norm": 0.0008099408780034629,
+      "bounded_axis_gradient_norm": 0.0008099408780034629,
+      "uniform_axis_gradient_norm": 0.2073448647688865,
+      "mass_coordinate_bound_ratio_max": 0.00390625,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.3301999411600594,
+          "bounded_axis": 2.4729759556948245e-05,
+          "cosine": 0.9995171089897381
+        },
+        "hidden_bias": {
+          "original": 0.3341966289256978,
+          "bounded_axis": 2.497117425903486e-05,
+          "cosine": 0.9999147681572144
+        },
+        "hidden_out": {
+          "original": 1.6210008330220222,
+          "bounded_axis": 0.00012133327231874238,
+          "cosine": 0.999807582110433
+        },
+        "output_bias": {
+          "original": 10.690375702558757,
+          "bounded_axis": 0.0008000295884139704,
+          "cosine": 0.9999656216556421
+        }
+      },
+      "legacy_axis_over_original": 7.483669852773431e-05,
+      "bounded_axis_over_original": 7.483669852773431e-05,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "exact_zero",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 7.450580596923828e-09,
+      "logit_analytic_limit": 1.1658165637684626e-06,
+      "shared_analytic_error": 4.470348358154297e-08,
+      "shared_analytic_limit": 3.64684304230813e-06,
+      "logit_finite_difference_error": 4.0745362639427185e-10,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 852719959773.7184,
+      "legacy_axis_gradient_norm": 162133452.34907404,
+      "bounded_axis_gradient_norm": 162133452.34907404,
+      "uniform_axis_gradient_norm": 41506163801.36295,
+      "mass_coordinate_bound_ratio_max": 0.00390625,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 29312861805.220837,
+          "bounded_axis": 5278797.100190662,
+          "cosine": 0.6141395593191501
+        },
+        "hidden_bias": {
+          "original": 29674555668.78574,
+          "bounded_axis": 5351667.97831837,
+          "cosine": 0.6125597773153153
+        },
+        "hidden_out": {
+          "original": 127704956610.38033,
+          "bounded_axis": 24317157.94766852,
+          "cosine": 0.5999511873684424
+        },
+        "output_bias": {
+          "original": 842070632864.1804,
+          "bounded_axis": 160123159.32120022,
+          "cosine": 0.6002625801278189
+        }
+      },
+      "legacy_axis_over_original": 0.00019013680926631353,
+      "bounded_axis_over_original": 0.00019013680926631353,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "zero_or_near_zero_signal",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 2.168404344971009e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 8.673617379884035e-19,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 6.776263578034403e-21,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 1.4286783339430411,
+      "legacy_axis_gradient_norm": 0.002720956326151144,
+      "bounded_axis_gradient_norm": 0.002720956326151144,
+      "uniform_axis_gradient_norm": 0.2107523611590598,
+      "mass_coordinate_bound_ratio_max": 0.024673080959748597,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.05631773589012143,
+          "bounded_axis": 9.052930321792741e-05,
+          "cosine": 0.24882817640092134
+        },
+        "hidden_bias": {
+          "original": 0.06501478570561219,
+          "bounded_axis": 0.00010367037341187724,
+          "cosine": 0.2253663564166382
+        },
+        "hidden_out": {
+          "original": 0.26030696446008755,
+          "bounded_axis": 0.0004704519805340686,
+          "cosine": 0.3703098333318229
+        },
+        "output_bias": {
+          "original": 1.4021281882893952,
+          "bounded_axis": 0.0026764407637325026,
+          "cosine": 0.33265580954168805
+        }
+      },
+      "legacy_axis_over_original": 0.0019045269053962035,
+      "bounded_axis_over_original": 0.0019045269053962035,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "zero_or_near_zero_signal",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 1.4901161193847656e-08,
+      "logit_analytic_limit": 1.059691266108894e-06,
+      "shared_analytic_error": 1.7881393432617188e-07,
+      "shared_analytic_limit": 1.9422491818940486e-06,
+      "logit_finite_difference_error": 9.313225746154785e-10,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 110942883695.71701,
+      "legacy_axis_gradient_norm": 197004592.44144753,
+      "bounded_axis_gradient_norm": 197004592.44144753,
+      "uniform_axis_gradient_norm": 15454672723.162525,
+      "mass_coordinate_bound_ratio_max": 0.02467992049172619,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 4249285396.2901654,
+          "bounded_axis": 7219588.847354865,
+          "cosine": 0.9754210885571479
+        },
+        "hidden_bias": {
+          "original": 4920806681.498653,
+          "bounded_axis": 8467167.864156445,
+          "cosine": 0.9834345078341997
+        },
+        "hidden_out": {
+          "original": 20103357425.627113,
+          "bounded_axis": 34535093.73365092,
+          "cosine": 0.971917306590374
+        },
+        "output_bias": {
+          "original": 108912385421.32417,
+          "bounded_axis": 193634504.54158252,
+          "cosine": 0.9772907208266032
+        }
+      },
+      "legacy_axis_over_original": 0.0017757298699912283,
+      "bounded_axis_over_original": 0.0017757298699912283,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "well_conditioned",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 5.421010862427522e-20,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 2.710505431213761e-19,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 1.5246593050577406e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.25690898717635924,
+      "legacy_axis_gradient_norm": 0.005476909666948144,
+      "bounded_axis_gradient_norm": 0.005417261666109683,
+      "uniform_axis_gradient_norm": 0.21922223920990738,
+      "mass_coordinate_bound_ratio_max": 0.05914707218962547,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.008130338375473419,
+          "bounded_axis": 0.00017007733872613973,
+          "cosine": 0.7642788903693752
+        },
+        "hidden_bias": {
+          "original": 0.009684914737541229,
+          "bounded_axis": 0.00020061828847795635,
+          "cosine": 0.7659453926459693
+        },
+        "hidden_out": {
+          "original": 0.05628149547620722,
+          "bounded_axis": 0.0011871552754525025,
+          "cosine": 0.7791449941999682
+        },
+        "output_bias": {
+          "original": 0.250349198088133,
+          "bounded_axis": 0.005279035168688191,
+          "cosine": 0.7796959115303681
+        }
+      },
+      "legacy_axis_over_original": 0.021318482187578872,
+      "bounded_axis_over_original": 0.021086306577476472,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "well_conditioned",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 1.1102230246251565e-16,
+      "logit_analytic_limit": 1.0000000015667252e-06,
+      "shared_analytic_error": 5.551115123125783e-16,
+      "shared_analytic_limit": 1.000000021930076e-06,
+      "logit_finite_difference_error": 9.540979117872439e-18,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 9.583131289000558,
+      "legacy_axis_gradient_norm": 103800536.38316958,
+      "bounded_axis_gradient_norm": 1.7958208493716905,
+      "uniform_axis_gradient_norm": 1.8250525755352984,
+      "mass_coordinate_bound_ratio_max": 0.9847209020573678,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.33018546573932234,
+          "bounded_axis": 0.04933768515543704,
+          "cosine": 0.7851624770669934
+        },
+        "hidden_bias": {
+          "original": 0.3791072533410473,
+          "bounded_axis": 0.05809271489480567,
+          "cosine": 0.7718893855822353
+        },
+        "hidden_out": {
+          "original": 2.150417705226959,
+          "bounded_axis": 0.3926303169834532,
+          "cosine": 0.8119126266980026
+        },
+        "output_bias": {
+          "original": 9.325200493498606,
+          "bounded_axis": 1.750715564140328,
+          "cosine": 0.7990062920240483
+        }
+      },
+      "legacy_axis_over_original": 10831588.679402838,
+      "bounded_axis_over_original": 0.18739395247907323,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "cross_group_overlap",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 1.7618285302889447e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 1.6263032587282567e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 2.710505431213761e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.09938311423144183,
+      "legacy_axis_gradient_norm": 0.0036958188840610752,
+      "bounded_axis_gradient_norm": 0.003073797667043644,
+      "uniform_axis_gradient_norm": 0.11904211411467132,
+      "mass_coordinate_bound_ratio_max": 0.0688905233435974,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.003569609627616511,
+          "bounded_axis": 9.699540735149756e-05,
+          "cosine": 0.8589733422491722
+        },
+        "hidden_bias": {
+          "original": 0.005008234345804833,
+          "bounded_axis": 0.00013624306355736508,
+          "cosine": 0.8572866112606696
+        },
+        "hidden_out": {
+          "original": 0.014809965930913466,
+          "bounded_axis": 0.00045704561845421373,
+          "cosine": 0.8574439278368733
+        },
+        "output_bias": {
+          "original": 0.09808080229743703,
+          "bounded_axis": 0.003035024072253789,
+          "cosine": 0.8562026670244471
+        }
+      },
+      "legacy_axis_over_original": 0.037187593814521754,
+      "bounded_axis_over_original": 0.03092877186244569,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "cross_group_overlap",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 1.1102230246251565e-16,
+      "logit_analytic_limit": 1.0000000005826697e-06,
+      "shared_analytic_error": 2.220446049250313e-16,
+      "shared_analytic_limit": 1.000000008953258e-06,
+      "logit_finite_difference_error": 9.974659986866641e-18,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 8.45495632602463,
+      "legacy_axis_gradient_norm": 180758991.0962587,
+      "bounded_axis_gradient_norm": 1.3055921690586203,
+      "uniform_axis_gradient_norm": 1.3245122617595442,
+      "mass_coordinate_bound_ratio_max": 1.579223993632216,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.2555227329101092,
+          "bounded_axis": 0.03749438136977073,
+          "cosine": 0.9627616124266419
+        },
+        "hidden_bias": {
+          "original": 0.3526687163661674,
+          "bounded_axis": 0.05175840222000787,
+          "cosine": 0.9631193308374721
+        },
+        "hidden_out": {
+          "original": 1.299291120485204,
+          "bounded_axis": 0.20059000769394408,
+          "cosine": 0.9376134462619651
+        },
+        "output_bias": {
+          "original": 8.34316858086153,
+          "bounded_axis": 1.288506810182184,
+          "cosine": 0.9377410114278263
+        }
+      },
+      "legacy_axis_over_original": 21379056.74803744,
+      "bounded_axis_over_original": 0.15441737588164295,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "near_singular",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 2.659683454378503e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 1.2671612890924333e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 4.16634330930709e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.0020721005798979056,
+      "legacy_axis_gradient_norm": 0.0032663110845157395,
+      "bounded_axis_gradient_norm": 8.227268904799888e-05,
+      "uniform_axis_gradient_norm": 0.00320740114975392,
+      "mass_coordinate_bound_ratio_max": 0.11390924066971678,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.00030245767684632856,
+          "bounded_axis": 1.2589356385260012e-05,
+          "cosine": 0.8055656548745909
+        },
+        "hidden_bias": {
+          "original": 4.5893748991903325e-05,
+          "bounded_axis": 1.8335443824682283e-06,
+          "cosine": 0.928402602392964
+        },
+        "hidden_out": {
+          "original": 0.0017772842829396507,
+          "bounded_axis": 7.133462785489343e-05,
+          "cosine": 0.8484845394982106
+        },
+        "output_bias": {
+          "original": 0.0010204285905192594,
+          "bounded_axis": 3.896552903265966e-05,
+          "cosine": 0.8759993152721718
+        }
+      },
+      "legacy_axis_over_original": 1.5763284447691597,
+      "bounded_axis_over_original": 0.03970496888334085,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "near_singular",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 2.220446049250313e-16,
+      "logit_analytic_limit": 1.0000000006178916e-06,
+      "shared_analytic_error": 1.5543122344752192e-15,
+      "shared_analytic_limit": 1.0000000094235056e-06,
+      "logit_finite_difference_error": 8.673617379884035e-18,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 10.13833839403433,
+      "legacy_axis_gradient_norm": 331889523.2845602,
+      "bounded_axis_gradient_norm": 1.6376026746510872,
+      "uniform_axis_gradient_norm": 1.6516217590769748,
+      "mass_coordinate_bound_ratio_max": 1.975053618143903,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.5089708864560389,
+          "bounded_axis": 0.07910976107972183,
+          "cosine": 0.9330370464804062
+        },
+        "hidden_bias": {
+          "original": 0.3993305933093107,
+          "bounded_axis": 0.06207165270238822,
+          "cosine": 0.9327213761285776
+        },
+        "hidden_out": {
+          "original": 2.5503147571183407,
+          "bounded_axis": 0.41202258553679516,
+          "cosine": 0.9477787964627162
+        },
+        "output_bias": {
+          "original": 9.790979713264775,
+          "bounded_axis": 1.5817296433539685,
+          "cosine": 0.9477003879295909
+        }
+      },
+      "legacy_axis_over_original": 32736086.56422959,
+      "bounded_axis_over_original": 0.16152574623221264,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "duplicated_groups",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 3.5405977195229754e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 1.0875903042745216e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 6.013933925505532e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.00686037748161758,
+      "legacy_axis_gradient_norm": 0.0033220187970818514,
+      "bounded_axis_gradient_norm": 0.0002704458604867265,
+      "uniform_axis_gradient_norm": 0.010167491491195639,
+      "mass_coordinate_bound_ratio_max": 0.10340567737710558,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.0010458181289850412,
+          "bounded_axis": 4.152083898549846e-05,
+          "cosine": 0.6746005508389775
+        },
+        "hidden_bias": {
+          "original": 5.974757002757428e-05,
+          "bounded_axis": 1.92079319094591e-06,
+          "cosine": 0.8140390079363594
+        },
+        "hidden_out": {
+          "original": 0.006423300144401556,
+          "bounded_axis": 0.00025624249348125543,
+          "cosine": 0.8577602229873338
+        },
+        "output_bias": {
+          "original": 0.0021699514082528398,
+          "bounded_axis": 7.584905057001614e-05,
+          "cosine": 0.9207966854569539
+        }
+      },
+      "legacy_axis_over_original": 0.48423265425018075,
+      "bounded_axis_over_original": 0.03942142560105296,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "duplicated_groups",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 2.220446049250313e-16,
+      "logit_analytic_limit": 1.0000000008445687e-06,
+      "shared_analytic_error": 1.5543122344752192e-15,
+      "shared_analytic_limit": 1.0000000116754072e-06,
+      "logit_finite_difference_error": 7.806255641895632e-18,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 10.232712482570198,
+      "legacy_axis_gradient_norm": 340542126.4063098,
+      "bounded_axis_gradient_norm": 1.6999514981038828,
+      "uniform_axis_gradient_norm": 1.721402799945432,
+      "mass_coordinate_bound_ratio_max": 1.9737152580787525,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.552100132455122,
+          "bounded_axis": 0.08599419230158538,
+          "cosine": 0.9815075585577397
+        },
+        "hidden_bias": {
+          "original": 0.4043938045829721,
+          "bounded_axis": 0.06298519840508075,
+          "cosine": 0.9815519733385075
+        },
+        "hidden_out": {
+          "original": 3.0321053868485497,
+          "bounded_axis": 0.5040079114905226,
+          "cosine": 0.9549686320561144
+        },
+        "output_bias": {
+          "original": 9.749173953138284,
+          "bounded_axis": 1.6200151186741647,
+          "cosine": 0.9549835441726346
+        }
+      },
+      "legacy_axis_over_original": 33279751.286510713,
+      "bounded_axis_over_original": 0.16612911786581322,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "outside_fixed_span_or_capacity",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 4.336808689942018e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 1.951563910473908e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 4.404571325722362e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.41496465999031423,
+      "legacy_axis_gradient_norm": 0.00324197532460595,
+      "bounded_axis_gradient_norm": 0.00324197532460595,
+      "uniform_axis_gradient_norm": 0.8299456830991232,
+      "mass_coordinate_bound_ratio_max": 0.0078125,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.01117160299812059,
+          "bounded_axis": 8.727984886306491e-05,
+          "cosine": 0.9999999999973516
+        },
+        "hidden_bias": {
+          "original": 0.01429480740837532,
+          "bounded_axis": 0.00011168038201565747,
+          "cosine": 0.9999999999999968
+        },
+        "hidden_out": {
+          "original": 0.06338101693945296,
+          "bounded_axis": 0.0004951736597130858,
+          "cosine": 0.9999999999959983
+        },
+        "output_bias": {
+          "original": 0.4096942390371236,
+          "bounded_axis": 0.003200799395828405,
+          "cosine": 0.9999999999999999
+        }
+      },
+      "legacy_axis_over_original": 0.007812654033434127,
+      "bounded_axis_over_original": 0.007812654033434127,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "outside_fixed_span_or_capacity",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 2.9802322387695312e-08,
+      "logit_analytic_limit": 1.1521318016062715e-06,
+      "shared_analytic_error": 1.4901161193847656e-07,
+      "shared_analytic_limit": 3.4237715567139936e-06,
+      "logit_finite_difference_error": 1.862645149230957e-09,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 41388168054.37268,
+      "legacy_axis_gradient_norm": 323345061.31257355,
+      "bounded_axis_gradient_norm": 323345061.31257355,
+      "uniform_axis_gradient_norm": 82776335696.01883,
+      "mass_coordinate_bound_ratio_max": 0.0078125,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 1115580591.8850403,
+          "bounded_axis": 8715473.335316706,
+          "cosine": 0.9999999999999998
+        },
+        "hidden_bias": {
+          "original": 1437380678.5766733,
+          "bounded_axis": 11229536.500808796,
+          "cosine": 1.0
+        },
+        "hidden_out": {
+          "original": 6315917041.8543415,
+          "bounded_axis": 49343101.65859705,
+          "cosine": 1.0000000000000013
+        },
+        "output_bias": {
+          "original": 40862930187.949974,
+          "bounded_axis": 319241640.4989482,
+          "cosine": 1.0000000000000002
+        }
+      },
+      "legacy_axis_over_original": 0.007812499961046524,
+      "bounded_axis_over_original": 0.007812499961046524,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "capacity_limited",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 1.734723475976807e-18,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 6.938893903907228e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 4.607859233063394e-19,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.08003609601204295,
+      "legacy_axis_gradient_norm": 0.016183582635320527,
+      "bounded_axis_gradient_norm": 0.03796202653834352,
+      "uniform_axis_gradient_norm": 0.07247407022239369,
+      "mass_coordinate_bound_ratio_max": 0.9053007948366963,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.0027348439432716577,
+          "bounded_axis": 0.0012682412762556592,
+          "cosine": 0.9906159381267404
+        },
+        "hidden_bias": {
+          "original": 0.0028073554995751006,
+          "bounded_axis": 0.0012975269859354778,
+          "cosine": 0.9905437135629874
+        },
+        "hidden_out": {
+          "original": 0.014947005578286161,
+          "bounded_axis": 0.007063618507645069,
+          "cosine": 0.9884991643399342
+        },
+        "output_bias": {
+          "original": 0.07853026851346298,
+          "bounded_axis": 0.037254915652331334,
+          "cosine": 0.9888946932785293
+        }
+      },
+      "legacy_axis_over_original": 0.20220354866990764,
+      "bounded_axis_over_original": 0.4743113223892306,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "capacity_limited",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 8.673617379884035e-19,
+      "logit_analytic_limit": 1.0000000000012487e-06,
+      "shared_analytic_error": 6.071532165918825e-18,
+      "shared_analytic_limit": 1.0000000000191173e-06,
+      "logit_finite_difference_error": 7.792703114739563e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.009754414437185012,
+      "legacy_axis_gradient_norm": 0.009899759325638286,
+      "bounded_axis_gradient_norm": 0.0056063159104890875,
+      "uniform_axis_gradient_norm": 0.009018972043083483,
+      "mass_coordinate_bound_ratio_max": 0.903174800102218,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.0002775908977216409,
+          "bounded_axis": 0.000158267864481335,
+          "cosine": 0.6598009432561953
+        },
+        "hidden_bias": {
+          "original": 0.00028834749474769756,
+          "bounded_axis": 0.00016422439007270076,
+          "cosine": 0.6596686943471273
+        },
+        "hidden_out": {
+          "original": 0.001835325453801941,
+          "bounded_axis": 0.0010534227657882716,
+          "cosine": 0.786602322041088
+        },
+        "output_bias": {
+          "original": 0.009571832661866009,
+          "bounded_axis": 0.005501732472367213,
+          "cosine": 0.7872451404182466
+        }
+      },
+      "legacy_axis_over_original": 1.01490042169002,
+      "bounded_axis_over_original": 0.5747465362059183,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "wide_dynamic_range",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 1.0842021724855044e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 8.673617379884035e-19,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 1.1858461261560205e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.31338896016192547,
+      "legacy_axis_gradient_norm": 0.003952729201290717,
+      "bounded_axis_gradient_norm": 0.002276934422448196,
+      "uniform_axis_gradient_norm": 0.25655432276147627,
+      "mass_coordinate_bound_ratio_max": 0.07758993982810078,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.017617494127060134,
+          "bounded_axis": 0.00013229520793020294,
+          "cosine": 0.8985415195768813
+        },
+        "hidden_bias": {
+          "original": 0.013466258060532737,
+          "bounded_axis": 0.00010349518420778195,
+          "cosine": 0.899359495547854
+        },
+        "hidden_out": {
+          "original": 0.0710291077520433,
+          "bounded_axis": 0.0005078242562254528,
+          "cosine": 0.7818891326570584
+        },
+        "output_bias": {
+          "original": 0.3044269863166728,
+          "bounded_axis": 0.002213217479987691,
+          "cosine": 0.781920849287811
+        }
+      },
+      "legacy_axis_over_original": 0.012612854004966782,
+      "bounded_axis_over_original": 0.0072655221207273005,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "wide_dynamic_range",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 2.842170943040401e-14,
+      "logit_analytic_limit": 1.0000000894132953e-06,
+      "shared_analytic_error": 1.5631940186722204e-13,
+      "shared_analytic_limit": 1.0000013286240574e-06,
+      "logit_finite_difference_error": 2.0539125955565396e-15,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 4095.495456127516,
+      "legacy_axis_gradient_norm": 211758799.55990902,
+      "bounded_axis_gradient_norm": 243.53517543821218,
+      "uniform_axis_gradient_norm": 244.11964601694066,
+      "mass_coordinate_bound_ratio_max": 1.5966933937429504,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 228.14041703824506,
+          "bounded_axis": 12.540119409804392,
+          "cosine": 0.9405776912670343
+        },
+        "hidden_bias": {
+          "original": 168.85886356153924,
+          "bounded_axis": 9.283292038421727,
+          "cosine": 0.9404520664341
+        },
+        "hidden_out": {
+          "original": 952.1344164483827,
+          "bounded_axis": 56.63037279627849,
+          "cosine": 0.9428913957003865
+        },
+        "output_bias": {
+          "original": 3973.155133956633,
+          "bounded_axis": 236.3449776212571,
+          "cosine": 0.9428676280660225
+        }
+      },
+      "legacy_axis_over_original": 51705.29471424123,
+      "bounded_axis_over_original": 0.05946415471511381,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "archived_frame_synthetic",
+      "arm": "B",
+      "pressure": false,
+      "logit_analytic_error": 1.2197274440461925e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 6.505213034913027e-19,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 1.6940658945086007e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.05949286638288342,
+      "legacy_axis_gradient_norm": 0.0032203182754702536,
+      "bounded_axis_gradient_norm": 0.0026134890116328827,
+      "uniform_axis_gradient_norm": 0.07155080275749887,
+      "mass_coordinate_bound_ratio_max": 0.05798838546681252,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.002484827173049505,
+          "bounded_axis": 0.00010619028352131185,
+          "cosine": 0.9409746739817424
+        },
+        "hidden_bias": {
+          "original": 0.0025442301993516742,
+          "bounded_axis": 0.0001084262521411042,
+          "cosine": 0.9425452890773209
+        },
+        "hidden_out": {
+          "original": 0.007898179968207124,
+          "bounded_axis": 0.00034584673697960237,
+          "cosine": 0.9457251276345292
+        },
+        "output_bias": {
+          "original": 0.05885891971701667,
+          "bounded_axis": 0.0025860553396976414,
+          "cosine": 0.9388704612700598
+        }
+      },
+      "legacy_axis_over_original": 0.05412948595794614,
+      "bounded_axis_over_original": 0.043929451891139754,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "archived_frame_synthetic",
+      "arm": "B",
+      "pressure": true,
+      "logit_analytic_error": 2.220446049250313e-16,
+      "logit_analytic_limit": 1.0000000018346473e-06,
+      "shared_analytic_error": 2.220446049250313e-15,
+      "shared_analytic_limit": 1.0000000274001214e-06,
+      "logit_finite_difference_error": 4.163336342344337e-17,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 21.395497546692273,
+      "legacy_axis_gradient_norm": 210474455.2324164,
+      "bounded_axis_gradient_norm": 3.2599879945854036,
+      "uniform_axis_gradient_norm": 3.2844616953782544,
+      "mass_coordinate_bound_ratio_max": 1.5753423096453891,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.8183334654012434,
+          "bounded_axis": 0.15543643073958352,
+          "cosine": 0.8353880646624147
+        },
+        "hidden_bias": {
+          "original": 0.7802193653230517,
+          "bounded_axis": 0.14857466280101891,
+          "cosine": 0.8345988893266739
+        },
+        "hidden_out": {
+          "original": 2.737853548527089,
+          "bounded_axis": 0.4165980311214282,
+          "cosine": 0.8840136542603242
+        },
+        "output_bias": {
+          "original": 21.18945637100471,
+          "bounded_axis": 3.226101810371026,
+          "cosine": 0.8839973642887639
+        }
+      },
+      "legacy_axis_over_original": 9837324.641462034,
+      "bounded_axis_over_original": 0.1523679450534393,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "cross_group_overlap",
+      "arm": "E_group",
+      "pressure": false,
+      "logit_analytic_error": 1.7618285302889447e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 1.6263032587282567e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 2.710505431213761e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.09938381745523488,
+      "legacy_axis_gradient_norm": 0.0036958188840610752,
+      "bounded_axis_gradient_norm": 0.003073797667043644,
+      "uniform_axis_gradient_norm": 0.11904211411467132,
+      "mass_coordinate_bound_ratio_max": 0.0688905233435974,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.0035699111244639893,
+          "bounded_axis": 9.699540735149756e-05,
+          "cosine": 0.8589499759733319
+        },
+        "hidden_bias": {
+          "original": 0.005008241796290911,
+          "bounded_axis": 0.00013624306355736508,
+          "cosine": 0.857287616207812
+        },
+        "hidden_out": {
+          "original": 0.014810876700611642,
+          "bounded_axis": 0.00045704561845421373,
+          "cosine": 0.8574206703483895
+        },
+        "output_bias": {
+          "original": 0.09808136597747831,
+          "bounded_axis": 0.003035024072253789,
+          "cosine": 0.8562151704431002
+        }
+      },
+      "legacy_axis_over_original": 0.037187330681131975,
+      "bounded_axis_over_original": 0.030928553015466168,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "cross_group_overlap",
+      "arm": "E_group",
+      "pressure": true,
+      "logit_analytic_error": 1.1102230246251565e-16,
+      "logit_analytic_limit": 1.0000000005826697e-06,
+      "shared_analytic_error": 2.220446049250313e-16,
+      "shared_analytic_limit": 1.000000008953258e-06,
+      "logit_finite_difference_error": 9.974659986866641e-18,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 8.454956454056347,
+      "legacy_axis_gradient_norm": 180758991.0962587,
+      "bounded_axis_gradient_norm": 1.3055921690586203,
+      "uniform_axis_gradient_norm": 1.3245122617595442,
+      "mass_coordinate_bound_ratio_max": 1.579223993632216,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.25552264746541326,
+          "bounded_axis": 0.03749438136977073,
+          "cosine": 0.9627616777837755
+        },
+        "hidden_bias": {
+          "original": 0.35266902439219233,
+          "bounded_axis": 0.05175840222000787,
+          "cosine": 0.963119211282945
+        },
+        "hidden_out": {
+          "original": 1.2992905808970316,
+          "bounded_axis": 0.20059000769394408,
+          "cosine": 0.9376141728448166
+        },
+        "output_bias": {
+          "original": 8.34316878423587,
+          "bounded_axis": 1.288506810182184,
+          "cosine": 0.9377406848465851
+        }
+      },
+      "legacy_axis_over_original": 21379056.42429865,
+      "bounded_axis_over_original": 0.1544173735433315,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "cross_group_overlap",
+      "arm": "B_noDSM",
+      "pressure": false,
+      "logit_analytic_error": 1.7618285302889447e-19,
+      "logit_analytic_limit": 1e-06,
+      "shared_analytic_error": 1.6263032587282567e-18,
+      "shared_analytic_limit": 1e-06,
+      "logit_finite_difference_error": 2.710505431213761e-20,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 0.0993837787227146,
+      "legacy_axis_gradient_norm": 0.0036958188840610752,
+      "bounded_axis_gradient_norm": 0.003073797667043644,
+      "uniform_axis_gradient_norm": 0.11904211411467132,
+      "mass_coordinate_bound_ratio_max": 0.0688905233435974,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.003569863522556183,
+          "bounded_axis": 9.699540735149756e-05,
+          "cosine": 0.8589533905518987
+        },
+        "hidden_bias": {
+          "original": 0.005008244257370719,
+          "bounded_axis": 0.00013624306355736508,
+          "cosine": 0.8572889423886124
+        },
+        "hidden_out": {
+          "original": 0.01481072841308381,
+          "bounded_axis": 0.00045704561845421373,
+          "cosine": 0.8574227492991267
+        },
+        "output_bias": {
+          "original": 0.0980813507297295,
+          "bounded_axis": 0.003035024072253789,
+          "cosine": 0.8562151969290559
+        }
+      },
+      "legacy_axis_over_original": 0.037187345174030696,
+      "bounded_axis_over_original": 0.03092856506915161,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    },
+    {
+      "fixture": "cross_group_overlap",
+      "arm": "B_noDSM",
+      "pressure": true,
+      "logit_analytic_error": 1.1102230246251565e-16,
+      "logit_analytic_limit": 1.0000000005826697e-06,
+      "shared_analytic_error": 2.220446049250313e-16,
+      "shared_analytic_limit": 1.000000008953258e-06,
+      "logit_finite_difference_error": 9.974659986866641e-18,
+      "logit_finite_difference_limit": 1e-06,
+      "zero_coefficient_original_bitwise": true,
+      "weighted_original_gradient_norm": 8.454956888030313,
+      "legacy_axis_gradient_norm": 180758991.0962587,
+      "bounded_axis_gradient_norm": 1.3055921690586203,
+      "uniform_axis_gradient_norm": 1.3245122617595442,
+      "mass_coordinate_bound_ratio_max": 1.579223993632216,
+      "head_gradient_blocks": {
+        "hidden_in": {
+          "original": 0.2555226050985123,
+          "bounded_axis": 0.03749438136977073,
+          "cosine": 0.962761710151345
+        },
+        "hidden_bias": {
+          "original": 0.3526689591880732,
+          "bounded_axis": 0.05175840222000787,
+          "cosine": 0.9631192177909097
+        },
+        "hidden_out": {
+          "original": 1.2992907200347337,
+          "bounded_axis": 0.20059000769394408,
+          "cosine": 0.9376140598061499
+        },
+        "output_bias": {
+          "original": 8.343169206410222,
+          "bounded_axis": 1.288506810182184,
+          "cosine": 0.9377406550341261
+        }
+      },
+      "legacy_axis_over_original": 21379055.326959655,
+      "bounded_axis_over_original": 0.15441736561743416,
+      "pressure_original_within_absolute_guard": true,
+      "passed": true
+    }
+  ],
+  "candidates": [
+    {
+      "eta": 0.0,
+      "ridge": 0.0,
+      "weak_excess_mean": 1.2347340779797704,
+      "strong_full_tensor_error_relative": {
+        "well_conditioned": 0.20453825291553138,
+        "cross_group_overlap": 0.032210148181102564,
+        "near_singular": 0.0018076994329150307,
+        "duplicated_groups": 0.0007282708076536163,
+        "wide_dynamic_range": 0.12792105496475356,
+        "archived_frame_synthetic": 0.020236122843030186
+      },
+      "strong_probe_error_relative": {
+        "well_conditioned": 0.20456650032339282,
+        "cross_group_overlap": 0.019040900611651188,
+        "near_singular": 0.0018078162476094196,
+        "duplicated_groups": 0.0007271824530709303,
+        "wide_dynamic_range": 0.07705113878180993,
+        "archived_frame_synthetic": 0.01779870051002182
+      },
+      "exact_recovery": true,
+      "checks_passed": false,
+      "gradient_checks_passed": true,
+      "adam_screen_passed": false,
+      "fixtures": {
+        "exact_zero": {
+          "state_sha256": "0fc89448e0878f04bfa82e52da4d8421a64bff2fe947ece8c01e915bd8ae1b9a",
+          "fit": {
+            "weak_excess": [
+              0.9703118134441031,
+              0.9790307503390606,
+              1.0551131084636485,
+              0.8471243096812662
+            ],
+            "full_tensor_error": [
+              0.9703118134441031,
+              0.9790307503390606,
+              1.0551131084636485,
+              0.8471243096812662
+            ],
+            "independent_probe_error": [
+              0.006646878364791149,
+              0.006699408615183257,
+              0.007227386014140084,
+              0.005792621853170883
+            ],
+            "double_trace_absolute_error": [
+              1.5734367119251715e-05,
+              1.5802624178403718e-05,
+              1.6432733932146517e-05,
+              1.4667430137315359e-05
+            ],
+            "model_cap_fraction": 0.019624594239743737,
+            "density_weights_sum_error": 0.0
+          },
+          "independent_readout": {
+            "weak_excess": [
+              1.1597075111845632,
+              0.9346237718793534,
+              0.9161203178334624
+            ],
+            "full_tensor_error": [
+              1.1597075111845632,
+              0.9346237718793534,
+              0.9161203178334624
+            ],
+            "independent_probe_error": [
+              0.007955406059990545,
+              0.006400802041547089,
+              0.006262039898246681
+            ],
+            "double_trace_absolute_error": [
+              1.722930940501916e-05,
+              1.5432906768031135e-05,
+              1.5281782858399703e-05
+            ],
+            "model_cap_fraction": 0.01980865904085235,
+            "density_weights_sum_error": 0.0
+          },
+          "initialization_seed": 1490260670,
+          "data_and_schedule_sha256": "1ed12379957093c85491a9eb43ccaf534645db3c4f654498ec1f889e5b1412b4",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 38.3239672456299,
+          "max_adam_step_linf": 0.008876003301607066,
+          "max_adam_step_norm": 0.5403389361360981,
+          "first_update": {
+            "loss": 85.7668691755795,
+            "axis": 0.006399958871402291,
+            "gradient_norm": 10.82277671165973,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 10.822784827702584,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.5403389361360981,
+            "actual_step_linf": 0.007999999880969,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": 11.540100409556695,
+            "axis": 0.0009414046065821693,
+            "gradient_norm": 18.028963187776142,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 18.057183314224886,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.47899251356512607,
+            "actual_step_linf": 0.008606404684530333,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": false
+            },
+            "passed": false
+          },
+          "trace_sha256": "2231f8a3e91edb95a6eeaac2d47785e23d2f5cbdc67803d8e157091cc9efdffd",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 19
+          },
+          "passed": false
+        },
+        "zero_or_near_zero_signal": {
+          "state_sha256": "b98620e50235c37636cf933b14c1d781cc08204bdc5eb203b9ab540d1a6b9d99",
+          "fit": {
+            "weak_excess": [
+              0.5607563122222274,
+              0.5330914885634469,
+              0.5199123669453782,
+              0.6939317475801366
+            ],
+            "full_tensor_error": [
+              0.7693889436079886,
+              0.7522128350690499,
+              0.7449467515335998,
+              0.8482430811055893
+            ],
+            "independent_probe_error": [
+              0.20772287644612944,
+              0.17766337895298484,
+              0.1907356006245989,
+              0.12087088602242044
+            ],
+            "double_trace_absolute_error": [
+              1.3098992576995624e-05,
+              1.1254555910627311e-05,
+              1.1328525356575678e-05,
+              1.2934216348635803e-05
+            ],
+            "model_cap_fraction": 0.029511148254696196,
+            "density_weights_sum_error": 0.0
+          },
+          "independent_readout": {
+            "weak_excess": [
+              1.9102657628192445,
+              0.7984888121465185,
+              1.6891982920154798
+            ],
+            "full_tensor_error": [
+              1.8850380673951357,
+              0.9191060644433328,
+              1.6747128384719834
+            ],
+            "independent_probe_error": [
+              0.0023971389999816635,
+              0.1015877318395454,
+              0.005894758384205418
+            ],
+            "double_trace_absolute_error": [
+              2.4205057042468418e-05,
+              1.4483297566786207e-05,
+              2.2675692270706057e-05
+            ],
+            "model_cap_fraction": 0.03334318133834926,
+            "density_weights_sum_error": 0.0
+          },
+          "initialization_seed": 2124799084,
+          "data_and_schedule_sha256": "84bddaf6b10e95bd64e9ef8457156476079df63a5c89cf4ecdc45864005cb87d",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 4.028604085190207,
+          "max_adam_step_linf": 0.008689264029829405,
+          "max_adam_step_norm": 0.540310430967188,
+          "first_update": {
+            "loss": 8.975242769687151,
+            "axis": 0.016592803246226355,
+            "gradient_norm": 1.4286783339430411,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 1.5246224735735383,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.540310430967188,
+            "actual_step_linf": 0.007999999769008781,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": 0.3014454233758319,
+            "axis": 0.008364375756004822,
+            "gradient_norm": 0.4894739866629754,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.7558045625541524,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.3704699727916587,
+            "actual_step_linf": 0.007803642262557822,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "trace_sha256": "e2822273fd162fb72fa957bda97e7f4aa2cbe1da215b4a0c335253ac9b55cd77",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 22
+          },
+          "passed": false
+        },
+        "well_conditioned": {
+          "state_sha256": "96ace337889a0b359a58fae3380410d539c4cb28157f86795340ab7bee7c61bc",
+          "fit": {
+            "weak_excess": [
+              1.469191363199269e-10,
+              1.1599532542885375e-10,
+              1.578265424143441e-10,
+              1.5071545857694061e-10
+            ],
+            "full_tensor_error": [
+              0.11473126172428197,
+              0.19279893609519047,
+              0.054525561128651125,
+              0.1177205027754584
+            ],
+            "independent_probe_error": [
+              0.11470922689733666,
+              0.19201558808952682,
+              0.05439135894121707,
+              0.11708235938693207
+            ],
+            "double_trace_absolute_error": [
+              0.1000442042292563,
+              0.142242602221971,
+              0.07144000590108499,
+              0.09883364266243197
+            ],
+            "model_cap_fraction": 0.5757048574301634,
+            "density_weights_sum_error": 0.0
+          },
+          "independent_readout": {
+            "weak_excess": [
+              1.174017393766499e-10,
+              1.1218236642208138e-10,
+              1.1583842024826221e-10
+            ],
+            "full_tensor_error": [
+              0.1804806427427559,
+              0.248907165849545,
+              0.18422695015429316
+            ],
+            "independent_probe_error": [
+              0.18068850814090587,
+              0.24869997387179035,
+              0.18431101895748223
+            ],
+            "double_trace_absolute_error": [
+              0.1383082689877181,
+              0.15549870033997207,
+              0.1410565702404249
+            ],
+            "model_cap_fraction": 0.5438772917704142,
+            "density_weights_sum_error": 0.0
+          },
+          "initialization_seed": 157119401,
+          "data_and_schedule_sha256": "5398118dc7ee1b6309dad4d4a462add3b9dbb3cd0b8d8711993b2b91eeef0101",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 0.3849187951314302,
+          "max_adam_step_linf": 0.008335613080161147,
+          "max_adam_step_norm": 0.24328815759526395,
+          "first_update": {
+            "loss": -0.4545303012769408,
+            "axis": 0.007930336402037856,
+            "gradient_norm": 0.25690898717635924,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.25772194818949573,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.2127524648284811,
+            "actual_step_linf": 0.007999999433529581,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": -0.792451507252472,
+            "axis": 0.0003604050737742396,
+            "gradient_norm": 0.06022428673722327,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.06214641873785684,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.07706957399651804,
+            "actual_step_linf": 0.006838478725458001,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "trace_sha256": "8bbcfaf33225ed674b3582437b74ca5e9cae04eaab15b8efa64368418d07c137",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 15
+          },
+          "passed": false
+        },
+        "cross_group_overlap": {
+          "state_sha256": "2da02d2c10c986aaac48a80129d875fc3fec02d8494ed203b230915ae9a98fc7",
+          "fit": {
+            "weak_excess": [
+              1.309748262613585e-05,
+              1.2298435126968984e-10,
+              1.1185231460393333e-10,
+              3.029265431810906e-05
+            ],
+            "full_tensor_error": [
+              0.020386117050155934,
+              0.028072236008514752,
+              0.020913395376440394,
+              0.01874161402500847
+            ],
+            "independent_probe_error": [
+              0.009121318938319432,
+              0.015412349804535323,
+              0.011709284707830635,
+              0.00793118845253376
+            ],
+            "double_trace_absolute_error": [
+              0.027181014414274618,
+              0.03782028615872679,
+              0.03473990509535979,
+              0.02498139884728423
+            ],
+            "model_cap_fraction": 0.5945758141482912,
+            "density_weights_sum_error": 0.0
+          },
+          "independent_readout": {
+            "weak_excess": [
+              1.1242315828365866e-10,
+              1.1728408135002936e-10,
+              1.297000903966279e-10
+            ],
+            "full_tensor_error": [
+              0.04070993638996192,
+              0.025825539549608367,
+              0.030094968603737386
+            ],
+            "independent_probe_error": [
+              0.02676512262205499,
+              0.014614974958416503,
+              0.015742604254482068
+            ],
+            "double_trace_absolute_error": [
+              0.053161295695601685,
+              0.03800530281648484,
+              0.03662702940171825
+            ],
+            "model_cap_fraction": 0.5890583815275592,
+            "density_weights_sum_error": 2.220446049250313e-16
+          },
+          "initialization_seed": 788526052,
+          "data_and_schedule_sha256": "0b2beab284c6666d2018c99fe124784ad6836173e34528403f21c6c2182462a4",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 0.09938311423144183,
+          "max_adam_step_linf": 0.008422060041493595,
+          "max_adam_step_norm": 0.1736688979583088,
+          "first_update": {
+            "loss": -0.3812306770362977,
+            "axis": 0.0011698598424279049,
+            "gradient_norm": 0.09938311423144183,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.10031108339929691,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.1736688979583088,
+            "actual_step_linf": 0.00799999845963928,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": -0.42922765988907574,
+            "axis": 0.00011357274181633801,
+            "gradient_norm": 0.03537868864666366,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.03592974581309152,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.055059297921937506,
+            "actual_step_linf": 0.00826203017713889,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": false
+            },
+            "passed": false
+          },
+          "trace_sha256": "bd85523eafd67b89e75f5cdc10f7ee384403b79b1eff9983d4391167af4fc5c3",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 11
+          },
+          "passed": false
+        },
+        "near_singular": {
+          "state_sha256": "e299a4ff1bf50ee269905e68d6b1f79fef251e541c0f6adbc4b5d74b74175fbb",
+          "fit": {
+            "weak_excess": [
+              1.2069316404281576e-10,
+              2.4530766303551705e-07,
+              1.1676241067850056e-10,
+              6.952135437282832e-05
+            ],
+            "full_tensor_error": [
+              3.1565551088205994e-06,
+              4.604168270630391e-07,
+              3.076366821576276e-05,
+              6.952430207329786e-05
+            ],
+            "independent_probe_error": [
+              3.538137397908802e-06,
+              5.515922936580719e-07,
+              3.171697607671692e-05,
+              6.955041855833988e-05
+            ],
+            "double_trace_absolute_error": [
+              0.0004995835250188319,
+              1.7095990868243316e-05,
+              0.0017093154342335826,
+              0.0024384932020294348
+            ],
+            "model_cap_fraction": 0.6005863319730604,
+            "density_weights_sum_error": 1.1102230246251565e-16
+          },
+          "independent_readout": {
+            "weak_excess": [
+              0.00014154812333458337,
+              1.0664692957710729e-10,
+              0.00034179870790776435
+            ],
+            "full_tensor_error": [
+              0.00014155108405331925,
+              0.004939745572894109,
+              0.0003418016417976649
+            ],
+            "independent_probe_error": [
+              0.0001489713162644491,
+              0.004910860866050845,
+              0.000363616560512965
+            ],
+            "double_trace_absolute_error": [
+              0.0035413744724172025,
+              0.02260185089906802,
+              0.005407343047753699
+            ],
+            "model_cap_fraction": 0.5983757088951984,
+            "density_weights_sum_error": 0.0
+          },
+          "initialization_seed": 149569178,
+          "data_and_schedule_sha256": "990a1281f2feef3f21d1932a7ca58b5c0a186fdb8ee33711001b96f7a77203a8",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 0.003750894742993015,
+          "max_adam_step_linf": 0.008010544371004083,
+          "max_adam_step_norm": 0.1479121027627986,
+          "first_update": {
+            "loss": -0.12243102846460191,
+            "axis": 8.243727556388187e-06,
+            "gradient_norm": 0.0020721005798979056,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.002121014404891643,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.1479121027627986,
+            "actual_step_linf": 0.007999872508904549,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": -0.3580723068951893,
+            "axis": 3.3685884853812735e-07,
+            "gradient_norm": 0.0011144622141283516,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.001130346535363168,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.026140850918502444,
+            "actual_step_linf": 0.004534104922947861,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "trace_sha256": "45d06f1b29a0f9df028513f445843702f0b99d4e62350d2fbf19760dd02784b5",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 1
+          },
+          "passed": false
+        },
+        "duplicated_groups": {
+          "state_sha256": "9f10b3da51e02521a0c36b8332adc95d7f519b833be485140b474dca18cf71fa",
+          "fit": {
+            "weak_excess": [
+              1.036687095486398e-10,
+              1.1765755168475518e-10,
+              0.0012065403626701477,
+              0.0003516225618836463
+            ],
+            "full_tensor_error": [
+              0.0026947929922134573,
+              0.00020926830341062394,
+              0.0012065403626702314,
+              0.0003516225618833901
+            ],
+            "independent_probe_error": [
+              0.0026984968174323604,
+              0.00021270723250094368,
+              0.0012180803401978977,
+              0.00035766580391998534
+            ],
+            "double_trace_absolute_error": [
+              0.016924047557190347,
+              0.004512332301638555,
+              0.009691015608288667,
+              0.005348490970645381
+            ],
+            "model_cap_fraction": 0.6024111516250763,
+            "density_weights_sum_error": 0.0
+          },
+          "independent_readout": {
+            "weak_excess": [
+              0.0008807594885969604,
+              0.0007599145534859818,
+              1.1811615454686179e-10
+            ],
+            "full_tensor_error": [
+              0.0008807594885971277,
+              0.0007599145534861024,
+              0.0005441383808776189
+            ],
+            "independent_probe_error": [
+              0.0008765620237386923,
+              0.0007617026381312582,
+              0.0005432826973428403
+            ],
+            "double_trace_absolute_error": [
+              0.008316059449677005,
+              0.007702426698102116,
+              0.007232149918182995
+            ],
+            "model_cap_fraction": 0.5972971311009786,
+            "density_weights_sum_error": 0.0
+          },
+          "initialization_seed": 1019757349,
+          "data_and_schedule_sha256": "adfe7c589b2514808b4cd9e141631f8a62add52d6353161a09fad89ae6b209bc",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 0.012688712942291971,
+          "max_adam_step_linf": 0.008178565209732334,
+          "max_adam_step_norm": 0.14922855485334893,
+          "first_update": {
+            "loss": -0.29584085111744984,
+            "axis": 0.00015110425273412583,
+            "gradient_norm": 0.00686037748161758,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.006910698204976155,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.14922855485334893,
+            "actual_step_linf": 0.00799997489133617,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": -0.1951661155210977,
+            "axis": 1.3621063629447878e-06,
+            "gradient_norm": 0.001292714541658447,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.0013332978240020571,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.041641259003980004,
+            "actual_step_linf": 0.005931496570515664,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "trace_sha256": "c08757ae9ab1395b837422345bdae73485fece0afba0cdbc271a46dd4c0f34bb",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 7
+          },
+          "passed": false
+        },
+        "outside_fixed_span_or_capacity": {
+          "state_sha256": "b9c9b6179df898b628430af554731c14273b6dad83aa8f5cd26c5693d1ff7c64",
+          "fit": {
+            "weak_excess": [
+              3.751665241752497,
+              3.0894437447194965,
+              4.117922119739941,
+              4.515599734755727
+            ],
+            "full_tensor_error": [
+              1.0000000004148253,
+              1.000000000432646,
+              1.000000000616916,
+              1.0000000004978291
+            ],
+            "independent_probe_error": [
+              0.9999999883439177,
+              0.999999988095238,
+              0.9999999857851756,
+              0.9999999872296607
+            ],
+            "double_trace_absolute_error": [
+              0.06723020093602616,
+              0.0597388113582152,
+              0.057754919936967936,
+              0.06732757069634723
+            ],
+            "model_cap_fraction": 0.019758526844922283,
+            "density_weights_sum_error": 1.1102230246251565e-16
+          },
+          "independent_readout": {
+            "weak_excess": [
+              3.955753601760022,
+              4.567867712784809,
+              8.010897328442596
+            ],
+            "full_tensor_error": [
+              1.0000000004607643,
+              1.0000000006398715,
+              1.0000000011867154
+            ],
+            "independent_probe_error": [
+              0.9999999877138906,
+              0.9999999855199544,
+              0.9999999802817833
+            ],
+            "double_trace_absolute_error": [
+              0.06550202850229954,
+              0.05972705547818523,
+              0.0580741700917106
+            ],
+            "model_cap_fraction": 0.021259353185570158,
+            "density_weights_sum_error": 2.220446049250313e-16
+          },
+          "initialization_seed": 1147428023,
+          "data_and_schedule_sha256": "b5ce7413e4037677471e1c49dd53d95045a4e1de529a95430b142c447ef838a6",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 1.433567035995549,
+          "max_adam_step_linf": 0.009408616703076633,
+          "max_adam_step_norm": 0.5403243676431483,
+          "first_update": {
+            "loss": 3.6334592127067697,
+            "axis": 0.025606317053994992,
+            "gradient_norm": 0.41496465999031423,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.414981025290816,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.5403243676431483,
+            "actual_step_linf": 0.007999996894952233,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": 0.8582593174044892,
+            "axis": 0.002668106738837107,
+            "gradient_norm": 0.5834809622716827,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.5835431851137424,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.4620301462919269,
+            "actual_step_linf": 0.009408616703076633,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": false
+            },
+            "passed": false
+          },
+          "trace_sha256": "92d6c35efc73823bfcc2ed687b4dfa2e00cb48869ee16cf91b9e4c45de388fc9",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 22
+          },
+          "passed": false
+        },
+        "capacity_limited": {
+          "state_sha256": "f29d9040def2d9c6cd238ce3ccf6b5fb855263a1ea86f45f5c02bdf49e3f3d70",
+          "fit": {
+            "weak_excess": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "full_tensor_error": [
+              0.1454952614558692,
+              0.1502489430128342,
+              0.16478232956528724,
+              0.15198137836517753
+            ],
+            "independent_probe_error": [
+              0.13553211222825706,
+              0.14095093958346944,
+              0.1547426461483256,
+              0.1443524165433707
+            ],
+            "double_trace_absolute_error": [
+              43.092444408214845,
+              43.67476476131134,
+              47.71210600822816,
+              41.466271100221164
+            ],
+            "model_cap_fraction": 0.9015252679232278,
+            "density_weights_sum_error": 0.0
+          },
+          "independent_readout": {
+            "weak_excess": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "full_tensor_error": [
+              0.16401891342225905,
+              0.23622865182557212,
+              0.21296311220370967
+            ],
+            "independent_probe_error": [
+              0.1584541008899563,
+              0.23159548070076508,
+              0.20993667698604176
+            ],
+            "double_trace_absolute_error": [
+              43.039303981698424,
+              57.730924772513134,
+              50.23999109417805
+            ],
+            "model_cap_fraction": 0.8808964241370033,
+            "density_weights_sum_error": 0.0
+          },
+          "initialization_seed": 1596309958,
+          "data_and_schedule_sha256": "3fcbdc412b4a85472aecf442e893fdccd8525ea9aeac104afe8c27d7b66e8cf3",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 0.21610329498605263,
+          "max_adam_step_linf": 0.009031711497484995,
+          "max_adam_step_norm": 0.5501855036799483,
+          "first_update": {
+            "loss": -0.5338291062960524,
+            "axis": 0.22445739758778255,
+            "gradient_norm": 0.08003609601204295,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.08066925195178491,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.5382581867303224,
+            "actual_step_linf": 0.007999998516760833,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": -0.644414230154019,
+            "axis": 0.030072441113111872,
+            "gradient_norm": 0.16689379261126278,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.17106562766078293,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.511980756477525,
+            "actual_step_linf": 0.008931816240995982,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": false
+            },
+            "passed": false
+          },
+          "trace_sha256": "c3f9b0b99b54578f6ea29fcfeb96d7522c426aeb738c30a94db79eb07e9760ca",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 23
+          },
+          "passed": false
+        },
+        "wide_dynamic_range": {
+          "state_sha256": "be844356f8fac7c4000f98af291f85d0772fb8577966e63b764f484c8e264c92",
+          "fit": {
+            "weak_excess": [
+              0.00033063910223816794,
+              9.25484392407969e-05,
+              0.0004463086507056033,
+              0.0022091978946825884
+            ],
+            "full_tensor_error": [
+              0.06699497656900222,
+              0.06841535078816448,
+              0.060459647423641245,
+              0.044468291699760056
+            ],
+            "independent_probe_error": [
+              0.03707991712458164,
+              0.03835630579597483,
+              0.03341864959498165,
+              0.024848541706406515
+            ],
+            "double_trace_absolute_error": [
+              0.0015980015137930861,
+              0.0018271599132869219,
+              0.0014887869607660038,
+              0.0006521792248382705
+            ],
+            "model_cap_fraction": 0.35980157647714256,
+            "density_weights_sum_error": 1.1102230246251565e-16
+          },
+          "independent_readout": {
+            "weak_excess": [
+              1.5766068439855612e-08,
+              1.5861438504375803e-08,
+              0.0011165188415401977
+            ],
+            "full_tensor_error": [
+              0.16207825960126113,
+              0.1644630171264663,
+              0.057221888166533244
+            ],
+            "independent_probe_error": [
+              0.09983962071713733,
+              0.099929020955838,
+              0.03138477467245446
+            ],
+            "double_trace_absolute_error": [
+              0.004098586469757394,
+              0.0040712324505759005,
+              0.0011245022459081856
+            ],
+            "model_cap_fraction": 0.3576339434132458,
+            "density_weights_sum_error": 2.220446049250313e-16
+          },
+          "initialization_seed": 709891823,
+          "data_and_schedule_sha256": "b6ae1aea68cf0dfb730ca7348176869332a3864236c3eaeba8002990461e80d8",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 0.3248059552711945,
+          "max_adam_step_linf": 0.008124066527979062,
+          "max_adam_step_norm": 0.3625778272595387,
+          "first_update": {
+            "loss": -0.3803056282925098,
+            "axis": 0.0009046579903727748,
+            "gradient_norm": 0.31338896016192547,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.3200185750163603,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.35578780557500156,
+            "actual_step_linf": 0.00799999967918108,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": -0.3633156760761351,
+            "axis": 0.0001378541065324509,
+            "gradient_norm": 0.0476170054794582,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.05297946676216699,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.14486843447771328,
+            "actual_step_linf": 0.007661265508960735,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "trace_sha256": "8e272675ed1184a510b8abd4ef0127e2711af571c45b0499c4d6e74064a53c9f",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 8
+          },
+          "passed": false
+        },
+        "archived_frame_synthetic": {
+          "state_sha256": "6fc6e7799dcf86df4c4b092c38dca316c7471e2da493357f4fee971dda3e5c13",
+          "fit": {
+            "weak_excess": [
+              0.0003772541753338432,
+              1.3116029949372202e-05,
+              0.00012486088814825665,
+              2.01459440066025e-10
+            ],
+            "full_tensor_error": [
+              0.006989556933849841,
+              0.01258263097238751,
+              0.008533504129565533,
+              0.014249738271771489
+            ],
+            "independent_probe_error": [
+              0.00618419837207686,
+              0.010573745262738294,
+              0.007239433110905869,
+              0.011845782974229896
+            ],
+            "double_trace_absolute_error": [
+              0.007824537405534127,
+              0.016594620765946755,
+              0.011368285394592614,
+              0.019629891465223176
+            ],
+            "model_cap_fraction": 0.5095283462572746,
+            "density_weights_sum_error": 0.0
+          },
+          "independent_readout": {
+            "weak_excess": [
+              0.0010660393272582424,
+              4.872149315851253e-05,
+              0.00031743476190457926
+            ],
+            "full_tensor_error": [
+              0.020393714643243407,
+              0.013647365672568149,
+              0.026667288213279003
+            ],
+            "independent_probe_error": [
+              0.01835968237338076,
+              0.011573866830504913,
+              0.02346255232617979
+            ],
+            "double_trace_absolute_error": [
+              0.015165399691642212,
+              0.01646260371640168,
+              0.020758759607440336
+            ],
+            "model_cap_fraction": 0.5062818885787211,
+            "density_weights_sum_error": 0.0
+          },
+          "initialization_seed": 1338985393,
+          "data_and_schedule_sha256": "163bb0456a727a19073acd6854f4b008b132fb774b305efd34b2c36cbe242e4c",
+          "phase": "confirmation",
+          "arm": "B",
+          "trace_rows": 24,
+          "max_coherent_ratio": 0.0,
+          "max_abs_gradient_norm": 0.06319804232973925,
+          "max_adam_step_linf": 0.008141633414181892,
+          "max_adam_step_norm": 0.17023006188547424,
+          "first_update": {
+            "loss": -0.3951294481121561,
+            "axis": 0.0008246566928595111,
+            "gradient_norm": 0.05949286638288342,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.06470305582377912,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.17023006188547424,
+            "actual_step_linf": 0.007999998228729766,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "last_update": {
+            "loss": -0.3171605830707852,
+            "axis": 2.5273444424409214e-05,
+            "gradient_norm": 0.016975756319086762,
+            "added_gradient_norm": 0.0,
+            "coherent_baseline_norm": 0.01815244715476011,
+            "coherent_ratio": 0.0,
+            "actual_step_norm": 0.038284053858690034,
+            "actual_step_linf": 0.006294251421944003,
+            "gradient_cosine": null,
+            "screen": {
+              "gradient_absolute": true,
+              "gradient_coherent_ratio": true,
+              "adam_step_linf": true
+            },
+            "passed": true
+          },
+          "trace_sha256": "2c16a2fb00a1b97df33e39675744f226ccd006601cfdf4a20c6202ad7be05722",
+          "failure_count_by_gate": {
+            "gradient_absolute": 0,
+            "gradient_coherent_ratio": 0,
+            "adam_step_linf": 10
+          },
+          "passed": false
+        }
+      },
+      "shared_restart_frame": "cross_group_overlap"
+    }
+  ],
+  "held": {
+    "A800_intervention": false,
+    "new_physical_draws": 0,
+    "physical_fits_started": false,
+    "two_seed_training_started": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "synthetic_same_schedule_across_candidates": true,
+  "versions": {
+    "torch": "2.14.1",
+    "numpy": "1.26.4"
+  }
+}

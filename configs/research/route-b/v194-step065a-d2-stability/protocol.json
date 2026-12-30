@@ -1,0 +1,159 @@
+{
+  "schema": "tdcii-v194-step065a-d2-synthetic-stability-v1",
+  "parent_commit": "cbb47404f3f4859d8feefa29519b29308da37af3",
+  "scope": "synthetic_only_using_public_frozen_064_frames_as_geometry",
+  "input_sha256": {
+    "configs/research/route-b/v194-step065a-d1-d2/protocol.json": "9b6545e01f80d06d103e5a4aac39a517b1e2b5885d90d68f41b2784a2e9c1802",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.4.tex": "dd08a6b03ba61e04f8ceec713dac71ac2504e061a597e525fc24a308cae24c9a",
+    "configs/research/route-b/v193-step064/protocol.json": "ff14179e11fad550fe51995c7cb9dadbb7314cdfdf001c187cd82999a53a24ad",
+    "scripts/research/route-b/train-tdcii-v193-step064-grouped.py": "1d08f34ea65618d90737abe921f2c9395c13885bc264249c3c06c9f884caaed5",
+    "src/sgwb_diffusion/likelihoods/tdcii_grouped_normalized.py": "fbca2c03eb6b5c231a9d1d1086d4fd3b24dbf4bddd9a8003422352bb5accfc33",
+    "scripts/research/route-b/tdcii_v194_d2_axis_loss.py": "33a5f75f2fa2aaf1151bfd0e50d892e1424e45c975c54bcf448a21793baa5bac",
+    "scripts/research/route-b/tdcii_v194_d2_fixtures.py": "09b7a1e93923d9b4b4e416f873221b83f96aa8cc4504dd4a56fd58c3ffe37126",
+    "scripts/research/route-b/verify-tdcii-v194-step065a-d2-density.py": "629e2da53b8e6b59f44eaada5a65065e095b00b8ed53055a4a93930bd1b35728",
+    "scripts/research/route-b/verify-tdcii-v194-step065a-d2-gradient.py": "1369c5111ea98afcf7399a746a0aa70db622bbc3a0c9467a11954c2abbdd058e",
+    "scripts/research/route-b/verify-tdcii-v194-d2-axis-oracle.py": "abdc98ac92b0acdfa609f41c9213ddb60fe7a7c3e1f69e6124af900a0963a6e5",
+    "results/research/route-b/v193-step064/panel-receipt.json": "af9f19271e6d9d4c431788bf7ebd27a42b09af0dc54f0615a6547058a5f65403",
+    "results/research/route-b/v193-step064/frames.npz": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "results/research/route-b/v194-step065a-d1-d2/d2-gradient-receipt.json": "0e26d8d0a3e12c889bcd25a009c0a97a31695773db6083436659e44afce8d0aa",
+    "results/research/route-b/v194-step065a-bc-readiness/b-actual-preflight.json": "c2a23078fee67b61069c9429b4fd14ba199e71cadd6d10a743571fa26028e352"
+  },
+  "d2": {
+    "root": 991940736,
+    "rank_per_group": 128,
+    "groups": 2,
+    "synthetic_dimension": 256,
+    "lambda": 0.5,
+    "delta_cap": 0.97,
+    "axis_policy": "Use deterministic ordered fixed signed axes per fixture. No axes changes, rank changes, stochastic training schedule or model artifact promotion.",
+    "fixtures": [
+      "zero_or_near_zero_signal",
+      "well_conditioned",
+      "cross_group_overlap",
+      "near_singular",
+      "duplicated_groups",
+      "outside_fixed_span_or_capacity"
+    ],
+    "overlap_rotation_radians": [
+      0.65,
+      0.0001
+    ],
+    "axis_loss_weights": [
+      0.0,
+      1.0
+    ],
+    "regularization_grid": [
+      0.0,
+      1e-08,
+      0.0001
+    ],
+    "axis_scale_squared_floor": 1e-12,
+    "normalization_and_moments": "Reuse original normalized density, analytic groupwise mean/covariance closure and an independent low-dimensional quadrature or exact mixture oracle. Include VP zero correction.",
+    "orthogonality_abs": 1e-10,
+    "normalization_abs": 1e-08,
+    "mean_covariance_abs": 1e-10,
+    "tensor_relative": 1e-10,
+    "zero_correction_abs_nat": 1e-07,
+    "gradient_abs": 1e-06,
+    "gradient_steps": [
+      0.000125,
+      6.25e-05
+    ],
+    "fit_residual_abs": 1e-07,
+    "weak_negative_control": "Compare unreduced amplitude and constrained oracle on synthetic weak targets; require correct sign and a finite, non-overcorrected feasible known answer. For rank degeneracy do not claim individual coefficients identifiable.",
+    "max_threads": 1
+  },
+  "followup": {
+    "axis_formula": "W=1/max(b*b, 1e-12, S_c/d, u*u); S_c=max(sum(b*b),1e-12); d=256; u denotes a fixed absolute label radius. Pure synthetic known answers have u=0 except registered perturbation radii. Stop gradient through all labels, weights and G.",
+    "objective": "Original 06.4 weighted objective + eta * mean_rows(mean_axes(W*(G*m-b)^2)) + ridge * mean_rows(mean_axes(m^2)); existing tensor and double trace denominators unchanged. Coefficient zero preserves the original objective. For single-row fixed-pi unscaled oracle use eta*S_c/d and ridge*S_c/d.",
+    "tensor_floor_squared": 1e-12,
+    "axis_floor_squared": 1e-12,
+    "eta_grid": [
+      0,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "ridge_grid": [
+      0,
+      1e-08,
+      0.0001
+    ],
+    "controls": [
+      "zero_axis_and_ridge_original",
+      "unit_eta_legacy_denominator_pressure_diagnostic",
+      "uniform_axis_weight_same_center_scale_diagnostic"
+    ],
+    "train_weights": {
+      "E_group": [
+        1,
+        0.2,
+        0,
+        0
+      ],
+      "B": [
+        1,
+        0.2,
+        0.05,
+        1
+      ],
+      "B_noDSM": [
+        1,
+        0.2,
+        0.05,
+        0
+      ]
+    },
+    "synthetic_root": 194065520,
+    "phase_keys": {
+      "development": 71007,
+      "confirmation": 84011
+    },
+    "roles": {
+      "optimizer": 410,
+      "gram": 420,
+      "density": 430
+    },
+    "confirmation_rotations": [
+      0.49,
+      0.00016,
+      0.0
+    ],
+    "adam": {
+      "learning_rate": 0.008,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "ema_decay": 0.95,
+      "updates": 24,
+      "interrupt_after": 11,
+      "batch_size": 16
+    },
+    "acceptance": {
+      "weak_excess_relative_improvement_min": 0.01,
+      "strong_risk_relative_noninferiority": 0.01,
+      "strong_risk_absolute_noninferiority": 0.0001,
+      "scaled_gradient_coherent_ratio_max": 0.25,
+      "gradient_abs_norm_max": 1000000000000.0,
+      "adam_step_linf_max": 0.00800000001,
+      "gram_probe_perturbation_abs": 5e-10,
+      "gram_observable_absolute": 1e-09,
+      "gram_observable_relative": 0.0001
+    },
+    "selection_rule": "After all development receipts, examine positive eta in ascending order. For each, take ridge=0 if Gram observable stability and other registered tests pass, otherwise use the smallest ridge passing stability plus clean noninferiority. Candidate must pass paired optimizer, update, recovery and noninferiority gates at that pair; require at least 1% relative pooled weak excess decrease against exact eta=ridge=0. If none pass, lock baseline_only for independent controls. Confirmation only checks the locked pair and zero control, never searches or substitutes. Original D2 floating-point/moments/normalization gates apply unchanged.",
+    "stream_rule": "Synthetic roles only; no identifiers, observations, training records, or randomness from development A, development B, confirmation A/B, LC5.9 or P6.6.6. Create independent synthetic confirmation RNG only after writing the development selection lock. Negative controls and baseline-only confirmation may be evaluated without promoting any positive eta."
+  },
+  "held": {
+    "A800_intervention": false,
+    "new_physical_draws": 0,
+    "physical_fits_started": false,
+    "two_seed_training_started": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
