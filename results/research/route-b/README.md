@@ -14,6 +14,8 @@ The [v1.9 item 01 acceptance](v19-step01/README.md) verifies the catalogue ID an
 
 ## Active TDC II
 
+- [06.5a D2 third synthetic follow-up](v194-step065a-d2-round3/README.md). Five fixed-axis arms completed. Both stratified objectives passed safety gates but missed the preregistered two-stratum effect; independent confirmation remains sealed.
+
 - [06.5a D2 second synthetic follow-up](v194-step065a-d2-round2/README.md). Adam/EMA and certified joint Gram engineering passed. No positive coefficient met the weak-signal screen. Independent synthetic confirmation remains sealed and D3 has no admission.
 
 - [06.5a D2 synthetic stability follow-up](v194-step065a-d2-stability/README.md). Capped loss gradient, normalization and optimizer recovery verified. The positive-coefficient screen, Adam step guard and independent weak Gram control did not pass. Formal D3 admission remains pending.
