@@ -9,7 +9,10 @@
     "c-control-a-040.json": "80213640405e96b68b4c8e4628759d40cad1ebc5e5b8862fec9c04727ab80ab2",
     "c-independent-controls.json": "ad70ab8bf50eda171b783269cbd4cea1eb0ff1c9d82fe2edfe77a5c8127c8652",
     "c-independent-kernel-receipt.json": "b63350d98eb5f15864194d49590595a126d7b11c964a77c49d244c535c622e0f",
-    "c-kernel-receipt.json": "e541319a08b6a1ad1351ba620cad1143e90ea959d2e091f4f21741b751f2b608"
+    "c-kernel-receipt.json": "e541319a08b6a1ad1351ba620cad1143e90ea959d2e091f4f21741b751f2b608",
+    "c-a012-candidate-receipt.json": "faa55df9a131af8f9251a549df1f1d382204a84affbf6ea0917dec7f4f631beb",
+    "c-a012-candidate-science.json": "116cc66418b38137fdd31a639232406bd82844a32ff21816bb97d8a608bc4660",
+    "c-independent-a012.json": "5dc7611809b09a6ee32b22d1cd4112a4aa7bae1fac64e1a549a076431af8babe"
   },
   "implementation_sha256": {
     "audit-tdcii-v194-step065a-physical-rank-update.py": "55e519fcff48570c5309583296757731d81c6ffd4b94c11ed63d3a3793e640e6",
@@ -19,7 +22,8 @@
     "verify-tdcii-v194-bc-synthetic-independent.py": "49ee68104e4b1bc60805228b33a311e478b6aafd885ca0a950eb04be9637e1f8",
     "verify-tdcii-v194-step065a-c-benchmark.py": "5eec9dbd68b0a6b06c8231c5275bd74f6e5ceeaf537627f892b6bb22720b67ba",
     "verify-tdcii-v194-step065a-final-handoff.py": "cb0f6af32ab64a293f26551aac81c721d64994bb97bfbe39b61c69d578a0ab56",
-    "verify-tdcii-v194-step065a-physical-rank-update.py": "447fdf494141ede51e7e514d49643c46896c0a1447804245a0a26225d942fc85"
+    "verify-tdcii-v194-step065a-physical-rank-update.py": "447fdf494141ede51e7e514d49643c46896c0a1447804245a0a26225d942fc85",
+    "verify-tdcii-v194-step065a-a012-candidate.py": "c3ab2919f57dda1abf0f5fd7ded00092036a90470c36257944551d44a86f6a9b"
   },
   "published_original_snapshot_byte_replay": {
     "latest-joint.json": "18bbacdf21790359bc7b23bfbfea2d1f8f8d686c4918edaeb47a61f59e01595b",
@@ -33,8 +37,19 @@
     "b_forged_override_refused_before_output": true,
     "c720_batch_hash_and_dimensions_byte_replay": true,
     "c_microbenchmark_reduction_byte_replay": true,
-    "c_physical_weak_reduction_byte_replay": true
+    "c_physical_weak_reduction_byte_replay": true,
+    "c_full_a012_original_gate_decimal_replay": true
   },
   "formal_handoff_issued": false,
-  "production_backend_adopted": false
+  "production_backend_adopted": false,
+  "c_full_a012_result": {
+    "backend": "tiled_dsyrk_dgemm",
+    "sources": 218547,
+    "coefficient_batches": 720,
+    "diagonal": 4740,
+    "strict_mixed": 11231430,
+    "model_endpoints": 24,
+    "same_covariance_and_reference_sheet": true,
+    "passed": true
+  }
 }
