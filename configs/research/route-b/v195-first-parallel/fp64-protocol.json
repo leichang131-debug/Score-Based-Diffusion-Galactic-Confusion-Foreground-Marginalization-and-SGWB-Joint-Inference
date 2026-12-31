@@ -1,0 +1,78 @@
+{
+  "schema": "tdcii-v195-fp64-fullband-plan-v1",
+  "source_revision": "9f952b2f940890d4807f7475c4260c863858d92e",
+  "solver_witness": "results/research/route-b/v193-step062/solver-witness.npz",
+  "reference_protocol": "configs/research/route-b/v193-step062/protocol.json",
+  "resource_protocol": "configs/research/route-b/v193-step0608/protocol.json",
+  "custody": "results/research/route-b/v193-step065a-development-reference/bank-custody.json",
+  "scope": "Two-day 395 bins/day, 4740 real. Rebuilt Gram physical assembly, disclosed 66 RHS, original 26+4 points. Component and platform telemetry only.",
+  "tree_control_nodes": [
+    0,
+    7,
+    15,
+    21,
+    25,
+    29
+  ],
+  "runner_sha256": "bbd209b5edc345bcc01263e5e7e767b519a84e5cc54c7dd8ac61ab249ab4868f",
+  "registered_windows": {
+    "f395-0": {
+      "nodes": 30,
+      "pairs": 325,
+      "observations": 66
+    }
+  },
+  "candidate_methods": [
+    "original_dense",
+    "fixed_hann_dense"
+  ],
+  "limits": {
+    "strict_reference_pair_nat_max": 0.01,
+    "pair_rmse_nat_cap": 0.5,
+    "pair_relative_to_E0_cap": 0.5,
+    "near_max_nat": 0.1,
+    "far_max_nat": 0.1,
+    "direction_max_nat_per_u": 0.05,
+    "scaled_curvature_max": 0.01,
+    "algebra_relative_max": 1e-10,
+    "full_direct_reference_absolute_nat_max": 0.01,
+    "reference_uncertainty": "Point-pair Cholesky/LU on rebuilt dense input plus discrepancy from archived independent LC5.4; include both in acceptance. Endpoint sum for bounds, take signed differences of observed deterministic reference errors and propagate their absolute values.",
+    "structural_bound": "Track a global whitened-operator error bound propagated up the tree. Report its conservative exact-target density bounds. Report exact reference discrepancies and compared sums on all finite registered nodes and observations independently.",
+    "gate_scope": "Denominator retained per rank and per method. Fixed-rank targeting requires all metrics plus a global certificate. Exact mode is mathematically untruncated and may be handed off only on the validated two-day physical reference if it passes."
+  },
+  "held_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "paused": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "sha256": {
+    "results/research/route-b/v193-step062/solver-witness.npz": "2346544de69eab2f051dbfe1973765e24cbbc27b6a23dee57c8ded47fbb07a1a",
+    "configs/research/route-b/v193-step062/protocol.json": "0c37a7feeddb228f8fdb28a921c2bfb2531860ff574b5104844d9c8572e2999a",
+    "configs/research/route-b/v193-step0608/protocol.json": "6abd7f1b10f786ffa74dd95763de9b9f354cc76344089ee974f8e552410b6bcd",
+    "results/research/route-b/v193-step065a-development-reference/bank-custody.json": "3119d59540138517ebac39ff8740f64005c2565af02c7e71e6e6ee9dd2d3d60c",
+    "results/research/route-b/p66-tdcii-lc54/known-answer.npz": "1bbd7f1c71b7bd6b09cf6e23d8e85bc633de202d719b50e6836b8ef948b63f42",
+    "results/research/route-b/v193-step0604/density-conservation.npz": "e01e59424d2dac4353adf78f17f6f3472b5274eb8dc7ebbdf7eb903458ce59d3",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "results/research/route-b/v193-step0604/raw-reference.npz": "90ee1e1bf968ebd10b51967784dc811061b0d5052982a26ebe05782f6872aba7",
+    "results/research/route-b/v193-step0605/error-budget.npz": "eccc2b9a261f2e1537944c7ce9f05da9bcdb6428ddae499e399714ed2a978cf8",
+    "results/research/route-b/p66-tdcii-lc54/models.npz": "dea95c33a13d5ce914568c874216b7485650996808101a18f07cf2e3d6bace79",
+    "docs/research-plan/route-ab/v1.9.5-audit/benchmark.py": "eb21e6fd1805e0366ab0fd77f4850475e6ec9b04a4ade095c2b95061508c3307",
+    "results/research/route-b/v193-step0603/spectral-tables.npz": "8912e4b41015764240c8d88c8e8b66877939deb82f024c0dc9cca22e3fb63018",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v193-step0604/window-factors.npz": "2dac4b45d28689709de5fac23bcd28ebee021f96a3a3445dd82f51144f80ef9f",
+    "results/research/route-b/v193-step064/training-receipt.json": "450a708cb2e80649c5481cafd2b9e29454036a6f358936304d5b47bc7ffde158",
+    "scripts/research/route-b/tdcii_v193_step062_gaussian.py": "7ea29d26c4c9509c0327f7005023213ea966d8470da7986e39768fe38fae6f5d",
+    "scripts/research/route-b/verify-tdcii-v193-step0603-reference.py": "45e7f14d772d2162ae85696fc0e048b574081e33d69ece608ff64aa948c25ef5",
+    "scripts/research/route-b/verify-tdcii-v193-step062.py": "a2bb6d7eab5d63193f15f64576df15496e760e46d10a23a061fcec7c28d1b550",
+    "configs/research/route-b/tdcii-p66-lc54.json": "74bebfeb4e642543cde72dd82b8e272c7cbac846d4923e6e1a37c4068ad38d76",
+    "src/sgwb_diffusion/likelihoods/tdcii_frequency_tree.py": "e68afb33417694d9f36c1968ce4997433f5c882020b5d0e47d17b3c3a09a551b",
+    "src/sgwb_diffusion/likelihoods/tdcii_frequency_gaussian.py": "1207bc95e05c84ed55b98ef8f8be1dccb8c7d57c409bbaef0e2ae34f8157e18c",
+    "src/sgwb_diffusion/likelihoods/tdcii_fixed_prewhitening.py": "aa1117594bb7a5a3244111c165143ca94076ea1f8071ffb7e79786c31b2078f5",
+    "src/sgwb_diffusion/likelihoods/tdcii_stationary_spectrum.py": "8aead7ae09933e868f497d6cd04a2522566d3a82c48a41e7cf594add779d3cd2",
+    "src/sgwb_diffusion/physics/foreground.py": "09327bf528c753519b59228ad8ab561a1a24cf52ed156e1c9b6cfbc9e42672c1"
+  }
+}

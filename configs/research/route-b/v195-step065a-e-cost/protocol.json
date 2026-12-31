@@ -1,0 +1,81 @@
+{
+  "schema": "tdcii-v195-step065a-e-cost-v1",
+  "parent_commit": "9f952b2f940890d4807f7475c4260c863858d92e",
+  "authorization": "synthetic_full_family_and_read_only_cost_reconciliation",
+  "pinned_inputs_sha256": {
+    "configs/research/route-b/v194-step065a-tail-design/protocol.json": "4677823e1a13cc5d9f336cf35ed054aadd1b93752798e2a65384d12b9e3170fc",
+    "configs/research/route-b/v194-step065a-tail-engineering/protocol.json": "cb53bc59bfaa49fa53a13756bc59c9ead34317b617658cee1504341120b138a0",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.5.tex": "31842d2eaa269b5400d5e4cbe9e35ff105ba105579e9f9200957233969c50b2f",
+    "scripts/research/route-b/tdcii_v194_clustered_tail.py": "057187db89b52c9f9a7a832d6000d4260e49821c045ac28f97f5a81cee3d90fc",
+    "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json": "1181285801cefbec6002d0be4761a2331c669a11ca8b54d5507c6d4349fc7c04",
+    "results/research/route-b/v194-step065a-tail-engineering/resampling-receipt.json": "2799c8678cae80e004b3a08838120fccfe3ea827df762c351077a8964c55d30d",
+    "results/research/route-b/v194-step065a-tail-engineering/cost-frontier.json": "d7365444b530172c7252fe77d71e135ee033720fc1a5a8139bd115a4350f1330",
+    "results/research/route-b/v194-step065a-tail-engineering/archive-receipt.json": "3a15d3f832c084c8d0ecb11b6cc7265a009904c57b84375a39f5294e25f8d9a8",
+    "results/research/route-b/v194-step065a-bc-readiness/c-a012-candidate-receipt.json": "faa55df9a131af8f9251a549df1f1d382204a84affbf6ea0917dec7f4f631beb",
+    "results/research/route-b/v193-step065a/controls/independent-score-0.json": "db4274e345cd92959d6ba4c2c58b9d40c3f522d795a0164dfd40eb32c779f774",
+    "results/research/route-b/v193-step065a/controls/tensor-4740-physical-canary.json": "083e765d6b5c894a4cac6bd624572aac0e690ca6560a8823e6fa3834c16b32b6",
+    "results/research/route-b/v193-step065a/controls/balanced-fd-replay-012.json": "6e3dcd10542cf0c710de58b8110cf84e463e412cfc9baa2d47ef8b01b5265d52",
+    "results/research/route-b/v193-step065a-formal-execution/a800-handoff/a-010-final-evidence/a-010-stage-timings.json": "6a8088682253b09c6e9aabf64737c7781d761f6d16051ac615fee83916fa55bd"
+  },
+  "physical_gates": {
+    "cpu_core_hours": 48,
+    "layers": 13,
+    "windows": [
+      60,
+      192,
+      4740
+    ],
+    "laws": [
+      "G",
+      "P"
+    ],
+    "directions": 24,
+    "probability_endpoints": 3822,
+    "amplitude_endpoints": 3744,
+    "minimum_events_per_endpoint": 40,
+    "minimum_contributing_centers": 12,
+    "probability_halfwidth_max": {
+      "0.99": 0.005,
+      "0.999": 0.0005
+    },
+    "registered_joint_probability_halfwidth": 0.0005,
+    "fixed_y_step_nat_per_unit_max_difference": 0.001,
+    "relative_whitening_max": 2e-11,
+    "relative_total_numeric_max": 1e-10,
+    "family_alpha": 0.05,
+    "registered_full_resample_draws_per_layer": 4194304,
+    "minimum_expected_draws_per_adjusted_tail": 24,
+    "development_b_max_false_approval_upper": 0.05,
+    "development_b_min_joint_power_lower": 0.8
+  },
+  "fixture": {
+    "root": 991950731,
+    "centers_per_layer": 16,
+    "pairs_per_center": 64,
+    "bootstrap_draws_per_layer": 4096,
+    "chunk_rows": 256,
+    "checkpoint_after_draws": 1024,
+    "resume_chunk_rows": 149,
+    "threads": 1,
+    "compare_all_endpoints_with_parent": true,
+    "values": "Continuous synthetic abs Gaussian with a center scale, shared G/P component and layer/window dependence.",
+    "admission": "Engineering known answers only. This draw count has insufficient adjusted-tail resolution for a physical gate."
+  },
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  },
+  "fallback_rate_sensitivity": [
+    0,
+    0.001,
+    0.005,
+    0.01
+  ]
+}

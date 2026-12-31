@@ -1,0 +1,319 @@
+{
+  "schema": "tdcii-v195-c6-1-cache-engineering-v1",
+  "parent_revision": "9f952b2f940890d4807f7475c4260c863858d92e",
+  "scope": "Two-day equal-arm 4,740 real XYZ2 rounded rebuilt-Gram development replay. Historical anchors are cross-bank sensitivity only.",
+  "layout": {
+    "cadence_s": 5,
+    "days": 2,
+    "raw_samples_per_day": 17280,
+    "fft_samples": 17214,
+    "crop_each_side": 33,
+    "raw_day_starts_tcb_s": [
+      180.0,
+      86580.0
+    ],
+    "processing": [
+      "crop",
+      "subtract_retained_mean",
+      "symmetric_Hann",
+      "unscaled_rFFT",
+      "frequency_selection"
+    ],
+    "full_fft_bin_inclusive": [
+      87,
+      481
+    ],
+    "positions": [
+      0,
+      1,
+      197,
+      198,
+      394
+    ],
+    "projection_fft_bins": [
+      87,
+      88,
+      284,
+      285,
+      481
+    ],
+    "full_real_dimension": 4740,
+    "projection_real_dimension": 60,
+    "complex_channels": [
+      "X2",
+      "Y2",
+      "Z2"
+    ],
+    "basis": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "packing": "C-order [day, bin, Re(U@XYZ), -Im(U@XYZ)], each part has 3 channels",
+    "byte_encoding": "C-order little-endian float64 or int64; complex128 before packing"
+  },
+  "phase_epoch_tcb_s": 0,
+  "projection": "Conjugate one-sided stationary component PSD / (2*cadence), then finite-window XYZ2 band projection. ACC/OMS use nonzero registered nuisance anchors and scale by squared amplitude ratios. GB scales each rounded Gram by target/catalogue band power ratio.",
+  "archive_observations": {
+    "archive": "results/research/route-b/v193-step0604/density-conservation.npz",
+    "sha256": "e01e59424d2dac4353adf78f17f6f3472b5274eb8dc7ebbdf7eb903458ce59d3",
+    "key": "new_gp_paired_observations",
+    "laws": [
+      "G",
+      "P"
+    ],
+    "count": 2
+  },
+  "seeds": [
+    "2612930742",
+    "2612930743"
+  ],
+  "pinned_repo_inputs_sha256": {
+    "docs/research-plan/route-ab/v1.9.5-audit/benchmark.py": "eb21e6fd1805e0366ab0fd77f4850475e6ec9b04a4ade095c2b95061508c3307",
+    "configs/research/route-b/v193-step062/protocol.json": "0c37a7feeddb228f8fdb28a921c2bfb2531860ff574b5104844d9c8572e2999a",
+    "configs/research/route-b/v193-step065a/formal-executor.json": "2c7586a99f361c690f2582f4288707fa0d0b361e5e4cdb608f2775e93bc0d54b",
+    "results/research/route-b/v193-step062/input-freeze.json": "dc6ec744c06e1aedded04985b908e410139727da630d97f775aa34d269f5b463",
+    "results/research/route-b/v193-step062/solver-witness.npz": "2346544de69eab2f051dbfe1973765e24cbbc27b6a23dee57c8ded47fbb07a1a",
+    "results/research/route-b/v193-step0603/spectral-tables.npz": "8912e4b41015764240c8d88c8e8b66877939deb82f024c0dc9cca22e3fb63018",
+    "results/research/route-b/v193-step0604/window-factors.npz": "2dac4b45d28689709de5fac23bcd28ebee021f96a3a3445dd82f51144f80ef9f",
+    "results/research/route-b/v193-step0604/physical-reference.json": "f50631f3509cb1fc2bb6e82e84929a956aff9fc77ec874543db9cc202397b0d7",
+    "results/research/route-b/v193-step0604/density-conservation.npz": "e01e59424d2dac4353adf78f17f6f3472b5274eb8dc7ebbdf7eb903458ce59d3",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v193-step065a-development-reference/bank-custody.json": "3119d59540138517ebac39ff8740f64005c2565af02c7e71e6e6ee9dd2d3d60c",
+    "configs/research/route-b/v193-step065a/development-reference.json": "acd0f4569dea60161f9790792d49958bf6e572e734f11e292046d9b4673ac1e6",
+    "results/research/route-b/v193-step064/training-receipt.json": "450a708cb2e80649c5481cafd2b9e29454036a6f358936304d5b47bc7ffde158",
+    "results/research/route-b/v193-step064/frames.npz": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "results/research/route-b/v193-step064/model-f395-0-B-2612930742.npz": "271a1430885b7c666bd04d012b365be01bc8cdfe56b053ed75b9e384b9372879",
+    "results/research/route-b/v193-step064/model-f395-0-B-2612930743.npz": "7c4261469f6f81b21ef0ab42d3d8aea3b7c5988e34f3f09071043126bd7558b1",
+    "scripts/research/route-b/tdcii_v193_step062_gaussian.py": "7ea29d26c4c9509c0327f7005023213ea966d8470da7986e39768fe38fae6f5d",
+    "scripts/research/route-b/verify-tdcii-v193-step0603-reference.py": "45e7f14d772d2162ae85696fc0e048b574081e33d69ece608ff64aa948c25ef5",
+    "scripts/research/route-b/tdcii_v193_step065_physical.py": "f2786ebac971e05f488b240efc22b6609c3e7162f1bcd426dff7fe5c2504dc9f",
+    "src/sgwb_diffusion/likelihoods/tdcii_grouped_normalized.py": "fbca2c03eb6b5c231a9d1d1086d4fd3b24dbf4bddd9a8003422352bb5accfc33",
+    "src/sgwb_diffusion/likelihoods/tdcii_stationary_spectrum.py": "8aead7ae09933e868f497d6cd04a2522566d3a82c48a41e7cf594add779d3cd2",
+    "src/sgwb_diffusion/likelihoods/tdcii_stationary_operator.py": "cce836637d8a4239176c7685720f2c2a908a00835c4f93cbf1163de393d7df28",
+    "src/sgwb_diffusion/likelihoods/tdcii_frequency_gaussian.py": "1207bc95e05c84ed55b98ef8f8be1dccb8c7d57c409bbaef0e2ae34f8157e18c",
+    "src/sgwb_diffusion/likelihoods/tdcii_fixed_prewhitening.py": "aa1117594bb7a5a3244111c165143ca94076ea1f8071ffb7e79786c31b2078f5",
+    "src/sgwb_diffusion/physics/foreground.py": "09327bf528c753519b59228ad8ab561a1a24cf52ed156e1c9b6cfbc9e42672c1"
+  },
+  "pinned_bank_inputs_sha256": {
+    "source-bank.json": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+    "source-ids.npy": "3a3a1b0dab59e5eb260bd6eda436f16e6711e8752a5d1f228f2afc801885aad5",
+    "foreground-00.npy": "432904331263ae59cbb911fa889c50f17f525441550874e39f69fd01e882f7e6",
+    "foreground-01.npy": "97ab5688a90b6ef157325923d94714526ae7ac69231cedaac1390e560b26db16",
+    "foreground-02.npy": "c69f75dbfd78d96f3886c9fc62b5a0b0e9c51532f48f90034d95446b19e85b4c",
+    "foreground-03.npy": "ae8c5add9def14a60c4f01cc82c8b74a947d1273337fa52ed6e4df0ee3447197",
+    "foreground-04.npy": "623c6733fcbff14251c95d7f15d79ed117d9437e67f747c7204703130354489c",
+    "foreground-05.npy": "30dc878e0e0d20084a820bb50651c4619dc5d377165d40fd03a5a072b92ef55d",
+    "foreground-06.npy": "39bf8ad6d85b6a6f12eaabf5c43e2bf1806bcaa733433a97145f87f1ede50a40"
+  },
+  "source_historical_counts": {
+    "rounded_band_files_matching_historical": 3,
+    "rounded_band_files": 7
+  },
+  "arithmetic_context": {
+    "numeric_dtype": "IEEE-754 float64",
+    "key_encoding": "exact little-endian binary64, no tolerance-based matching",
+    "repository_inputs_bound": true,
+    "checkpoint_scope_binds_numerical_runtime": true,
+    "windows": "raw packed real XYZ2 (archived fixed Hann cross-chart scalar checked separately)"
+  },
+  "inputs_only_no_draws": true,
+  "held_out_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "known_answer_points": {
+    "anchor": {
+      "archive_row": 0
+    },
+    "background_amplitudes": {
+      "archive_row": 28,
+      "copy_shape_indices_from_anchor": [
+        7,
+        9
+      ]
+    },
+    "ast_shape": {
+      "archive_row": 28,
+      "copy_shape_indices_from_anchor": [
+        9
+      ]
+    },
+    "both_shapes": {
+      "archive_row": 28
+    },
+    "galactic_instrument": {
+      "archive_row": 28,
+      "copy_background_indices_from_anchor": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "registered_far_21": {
+      "archive_row": 21
+    },
+    "registered_far_25": {
+      "archive_row": 25
+    }
+  },
+  "same_input_replays": {
+    "combined": [
+      [
+        "anchor",
+        "commit",
+        []
+      ],
+      [
+        "background_amplitudes",
+        "rollback",
+        []
+      ],
+      [
+        "galactic_instrument",
+        "commit",
+        [
+          "AST_SW"
+        ]
+      ],
+      [
+        "both_shapes",
+        "rollback",
+        []
+      ],
+      [
+        "galactic_instrument",
+        "commit",
+        [
+          "AST_SW"
+        ]
+      ],
+      [
+        "registered_far_21",
+        "commit",
+        []
+      ],
+      [
+        "registered_far_25",
+        "rollback",
+        []
+      ],
+      [
+        "anchor",
+        "commit",
+        []
+      ]
+    ],
+    "split": [
+      [
+        "anchor",
+        "commit",
+        []
+      ],
+      [
+        "background_amplitudes",
+        "commit",
+        [
+          "AST",
+          "SW"
+        ]
+      ],
+      [
+        "ast_shape",
+        "rollback",
+        [
+          "SW"
+        ]
+      ],
+      [
+        "background_amplitudes",
+        "commit",
+        [
+          "AST",
+          "SW"
+        ]
+      ],
+      [
+        "both_shapes",
+        "commit",
+        []
+      ],
+      [
+        "registered_far_25",
+        "commit",
+        []
+      ],
+      [
+        "registered_far_21",
+        "rollback",
+        [
+          "AST"
+        ]
+      ],
+      [
+        "anchor",
+        "commit",
+        [
+          "AST"
+        ]
+      ]
+    ]
+  },
+  "checkpoint_after_proposal": 5,
+  "scope_and_checkpoint_negative_controls": [
+    "scope_schema",
+    "observation",
+    "model",
+    "geometry",
+    "window",
+    "backend",
+    "checkpoint_payload",
+    "checkpoint_cache_keys",
+    "wrong_bank_hash",
+    "missing_bank_file",
+    "nonfinite_theta"
+  ],
+  "acceptance": {
+    "strict_reference_pair_nat_max": 0.01,
+    "pair_rmse_nat_cap": 0.5,
+    "pair_relative_to_E0_cap": 0.5,
+    "near_max_nat": 0.1,
+    "far_max_nat": 0.1,
+    "direction_max_nat_per_u": 0.05,
+    "scaled_curvature_max": 0.01,
+    "algebra_relative_max": 1e-10,
+    "full_direct_reference_absolute_nat_max": 0.01,
+    "reference_uncertainty": "Point-pair Cholesky/LU on rebuilt dense input plus discrepancy from archived independent LC5.4; include both in acceptance. Endpoint sum for bounds, take signed differences of observed deterministic reference errors and propagate their absolute values.",
+    "structural_bound": "Track a global whitened-operator error bound propagated up the tree. Report its conservative exact-target density bounds. Report exact reference discrepancies and compared sums on all finite registered nodes and observations independently.",
+    "gate_scope": "Denominator retained per rank and per method. Fixed-rank targeting requires all metrics plus a global certificate. Exact mode is mathematically untruncated and may be handed off only on the validated two-day physical reference if it passes.",
+    "zero_correction_absolute_nat_max": 1e-07,
+    "scalar_exact_replay_required_same_registered_arithmetic": true,
+    "batch_rel_gate": 1e-10,
+    "checkpoint_identical_except_timing": true
+  },
+  "not_in_scope": [
+    "C6.2a full 26-by-64 qualification",
+    "new model or A800 resource qualification",
+    "C6.3 step-137 MCMC checkpoint or ten-parameter sampling",
+    "development A scientific/numeric handoff",
+    "historical source-coefficient equivalence"
+  ]
+}

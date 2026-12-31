@@ -1,0 +1,513 @@
+{
+  "schema": "tdcii-v195-step065a-e-full-cost-ledger-v1",
+  "protocol_sha256": "16d27f693b2c5e50e9f09c6831b1ad72f9c0c7cbde7c96da0e3733e8f9417730",
+  "implementation_sha256": "5cc26db08baf34fa9c0b3a67a443dafa6c6420b77070716e481c149cb22c53a2",
+  "synthetic_family_receipt_sha256": "68077fc3f115a0964f9158130b1416377a57e77baa1bdcc845b52fe79a2cd738",
+  "input_sha256": {
+    "configs/research/route-b/v194-step065a-tail-design/protocol.json": "4677823e1a13cc5d9f336cf35ed054aadd1b93752798e2a65384d12b9e3170fc",
+    "configs/research/route-b/v194-step065a-tail-engineering/protocol.json": "cb53bc59bfaa49fa53a13756bc59c9ead34317b617658cee1504341120b138a0",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.5.tex": "31842d2eaa269b5400d5e4cbe9e35ff105ba105579e9f9200957233969c50b2f",
+    "scripts/research/route-b/tdcii_v194_clustered_tail.py": "057187db89b52c9f9a7a832d6000d4260e49821c045ac28f97f5a81cee3d90fc",
+    "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json": "1181285801cefbec6002d0be4761a2331c669a11ca8b54d5507c6d4349fc7c04",
+    "results/research/route-b/v194-step065a-tail-engineering/resampling-receipt.json": "2799c8678cae80e004b3a08838120fccfe3ea827df762c351077a8964c55d30d",
+    "results/research/route-b/v194-step065a-tail-engineering/cost-frontier.json": "d7365444b530172c7252fe77d71e135ee033720fc1a5a8139bd115a4350f1330",
+    "results/research/route-b/v194-step065a-tail-engineering/archive-receipt.json": "3a15d3f832c084c8d0ecb11b6cc7265a009904c57b84375a39f5294e25f8d9a8",
+    "results/research/route-b/v194-step065a-bc-readiness/c-a012-candidate-receipt.json": "faa55df9a131af8f9251a549df1f1d382204a84affbf6ea0917dec7f4f631beb",
+    "results/research/route-b/v193-step065a/controls/independent-score-0.json": "db4274e345cd92959d6ba4c2c58b9d40c3f522d795a0164dfd40eb32c779f774",
+    "results/research/route-b/v193-step065a/controls/tensor-4740-physical-canary.json": "083e765d6b5c894a4cac6bd624572aac0e690ca6560a8823e6fa3834c16b32b6",
+    "results/research/route-b/v193-step065a/controls/balanced-fd-replay-012.json": "6e3dcd10542cf0c710de58b8110cf84e463e412cfc9baa2d47ef8b01b5265d52",
+    "results/research/route-b/v193-step065a-formal-execution/a800-handoff/a-010-final-evidence/a-010-stage-timings.json": "6a8088682253b09c6e9aabf64737c7781d761f6d16051ac615fee83916fa55bd"
+  },
+  "frozen_gates": {
+    "cpu_core_hours": 48,
+    "layers": 13,
+    "windows": [
+      60,
+      192,
+      4740
+    ],
+    "laws": [
+      "G",
+      "P"
+    ],
+    "directions": 24,
+    "probability_endpoints": 3822,
+    "amplitude_endpoints": 3744,
+    "minimum_events_per_endpoint": 40,
+    "minimum_contributing_centers": 12,
+    "probability_halfwidth_max": {
+      "0.99": 0.005,
+      "0.999": 0.0005
+    },
+    "registered_joint_probability_halfwidth": 0.0005,
+    "fixed_y_step_nat_per_unit_max_difference": 0.001,
+    "relative_whitening_max": 2e-11,
+    "relative_total_numeric_max": 1e-10,
+    "family_alpha": 0.05,
+    "registered_full_resample_draws_per_layer": 4194304,
+    "minimum_expected_draws_per_adjusted_tail": 24,
+    "development_b_max_false_approval_upper": 0.05,
+    "development_b_min_joint_power_lower": 0.8
+  },
+  "observed_historical_a010_stage_wall_seconds": {
+    "chart": 16.480774122988805,
+    "contraction": 1503.8516537519172,
+    "coordinates": 6570.614993349998
+  },
+  "historical_wall_charge_included": false,
+  "full_cost_components": [
+    {
+      "component": "input_custody_and_cold_io",
+      "accounting_basis": "Once per run, plus each cache miss/reload",
+      "observations": [
+        {
+          "value": 0.0004930000000000073,
+          "unit": "CPU seconds / 4-center archive trial",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/archive-receipt.json",
+          "scope": "Warm or unknown OS cache; not a rebuilt physical bank"
+        }
+      ],
+      "missing_eligible_physical_bound": "Measure cold source-bank loading and verify check/decompression per worker and concurrent start.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "chart_setup_and_factor",
+      "accounting_basis": "Once per independent center; add factor rebuilds for score nodes",
+      "observations": [
+        {
+          "value": 0.9320280000000007,
+          "unit": "CPU seconds / center",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "Full-shape synthetic 218,547 sources; existing host timing"
+        },
+        {
+          "value": 0.8942913329992734,
+          "unit": "wall seconds / historical canary",
+          "file": "results/research/route-b/v193-step065a/controls/tensor-4740-physical-canary.json",
+          "scope": "Existing historical 06.4 model and factor, wall only"
+        }
+      ],
+      "missing_eligible_physical_bound": "Measure equilibrium/factor construction, including residual and anchor checks on actual certified inputs.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "all_source_projection_cache",
+      "accounting_basis": "Once per independent center and changed chart",
+      "observations": [
+        {
+          "value": 1.0344069999999999,
+          "unit": "CPU seconds / center",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "Full-shape synthetic 218,547 sources; existing host timing"
+        },
+        {
+          "value": 0.07887699999999853,
+          "unit": "CPU seconds / fixture cache fingerprint",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "Full-shape synthetic 218,547 sources; existing host timing"
+        }
+      ],
+      "missing_eligible_physical_bound": "Measure physical coefficients, cache footprint, factor/precision cost and residual certifier.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "projection_and_threshold_classification",
+      "accounting_basis": "Once per paired G/P realization; paired CPU is not doubled",
+      "observations": [
+        {
+          "value": 0.010735999999999996,
+          "unit": "CPU seconds / G/P pair",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "keyed_draws_and_projection; Full-shape synthetic 218,547 sources; existing host timing"
+        },
+        {
+          "value": 1.945312500001295e-06,
+          "unit": "CPU seconds / G/P pair",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "threshold_classification; Full-shape synthetic 218,547 sources; existing host timing"
+        },
+        {
+          "value": 0.010738031250000002,
+          "unit": "CPU seconds / G/P pair",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "combined_fast_path; Full-shape synthetic 218,547 sources; existing host timing"
+        }
+      ],
+      "missing_eligible_physical_bound": "Combined hot charge includes both substeps; verify physical same-key classification and stratified CPU.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "full_observation_fallback",
+      "accounting_basis": "Pair count \u00d7 independently measured layer-specific fallback rate",
+      "observations": [
+        {
+          "value": 0.3437749999999973,
+          "unit": "CPU seconds / forced fixture fallback",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "Full-shape synthetic 218,547 sources; existing host timing"
+        }
+      ],
+      "missing_eligible_physical_bound": "Natural synthetic zero count does not measure physical threshold-adjacent rate. Measure cost and rate with the actual bound.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "fourth_tensor",
+      "accounting_basis": "At each center once per registered target; reuse only with a verified identical chart",
+      "observations": [
+        {
+          "value": 1972.256226,
+          "unit": "CPU seconds / full coordinate stage",
+          "file": "results/research/route-b/v194-step065a-bc-readiness/c-a012-candidate-receipt.json",
+          "scope": "Physical a-012 control, 720 batches, all diagonal/mixed coordinates; different numerical handoff workload"
+        },
+        {
+          "value": 15.768337375000556,
+          "unit": "wall seconds / historical moment canary",
+          "file": "results/research/route-b/v193-step065a/controls/tensor-4740-physical-canary.json",
+          "scope": "Archive physical moment canary, historical chart/model, wall only"
+        }
+      ],
+      "missing_eligible_physical_bound": "Measure all diagonal, mixed, direction and full-tensor families for candidate, seed and window. Exclude physical calibration scope drift.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "fixed_observation_gradient",
+      "accounting_basis": "At registered fixed-y nodes and both finite-difference steps",
+      "observations": [
+        {
+          "value": 338.3639357080028,
+          "unit": "wall seconds / registered replay",
+          "file": "results/research/route-b/v193-step065a/controls/balanced-fd-replay-012.json",
+          "scope": "a-012 fixed-y three-direction historical replay; independent numerical control is pinned separately"
+        }
+      ],
+      "missing_eligible_physical_bound": "Collect CPU for the same physical observations, all three directions, boundary rules and new weights; record reused factors separately.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "probability_family_resampling",
+      "accounting_basis": "One shared multinomial center stream per layer; charge generation only once",
+      "observations": [
+        {
+          "value": 0.02150000000000371,
+          "unit": "CPU seconds / weight generation",
+          "file": "results/research/route-b/v195-step065a-e-cost/full-family-synthetic.json",
+          "scope": "Full 13-layer continuous synthetic fixture, 16\u00d764 by layer, 4096 resamples per layer"
+        },
+        {
+          "value": 0.16885099999999983,
+          "unit": "CPU seconds / probability family",
+          "file": "results/research/route-b/v195-step065a-e-cost/full-family-synthetic.json",
+          "scope": "Full 13-layer continuous synthetic fixture, 16\u00d764 by layer, 4096 resamples per layer"
+        }
+      ],
+      "missing_eligible_physical_bound": "Replay 3,822 probability endpoints at registered resampling depth and candidate n\u00d7r on continuous physical panels.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "amplitude_family_resampling",
+      "accounting_basis": "Same weights; separate accumulation and continuous amplitude inverse CDF",
+      "observations": [
+        {
+          "value": 3.042771999999997,
+          "unit": "CPU seconds / amplitude family",
+          "file": "results/research/route-b/v195-step065a-e-cost/full-family-synthetic.json",
+          "scope": "Full 13-layer continuous synthetic fixture, 16\u00d764 by layer, 4096 resamples per layer"
+        }
+      ],
+      "missing_eligible_physical_bound": "Replay 3,744 amplitudes for candidate n\u00d7r and formal bootstrap depth; separately measure support and memory limits.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "checkpoint_resume_and_reporting",
+      "accounting_basis": "Measure atomic writes, restores, output and crash replay per registered frequency",
+      "observations": [
+        {
+          "value": 0.001276000000000721,
+          "unit": "CPU seconds / projection fixture checkpoint cycle",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/projection-receipt.json",
+          "scope": "Full-shape synthetic 218,547 sources; existing host timing"
+        },
+        {
+          "value": 0.017492000000000063,
+          "unit": "CPU seconds / one tail fixture checkpoint cycle",
+          "file": "results/research/route-b/v195-step065a-e-cost/full-family-synthetic.json",
+          "scope": "Full 13-layer continuous synthetic fixture, 16\u00d764 by layer, 4096 resamples per layer"
+        },
+        {
+          "value": 0.325626,
+          "unit": "CPU seconds / fixture replay including negatives",
+          "file": "results/research/route-b/v195-step065a-e-cost/full-family-synthetic.json",
+          "scope": "Full 13-layer continuous synthetic fixture, 16\u00d764 by layer, 4096 resamples per layer"
+        }
+      ],
+      "missing_eligible_physical_bound": "Measure actual checkpoint bytes, filesystem, cadence and backlog. Time interrupted work separately when budgeting failure.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "independent_audit",
+      "accounting_basis": "Each scheduled independent audit and receipt; include worker CPU",
+      "observations": [
+        {
+          "value": 1.611149,
+          "unit": "CPU seconds / independent synthetic family replay",
+          "file": "results/research/route-b/v195-step065a-e-cost/full-family-synthetic.json",
+          "scope": "Full 13-layer continuous synthetic fixture, 16\u00d764 by layer, 4096 resamples per layer"
+        },
+        {
+          "value": 0.016508999999999996,
+          "unit": "CPU seconds / 4-center archive review",
+          "file": "results/research/route-b/v194-step065a-tail-engineering/archive-receipt.json",
+          "scope": "Read-only old Development A arrays, missing original factor"
+        }
+      ],
+      "missing_eligible_physical_bound": "Measure full independent physical review and custody, including child processes and all comparison families.",
+      "physical_cpu_seconds_bound": null
+    },
+    {
+      "component": "development_b_calibration",
+      "accounting_basis": "Account in the separate development schedule before nomination",
+      "observations": [],
+      "missing_eligible_physical_bound": "Freeze null scenarios, power trial counts, independent simulator and method. The 48 core-hour check here is the registered full-band design, not an allocation for unregistered work.",
+      "physical_cpu_seconds_bound": null
+    }
+  ],
+  "sensitivity_proposals": [
+    {
+      "centers_per_layer": 512,
+      "pairs_per_center": 64,
+      "centers_all_layers": 6656,
+      "pairs_all_layers": 425984,
+      "synthetic_cost_components_cpu_core_hours": {
+        "minimum": 4.9016096133333384,
+        "median": 5.107729293333331,
+        "maximum": 5.175319124444448
+      },
+      "measured_bootstrap_six_endpoint_cpu_seconds_per_layer": 57.116144000000006,
+      "full_family_physical_cpu_core_hours_bound": null,
+      "remaining_cpu_seconds_per_center_before_other_costs": 23.198944492788463,
+      "expected_count_power_g_only_if_layers_independent": 0.0,
+      "fallback_sensitivity_only": [
+        {
+          "assumed_fallback_fraction": 0,
+          "remaining_cpu_core_hours": 42.89227070666667,
+          "remaining_cpu_seconds_per_center": 23.198944492788463
+        },
+        {
+          "assumed_fallback_fraction": 0.001,
+          "remaining_cpu_core_hours": 42.85159219288889,
+          "remaining_cpu_seconds_per_center": 23.17694289278846
+        },
+        {
+          "assumed_fallback_fraction": 0.005,
+          "remaining_cpu_core_hours": 42.688878137777785,
+          "remaining_cpu_seconds_per_center": 23.088936492788466
+        },
+        {
+          "assumed_fallback_fraction": 0.01,
+          "remaining_cpu_core_hours": 42.48548556888889,
+          "remaining_cpu_seconds_per_center": 22.978928492788462
+        }
+      ],
+      "admission_ready": false,
+      "reasons": [
+        "Insufficient count power even under optimistic conditional G design",
+        "No candidate physical full-family and setup bounds",
+        "No independent power and error-rate receipts"
+      ]
+    },
+    {
+      "centers_per_layer": 8457,
+      "pairs_per_center": 64,
+      "centers_all_layers": 109941,
+      "pairs_all_layers": 7036224,
+      "synthetic_cost_components_cpu_core_hours": {
+        "minimum": 77.55592394333343,
+        "median": 80.9605218608333,
+        "maximum": 82.07694217666672
+      },
+      "measured_bootstrap_six_endpoint_cpu_seconds_per_layer": null,
+      "full_family_physical_cpu_core_hours_bound": null,
+      "remaining_cpu_seconds_per_center_before_other_costs": -1.0792868784075083,
+      "expected_count_power_g_only_if_layers_independent": 0.8001852922316006,
+      "fallback_sensitivity_only": [
+        {
+          "assumed_fallback_fraction": 0,
+          "remaining_cpu_core_hours": -32.960521860833296,
+          "remaining_cpu_seconds_per_center": -1.0792868784075083
+        },
+        {
+          "assumed_fallback_fraction": 0.001,
+          "remaining_cpu_core_hours": -33.63243239016663,
+          "remaining_cpu_seconds_per_center": -1.101288478407508
+        },
+        {
+          "assumed_fallback_fraction": 0.005,
+          "remaining_cpu_core_hours": -36.32007450749994,
+          "remaining_cpu_seconds_per_center": -1.1892948784075075
+        },
+        {
+          "assumed_fallback_fraction": 0.01,
+          "remaining_cpu_core_hours": -39.67962715416658,
+          "remaining_cpu_seconds_per_center": -1.2993028784075067
+        }
+      ],
+      "admission_ready": false,
+      "reasons": [
+        "Known synthetic subtotal already exceeds budget in that engineering scenario",
+        "No matched six-endpoint full-depth bootstrap cost in old archive",
+        "No candidate physical full-family and setup bounds",
+        "No independent power and error-rate receipts"
+      ]
+    },
+    {
+      "centers_per_layer": 2115,
+      "pairs_per_center": 256,
+      "centers_all_layers": 27495,
+      "pairs_all_layers": 7038720,
+      "synthetic_cost_components_cpu_core_hours": {
+        "minimum": 35.049319987500006,
+        "median": 36.01364601250001,
+        "maximum": 36.31209659999998
+      },
+      "measured_bootstrap_six_endpoint_cpu_seconds_per_layer": null,
+      "full_family_physical_cpu_core_hours_bound": null,
+      "remaining_cpu_seconds_per_center_before_other_costs": 1.5694080507364963,
+      "expected_count_power_g_only_if_layers_independent": 0.8012951924761142,
+      "fallback_sensitivity_only": [
+        {
+          "assumed_fallback_fraction": 0,
+          "remaining_cpu_core_hours": 11.98635398749999,
+          "remaining_cpu_seconds_per_center": 1.5694080507364963
+        },
+        {
+          "assumed_fallback_fraction": 0.001,
+          "remaining_cpu_core_hours": 11.314205107499996,
+          "remaining_cpu_seconds_per_center": 1.4814016507364969
+        },
+        {
+          "assumed_fallback_fraction": 0.005,
+          "remaining_cpu_core_hours": 8.625609587500017,
+          "remaining_cpu_seconds_per_center": 1.1293760507364998
+        },
+        {
+          "assumed_fallback_fraction": 0.01,
+          "remaining_cpu_core_hours": 5.264865187500043,
+          "remaining_cpu_seconds_per_center": 0.6893440507365032
+        }
+      ],
+      "admission_ready": false,
+      "reasons": [
+        "No matched six-endpoint full-depth bootstrap cost in old archive",
+        "No candidate physical full-family and setup bounds",
+        "No independent power and error-rate receipts"
+      ]
+    },
+    {
+      "centers_per_layer": 1058,
+      "pairs_per_center": 512,
+      "centers_all_layers": 13754,
+      "pairs_all_layers": 7042048,
+      "synthetic_cost_components_cpu_core_hours": {
+        "minimum": 28.39818439972222,
+        "median": 28.943171367500007,
+        "maximum": 29.111783945833313
+      },
+      "measured_bootstrap_six_endpoint_cpu_seconds_per_layer": 117.795265,
+      "full_family_physical_cpu_core_hours_bound": null,
+      "remaining_cpu_seconds_per_center_before_other_costs": 4.987973177039405,
+      "expected_count_power_g_only_if_layers_independent": 0.8027677478551024,
+      "fallback_sensitivity_only": [
+        {
+          "assumed_fallback_fraction": 0,
+          "remaining_cpu_core_hours": 19.056828632499993,
+          "remaining_cpu_seconds_per_center": 4.987973177039405
+        },
+        {
+          "assumed_fallback_fraction": 0.001,
+          "remaining_cpu_core_hours": 18.38436195161111,
+          "remaining_cpu_seconds_per_center": 4.811960377039406
+        },
+        {
+          "assumed_fallback_fraction": 0.005,
+          "remaining_cpu_core_hours": 15.694495228055574,
+          "remaining_cpu_seconds_per_center": 4.107909177039412
+        },
+        {
+          "assumed_fallback_fraction": 0.01,
+          "remaining_cpu_core_hours": 12.332161823611157,
+          "remaining_cpu_seconds_per_center": 3.227845177039419
+        }
+      ],
+      "admission_ready": false,
+      "reasons": [
+        "No candidate physical full-family and setup bounds",
+        "No independent power and error-rate receipts"
+      ]
+    },
+    {
+      "centers_per_layer": 529,
+      "pairs_per_center": 1024,
+      "centers_all_layers": 6877,
+      "pairs_all_layers": 7042048,
+      "synthetic_cost_components_cpu_core_hours": {
+        "minimum": 24.42627302916666,
+        "median": 24.761362495277787,
+        "maximum": 24.864985513333313
+      },
+      "measured_bootstrap_six_endpoint_cpu_seconds_per_layer": null,
+      "full_family_physical_cpu_core_hours_bound": null,
+      "remaining_cpu_seconds_per_center_before_other_costs": 12.16505671324705,
+      "expected_count_power_g_only_if_layers_independent": 0.8027677478551,
+      "fallback_sensitivity_only": [
+        {
+          "assumed_fallback_fraction": 0,
+          "remaining_cpu_core_hours": 23.238637504722213,
+          "remaining_cpu_seconds_per_center": 12.16505671324705
+        },
+        {
+          "assumed_fallback_fraction": 0.001,
+          "remaining_cpu_core_hours": 22.56617082383333,
+          "remaining_cpu_seconds_per_center": 11.813031113247053
+        },
+        {
+          "assumed_fallback_fraction": 0.005,
+          "remaining_cpu_core_hours": 19.876304100277796,
+          "remaining_cpu_seconds_per_center": 10.404928713247065
+        },
+        {
+          "assumed_fallback_fraction": 0.01,
+          "remaining_cpu_core_hours": 16.51397069583338,
+          "remaining_cpu_seconds_per_center": 8.64480071324708
+        }
+      ],
+      "admission_ready": false,
+      "reasons": [
+        "No matched six-endpoint full-depth bootstrap cost in old archive",
+        "No candidate physical full-family and setup bounds",
+        "No independent power and error-rate receipts"
+      ]
+    }
+  ],
+  "next_admission_prerequisites": [
+    "Signed 06.5a.3/.4 numerical handoff and physical input custody",
+    "Frozen .6 candidate and two seed weights",
+    "Matched-stratum physical timings for every required component and pre-registered audit cost",
+    "Whole-family continuous estimates and independent design calibration"
+  ],
+  "measured_physical_cpu_core_hours_bound": null,
+  "physical_budget_verified": false,
+  "samples_nominated": false,
+  "may_open_development_b": false,
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  }
+}
