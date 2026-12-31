@@ -1,6 +1,43 @@
-# v1.9.5 · 06.5a.3/.4 A800 复核进展
+# v1.9.5 · 06.5a.3/.4 A800 数值交接
 
 [技术方案](../../../../docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.5.pdf) · [正式交接入口](../v195-step065a-handoff/README.md) · [前次中断回传](../v195-first-parallel/README.md)
+
+## 正式数值交接已签发
+
+北京时间 **2026 年 12 月 31 日 20:30:16** 冻结两路退出后的完整终态。A800 在 **20:44:43** 完成原件复核，签发正式数值收据。范围为冻结重建源库的开发 A 数值交接，覆盖 52 个中心和 832 对固定 G/P 观测。
+
+| 检查 | 正式结果 |
+| --- | --- |
+| 终态和原始判定 | 52/52。原判 49 通过、3 失败。a-004、a-008、a-022 的原始收据和判定完整留存。 |
+| 源端原件 | 156 个阶段，2,392 个工件逐件重哈希，其中 1,192 个为二进制。正式审核器在源端再次检查原件，无缺失。 |
+| 联合数值预算 | 312/312 个方向、1,248/1,248 个模型端点通过。有效模型端点最大白化上界为 5.709 × 10⁻¹²，最大总上界为 1.0523 × 10⁻¹¹，低于原限 2 × 10⁻¹¹ 和 10⁻¹⁰。 |
+| 模型对照区间 | 843 个负、405 个正，零个跨零未决。 |
+| 本机复算 | 快照及三份源端 JSON 通过 SHA-256 校验。原状态、联合数值和预检与源端逐字节一致。全部端点、签收字段和原件指纹逐项核对。 |
+
+a-049 和 a-051 的原全带判定均通过。每个中心复核 4,740 个对角、11,231,430 个严格混合项、24 个模型端点和 12 个独立模型交叉项。三阶段累计分别为 6,168.62 秒和 7,040.29 秒。a-051 的全坐标阶段覆盖 720 批，用时 4,349.43 秒。与上一份 51 中心快照相比，51 个旧终态、阶段指纹均匹配，奇数执行组的耗时和退出日志各追加一行。
+
+[正式数值收据](final/numerical-handoff.json) · [完整终态文本快照](final/evidence.tar.gz) · [全部原件重哈希](final/origin-rehash.json) · [源端日志](final/audit.log) · [本机独立复算](final/verification.json) · [发布比对](final/publication-summary.json) · [a-049 原终态](final/a-049-receipt.json) · [a-051 原终态](final/a-051-receipt.json)
+
+历史源库 SHA-256 拒绝和历史源项等价性缺口仍保留。D3 的独立合成确认及逐轴标签另行验收。开发 B、确认 A/B 继续封存，LC5.9 正式采样与 P6.6.6 长链继续暂停。原始矩阵留在 A800，完整快照包含全部登记日志、终态、数值收据和原件指纹。
+
+### 独立复算
+
+从仓库根目录使用含 NumPy 1.26.4 的项目 Python 3.11 环境。本机复算联合预算和签收绑定。源端已经逐件读取实际矩阵并重哈希。
+
+```sh
+release=results/research/route-b/v195-step065a-a800-handoff
+audit_dir=$(mktemp -d)
+export PYTHONPATH="$PWD/scripts/research/route-b:$PWD/src"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+(cd "$release" && shasum -a 256 -c SHA256SUMS)
+tar -xzf "$release/final/evidence.tar.gz" -C "$audit_dir"
+python3.11 -B "$release/verify-returned-handoff.py" \
+  --evidence "$audit_dir" --origin-rehash "$release/final/origin-rehash.json" \
+  --signed-receipt "$release/final/numerical-handoff.json" --out "$audit_dir/replayed-verification.json"
+cmp "$release/final/verification.json" "$audit_dir/replayed-verification.json"
+```
+
+## 51 中心预检归档
 
 北京时间 2026 年 12 月 31 日 19:21:50 的冻结快照已从 A800 完整取回，源端和本机 SHA-256 相同。本机按原程序复算的状态账本、联合上界及预检收据与 A800 版本逐字节一致。原作业继续运行，快照仅含登记日志、收据和文本数值凭证，原始矩阵存于 A800。
 
