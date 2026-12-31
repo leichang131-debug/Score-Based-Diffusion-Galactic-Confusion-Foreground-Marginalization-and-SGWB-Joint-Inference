@@ -1,0 +1,79 @@
+{
+  "schema": "tdcii-v195-a800-interim-verification-v1",
+  "cutoff_utc": "2026-12-31T11:21:50.168754+00:00",
+  "capture_sha256": "eaae2492e609839706c7d357ca343f4d5ec7e17f757a0f17976ffe1eebdca720",
+  "original_counts": {
+    "failed": 3,
+    "in_progress": 1,
+    "not_started": 0,
+    "passed": 48
+  },
+  "coverage": {
+    "directions_available": 312,
+    "joint_directions_in_budget": 312,
+    "raw_joint_directions_in_budget": 12,
+    "terminal_centers_all_components_valid": 51,
+    "terminal_model_intervals_available": 1224,
+    "terminal_model_intervals_in_budget": 1224
+  },
+  "maximum_effective_direction_error_bounds": {
+    "whitening_upper_over_q": 5.708889541620941e-12,
+    "total_upper_over_q": 5.814108028421635e-12
+  },
+  "failed_centers": [
+    "a-004",
+    "a-008",
+    "a-022"
+  ],
+  "pending_center": "a-051",
+  "a_049": {
+    "center": "a-049",
+    "completed_stages": [
+      "chart",
+      "contraction",
+      "coordinates"
+    ],
+    "compute_wall_seconds": 6168.623056291952,
+    "interrupted_wall_seconds": 0.0,
+    "layer": "low_acc_in_band",
+    "numeric": {
+      "chart": {
+        "bands": 7,
+        "dimension": 4740
+      },
+      "contraction": {
+        "directional_endpoints_passed": 6,
+        "fixed_y_upper_nat": 1.8059055147579417e-07,
+        "model_contractions_passed": 18,
+        "model_positive_norms_passed": 24
+      },
+      "coordinates": {
+        "double_trace_upper": 5.8658063520369516e-12,
+        "independent_model_cross_passed": 12,
+        "model_endpoints_passed": 24,
+        "qualified_coordinates": {
+          "diagonal": 4740,
+          "strict_mixed": 11231430
+        }
+      }
+    },
+    "passed": true,
+    "receipt_sha256": "e9200d1d9f2606dfb1bab7a3a534732b25cef2b4876404044ebbc213b17d0702",
+    "reuse_validation_wall_seconds": 0.0,
+    "unavailable_compact_artifacts": 23,
+    "verified_artifacts": 23
+  },
+  "a_049_rehashed_stages": 3,
+  "a_049_rehashed_artifacts": 46,
+  "local_original_and_joint_replay_byte_identical": true,
+  "numerical_handoff_issued": false,
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "legacy_sampling": {
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
