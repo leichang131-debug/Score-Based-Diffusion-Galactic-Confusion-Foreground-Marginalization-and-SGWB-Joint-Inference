@@ -1,29 +1,21 @@
 # Route A and Route B implementation plan
 
-**[v1.9.5 is the active plan](route-ab-implementation-plan-v1.9.5.pdf).** This cumulative edition keeps the v1.9.4 tests and adds computational acceleration and production planning under the full scientific objectives. The [original screen](../../../results/research/route-b/v193-step065a/README.md) missed the full-band moment criteria. The [rebuilt reference](../../../results/research/route-b/v193-step065a-development-reference/README.md) defines a new development baseline. Preserve the [historical SHA-256 failure](../../../results/research/route-b/v193-step065a-numerical-repair/input-rejection.json) and the original failed center receipts. Development B and confirmations A and B remain sealed. LC5.9 production and the original P6.6.6 long chains remain paused.
+**[v1.9.6 is the active plan](route-ab-implementation-plan-v1.9.6.pdf).** Read the summary and printed pages 142–163 for the latest decisions. Earlier sections preserve the physical model, full ten-parameter scope, statistical gates and historical snapshots. The [52-center numerical handoff](../../../results/research/route-b/v195-step065a-a800-handoff/README.md) applies to the [rebuilt reference](../../../results/research/route-b/v193-step065a-development-reference/README.md). The original three failed centers and [source-bank SHA-256 rejection](../../../results/research/route-b/v193-step065a-numerical-repair/input-rejection.json) remain recorded.
 
-[Editable LaTeX source](route-ab-implementation-plan-v1.9.5.tex) · [Evidence register](v1.9.5-evidence.md) · [Diagnostic replay](v1.9.5-audit/README.md) · [Build verification](v1.9.5-verification.json)
+[Editable LaTeX](route-ab-implementation-plan-v1.9.6.tex) · [Evidence](v1.9.6-evidence.md) · [Diagnostic replay](v1.9.6-audit/README.md) · [Offline calculator](v1.9.6-audit/schedule.html) · [Verification](v1.9.6-verification.json)
 
-## Acceleration and production
+## Decisions after the numerical handoff
 
-| Sections | Decision |
-| --- | --- |
-| 95–97 | Keep ten free parameters, the three detector configurations and all independent validation. The [frozen update](../../../results/research/route-b/v194-step065a-joint-whitening-progress/20261230-1527/README.md) records 28 terminal centers, 174 direction endpoints and 672 model endpoints. |
-| 98–104 | Compare separate and combined background templates, verify invalidation and rejection, and check the full density and whitening coordinates. Validate the numerical budget before comparing direct MH, blocked updates and delayed acceptance on the same target. |
-| 105–107 | Diagnose model capacity and establish tail precision before releasing new physical data. [D2 round 4](../../../results/research/route-b/v194-step065a-d2-round4/README.md) did not qualify a candidate. Preserve all formal sampling and independent confirmation requirements. |
-| 108–111 | Separate time and frequency expansion. Lock each configuration's Gaussian fits before its corresponding learned fits. Retain both ten-parameter, three-configuration corner plots in the main text. Use observed throughput, the independent design and actual resource availability to revise the February 2027 schedule. |
+| Sections | Next work | Evidence needed to proceed |
+| --- | --- | --- |
+| 112–114 | Audit 13 strata and schedule the four parallel efforts alongside manuscript writing. | Keep the [initial screen](../../../results/research/route-b/v193-step065a/README.md) and [D2 failures](../../../results/research/route-b/v194-step065a-d2-round4/README.md). The assigned dates are checkpoints. |
+| 115–118 | Test whether fixed axes permit the required moment improvements. Separate weak-axis loss, gradient and initialization effects. | D3 requires independent synthetic confirmation, signed numerical checks, 256 physical labels with joint bounds and disjoint data registration. Revalidate any change of basis or density. |
+| 119–121 | Validate streaming tail ranks, price all 48 CPU-hours and specify statistical power. | Development B, confirmation A and confirmation B require separate authorization in that order. The [cost ledger](../../../results/research/route-b/v195-step065a-e-cost/README.md) is incomplete. |
+| 122–126 | Address the [cache and curvature failures](../../../results/research/route-b/v195-first-parallel/README.md). Test assembly, determinant, coordinates and amortized sampling. | Same-domain full D and both B targets must meet original accuracy, mixing, restart and resource limits before replacement. |
+| 127–130 | Confirm two-day full-band chains, test independent gains, then qualify successive durations, bandwidths and configurations. | Separate receipts for each domain. Compare methods on the same observation within each configuration. |
+| 131–133 | Compare measured capacity with the 18 February 2027 data lock and 27 February manuscript targets. | Preserve all controls, two full ten-parameter three-configuration corner plots, independent coverage, power and failure reporting. |
 
-## Parallel work in 06.5a
-
-| Work | Scope until numerical handoff |
-| --- | --- |
-| Frozen replay | Keep both [execution groups](../../../results/research/route-b/v193-step065a-formal-execution/README.md) on the original 52 centers and 832 G/P pairs. Retain every outcome and audit all 52 centers. |
-| Whitening | Test the shared-factor bound separately. Keep the original relative limits of 2 × 10⁻¹¹ for whitening and 10⁻¹⁰ overall. Apply a registered rule to every center before issuing any supplemental decision. |
-| Computation | Benchmark fourth-moment kernels separately from the full Gaussian likelihood. Check numerical equivalence and restart behavior before adopting changes. |
-| Model calibration | Prepare per-axis amplitude and rank comparisons on synthetic examples. Physical screening of revised candidates follows the numerical handoff. |
-| Statistical design | Plan independent centers, paired realizations and tail-event precision. Validate false-approval and power bounds on independent development B before locking confirmation A. |
-
-The numerical handoff covers the two-day, 4,740-coordinate calculation. A separate stratified confirmation must pass before 06.5b can begin. Score learning's contribution to inference and 90-day feasibility remain open.
+Development B and confirmations A and B stay sealed. Original LC5.9 production and P6.6.6 long chains stay paused. This edition issues no physical sample size, fitted model or sampling approval.
 
 ## Research sequence
 
@@ -58,6 +50,7 @@ The ten-parameter TDC II study asks whether score learning improves inference be
 
 ## Versions
 
+- [v1.9.6 model calibration, long-window computation and delivery (PDF)](route-ab-implementation-plan-v1.9.6.pdf) · [Source](route-ab-implementation-plan-v1.9.6.tex) · [Evidence](v1.9.6-evidence.md) · [Replay](v1.9.6-audit/README.md) · [Verification](v1.9.6-verification.json)
 - [v1.9.5 full scientific scope, acceleration and production (PDF)](route-ab-implementation-plan-v1.9.5.pdf) · [Source](route-ab-implementation-plan-v1.9.5.tex) · [Evidence](v1.9.5-evidence.md) · [Replay](v1.9.5-audit/README.md) · [Verification](v1.9.5-verification.json)
 - [v1.9.4 cumulative plan and 06.5a supplement (PDF)](route-ab-implementation-plan-v1.9.4.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.4.tex) · [Evidence register](v1.9.4-evidence.md) · [Diagnostic replay](v1.9.4-audit/README.md) · [Build verification](v1.9.4-verification.json)
 - [v1.9.3 archived plan (PDF)](route-ab-implementation-plan-v1.9.3.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](v1.9.3-evidence.md) · [Development replay](v1.9.3-audit/README.md) · [Build verification](v1.9.3-verification.json)
@@ -81,7 +74,7 @@ The [P2.8 handoff](../../../results/research/route-a/p2-tdcii-handoff/README.md)
 
 The [TDC II P1 acceptance and P2 handoff](../../../results/research/shared/p1-tdcii-acceptance/README.md) registers the equal-arm short pilot, unequal-arm response control and catalogue-selection checks.
 
-| Area | Action under v1.9.5 |
+| Area | Action under v1.9.6 |
 | --- | --- |
 | Data and catalogue | Retain the verified official `2.8_EQ` inputs, catalogue fields, short-window grid and response contract. Revalidate support and closure when extending the observation domain. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |
 | Route A | Reuse the [P3.8 frozen A-matched reference](../../../results/research/route-b/p3-tdcii-handoff/README.md) and the [A1–A5 pilot evidence](../../../results/research/route-a/p3-tdcii-figures/README.md). Compare the [finite-window reference](../../../results/research/route-a/p3-tdcii-correlated/README.md) with contiguous frequency blocks on new observations. |
@@ -103,10 +96,14 @@ plan=docs/research-plan/route-ab
   cd "$plan" || exit 1
   for pass in 1 2 3; do
     xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory="$build" \
-      route-ab-implementation-plan-v1.9.5.tex || exit 1
+      route-ab-implementation-plan-v1.9.6.tex || exit 1
   done
 )
 ```
+
+## Replay v1.9.6
+
+Use the [reproduction instructions](v1.9.6-audit/README.md) to recount 52 archived centers, check whole-center tail intervals and algebraic bounds, and recompute the resource scenarios. Download the [calculator](v1.9.6-audit/schedule.html) to use it locally. All example workloads remain conditional.
 
 ## Replay v1.9.5
 

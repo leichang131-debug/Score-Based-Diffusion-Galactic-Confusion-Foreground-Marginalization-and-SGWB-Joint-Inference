@@ -2,15 +2,15 @@
 
 ## Active research plan
 
-The [Route A/B v1.9.5 plan](route-ab/route-ab-implementation-plan-v1.9.5.pdf) defines the ten-parameter TDC II study. The [item 05 sampling confirmations](../../results/research/route-b/v191-step05-acc-confirmations/README.md) apply to a fixed two-day pair with 60 real coordinates. The full two-day input has 4,740 real coordinates.
+The [Route A/B v1.9.6 plan](route-ab/route-ab-implementation-plan-v1.9.6.pdf) defines the ten-parameter TDC II study. The [item 05 sampling confirmations](../../results/research/route-b/v191-step05-acc-confirmations/README.md) apply to a fixed two-day pair with 60 real coordinates. The full two-day input has 4,740 real coordinates.
 
-**Item 06.5a.** The cumulative plan preserves the v1.9.4 requirements for the [52-center numerical replay](../../results/research/route-b/v193-step065a-formal-execution/README.md), joint whitening bounds, computational cost, model calibration and tail precision. The [initial full-band screen](../../results/research/route-b/v193-step065a/README.md) missed the stratified moment requirements. The new diagnostics do not authorize 06.5b. Development B and confirmations A and B remain sealed.
+**Item 06.5a.** The [numerical handoff](../../results/research/route-b/v195-step065a-a800-handoff/README.md) covers all 52 development centers on the rebuilt reference. The original failures stand. The [fourth synthetic screen](../../results/research/route-b/v194-step065a-d2-round4/README.md) did not qualify a model. Sections 112–121 require separate model admission, a fully costed independent design, and fresh moment and likelihood checks. Development B and confirmations A and B remain sealed.
 
-**Acceleration and production.** Sections 95–111 define exact template reuse, blocked proposals, delayed acceptance, resource tests and independent validation. Both spectral shapes remain free in the joint posterior. The [replay](route-ab/v1.9.5-audit/README.md) separates local timing from projected savings. February 2027 is a planning target. Admission depends on evidence in each domain.
+**Acceleration and production.** Sections 122–133 apply the original numerical and scientific requirements to successive time and frequency domains. All ten parameters remain free. The [offline calculator](route-ab/v1.9.6-audit/schedule.html) tests the February 2027 schedule against workload and throughput assumptions. The five intermediate domains, measured capacity and independent controls determine whether 90-day production can start.
 
 Item 07 tests independent inference gains. Item 08 separates time and bandwidth expansion before testing all three 90-day configurations. LC5.9 production sampling and the original P6.6.6 long chains remain paused.
 
-[LaTeX source](route-ab/route-ab-implementation-plan-v1.9.5.tex) · [Evidence register](route-ab/v1.9.5-evidence.md) · [Diagnostic replay](route-ab/v1.9.5-audit/README.md) · [Build verification](route-ab/v1.9.5-verification.json) · [Index and archived plans through v1.9.4](route-ab/README.md)
+[LaTeX source](route-ab/route-ab-implementation-plan-v1.9.6.tex) · [Evidence register](route-ab/v1.9.6-evidence.md) · [Diagnostic replay](route-ab/v1.9.6-audit/README.md) · [Build verification](route-ab/v1.9.6-verification.json) · [Index and archived plans through v1.9.5](route-ab/README.md)
 
 ## Current baseline
 

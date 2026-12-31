@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路线 A/B · 生产窗口倒排</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f5;color:#17374a;font:16px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 4%}header{border-bottom:2px solid #027568}h1{font-size:2rem;margin:0}h2{font-size:1.18rem}small,footer{color:#47606d}form,.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:20px 0}input,select{display:block;font:inherit;padding:8px;border:1px solid #668691;border-radius:4px;width:100%;background:white;color:inherit}label{font-weight:500}.metrics>div,section{background:white;padding:16px;border-radius:6px}.metrics b{display:block;font-size:1.55rem;font-variant-numeric:tabular-nums}#bar{display:flex;height:24px;background:#dae4e7;margin:16px 0}#bar span{display:block}.late{color:#a33316}#s{background:#174359}#p{background:#007568}#o{background:#c56427}.legend{display:flex;gap:1.5rem;flex-wrap:wrap}footer{padding-top:22px}a{color:#006459}</style></head>
+<body><main><header><small>TDC II　/　v1.9.6　/　条件情景</small><h1>2 月 18 日前，实验能否锁数？</h1><p>按北京时间整日计算。2 月 19 日起复核图表，27 日交稿，28 日留作缓冲。</p></header>
+<p><label>载入情景<select id="preset"><option value="0">审核试算 · 87 个代表目标</option><option value="1">仅中间档 · 1 月 27 日至 2 月 3 日</option><option value="2">仅九十天 · 2 月 5 日至 18 日</option><option value="3">扩展对照 · 96 个代表目标</option><option value="4">九十天扩展对照 · 66 个代表目标</option><option value="5">两种观测律均扩展 · 114 个代表目标</option></select></label></p>
+<form id="case"></form>
+<section aria-live="polite"><small>假设各域同速，代表目标串行，配对任务并行，两个阶段耗时相加。所有输入均为情景值。</small>
+<div id="output"></div>
+<div id="bar"><span id="s"></span><span id="p"></span><span id="o"></span></div>
+<div class="legend"><b style="color:#174359" id="ls"></b><b style="color:#007568" id="lp"></b><b style="color:#a34915" id="lo"></b></div></section>
+<footer>每个代表目标按 151,552 次提议，每项配对拟合按一批四链 49,152 次。并发输入为全部四链组的实测总提议率，不能再乘组数。额外天数须覆盖未包含的重训、跨批复核、延长、返工、排队与切换。跨域成本和依赖需另按任务登记。样本量尚未签发，工具不能授权开流或采样。<p><a href="../route-ab-implementation-plan-v1.9.6.pdf">查阅技术执行方案</a></p></footer></main>
+<script>
+const el=id=>document.getElementById(id)
+const cases=[['2027-01-27','2027-02-18',87,450,8,.05,240,5],['2027-01-27','2027-02-03',30,150,8,.05,240,2],['2027-02-05','2027-02-18',57,300,8,.05,240,3],['2027-01-27','2027-02-18',96,450,16,.05,240,5],['2027-02-05','2027-02-18',66,300,16,.05,240,3],['2027-01-27','2027-02-18',114,450,22,.05,240,5]]
+const fields=['起始日','锁数日（含）','代表目标数','配置与配对任务总数','每对单批拟合数','四链摊销秒 / 提议','总吞吐（提议 / 秒）','另计天数']
+el('case').innerHTML=fields.map((title,i)=>'<label>'+title+'<input id="i'+i+'" required type="'+(i<2?'date':'number')+'" step="'+(i<5?'1':'any')+'"></label>').join('')
+function calc(start,end,n,r,f,t,q,h){
+ const days=(Date.parse(end)-Date.parse(start))/86400000+1
+ if(![days,n,r,f,t,q,h].every(Number.isFinite)||![n,r,f].every(Number.isSafeInteger)||Math.min(n,r,h)<0||Math.min(days,t,q,f)<=0)throw Error('请检查日期、整数分母、耗时和总吞吐。')
+ const s=n*151552*t/86400,p=r*f*49152/q/86400,w=s+p+h
+ if(!Number.isFinite(w)||w>100000)throw Error('工期超出计算范围。')
+ return {s,p,h,w,days,slack:days-w,need:days>h+s?r*f*49152/((days-h-s)*86400):null,latest:new Date(Date.parse(end)+86400000-Math.ceil(w*86400)*1000).toISOString().slice(0,16).replace('T',' ')}
+}
+function draw(){try{
+ const inputs=fields.map((_,i)=>el('i'+i))
+ if(inputs.some(x=>x.value===''))throw Error('有缺项，等待实测或填写明确假设。')
+ const a=calc(...inputs.map((x,i)=>i<2?x.value:Number(x.value)))
+ const rows=[['总耗时（天）',a.w.toFixed(2)],['余量（天）',a.slack.toFixed(2)],['所需总吞吐下限',a.need===null?'串行已占满':(Math.ceil(100*a.need)/100).toFixed(2)],['最迟开始（北京）',a.latest]]
+ el('output').innerHTML='<div class="metrics">'+rows.map(([title,v],i)=>'<div>'+title+'<b class="'+(i===1&&a.slack<0?'late':'')+'">'+v+'</b></div>').join('')+'</div>窗口共 '+a.days+' 天。'+(a.slack<0?'当前情景超窗，先核查串行耗时与设备供给。':'仍需逐阶段复核准入与可用设备。')
+ el('bar').style.display='flex'
+ for(const [k,name] of [['s','串行代表'],['p','并行配对'],['o','额外成本']]){
+ el(k).style.width=(100*a[k==='o'?'h':k]/Math.max(a.days,a.w))+'%';el('l'+k).textContent=name+' '+a[k==='o'?'h':k].toFixed(2)+' 天'}
+ }catch(e){el('output').textContent=e.message;el('bar').style.display='none';for(const k of ['s','p','o'])el('l'+k).textContent=''}}
+function resetInputs(){cases[+el('preset').value].forEach((v,i)=>el('i'+i).value=v);draw()}
+el('preset').onchange=resetInputs;el('case').oninput=draw;el('case').onsubmit=e=>e.preventDefault();resetInputs()
+</script></body></html>
