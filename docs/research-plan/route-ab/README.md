@@ -1,8 +1,17 @@
 # Route A and Route B implementation plan
 
-**[v1.9.4 is the active plan](route-ab-implementation-plan-v1.9.4.pdf).** This cumulative edition adds a 06.5a execution supplement to v1.9.3. The [original screen](../../../results/research/route-b/v193-step065a/README.md) missed the full-band moment criteria. The [rebuilt reference](../../../results/research/route-b/v193-step065a-development-reference/README.md) defines a new development baseline. Preserve the [historical SHA-256 failure](../../../results/research/route-b/v193-step065a-numerical-repair/input-rejection.json) and the original failed center receipts. Development B and confirmations A and B remain sealed. LC5.9 production and the original P6.6.6 long chains remain paused.
+**[v1.9.5 is the active plan](route-ab-implementation-plan-v1.9.5.pdf).** This cumulative edition keeps the v1.9.4 tests and adds computational acceleration and production planning under the full scientific objectives. The [original screen](../../../results/research/route-b/v193-step065a/README.md) missed the full-band moment criteria. The [rebuilt reference](../../../results/research/route-b/v193-step065a-development-reference/README.md) defines a new development baseline. Preserve the [historical SHA-256 failure](../../../results/research/route-b/v193-step065a-numerical-repair/input-rejection.json) and the original failed center receipts. Development B and confirmations A and B remain sealed. LC5.9 production and the original P6.6.6 long chains remain paused.
 
-[Editable LaTeX source](route-ab-implementation-plan-v1.9.4.tex) · [Evidence register](v1.9.4-evidence.md) · [Diagnostic replay](v1.9.4-audit/README.md) · [Build verification](v1.9.4-verification.json)
+[Editable LaTeX source](route-ab-implementation-plan-v1.9.5.tex) · [Evidence register](v1.9.5-evidence.md) · [Diagnostic replay](v1.9.5-audit/README.md) · [Build verification](v1.9.5-verification.json)
+
+## Acceleration and production
+
+| Sections | Decision |
+| --- | --- |
+| 95–97 | Keep ten free parameters, the three detector configurations and all independent validation. The [frozen update](../../../results/research/route-b/v194-step065a-joint-whitening-progress/20261230-1527/README.md) records 28 terminal centers, 174 direction endpoints and 672 model endpoints. |
+| 98–104 | Compare separate and combined background templates, verify invalidation and rejection, and check the full density and whitening coordinates. Validate the numerical budget before comparing direct MH, blocked updates and delayed acceptance on the same target. |
+| 105–107 | Diagnose model capacity and establish tail precision before releasing new physical data. [D2 round 4](../../../results/research/route-b/v194-step065a-d2-round4/README.md) did not qualify a candidate. Preserve all formal sampling and independent confirmation requirements. |
+| 108–111 | Separate time and frequency expansion. Lock each configuration's Gaussian fits before its corresponding learned fits. Retain both ten-parameter, three-configuration corner plots in the main text. Use observed throughput, the independent design and actual resource availability to revise the February 2027 schedule. |
 
 ## Parallel work in 06.5a
 
@@ -49,6 +58,7 @@ The ten-parameter TDC II study asks whether score learning improves inference be
 
 ## Versions
 
+- [v1.9.5 full scientific scope, acceleration and production (PDF)](route-ab-implementation-plan-v1.9.5.pdf) · [Source](route-ab-implementation-plan-v1.9.5.tex) · [Evidence](v1.9.5-evidence.md) · [Replay](v1.9.5-audit/README.md) · [Verification](v1.9.5-verification.json)
 - [v1.9.4 cumulative plan and 06.5a supplement (PDF)](route-ab-implementation-plan-v1.9.4.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.4.tex) · [Evidence register](v1.9.4-evidence.md) · [Diagnostic replay](v1.9.4-audit/README.md) · [Build verification](v1.9.4-verification.json)
 - [v1.9.3 archived plan (PDF)](route-ab-implementation-plan-v1.9.3.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.3.tex) · [Evidence register](v1.9.3-evidence.md) · [Development replay](v1.9.3-audit/README.md) · [Build verification](v1.9.3-verification.json)
 - [v1.9.2 archived plan (PDF)](route-ab-implementation-plan-v1.9.2.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.2.tex) · [Evidence register](v1.9.2-evidence.md) · [Development replay](v1.9.2-audit/README.md) · [Build verification](v1.9.2-verification.json)
@@ -71,7 +81,7 @@ The [P2.8 handoff](../../../results/research/route-a/p2-tdcii-handoff/README.md)
 
 The [TDC II P1 acceptance and P2 handoff](../../../results/research/shared/p1-tdcii-acceptance/README.md) registers the equal-arm short pilot, unequal-arm response control and catalogue-selection checks.
 
-| Area | Action under v1.9.4 |
+| Area | Action under v1.9.5 |
 | --- | --- |
 | Data and catalogue | Retain the verified official `2.8_EQ` inputs, catalogue fields, short-window grid and response contract. Revalidate support and closure when extending the observation domain. See the [TDC II input verification and staging record](../../../results/research/shared/tdcii-training-inputs/README.md) and the [archived non-EQ 2.8 input check](../../../results/taiji-sgwb/data/README.md). |
 | Route A | Reuse the [P3.8 frozen A-matched reference](../../../results/research/route-b/p3-tdcii-handoff/README.md) and the [A1–A5 pilot evidence](../../../results/research/route-a/p3-tdcii-figures/README.md). Compare the [finite-window reference](../../../results/research/route-a/p3-tdcii-correlated/README.md) with contiguous frequency blocks on new observations. |
@@ -92,11 +102,15 @@ plan=docs/research-plan/route-ab
 (
   cd "$plan" || exit 1
   for pass in 1 2 3; do
-    xelatex -interaction=nonstopmode -halt-on-error -output-directory="$build" \
-      route-ab-implementation-plan-v1.9.4.tex || exit 1
+    xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory="$build" \
+      route-ab-implementation-plan-v1.9.5.tex || exit 1
   done
 )
 ```
+
+## Replay v1.9.5
+
+Run the [verification steps](v1.9.5-audit/README.md) from the repository root. The archive includes four historical chains as inputs through repository paths, paired two-day likelihood diagnostics, a stale-whitening counterexample and curvature data. The timing scenarios estimate work only. They do not qualify a production sampler. The optional seven-band replay needs a verified copy of the rebuilt source bank.
 
 ## Replay v1.9.4
 
