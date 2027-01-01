@@ -1,0 +1,33 @@
+{
+  "protocol_sha256": "f2813ab288a4fe6565139a819e01a1f2161cc7aa622bb8fc60ed35ded9341632",
+  "verifier_sha256": "05fef128e87cdf2cc476423cf1faf6f3d2d5d8a91ca5014a0ab553469c9d993d",
+  "altered_receipt": "node-00 in-memory copy",
+  "cases": [
+    {
+      "case": "missing_white_column",
+      "rejected": true,
+      "reason": "Invalid Node 0 whitening"
+    },
+    {
+      "case": "altered_B_normalization",
+      "rejected": true,
+      "reason": "Node 0: inconsistent normalized B"
+    },
+    {
+      "case": "missing_true_native_probe",
+      "rejected": true,
+      "reason": "Missing native or raw algebra action"
+    },
+    {
+      "case": "changed_context_fingerprint",
+      "rejected": true,
+      "reason": "Node 0: wrong stage context"
+    },
+    {
+      "case": "incomplete_node_roster",
+      "rejected": true,
+      "reason": "Missing, duplicate or extra panel node",
+      "published_output": false
+    }
+  ]
+}
