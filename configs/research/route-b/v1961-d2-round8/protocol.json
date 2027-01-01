@@ -1,0 +1,121 @@
+{
+  "schema": "tdcii-v1961-d2-r8-parallel-v1",
+  "utc": "2027-01-01T13:28:29.474688+00:00",
+  "base_git": "e4a2c52ac05b9bfb1858c5d7e4dafec901a53a98",
+  "inputs_sha256": {
+    "configs/research/route-b/v1961-d2-round7/protocol.json": "af19d7342cdf602a26038b8224b670024c6e99a3c6e4121b6be5c1747629c1a7",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "configs/research/route-b/v1961-d2-round7/cache/protocol.json": "9685f6a3d711034ec3a62e98e909d9ed46178a7f3d96f5ca6014b621e1d07b52",
+    "configs/research/route-b/v1961-d2-round7/d2/protocol.json": "febbb5c871c2aa675f622a749461d3a0a963cabef26608afc2e5c14f7fc59398",
+    "configs/research/route-b/v1961-d2-round7/d3/protocol.json": "6fc74cbf6dcd0e405e824e93dea1e297e103599aba037bc38f7cc77a6c25a14a",
+    "results/research/route-b/v1961-d2-round7/SHA256SUMS": "bd77bff71e417cd9dba096d9a8497ca768571d5815f5ef1dc3e5a951bee0590c",
+    "results/research/route-b/v1961-d2-round7/closeout.json": "a82f9354eb8d43bbfc80ffd190c6a76b4eb1871e00fabf119223d27fa05c0490",
+    "results/research/route-b/v1961-d2-round7/d2/development.json.gz": "ebc05bf72fb59d2574718c79e04f10531709ad2aeb0fc99fd4404d6bd119e2e4",
+    "results/research/route-b/v1961-d2-round7/d2/selection-audit.json": "5bf8ebea2f5e5c276bc702f8ace4a3a46d3fab9d0ef500e9252946e51277c406",
+    "results/research/route-b/v1961-d2-round7/d2/engineering-audit.json": "58e4f1746456ba248fe5a8a709e72bfe3cfb6f311f3d19c9e9c008f019b0676b",
+    "results/research/route-b/v1961-d2-round7/d3/decision.json": "70fa07bdb3108003e0c9ea144258eb29e8b2dcb0ffb2dcf71a5b74e28ed30113",
+    "results/research/route-b/v1961-d2-round7/cache/receipt.json": "cf48d2d979b452bdf1c61a6da04b6e09bc4be5264a643f9cb0b127bcd3945eba",
+    "results/research/route-b/v1961-d2-round7/cache/verification.json": "ba58f2dcd3ac7a9e1f5a921b51d6bcb6efb2ba5c37156f774223287243f5b459",
+    "scripts/research/route-b/run-tdcii-v1961-d2-round7.py": "f3cad043d0980a952dd5d4cbfd51964ba79d1f4a89546a2a8187735305e29efb",
+    "scripts/research/route-b/tdcii_v1961_d2_r7_gram.py": "b57b6643539f173e443632465977ad83c2e7a52f4798dc09b6b96e165b2972ea",
+    "scripts/research/route-b/tdcii_v194_d2_r3_selection.py": "47977896f6f68933dd95ecdfa4f7cc989a2c33690116ca00e37768f99e258108",
+    "results/research/route-b/v1961-first-parallel/d2/development.json.gz": "bb9f2c7259dbd5ac329f78659ba2697e3af70f5c1ab33ce8a3e79c18c9c86c45",
+    "results/research/route-b/v1961-first-parallel/cache/history-identity.json": "9334d724f01ada88794cd43abc26d298521a92b526b53b2ce706c59d0854cc4a",
+    "results/research/route-b/v195-step065a-a800-handoff/final/numerical-handoff.json": "8229c26f323e2a144ae5627f3095c55461ef9ebb7f5b7eaf0f51e475ba25cde6"
+  },
+  "design": {
+    "arms": [
+      "original four-part baseline",
+      "guarded uniform comparison",
+      "R7 balanced with original initialization and original Adam/EMA",
+      "R7 balanced with fit-only feasible initialization and original Adam/EMA",
+      "R7 balanced with original initialization and checked update",
+      "R7 balanced with fit-only feasible initialization and checked update"
+    ],
+    "strict_order": "freeze child coefficients and random roles, then use archived fixtures plus independent engineering, then new development only after unchanged engineering, then locked independent confirmation only after original selection and power",
+    "reference": "R7 balanced fixed, no extra fit-probe training term",
+    "controls": "Keep baseline/uniform, old/new initializer and old/new update as named. Optimizer settings, inference law, order of data, train and held-out split unchanged. Log CPU and every discarded proposal."
+  },
+  "development": {
+    "rank_per_group": 128,
+    "groups": 2,
+    "lambda": 0.5,
+    "delta_cap": 0.97,
+    "family_roster": {
+      "exact_zero": 6,
+      "sparse_weak": 24,
+      "mixed_weak": 48,
+      "strong": 12
+    },
+    "cells": 45,
+    "replicates_per_cell": 2,
+    "fit_per_unit": 6,
+    "readout_per_unit": 4,
+    "draws_per_fit": 16,
+    "updates_per_arm": 24,
+    "total_updates": 12960,
+    "match_initialization_draws_schedule_noise": true,
+    "effect_floor_shared": true,
+    "other_failures_preserved": true,
+    "selection": "Use the frozen candidate order and original selector. A diagnostic-only arm cannot be locked. Check stream disjointness prior to opening a new phase."
+  },
+  "acceptance": {
+    "weak_improvement_min": 0.01,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "planned_effect_fraction": 0.02,
+    "relative_noninferiority_margin": 0.01,
+    "absolute_normalized_noninferiority_margin": 0.0001,
+    "zero_absolute_caps": {
+      "tensor": 2e-06,
+      "trace": 3e-05,
+      "probe": 2e-06
+    },
+    "zero_relative_margin": 0.01,
+    "zero_absolute_margins": {
+      "tensor": 1e-09,
+      "trace": 1e-08,
+      "probe": 1e-09
+    },
+    "strong_null_probe_absolute_margin": 1e-09,
+    "strong_null_probe_relative_margin": 0.01,
+    "confirmation_replicate_grid": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "weak_gate": "In each of sparse_weak and mixed_weak the paired point improvement in old positive excess must be at least 1%; equal-family pooled one-sided 95% lower confidence bound for .99 R0-Ra must be nonnegative. Balance fixed geometry cells and estimate the within-cell episode variance. Episode, never axis or readout, is the independent unit.",
+    "noninferiority_rule": "Retain prior point noninferiority for total full tensor, total independent probe and weak undershoot for their original families. Also require predeclared one-sided 95% upper bound for candidate\u2212baseline\u2212max(.01*family baseline mean,1e-4) \u22640 for new weak-targeted probe, using paired fixed-cell episode variance. For strong-only weak-null probe, require every episode candidate max \u2264 baseline max+max(.01*baseline max,1e-9). Exact-zero original caps and paired margins unchanged.",
+    "selection_rule": "First admissible B,A,D,C. Require all six engineering guards. Eligibility requires individual mixed shadow pass, both layer point gates, pooled lower bound, all original noninferiority, power. On no eligibility stop, no new RNG. Independent confirmation tests locked arm and baseline/uniform only."
+  },
+  "engineering": {
+    "prior": "Open historical synthetic fixtures only, both R6 strong-004-00 and R7 strong-001-00. Fit-only decisions. Confirm actual Adam/EMA signed response and maximum null projection, retain prior failed results. Use exact original guard and the original mixed shadow gate. Test initialization, update state recovery and new Gram/domain as necessary.",
+    "old_static_and_dynamic_cap": 0.25,
+    "max_gradient": 1000000000000.0,
+    "checkpoint": 11,
+    "gram_floor": 1e-09,
+    "gram_relative": 0.0001,
+    "legacy_physical_thresholds_unchanged": true
+  },
+  "parallel": {
+    "cache": "Use fixed 5/16 node-local damped factor and original true C probes on archived inputs. Separate production normalization from centered scalar reference, require per-column white and original algebra in same candidate. Preserve failed historical identity and complete old absolute curvature budget. No full acceptance on five-node subset.",
+    "d3": "Recheck unchanged 4 original named gates and carry forward archived open-only D3 inventory. No physical fits or new physical draws."
+  },
+  "d3_gates": [
+    "full_065a_3_and_4_signed",
+    "independent_synthetic_candidate_confirmed",
+    "256_matching_axis_labels_and_joint_certificate",
+    "disjoint_fit_selection_retest_manifest"
+  ],
+  "restrictions": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false
+  }
+}
