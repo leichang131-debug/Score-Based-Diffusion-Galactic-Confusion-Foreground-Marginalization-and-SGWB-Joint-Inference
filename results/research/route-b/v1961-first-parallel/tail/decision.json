@@ -1,0 +1,97 @@
+{
+  "schema": "v1961-tail-engineering-v1",
+  "scope": "Full-depth full-family synthetic replay only. No physical sample size or full-cost claim.",
+  "protocol_sha256": "4a48c43b168e1bd2f0aea33c05da7f9b5bed042002c6741ab8dd2da55db0222e",
+  "code": {
+    "verify-tdcii-v1961-tail.py": "b16dc9b43f7703568f34662415b78d7ac0156e3db021738d6f82fb2a83b2350e",
+    "verify_v1961_tail.cpp": "d0040cb1f885d5447f4bdccc919f9d24fabbec39452776a72e62de8839e7977b",
+    "run-tdcii-v1961-tail.py": "dd6b721d0f012ec1a1abbb08afdc3f2f1e99647a0038acd3ce468f36a1453269",
+    "tdcii_v1961_tail.cpp": "7490093ffbed0090782f9d97c5cfe9b45ab3b2784dcc78d1fbc6e0ce88155fbe"
+  },
+  "outputs": {
+    "endpoints.json.gz": "9b5003e5091a1bd947d493204ea8a216672627ba1c604280fb548d4aa13d6ee0",
+    "inverse-cdf.json.gz": "8bb64204659c1da98fca184330ba94c546b3a11eb987a14e419ddc5568f941ec",
+    "timings.json": "da61b9f244a5131be08bfe9bf589e1b659c653f8c1bfdd508dd10b49abef6730"
+  },
+  "restrictions": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false
+  },
+  "passed": true,
+  "physical_certification": false,
+  "formal_sample_size_issued": false,
+  "may_open_development_b": false,
+  "all_cost_upper_certified": false,
+  "physical_cost_cpu_s": null,
+  "physical_power": null,
+  "synthetic_centers_per_layer": 16,
+  "repeats": 64,
+  "draws_per_layer": 4194304,
+  "layers": 13,
+  "verified_weight_rows": 54525952,
+  "probability_intervals": 3822,
+  "amplitude_intervals": 3744,
+  "expected_tail_counts": [
+    27.43526949241235,
+    28.006837606837607
+  ],
+  "ranks_one_based": [
+    [
+      28,
+      4194277
+    ],
+    [
+      29,
+      4194276
+    ]
+  ],
+  "bracket_checks": 15132,
+  "disagreements": 0,
+  "restart_exact_first_layer": true,
+  "archived_prefix_matches": 13,
+  "full_column_match": true,
+  "synthetic_probability_component_passes": {
+    "events": 18,
+    "centers": 810,
+    "halfwidth": 227
+  },
+  "tests": {
+    "rejected": [
+      "wrong stream",
+      "changed input",
+      "checkpoint digest",
+      "incomplete draws",
+      "overflow",
+      "narrowing integer overflow",
+      "wrong row total",
+      "missing endpoint",
+      "damaged count",
+      "missing fallback",
+      "wrong fallback key",
+      "inconsistent fallback"
+    ],
+    "strict_threshold_events": 0,
+    "concentrated_events": 40,
+    "concentrated_centers": 1,
+    "concentrated_rejected": true,
+    "tied_probability": 294,
+    "tied_amplitude": 288,
+    "integral_check": [
+      1,
+      39
+    ],
+    "fallback_threshold_and_order": true
+  },
+  "worker_wall_seconds": 59.02578591600104,
+  "worker_cpu_seconds": 57.824161,
+  "audit_cpu_seconds": 37.347891,
+  "audit_wall_seconds": 38.403673082999376,
+  "total_cpu_seconds": 100.618388,
+  "peak_process_rss": 100909056,
+  "audit_rss_bytes": 98467840
+}

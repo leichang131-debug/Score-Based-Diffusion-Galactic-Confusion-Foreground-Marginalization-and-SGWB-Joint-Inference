@@ -1,0 +1,391 @@
+{
+  "purpose": "same synthetic inputs and seeds, deterministic implementation cross-check only",
+  "output_sha256": {
+    "endpoints.json.gz": "9b5003e5091a1bd947d493204ea8a216672627ba1c604280fb548d4aa13d6ee0",
+    "inverse-cdf.json.gz": "8bb64204659c1da98fca184330ba94c546b3a11eb987a14e419ddc5568f941ec"
+  },
+  "code": {
+    "verify-tdcii-v1961-tail.py": "b16dc9b43f7703568f34662415b78d7ac0156e3db021738d6f82fb2a83b2350e",
+    "verify_v1961_tail.cpp": "d0040cb1f885d5447f4bdccc919f9d24fabbec39452776a72e62de8839e7977b",
+    "run-tdcii-v1961-tail.py": "dd6b721d0f012ec1a1abbb08afdc3f2f1e99647a0038acd3ce468f36a1453269",
+    "tdcii_v1961_tail.cpp": "7490093ffbed0090782f9d97c5cfe9b45ab3b2784dcc78d1fbc6e0ce88155fbe"
+  },
+  "timings": {
+    "whole": {
+      "array_bytes": {
+        "ascending": 1179648,
+        "count_and_rank_histograms": 4770096,
+        "fixture": 1179648,
+        "order": 147456,
+        "weights_int64": 8388608
+      },
+      "chunk": 65536,
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+      "logical_rows": 4194304,
+      "mode": "whole",
+      "numpy": "1.26.4",
+      "peak_rss_bytes": 95731712,
+      "pid": 18880,
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "process_cpu_seconds": 60.19206,
+      "protocol": "4a48c43b168e1bd2f0aea33c05da7f9b5bed042002c6741ab8dd2da55db0222e",
+      "records": [
+        {
+          "data_sha256": "20958ce70c33308683cb351c36184d928d089876c0da3e08c600c8b7062495d2",
+          "layer": 0,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.009063000000000015,
+          "timing": {
+            "integer_kernel": 3.099333000000001,
+            "weight": 1.6734559999999998,
+            "weight_check": 0.08368499999999832
+          }
+        },
+        {
+          "data_sha256": "f8af6e8252e9a08a20e3aec6865254832528b53b193ad50dd64a4ed93d55d082",
+          "layer": 1,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.008677999999999741,
+          "timing": {
+            "integer_kernel": 3.183713000000002,
+            "weight": 1.6986419999999924,
+            "weight_check": 0.08393599999999868
+          }
+        },
+        {
+          "data_sha256": "157fb019dfa5003b2a6043a670e5cf5789c8a7f769bb12b91c3802d183cc0b4d",
+          "layer": 2,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.009288999999998993,
+          "timing": {
+            "integer_kernel": 3.185665000000011,
+            "weight": 1.7122460000000093,
+            "weight_check": 0.08418699999999646
+          }
+        },
+        {
+          "data_sha256": "59dc417ee70ec831c7a949ec4b0d221574a43ed726b5b7bfb48ffd72ada64926",
+          "layer": 3,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.008046999999999471,
+          "timing": {
+            "integer_kernel": 3.181853999999996,
+            "weight": 1.695119000000009,
+            "weight_check": 0.08603599999998579
+          }
+        },
+        {
+          "data_sha256": "eba58edacbaefcb207ba994c974867c003c97c33a2ccf0f2af3b584f1d919b97",
+          "layer": 4,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.008382000000001,
+          "timing": {
+            "integer_kernel": 2.8621259999999893,
+            "weight": 1.5299999999999976,
+            "weight_check": 0.07229600000000858
+          }
+        },
+        {
+          "data_sha256": "b4d6e5feaa9e86e2769b10c1b8484ec02069f181f2b63b709e374e4668288d2b",
+          "layer": 5,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.007246999999999559,
+          "timing": {
+            "integer_kernel": 2.8365590000000225,
+            "weight": 1.5171299999999839,
+            "weight_check": 0.07213500000000295
+          }
+        },
+        {
+          "data_sha256": "4d1316749bf148abd3bf7c0f5175f82ded20a6144422d91870f95b899135270f",
+          "layer": 6,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.007774999999998755,
+          "timing": {
+            "integer_kernel": 2.8412370000000067,
+            "weight": 1.5177210000000052,
+            "weight_check": 0.07167299999998988
+          }
+        },
+        {
+          "data_sha256": "217956ced838fa5915d7f1bb74cdaa21c88001f5d41a7355320bf17e320d2aeb",
+          "layer": 7,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.007576000000000249,
+          "timing": {
+            "integer_kernel": 2.85864999999999,
+            "weight": 1.518090999999977,
+            "weight_check": 0.07250700000000165
+          }
+        },
+        {
+          "data_sha256": "0b21da159cae49fd3c2d18f079be3e4daf50c3d80e0cea22fcf122baa2bfc745",
+          "layer": 8,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.0071510000000003515,
+          "timing": {
+            "integer_kernel": 2.8861629999999536,
+            "weight": 1.5185519999999784,
+            "weight_check": 0.07299300000000386
+          }
+        },
+        {
+          "data_sha256": "c6d0f2c6ecd2044efb1386cf29fc585c01f13647e590a2373674de6e0c8786fb",
+          "layer": 9,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.007761000000002127,
+          "timing": {
+            "integer_kernel": 2.8407910000000243,
+            "weight": 1.5136949999999985,
+            "weight_check": 0.07158799999999843
+          }
+        },
+        {
+          "data_sha256": "d99d5faa5c476bed3451f3d0f30592485f3e81831c1030874df4cd77526b9fd0",
+          "layer": 10,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.0075590000000005375,
+          "timing": {
+            "integer_kernel": 2.8567500000000265,
+            "weight": 1.5479339999999766,
+            "weight_check": 0.07412299999998595
+          }
+        },
+        {
+          "data_sha256": "07a65a140b1499088258bb1e8ada459c21f55289dea2322c2c734802d04e5dbc",
+          "layer": 11,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.007835000000000036,
+          "timing": {
+            "integer_kernel": 2.8592280000000088,
+            "weight": 1.5226019999999636,
+            "weight_check": 0.07254600000000266
+          }
+        },
+        {
+          "data_sha256": "13c60d7b666b52b62be7ded461a16c707b42122c1236f211726d1af0961a8316",
+          "layer": 12,
+          "prefix_4096_replayed": true,
+          "setup_cpu_seconds": 0.0077410000000028845,
+          "timing": {
+            "integer_kernel": 2.8537210000000215,
+            "weight": 1.5299389999999846,
+            "weight_check": 0.0728069999999903
+          }
+        }
+      ],
+      "wall": 61.24746608299938
+    },
+    "checkpoint": {
+      "cpu": 1.127217,
+      "pid": 19023,
+      "rows": 1048576,
+      "rss": 87261184,
+      "sha256": "50c354d3911ea5cfb4c9452511f36e4191ce205bfdea01196233728c67805e37",
+      "size": 4773458,
+      "wall": 1.135995582999385
+    },
+    "resume": {
+      "array_bytes": {
+        "ascending": 1179648,
+        "count_and_rank_histograms": 4770096,
+        "fixture": 1179648,
+        "order": 147456,
+        "weights_int64": 8388608
+      },
+      "chunk": 32768,
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+      "logical_rows": 4194304,
+      "mode": "resume",
+      "numpy": "1.26.4",
+      "peak_rss_bytes": 81739776,
+      "pid": 19025,
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "process_cpu_seconds": 3.3328960000000003,
+      "protocol": "4a48c43b168e1bd2f0aea33c05da7f9b5bed042002c6741ab8dd2da55db0222e",
+      "records": [
+        {
+          "data_sha256": "20958ce70c33308683cb351c36184d928d089876c0da3e08c600c8b7062495d2",
+          "layer": 0,
+          "prefix_4096_replayed": false,
+          "setup_cpu_seconds": 0.008152999999999994,
+          "timing": {
+            "integer_kernel": 2.1116789999999996,
+            "weight": 1.1366959999999975,
+            "weight_check": 0.05390099999999809
+          }
+        }
+      ],
+      "wall": 3.3346285830011766
+    },
+    "processes": {
+      "child_cpu_seconds": 65.551645,
+      "implementation_sha256": "dd6b721d0f012ec1a1abbb08afdc3f2f1e99647a0038acd3ce468f36a1453269",
+      "included": "compiler, whole, intentional exit 73, resume",
+      "kernel_sha256": "7490093ffbed0090782f9d97c5cfe9b45ab3b2784dcc78d1fbc6e0ce88155fbe",
+      "parent_cpu_seconds": 0.189269,
+      "wall": 66.74310445899937
+    },
+    "validation": [
+      {
+        "layer": 0,
+        "rank_brackets": 1164,
+        "unique_tests": 1604,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          6,
+          44
+        ],
+        "cpu_seconds": 2.4316240000000002
+      },
+      {
+        "layer": 1,
+        "rank_brackets": 1164,
+        "unique_tests": 1586,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          10,
+          32
+        ],
+        "cpu_seconds": 2.4369669999999997
+      },
+      {
+        "layer": 2,
+        "rank_brackets": 1164,
+        "unique_tests": 1610,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          10,
+          37
+        ],
+        "cpu_seconds": 2.4412010000000004
+      },
+      {
+        "layer": 3,
+        "rank_brackets": 1164,
+        "unique_tests": 1696,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          20,
+          22
+        ],
+        "cpu_seconds": 2.5020919999999993
+      },
+      {
+        "layer": 4,
+        "rank_brackets": 1164,
+        "unique_tests": 1737,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          28,
+          20
+        ],
+        "cpu_seconds": 2.547409
+      },
+      {
+        "layer": 5,
+        "rank_brackets": 1164,
+        "unique_tests": 1720,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          26,
+          21
+        ],
+        "cpu_seconds": 2.5401739999999986
+      },
+      {
+        "layer": 6,
+        "rank_brackets": 1164,
+        "unique_tests": 1781,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          62,
+          20
+        ],
+        "cpu_seconds": 2.601844
+      },
+      {
+        "layer": 7,
+        "rank_brackets": 1164,
+        "unique_tests": 1839,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          81,
+          10
+        ],
+        "cpu_seconds": 2.639901000000002
+      },
+      {
+        "layer": 8,
+        "rank_brackets": 1164,
+        "unique_tests": 1867,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          94,
+          3
+        ],
+        "cpu_seconds": 2.6568250000000013
+      },
+      {
+        "layer": 9,
+        "rank_brackets": 1164,
+        "unique_tests": 1872,
+        "verified_weights": 4194304,
+        "component_passes": [
+          0,
+          93,
+          7
+        ],
+        "cpu_seconds": 2.6514629999999997
+      },
+      {
+        "layer": 10,
+        "rank_brackets": 1164,
+        "unique_tests": 1910,
+        "verified_weights": 4194304,
+        "component_passes": [
+          9,
+          128,
+          6
+        ],
+        "cpu_seconds": 2.7343600000000023
+      },
+      {
+        "layer": 11,
+        "rank_brackets": 1164,
+        "unique_tests": 1912,
+        "verified_weights": 4194304,
+        "component_passes": [
+          3,
+          117,
+          2
+        ],
+        "cpu_seconds": 2.7040539999999993
+      },
+      {
+        "layer": 12,
+        "rank_brackets": 1164,
+        "unique_tests": 1929,
+        "verified_weights": 4194304,
+        "component_passes": [
+          6,
+          135,
+          3
+        ],
+        "cpu_seconds": 2.7283659999999976
+      }
+    ]
+  },
+  "cpu_total_seconds": 99.89084499999998,
+  "same_numerical_outputs": true,
+  "physical_draws": 0
+}
