@@ -1,0 +1,37 @@
+{
+  "schema": "tdcii-v196-fixed-basis-reachability-v1",
+  "parent_sha256": "96682c80b036a428efb0a7e82107760a76edc3a586b9f581f1b0ed9421888590",
+  "scope": "Frozen rebuilt development A only. Read-only controls and deterministic known answers. No new draws.",
+  "registered_centres": 52,
+  "locally_replayed_controls": ["a-010", "a-012", "a-013", "a-040"],
+  "models": ["B-2612930742", "B-2612930743"],
+  "shared_axes": [2, 128],
+  "dimension": 4740,
+  "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+  "sha256_pins": {
+    "results/research/route-b/v195-step065a-a800-handoff/final/numerical-handoff.json": "8229c26f323e2a144ae5627f3095c55461ef9ebb7f5b7eaf0f51e475ba25cde6",
+    "results/research/route-b/v195-step065a-a800-handoff/final/evidence.tar.gz": "d66623910a4c6f3ac1a30f72e8d3f219302c61a6479213014773252f283c4975",
+    "results/research/route-b/v193-step065a/development-a-registry.json": "94deb9c19081e4b340923ab21d2e3682c6f80209255567d6e0685d2a599f8608"
+  },
+  "source_count": 218547,
+  "batches": 720,
+  "total_relative": 1e-10,
+  "whitening_relative": 2e-11,
+  "arithmetic_relative": 4e-11,
+  "source_relative": 4e-11,
+  "source_scope": "Archived binary64 rebuilt coefficients are the target",
+  "lambda": 0.5,
+  "strict_delta_max": 0.97,
+  "relative_trace_radii": [0, 0.05, 0.10, 0.25, null],
+  "bounds": {
+    "lower": "True Gram PSD tangent. Solve linear support problem over closed boxes with shared group mass. Independently bound the dual over an enclosing box. Propagate entrywise Gram and label intervals.",
+    "upper": "Verify candidate group caps and adjusted masses independently. For uncertain trace use strict feasible witnesses at both trace bounds and convex interpolation. Propagate entrywise Gram and label intervals.",
+    "exact_trace_failure": "A certified trace interval wholly beyond total closure capacity rejects exact trace only",
+    "objective": "K squared error difference against D, indexed by exact numerical axes. Group orthonormality checked at 1e-10. Group capacities use represented squared-norm fourth powers for the double trace.",
+    "comparisons": "Separately record negative relative to D, improvement against frozen B full-error interval, and exact trace feasibility. Preserve crossing and blocked results."
+  },
+  "replays": "All 720 batches in both orders of reduction and two independent positive phase formulas. Audit projections against independent direct two-limb application on one source in every 90th batch, all 256 axes. Record all entrywise enclosures and chart hashes. Exclude any chart without an archived acceptance record or digest agreement.",
+  "negative_controls": ["missing lineage", "altered label or Gram radius", "trace above closure capacity", "exact synthetic known answer"],
+  "physical_held_streams_opened": false,
+  "legacy_chains_restarted": false
+}

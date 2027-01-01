@@ -1,0 +1,150 @@
+{
+  "schema": "tdcii-v196-first-parallel-v1",
+  "baseline_commit": "de2b48839eb1b72659bed1cf8bcfd1644429d09d",
+  "frozen_at_utc": "2027-01-01T03:46:41.453583+00:00",
+  "pinned_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.tex": "f81a5ccf99b3037e75bb7b35a022eefbff8d81b4efc8c5251c518cfb2cc0cc4b",
+    "configs/research/route-b/v194-step065a-d2-round4/protocol.json": "3ab7e9cd467d5a179f2be76df3677ef56157fc8ead6965df47c1bab446904f82",
+    "configs/research/route-b/v195-c6-1/protocol.json": "976664c072cc7751a76ce9dc8ba507d699b88e00866addafcb29819957926e70",
+    "configs/research/route-b/v195-first-parallel/fp64-protocol.json": "8735ac936b555fc11359a92b43fc4b2a306d4853907a30d695aad8a6d7309278",
+    "configs/research/route-b/v195-step065a-e-cost/protocol.json": "16d27f693b2c5e50e9f09c6831b1ad72f9c0c7cbde7c96da0e3733e8f9417730",
+    "configs/research/route-b/v194-step065a-tail-design/protocol.json": "4677823e1a13cc5d9f336cf35ed054aadd1b93752798e2a65384d12b9e3170fc",
+    "results/research/route-b/v195-step065a-a800-handoff/final/evidence.tar.gz": "d66623910a4c6f3ac1a30f72e8d3f219302c61a6479213014773252f283c4975",
+    "results/research/route-b/v195-step065a-a800-handoff/final/numerical-handoff.json": "8229c26f323e2a144ae5627f3095c55461ef9ebb7f5b7eaf0f51e475ba25cde6",
+    "results/research/route-b/v194-step065a-d2-round4/closeout.json": "cfbcc0d4156a6e0adfc9531809d600110a63c1dcbe4446155c4fcd1bde87d7ba",
+    "results/research/route-b/v195-step065a-e-cost/cost-ledger.json": "54d3bca6e2c24d509b4c13495fd7ab1647203aa8be883348a5c6fab260fc3527",
+    "docs/research-plan/route-ab/v1.9.6-audit/tail_stream.py": "cbc19559f51ff1bf86d7415cce42cc83e49295a67ed7d8ab8a86ef574cffafdc",
+    "results/research/route-b/v195-c6-1/verification.json": "db8343b008dd8f1a96ec329b73068dce3854de4bde033ac39792ea0c3f0c8e7e"
+  },
+  "scope": "v1.9.6 sections 115–120 and 122. Existing open development evidence, synthetic method tests and deterministic replays of registered rebuilt two-day inputs.",
+  "unchanged_gates": {
+    "relative_source": 4e-11,
+    "relative_white": 2e-11,
+    "relative_contraction": 4e-11,
+    "relative_total": 1e-10,
+    "round5": {
+      "axis_rank_per_group": 128,
+      "steps_per_arm": 24,
+      "unit_counts": [
+        6,
+        24,
+        48,
+        12
+      ],
+      "arms": 5,
+      "individual_layer_relative_improvement_min": 0.01,
+      "combined_one_sided_confidence": 0.95,
+      "incremental_gradient_fraction_max": 0.25,
+      "abs_gradient_max": 1000000000000.0,
+      "gram_absolute_floor": 1e-09,
+      "gram_relative": 0.0001,
+      "restart_step": 11,
+      "retain_parent_noninferiority_and_known_answers": true,
+      "confirmation_only_after_eligible_lock_and_power": true
+    },
+    "cache": {
+      "same_chart_white_relative_max": 1e-10,
+      "algebra_max": 1e-10,
+      "reference_pair_disagreement_nat_max": 0.01,
+      "direction_score_max": 0.05,
+      "scaled_curvature_max": 0.01,
+      "preserve_panel_and_budget": true,
+      "preserve_legacy_failure": true,
+      "resource_gate_separate": true
+    },
+    "tail": {
+      "cpu_core_hours": 48,
+      "layers": 13,
+      "draws_per_layer": 4194304,
+      "probability_endpoints": 3822,
+      "amplitude_endpoints": 3744,
+      "family_alpha": 0.05,
+      "min_events": 40,
+      "min_event_centers": 12,
+      "prob_halfwidth_99": 0.005,
+      "prob_halfwidth_999_and_joint": 0.0005,
+      "minimum_expected_draws_per_adjusted_tail": 24,
+      "max_false_approval_upper": 0.05,
+      "min_joint_power_lower": 0.8
+    }
+  },
+  "worklines": {
+    "basis": {
+      "tau_over_physical_trace": [
+        0,
+        0.05,
+        0.1,
+        0.25,
+        null
+      ],
+      "group_capacity_per_axis": 0.8852928099999999,
+      "rho": "Physical labels and shared whitening uncertainty require matching chart. Validate primal, dual and support bounds. Report unavailable centres separately; numerical proof and capability diagnosis distinct."
+    },
+    "round5": {
+      "arm_order": [
+        "original",
+        "matched_equal",
+        "previous_block_one_sided",
+        "guarded_symmetric",
+        "guarded_symmetric_feasible_init"
+      ],
+      "scope": "Synthetics only, detailed subprotocol freezes seed claims and perturbation scope before draws."
+    },
+    "cache": {
+      "scope": "Exact dependencies and original arithmetic chart first. Deterministic 26+4 replay, separate cache hit/miss and original failed endpoints. Report exact implementation equivalence and full C6.2 eligibility separately."
+    },
+    "tail": {
+      "scope": "Recount every existing component from parent ledger, reconcile 52 archived physical stage wall times separately from CPU. Rerun pinned synthetic 7566 intervals and one full-depth direction. Sensitivity on missing cost and dependence. Physical stage actual CPU upper bounds remain null unless independently evidenced in matching scope.",
+      "candidate_center_repeat": [
+        [
+          512,
+          64
+        ],
+        [
+          8457,
+          64
+        ],
+        [
+          1058,
+          512
+        ],
+        [
+          2115,
+          256
+        ],
+        [
+          529,
+          1024
+        ]
+      ],
+      "sensitivity_fallback": [
+        0,
+        0.001,
+        0.005,
+        0.01
+      ],
+      "sensitivity_icc": [
+        0,
+        0.001,
+        0.01,
+        0.05
+      ],
+      "historical_proxy_accounting": "All-centre archived wall as diagnostic, not eligible same-domain CPU lower/upper bound. 1972.26 historical CPU point as what-if only."
+    }
+  },
+  "d3_admission": [
+    "full_065a_3_and_4_signed",
+    "independent_synthetic_candidate_confirmed",
+    "256_matching_axis_labels_and_joint_certificate",
+    "disjoint_fit_selection_retest_manifest"
+  ],
+  "held": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false
+  }
+}

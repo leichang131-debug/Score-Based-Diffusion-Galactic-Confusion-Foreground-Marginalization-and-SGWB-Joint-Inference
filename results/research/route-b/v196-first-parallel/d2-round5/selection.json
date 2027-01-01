@@ -1,0 +1,282 @@
+{
+  "protocol_sha256": "d63f693b2b2e9dae0429990b6703a4c5402f31a379dd568b49950a9e56ba6ab2",
+  "development_sha256": "341f257004216244a3c33c15047d351ffaf9bdb64cd5ffcdcd260caf5122eb9f",
+  "candidate": null,
+  "screens": [
+    {
+      "arm": "guarded_symmetric",
+      "family": {
+        "exact_zero": {
+          "gates": [
+            {
+              "metric": "zero_tensor",
+              "worst_paired_excess": -1.3526872845008095e-08,
+              "max": 1.8399211743025412e-06,
+              "cap": 2e-06,
+              "passed": true
+            },
+            {
+              "metric": "zero_trace",
+              "worst_paired_excess": -1.6116406061191432e-07,
+              "max": 2.491775353446578e-05,
+              "cap": 3e-05,
+              "passed": true
+            },
+            {
+              "metric": "zero_probe",
+              "worst_paired_excess": -9.99893614287268e-10,
+              "max": 5.892810023192625e-08,
+              "cap": 2e-06,
+              "passed": true
+            }
+          ]
+        },
+        "sparse_weak": {
+          "base_excess": 0.08659579036957055,
+          "candidate_excess": 0.08600695102737539,
+          "uniform_excess": 0.08687900273917709,
+          "point_improvement": 0.006799861051930198,
+          "gates": [
+            {
+              "metric": "tensor",
+              "base": 1.0478756255798567,
+              "candidate": 1.0475397471302734,
+              "margin": 0.010478756255798567,
+              "passed": true
+            },
+            {
+              "metric": "probe",
+              "base": 0.2954744259878642,
+              "candidate": 0.2945991879306833,
+              "margin": 0.002954744259878642,
+              "passed": true
+            },
+            {
+              "metric": "undershoot",
+              "base": 0.33366751035309483,
+              "candidate": 0.3338303588834978,
+              "margin": 0.0033366751035309485,
+              "passed": true
+            },
+            {
+              "metric": "weak_probe",
+              "paired_difference": -0.0006980298036257753,
+              "upper": 0.0005078099388718766,
+              "margin": 0.002859075607263895,
+              "passed": true
+            }
+          ]
+        },
+        "mixed_weak": {
+          "base_excess": 0.1579138709662878,
+          "candidate_excess": 0.15862208698066552,
+          "uniform_excess": 0.15788874892778065,
+          "point_improvement": -0.004484824607515943,
+          "gates": [
+            {
+              "metric": "tensor",
+              "base": 0.4131404270808024,
+              "candidate": 0.41284142088841996,
+              "margin": 0.004131404270808024,
+              "passed": true
+            },
+            {
+              "metric": "probe",
+              "base": 0.4618795082830511,
+              "candidate": 0.46076966812236536,
+              "margin": 0.004618795082830511,
+              "passed": true
+            },
+            {
+              "metric": "undershoot",
+              "base": 0.33023258400764915,
+              "candidate": 0.3298497078952945,
+              "margin": 0.0033023258400764915,
+              "passed": true
+            },
+            {
+              "metric": "weak_probe",
+              "paired_difference": -0.00012739153675174228,
+              "upper": 0.00508269036731509,
+              "margin": 0.0039978208872318375,
+              "passed": false
+            }
+          ]
+        },
+        "strong": {
+          "gates": [
+            {
+              "metric": "tensor",
+              "base": 0.45607276789564083,
+              "candidate": 0.45543614292147844,
+              "margin": 0.004560727678956408,
+              "passed": true
+            },
+            {
+              "metric": "probe",
+              "base": 0.4819481029419041,
+              "candidate": 0.4806843257510794,
+              "margin": 0.0048194810294190414,
+              "passed": true
+            },
+            {
+              "metric": "strong_null_probe",
+              "worst_paired_excess": -7.606556394916106e-10,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "optimizer_guards_passed": false,
+      "noninferiority_and_null_passed": false,
+      "adjusted_primary": -0.0012822366427705828,
+      "one_sided_lower": -0.0022634692944387465,
+      "variance": 4.3761493956034274e-08,
+      "degrees_of_freedom": 1.2203359124098028,
+      "variance_times_replicates": 8.752298791206855e-08,
+      "both_weak_point_gates_passed": false,
+      "avg_weak_risk_baseline": 0.12225483066792918,
+      "pooled_advantage_vs_uniform": 6.93568294584182e-05,
+      "passed": false,
+      "confirmation_replicates_if_eligible": null
+    },
+    {
+      "arm": "guarded_feasible_init",
+      "family": {
+        "exact_zero": {
+          "gates": [
+            {
+              "metric": "zero_tensor",
+              "worst_paired_excess": -1.3526872845007883e-08,
+              "max": 1.8399211743025412e-06,
+              "cap": 2e-06,
+              "passed": true
+            },
+            {
+              "metric": "zero_trace",
+              "worst_paired_excess": -1.6116406061191432e-07,
+              "max": 2.4917753534465784e-05,
+              "cap": 3e-05,
+              "passed": true
+            },
+            {
+              "metric": "zero_probe",
+              "worst_paired_excess": -9.99893614287559e-10,
+              "max": 5.892810023192596e-08,
+              "cap": 2e-06,
+              "passed": true
+            }
+          ]
+        },
+        "sparse_weak": {
+          "base_excess": 0.08659579036957055,
+          "candidate_excess": 0.13480882026073995,
+          "uniform_excess": 0.08687900273917709,
+          "point_improvement": -0.5567595108885488,
+          "gates": [
+            {
+              "metric": "tensor",
+              "base": 1.0478756255798567,
+              "candidate": 1.0111126349876278,
+              "margin": 0.010478756255798567,
+              "passed": true
+            },
+            {
+              "metric": "probe",
+              "base": 0.2954744259878642,
+              "candidate": 0.29089520770112687,
+              "margin": 0.002954744259878642,
+              "passed": true
+            },
+            {
+              "metric": "undershoot",
+              "base": 0.33366751035309483,
+              "candidate": 0.2607588646684978,
+              "margin": 0.0033366751035309485,
+              "passed": true
+            },
+            {
+              "metric": "weak_probe",
+              "paired_difference": 0.031428125058340854,
+              "upper": 0.13653708891956945,
+              "margin": 0.002859075607263895,
+              "passed": false
+            }
+          ]
+        },
+        "mixed_weak": {
+          "base_excess": 0.1579138709662878,
+          "candidate_excess": 0.21951706632884985,
+          "uniform_excess": 0.15788874892778065,
+          "point_improvement": -0.3901062964615273,
+          "gates": [
+            {
+              "metric": "tensor",
+              "base": 0.4131404270808024,
+              "candidate": 0.4015167722859136,
+              "margin": 0.004131404270808024,
+              "passed": true
+            },
+            {
+              "metric": "probe",
+              "base": 0.4618795082830511,
+              "candidate": 0.6191984157593319,
+              "margin": 0.004618795082830511,
+              "passed": false
+            },
+            {
+              "metric": "undershoot",
+              "base": 0.33023258400764915,
+              "candidate": 0.26484732082105766,
+              "margin": 0.0033023258400764915,
+              "passed": true
+            },
+            {
+              "metric": "weak_probe",
+              "paired_difference": 0.03882373057436286,
+              "upper": 0.058477944997950435,
+              "margin": 0.0039978208872318375,
+              "passed": false
+            }
+          ]
+        },
+        "strong": {
+          "gates": [
+            {
+              "metric": "tensor",
+              "base": 0.45607276789564083,
+              "candidate": 0.4333376472838632,
+              "margin": 0.004560727678956408,
+              "passed": true
+            },
+            {
+              "metric": "probe",
+              "base": 0.4819481029419041,
+              "candidate": 0.48133180423517813,
+              "margin": 0.0048194810294190414,
+              "passed": true
+            },
+            {
+              "metric": "strong_null_probe",
+              "worst_paired_excess": -8.08348353492987e-10,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "optimizer_guards_passed": false,
+      "noninferiority_and_null_passed": false,
+      "adjusted_primary": -0.056130660933545046,
+      "one_sided_lower": -0.06481249102386172,
+      "variance": 2.013467244037641e-05,
+      "degrees_of_freedom": 6.148398775308697,
+      "variance_times_replicates": 4.026934488075282e-05,
+      "both_weak_point_gates_passed": false,
+      "avg_weak_risk_baseline": 0.12225483066792918,
+      "pooled_advantage_vs_uniform": -0.05477906746131603,
+      "passed": false,
+      "confirmation_replicates_if_eligible": null
+    }
+  ],
+  "confirmation_allowed": false
+}

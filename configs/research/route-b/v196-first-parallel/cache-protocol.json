@@ -1,0 +1,155 @@
+{
+  "schema": "tdcii-v196-c6-1-exact-projection-review-v1",
+  "frozen_at": "2027-01-01T11:47:31+08:00",
+  "parent_protocol_sha256": "96682c80b036a428efb0a7e82107760a76edc3a586b9f581f1b0ed9421888590",
+  "baseline_commit": "de2b48839eb1b72659bed1cf8bcfd1644429d09d",
+  "scope": "Two-day equal-arm f395-0, 4740 real coordinates, same bank and raw XYZ2 chart. Rounded rebuilt covariance bank only, no new draws.",
+  "repo_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.tex": "f81a5ccf99b3037e75bb7b35a022eefbff8d81b4efc8c5251c518cfb2cc0cc4b",
+    "configs/research/route-b/v195-c6-1/protocol.json": "976664c072cc7751a76ce9dc8ba507d699b88e00866addafcb29819957926e70",
+    "scripts/research/route-b/run-tdcii-v195-c6-1.py": "b64a34ca7ab97645753becc43b1df2b610790be44fd45efccf6bce7a4903401d",
+    "scripts/research/route-b/verify-tdcii-v195-c6-1.py": "e3b56fe9b7f229b489286964ab0e453f223fbd222b1495338146fff5d344ab39",
+    "scripts/research/route-b/verify-tdcii-v193-step062.py": "a2bb6d7eab5d63193f15f64576df15496e760e46d10a23a061fcec7c28d1b550",
+    "configs/research/route-b/v195-first-parallel/fp64-protocol.json": "8735ac936b555fc11359a92b43fc4b2a306d4853907a30d695aad8a6d7309278",
+    "configs/research/route-b/tdcii-p66-lc54.json": "74bebfeb4e642543cde72dd82b8e272c7cbac846d4923e6e1a37c4068ad38d76",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "results/research/route-b/v195-first-parallel/fp64/independent-audit.json": "3c0ff31d7f56ab5bf5c611df324ab484cee16190e01ac31fe48ef4f23ef624bf",
+    "results/research/route-b/v195-first-parallel/fp64/nodes.json": "92decd03470a7e7b58b22a99d12cd73ca0026df93622ae76b5156d0a7025697a",
+    "results/research/route-b/v195-c6-1/verification.json": "db8343b008dd8f1a96ec329b73068dce3854de4bde033ac39792ea0c3f0c8e7e",
+    "results/research/route-b/v195-c6-1/continuous/white.npz": "8105b4bd12378a6e1060825890f3fc8085f0121a8f1444906bc4ecd7553ab26d"
+  },
+  "candidate": {
+    "key_indices": [
+      0,
+      1,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordering": "stationary_component_psds order ACC OMS AST SW, sum before finite window projection; add seven weighted source terms in parent direct order",
+    "entry": "one full stationary matrix for last accepted proposal, exact float64 bytes; reject retains accepted key; always refactor full covariance (no whitened or covariance reuse)",
+    "budget": "One native thread per process"
+  },
+  "controls": {
+    "panel_node_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "panel_observations": 66,
+    "untimed_peer": "current-bank Context.direct and pivoted LU, retained node controls; reference-side historical Cholesky, independent LU and LC5.4",
+    "hit_panel": "at each node prime/accept exact projection, restage same point (hit); if stationary key equals previous accepted key, preserve legitimate hit",
+    "transition_sequence": [
+      [
+        "anchor",
+        true,
+        false
+      ],
+      [
+        "galactic_instrument",
+        false,
+        false
+      ],
+      [
+        "anchor",
+        true,
+        true
+      ],
+      [
+        "both_shapes",
+        false,
+        false
+      ],
+      [
+        "anchor",
+        true,
+        true
+      ],
+      [
+        "background_amplitudes",
+        true,
+        false
+      ],
+      [
+        "background_amplitudes",
+        true,
+        true
+      ],
+      [
+        "ast_shape",
+        false,
+        false
+      ],
+      [
+        "background_amplitudes",
+        true,
+        true
+      ]
+    ],
+    "additional_nontrivial_hits": "after first anchor, vary only four GB coordinates using registered galactic_instrument donor, no parameter randomization",
+    "checkpoint_after_proposal": 4,
+    "negative_cases": [
+      "different scope components",
+      "bad key",
+      "tampered seal",
+      "wrong position",
+      "invalid theta",
+      "invalid noise amplitudes",
+      "missing or mismatched bank",
+      "nonfinite shadow input"
+    ],
+    "legacy_fused_and_split": "same white archive comparison and pre-existing failures retained"
+  },
+  "limits": {
+    "white_relative_per_rhs": 1e-10,
+    "projection_column_abs": 1e-08,
+    "ratio_absolute_nat_max": 1e-07,
+    "D_B_absolute_nat_max": 0.01,
+    "strict_reference_pair_nat_max": 0.01,
+    "pair_rmse_nat_cap": 0.5,
+    "pair_relative_to_E0_cap": 0.5,
+    "near_max_nat": 0.1,
+    "far_max_nat": 0.1,
+    "direction_max_nat_per_u": 0.05,
+    "scaled_curvature_max": 0.01,
+    "algebra_relative_max": 1e-10
+  },
+  "seal": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "paused": [
+    "LC5.9 formal",
+    "P6.6.6 original"
+  ],
+  "gate_scope": "White and cache state require direct and independent scalar/model/direction replay. Historical curvature and original native algebra remain distinct requirements for C6.2 admission. No latency approval on synthetic replay hits."
+}
