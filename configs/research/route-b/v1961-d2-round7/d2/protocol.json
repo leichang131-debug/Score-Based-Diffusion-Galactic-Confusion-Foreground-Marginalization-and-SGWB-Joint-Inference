@@ -1,0 +1,111 @@
+{
+  "schema": "tdcii-v1961-d2-r7-v1",
+  "utc": "2027-01-01T12:02:00.175173+00:00",
+  "parent_commit": "21b7dd656627b4e0f212b8a006710a29c083e6db",
+  "parent_protocol": {
+    "configs/research/route-b/v1961-d2-round7/protocol.json": "af19d7342cdf602a26038b8224b670024c6e99a3c6e4121b6be5c1747629c1a7"
+  },
+  "inputs_sha256": {
+    "configs/research/route-b/v1961-first-parallel/d2/protocol.json": "905cf460a6cf8ec5cd920cc14d4ec52f645999d1d64f7a0daa82cff99681b562",
+    "results/research/route-b/v1961-first-parallel/d2/gram.json": "ef85b1c33c588a8a8d9a3fa8f83c9e3eb4e8c157ab16b492d4aba33f998c05d3",
+    "results/research/route-b/v1961-first-parallel/d2/independent-audit.json": "62ca87292ea5624da7010faa484c8c4ec7ced91b1c48a7291b1e035a8414250e",
+    "results/research/route-b/v1961-first-parallel/d2/development.json.gz": "bb9f2c7259dbd5ac329f78659ba2697e3af70f5c1ab33ce8a3e79c18c9c86c45",
+    "results/research/route-b/v194-step065a-d2-round3/weak-development.json": "d8680a9cee20f205cfa58e5f858b1f5834d7a61212d14f896f210200d8ce0b90",
+    "results/research/route-b/v194-step065a-d2-round4/weak-development.json": "7c4b3108ffe8d5679883739850613c5335cd3eb124f7a2200a6bbc37989e664e",
+    "results/research/route-b/v196-first-parallel/d2-round5/development.json.gz": "1e4a440ea7f8de1e3d0cc3b0258e690e9adf0c3d9fbcf9702b8b40bf34ed497e",
+    "scripts/research/route-b/run-tdcii-v1961-d2-round6.py": "5d777f1f592a0257858294452ddb51d72efa38d9c076add8b932054cc2cd00c0",
+    "scripts/research/route-b/run-tdcii-v1961-d2-gram.py": "4d014b3580b2850cf0736858d91c3f480422c467184dfa6cb184de4b1117a8d6",
+    "scripts/research/route-b/tdcii_v1961_d2_gram.py": "76dd61e4fcbdbac8e79948cd34bd5af2ceda2f093fc329f9e62e9cb1caa65d56",
+    "scripts/research/route-b/verify-tdcii-v1961-d2-round6.py": "ef7b5e4d9f24080190b78ec71b3ab8ca6abd4d057a7537b1286ae66b6e791b76",
+    "scripts/research/route-b/tdcii_v194_d2_r3_selection.py": "47977896f6f68933dd95ecdfa4f7cc989a2c33690116ca00e37768f99e258108",
+    "scripts/research/route-b/run-tdcii-v196-d2-round5.py": "02922ccfd98f8e10ca60ab0704c86147e80d1bce9362a5ec560aa43694f0cf69",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r3-runner.py": "a3ff8b48c15a059e0555418411b17b122da81c7b7535c4b2f1e7abff02a2fcd7",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r4-runner.py": "dfe17c19b4f08b96f6e319ae71fd28fd247107d7eec60ce4252fac2cc781afa2",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r4-feasible.py": "8878453854e44a36bceb36cddc3eeefbdb77dc23d0436d028779bb9aa4f1ce19"
+  },
+  "scope": "Synthetic D2 only. Keep two groups of 128, all prior gates, original 24 steps and all original noninferiority, leave old failures intact. No physical fitting or changed inference input.",
+  "streams": {
+    "root": 1961075597,
+    "gram": 93761,
+    "engineering": 93767,
+    "development": 93787,
+    "confirmation": 93791
+  },
+  "arms": [
+    "baseline",
+    "uniform",
+    "D",
+    "balanced",
+    "null",
+    "probe"
+  ],
+  "priority": [
+    "D",
+    "balanced",
+    "null",
+    "probe"
+  ],
+  "loss": {
+    "unchanged": [
+      "baseline",
+      "uniform",
+      "D"
+    ],
+    "weak_negative_factor": 2.0,
+    "lowest_fit_H_cutoff": 1e-05,
+    "boost_coherent_fraction": 0.05,
+    "null_coherent_fraction": 0.025,
+    "probe_coherent_fraction": 0.025,
+    "probe_static_budget": 0.01,
+    "probe_weak_axis_multiplier": 0.96,
+    "probe_angle_rad": 0.31,
+    "balanced": "Use fit-only label intervals. Exact synthetic radius zero. Sum [e-u]_+^2 + 2[-e-u]_+^2 on weak axes. D unchanged on other blocks. Match the single weak-block gradient at t=0 with the original D requested gradient or .05 H_t for nonzero support with fit mean H_w <1e-5, whichever larger. Recover H_w from sum of projected labels divided by each symmetric Gram row sum. Divide requested gradient by matching raw gradient. Enforce cap .25 including the larger side and share same initial state.",
+    "null": "If all fitted projected labels on declared weak block are exactly zero, additionally request .025 H_t as weak projection penalty where D had zero weight. Same hinge and cap. No predictive gating or hard zero.",
+    "probe": "Keep .96 of preceding weak-axis penalty and add symmetric projection residual on fixed unit direction 0.31 radians away from first atom in each disjoint weak pair. Use target F from exact synthetic fit tensors. Independent endpoint probes untouched. One probe per pair. Fit request .025 H_t once in the admitted weak block, or zero if no such support. Total added coefficient in full tensor coordinates per pair <= .01. Fit probes never serve as inference inputs.",
+    "static": "Keep .25 maximum scaled axis coefficient plus added probe coefficient in full chart via .96*.25+.01=.25. All detached after the first fit calibration. Keep R6 Adam 0.25 coherent ratio, independent Adam algebra and absolute gradient guard.",
+    "failure": "No change of coefficients after observing new development. Archive all outcomes, no retry to pass."
+  },
+  "qualification": {
+    "gram": "Replay original 17x48 and directed cases. For extra unit probe within disjoint pair, fixed weighted slope bounded by L_R6+.01 on each box/hinge piece; maintain weighted roundoff and reweighting drift checks. Add exact tensor/solution known answer and fixed-weight probe perturbation stress over original angles, faces and support; check unchanged tau_G bounds and fail-closed unsupported geometry. If redesign crosses pairs or cert cannot be established, reject.",
+    "recovery": "All six arms on mixed and pure strong 24-step engineering panels, reopen from step 11, reject both altered arm and altered key per arm. Same known-answer Adam checks.",
+    "shadow": "Use all 72 open R3 weak paired trajectories and 12 open R6 strong trajectories. Use same-state steps 0,12 and 1.5x weak-odds stress for weak panels. Check original mixed shadow median>=1%, positive fraction>=50% and original paired same-state protections in all three conditions. Sparse/nulled shadow mechanism additionally recorded, strong retained endpoint constraint remains unchanged. D baseline terminal fingerprints match archived cases. At least one candidate must pass all original engineering and mixed single-step gates before new development.",
+    "screen": "Fresh six-arm development only if all engineering gates pass and at least one shadow eligible, 90 episodes all six arms each 24 steps exactly. R3 required statistics all unchanged. Choose first frozen-priority eligible arm and power>=.8. Only after recording lock open new independent three-arm confirmation. No lock implies no confirmation."
+  },
+  "gates": {
+    "axis_rank_per_group": 128,
+    "arms": 6,
+    "development_episodes": [
+      6,
+      24,
+      48,
+      12
+    ],
+    "updates": 12960,
+    "steps": 24,
+    "min_improvement_each": 0.01,
+    "gradient_fraction": 0.25,
+    "absolute_gradient": 1000000000000.0,
+    "checkpoint_step": 11,
+    "Gram_absolute_floor": 1e-09,
+    "Gram_relative": 0.0001,
+    "planned_effect": 0.02,
+    "alpha": 0.05,
+    "confirmation_power": 0.8,
+    "repeat_grid": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "held": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false
+  }
+}

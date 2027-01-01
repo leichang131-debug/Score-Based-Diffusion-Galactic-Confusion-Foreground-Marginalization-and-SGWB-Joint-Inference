@@ -1,0 +1,97 @@
+{
+  "engineering": {
+    "anchors": [
+      0,
+      17,
+      19
+    ],
+    "checks": [
+      "zero difference",
+      "analytic 1D case with far-from-identity S0",
+      "5D reused independent chart and LU direct target",
+      "3D positive triangular and full-change-of-measure Gaussian normalization via deterministic Gauss-Hermite quadrature",
+      "3D grouped B known-answer normalization in fixed XYZ measure via the same quadrature",
+      "independent direct native factor, projected columns and both B ratios",
+      "anchor reversal and triangle closure for all three fixed anchors",
+      "unchanged full historical absolute budget on 64 G for the one available sound-wave stencil; report separately"
+    ],
+    "control_tolerance": 1e-10,
+    "damping_fraction": 0.3125,
+    "dimension": 4740,
+    "head_seeds": [
+      2612930742,
+      2612930743
+    ],
+    "nodes": [
+      0,
+      17,
+      18,
+      19,
+      25
+    ],
+    "numerical_integral_tolerance": 1e-08,
+    "observations": 66,
+    "target": "Existing normalized D on original XYZ measure and its two existing B heads. Fixed positive lower anchor map from the original and refined factors. Retain S0 explicitly, compute Delta from original matrices before congruence, factor S0, and use Cholesky and pivoted LU independently in the corrected chart. Restore fixed anchor absolute density and evaluate both fixed B heads in each parameter point’s independently validated native white chart."
+  },
+  "freeze_utc": "2027-01-01T12:01:45.062489+00:00",
+  "governing_protocols": {
+    "configs/research/route-b/v1961-first-parallel/cache/protocol.json": "2df8b659cc252fe1fa2e25f12e069ed101762271e4b491c9ed16a48de69fb3b6",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "docs/research-plan/route-ab/v1.9.5-audit/benchmark.py": "eb21e6fd1805e0366ab0fd77f4850475e6ec9b04a4ade095c2b95061508c3307",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "results/research/route-b/p66-tdcii-lc54/physical.json": "feba533505e486db019e7a53fbb31d1ee3a81ef9ed96bc652a292148ebb24de7",
+    "results/research/route-b/p66-tdcii-lc54/verification.json": "e5a41034d2c5e17addbfa4712d00709724af42dfe3ad9f5c54c509dbe17c4f7a",
+    "results/research/route-b/v193-step062/covariance-bank.json": "37c6da0729ccdd6770c70002f841bba9ee000b3f635549464709626972d42723",
+    "results/research/route-b/v193-step062/solver-witness.npz": "2346544de69eab2f051dbfe1973765e24cbbc27b6a23dee57c8ded47fbb07a1a",
+    "results/research/route-b/v193-step064/training-receipt.json": "450a708cb2e80649c5481cafd2b9e29454036a6f358936304d5b47bc7ffde158",
+    "results/research/route-b/v196-first-parallel/cache/raw/nodes.jsonl": "cf3a3b6bfd2da846b9310f9c4434cc9d238d197843dfc4065e4687af5bacbe6b",
+    "results/research/route-b/v1961-first-parallel/cache/centered.json": "0a3f7d6bfd4a592fb9ea626433b4073a13bbcab38bdcfcc9a04ffe7599c06979",
+    "results/research/route-b/v1961-first-parallel/cache/decision.json": "dfbc7783fb5d5e466a2eeadecc4b311543a44b34814cf156af1ac60f8a534737",
+    "results/research/route-b/v1961-first-parallel/cache/history-identity.json": "9334d724f01ada88794cd43abc26d298521a92b526b53b2ce706c59d0854cc4a",
+    "results/research/route-b/v1961-first-parallel/cache/input-00.json": "0fcb9721b49a43cda8eda5d7e0513d4f9fb0f28d6eb960ca302a56683c05d32e",
+    "results/research/route-b/v1961-first-parallel/cache/input-17.json": "01b0e9f64f06f43e31e678cd80b5d3e2336f16441724f61529644cf638f6a3ed",
+    "results/research/route-b/v1961-first-parallel/cache/input-18.json": "1e6aaa24dced47c2f8f6c8cb221b8999561aaa2713b1fd6a7cb256a448d6bc56",
+    "results/research/route-b/v1961-first-parallel/cache/input-19.json": "14979d385278648774247a8f74aca0618f6b7fe739e7aa3ddd728ca295fac1c2",
+    "results/research/route-b/v1961-first-parallel/cache/input-25.json": "a95df8d54d2768bb722df4b6f0357a84c6bc603b3c209cb4513a69253ff0b89b",
+    "results/research/route-b/v1961-first-parallel/cache/source.json": "4594ce316630b1c93a5ff91c0c60f4c59ac855f54081682e9d38e776247be045",
+    "scripts/research/route-b/build-tdcii-v193-step0604-physical.py": "5e3e1ce04d654a2376c0d5d160c2be2e7fa5ad9ac46023ba5b4e77b62c25ed4d",
+    "scripts/research/route-b/tdcii_v193_step062_gaussian.py": "7ea29d26c4c9509c0327f7005023213ea966d8470da7986e39768fe38fae6f5d",
+    "src/sgwb_diffusion/likelihoods/tdcii_grouped_normalized.py": "fbca2c03eb6b5c231a9d1d1086d4fd3b24dbf4bddd9a8003422352bb5accfc33"
+  },
+  "historical": {
+    "families": [
+      "lc54",
+      "v062"
+    ],
+    "ids": [
+      0,
+      17,
+      18
+    ],
+    "rule": "Require actual .npy SHA-256 from each original release manifest for substitution. Rehash all six locally preserved deterministic reconstructions and compare with archived identities. Any mismatched or unavailable original keeps historical gate blocked. No original recovery claimed from metadata."
+  },
+  "original_thresholds": {
+    "curvature": 0.01,
+    "density_absolute_nat": 0.01,
+    "direction_nat": 0.05,
+    "dual_reference_nat": 0.01,
+    "logratio_absolute_nat": 1e-07,
+    "near_and_far_peak_nat": 0.1,
+    "original_algebra_relative": 1e-10,
+    "pair_rmse_policy": "min(0.5, 0.5 E0), exactly the original zero-baseline definition",
+    "per_rhs_white_relative": 1e-10,
+    "projection_absolute": 1e-08
+  },
+  "parent_commit": "21b7dd656627b4e0f212b8a006710a29c083e6db",
+  "parent_protocol_sha256": "af19d7342cdf602a26038b8224b670024c6e99a3c6e4121b6be5c1747629c1a7",
+  "schema": "d2-r7-c6.2a-open-audit-v1",
+  "stop": {
+    "final_cache_acceptance": false,
+    "full_panel_is_out_of_scope": true,
+    "held_streams_opened": false,
+    "holdouts": "sealed",
+    "lc59_original": "paused",
+    "new_physical_samples": 0,
+    "p666_original": "paused"
+  }
+}
