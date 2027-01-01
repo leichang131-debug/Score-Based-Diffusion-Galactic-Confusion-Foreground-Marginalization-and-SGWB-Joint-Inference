@@ -1,0 +1,33 @@
+{
+  "schema": "tdcii-v1961-d2-round8-v1",
+  "parent_protocol_sha256": "d652be805acac0dbaaca12a105bad3d846551fef0f102ba5e21fad3b054b06a2",
+  "round7_protocol_sha256": "febbb5c871c2aa675f622a749461d3a0a963cabef26608afc2e5c14f7fc59398",
+  "arms": ["baseline", "uniform", "balanced", "reinit", "guarded", "joint"],
+  "priority": ["reinit", "balanced", "joint", "guarded"],
+  "streams": {"root": 1961086451, "gram": 96461, "engineering": 96463, "development": 96469, "confirmation": 96479},
+  "initialization": {
+    "fit_mass_cutoff": 0.00001,
+    "projected_weak_coordinates": "Only exact-null and all nonzero certified disjoint paired weak axes below inherited fit-mean H cutoff. Fixed output pi=[0.5,0.5] for inverse map. Change weak output intercepts only; preserve hidden random head draw and every other parameter.",
+    "minimum_eigenvalue_ratio": 0.000001,
+    "mass_floor": 0.0000000001,
+    "probability_upper": 0.9999999999,
+    "kkt_relative_max": 1e-10,
+    "fallback": "Use original bias for conditioning rejection; fail closed for unregistered geometry. Strict nonzero density displacements. Distinguish box solution, forced interior, and realized fit/EMA mass."
+  },
+  "update": {
+    "weak_backtracking": [1.0, 0.5, 0.25, 0.0],
+    "null_rule": "Use inherited R7 null request; weak auxiliary differentiates only weak output-bias coordinates. Compare max projected fit null mass with same-state zero-weak-aux comparator; accept only if no larger and non-weak-bias model/EMA/Adam moments bitwise identical. Otherwise try next candidate.",
+    "signal_rule": "Use inherited R7 balanced request. Compare actual EMA fit positive weak excess and negative weak undershoot across all six fit rows against same-state zero-weak-aux comparator; accept no increase in positive excess and undershoot no more than comparator plus max(0.01*reference,1e-4), using the original endpoint normalization.",
+    "finite_and_original_adam": "Every trial must retain original effective/static and realized gradient cap, independent FP64 Adam/EMA reference, and absolute update bound. A nonfinite or otherwise numerically unsafe trial aborts the engineering run. Restore original model, EMA and Adam moments and counter before every trial; verify state digest. Reference is guaranteed only if its own checks pass."
+  },
+  "engineering": {
+    "known_answer_angles": [0.2, 0.49, 1.5707963267948966, 0.0001],
+    "known_answer_fit_masses": [0.0, 0.0000000003, 0.0000002],
+    "strong_counterexamples": ["R6 strong-004-00", "R7 strong-001-00"],
+    "checkpoint_step": 11,
+    "recovery": "Two independent engineering panels, original mixed and pure strong fixtures, six arms each. Run 24 updates, replay from step 11 in a fresh process, reject mismatched arm and key.",
+    "shadow": "Use original 72 open R3 weak and 12 R6 strong episodes, same-state tests at step 0, step 12 and weak odds x1.5. At least one candidate must pass original mixed shadow gate in all three states and all engineering must pass before any new development. Old and new intercept initializers are separately audited in recorded 24-step trajectories, while same-state tests never alter the starting state by arm."
+  },
+  "development": "If engineering gates pass, 90 new episodes in the original 45 cells, paired six arms and 24 accepted optimizer updates per arm, exactly 12960. No replacement, adaptation across episodes, optional stopping, or readout-based training. Archive all endpoint and guard traces. Select first admissible arm in frozen priority; require original gates and original power. New independent synthetic confirmation only for a locked candidate with baseline and uniform.",
+  "held": {"new_physical_observations": 0, "development_b": "sealed", "confirmation_a": "sealed", "confirmation_b": "sealed", "lc59_original": "paused", "p666_original": "paused", "d3_physical_training": false}
+}
