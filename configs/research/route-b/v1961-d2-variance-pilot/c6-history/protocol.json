@@ -1,0 +1,78 @@
+{
+  "schema": "tdcii-v1961-c6-history-trace-v1",
+  "frozen_at_utc": "2027-01-01T14:37:58.789199+00:00",
+  "historical_commit": "ed50824f0a5adb91ccc92ffddb26c5a548da1f06",
+  "frozen_inputs_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "configs/research/route-b/v1961-d2-variance-pilot/protocol.json": "4f45e18b6c0ba59d55435c15af4e44811befe338ba661a9790af5f6c9327e7de",
+    "configs/research/route-b/v1961-d2-variance-pilot/c6-current/protocol.json": "f2813ab288a4fe6565139a819e01a1f2161cc7aa622bb8fc60ed35ded9341632",
+    "configs/research/route-b/v1961-d2-round8/cache/protocol.json": "d126098a9f3eda77183dceb9955622c4900bb8b97e7a895d0a0114490ccc4da0",
+    "results/research/route-b/p66-tdcii-lc54/physical.json": "feba533505e486db019e7a53fbb31d1ee3a81ef9ed96bc652a292148ebb24de7",
+    "results/research/route-b/p66-tdcii-lc54/curvature.npz": "f5afa801ab81e7ee318c09b69d2560e206acfd8a7985bbc5ed41b6dece39f85d",
+    "results/research/route-b/v193-step062/covariance-bank.json": "37c6da0729ccdd6770c70002f841bba9ee000b3f635549464709626972d42723",
+    "results/research/route-b/v193-step062/solver-witness.npz": "2346544de69eab2f051dbfe1973765e24cbbc27b6a23dee57c8ded47fbb07a1a",
+    "results/research/route-b/v1961-first-parallel/cache/history-identity.json": "9334d724f01ada88794cd43abc26d298521a92b526b53b2ce706c59d0854cc4a",
+    "results/research/route-b/v196-first-parallel/cache/raw/nodes.jsonl": "cf3a3b6bfd2da846b9310f9c4434cc9d238d197843dfc4065e4687af5bacbe6b",
+    "results/research/route-b/v1961-first-parallel/cache/centered.json": "0a3f7d6bfd4a592fb9ea626433b4073a13bbcab38bdcfcc9a04ffe7599c06979",
+    "results/research/route-b/v1961-d2-round7/cache/receipt.json": "cf48d2d979b452bdf1c61a6da04b6e09bc4be5264a643f9cb0b127bcd3945eba",
+    "results/research/route-b/v1961-d2-round8/cache/receipt.json": "edf6fca25c6d37c5c4c7bdcaa123aa12007b612a801154992a9f04f184614b8e",
+    "scripts/research/route-b/verify-tdcii-v1961-r7-c6.py": "3f4508a12d3a6f43ef4c7a25169db12d8e1999d97f61647cb8889faafa8b4234",
+    "scripts/research/route-b/audit-tdcii-v1961-r7-c6.py": "2fc1db7c57aa8e8ab9b802864119f770eb7353247193a14ef5906a265112c0de"
+  },
+  "search": {
+    "families": {
+      "lc54": {
+        "manifest": "results/research/route-b/p66-tdcii-lc54/physical.json",
+        "file_template": "cov-{node}.npy"
+      },
+      "v062": {
+        "manifest": "results/research/route-b/v193-step062/covariance-bank.json",
+        "file_template": "cov-{node:02}.npy"
+      }
+    },
+    "nodes": [
+      0,
+      17,
+      18
+    ],
+    "dimension": 4740,
+    "dtype": "float64",
+    "reconstruction_basename": "{family}-{node:02}.npy",
+    "size_bytes_candidates": [
+      179740928
+    ],
+    "local_roots": [
+      "project",
+      "codex",
+      "scratch",
+      "downloads"
+    ],
+    "source_rule": "Consider plausible node covariance filenames and dimension-matched standalone NPY files in the local project, Codex, temporary scratch, and Downloads. Skip rendered assets, package trees, and sealed directory names. Prior six reconstructions and discovery results cannot replace the pre-existing original failure, even if matching backups later reopen the numerical comparison. Check Git original basenames and backup availability. A remote search only uses an already-authenticated named control socket, in research storage and temporary workspace paths, without a standalone connection. File digest equality to the original manifests is required. Count failed or inaccessible searches without inferring universal absence."
+  },
+  "curvature": {
+    "historical_columns": 64,
+    "directions": 3,
+    "steps": 3,
+    "index": [
+      2,
+      2,
+      37
+    ],
+    "node_ids": [
+      17,
+      0,
+      18
+    ],
+    "step": "1/512",
+    "limit": 0.01,
+    "rule": "Recompute the original 576 signed centered second differences exactly from stored binary64 and then individually take each absolute deviation from the original 06.2 Cholesky curvature, scaled by max(1,abs(reference)). Separately report the R8 node-local D over the archived 64 G on the same registered stencil, plus R7 center-as-reference diagnostics. Preserve the original failure and report this history outside current-bank D/B1/B2 engineering. Do not subtract one reference error from another without independently certified shared-error bounds."
+  },
+  "scope": {
+    "new_physical_observations": 0,
+    "physical_reserved_streams": "sealed",
+    "independent_synthetic_confirmation": "sealed",
+    "original_lc59": "paused",
+    "original_p666": "paused",
+    "formal_history_gate_issued": false
+  }
+}
