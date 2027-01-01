@@ -1,0 +1,92 @@
+{
+  "schema": "tdcii-d2-r8-open-replay-v1",
+  "parent_git": "e4a2c52ac05b9bfb1858c5d7e4dafec901a53a98",
+  "archived_sha256": {
+    "configs/research/route-b/v1961-first-parallel/d2/protocol.json": "905cf460a6cf8ec5cd920cc14d4ec52f645999d1d64f7a0daa82cff99681b562",
+    "configs/research/route-b/v1961-d2-round7/d2/protocol.json": "febbb5c871c2aa675f622a749461d3a0a963cabef26608afc2e5c14f7fc59398",
+    "results/research/route-b/v1961-first-parallel/d2/development.json.gz": "bb9f2c7259dbd5ac329f78659ba2697e3af70f5c1ab33ce8a3e79c18c9c86c45",
+    "results/research/route-b/v1961-d2-round7/d2/development.json.gz": "ebc05bf72fb59d2574718c79e04f10531709ad2aeb0fc99fd4404d6bd119e2e4",
+    "results/research/route-b/v1961-first-parallel/d2/selection.json": "7d85d2f3afab436803e38b720b5e06480d749e2cc7995f3241e8e5a20ed39ed9",
+    "results/research/route-b/v1961-d2-round7/d2/selection.json": "3f4d38e67f03b191d39aeb02d74539451c965d63bba777a4fbf8f94476a31088",
+    "scripts/research/route-b/run-tdcii-v1961-d2-round6.py": "5d777f1f592a0257858294452ddb51d72efa38d9c076add8b932054cc2cd00c0",
+    "scripts/research/route-b/run-tdcii-v1961-d2-round7.py": "f3cad043d0980a952dd5d4cbfd51964ba79d1f4a89546a2a8187735305e29efb",
+    "scripts/research/route-b/run-tdcii-v196-d2-round5.py": "02922ccfd98f8e10ca60ab0704c86147e80d1bce9362a5ec560aa43694f0cf69",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r3-runner.py": "a3ff8b48c15a059e0555418411b17b122da81c7b7535c4b2f1e7abff02a2fcd7",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r2-weak.py": "c72a98f46848856a4f544b4fb1f5856dbf5be22db0e3b1ae3576725926fd5a0a",
+    "scripts/research/route-b/tdcii_v194_d2_r3_selection.py": "47977896f6f68933dd95ecdfa4f7cc989a2c33690116ca00e37768f99e258108",
+    "scripts/research/route-b/train-tdcii-v193-step064-grouped.py": "1d08f34ea65618d90737abe921f2c9395c13885bc264249c3c06c9f884caaed5"
+  },
+  "sparse": {
+    "round": 7,
+    "family": "sparse_weak",
+    "groups": [
+      3e-07,
+      3e-06,
+      3e-05,
+      0.0003
+    ],
+    "units_per_group": 6,
+    "arms": [
+      "baseline",
+      "D",
+      "balanced"
+    ],
+    "updates": 24
+  },
+  "strong": [
+    {
+      "round": 6,
+      "episode": "strong-004-00",
+      "arms": [
+        "baseline",
+        "D"
+      ],
+      "reference": "baseline",
+      "candidate": "D"
+    },
+    {
+      "round": 7,
+      "episode": "strong-001-00",
+      "arms": [
+        "baseline",
+        "D",
+        "null",
+        "probe"
+      ],
+      "reference": "D",
+      "candidate": "null"
+    }
+  ],
+  "chosen_ema_states": [
+    0,
+    1,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24
+  ],
+  "checkpoint_tests": "At every reconstructed step compare the exact archived optimizer guard dictionary and final parameter/Adam/EMA fingerprint. Check readout as archived; per-center summaries use all four archival holdout rows without ever feeding them into optimizer state.",
+  "strong_diagnosis": "At the worst endpoint of the registered candidate, use one fixed row and probe for the complete trajectory. Separately compare the original max-over-four exact strong-null gate. For finite-substitution attribution average all 24 permutations of weak output biases, weak conditional weights, hidden activations, group probabilities. Verify additive closure. This is a descriptive decomposition.",
+  "sparse_diagnosis": "Aggregate retained EMA risks by original sparse bin and phase, over all 6 independent units per bin. Track raw model and EMA changes of signed Gm-b, first-step static request fulfillment, final original paired effect. Retain original 1% criterion.",
+  "acceptance": {
+    "strong_max_rel_allowance": 0.01,
+    "strong_max_abs_allowance": 1e-09,
+    "sparse_effect_required": 0.01,
+    "coherent_gradient_limit": 0.25,
+    "gradient_norm_limit": 1000000000000.0,
+    "readout_rtol": 1e-12,
+    "readout_atol": 1e-18,
+    "comparison_closure_atol": 1e-18
+  },
+  "restrictions": {
+    "open_archived_synthetic_only": true,
+    "new_training_arms": false,
+    "new_synthetic_key": false,
+    "physical_retain_sealed": true,
+    "LC59_paused": true,
+    "P666_paused": true
+  },
+  "parent_protocol_sha256": "d652be805acac0dbaaca12a105bad3d846551fef0f102ba5e21fad3b054b06a2"
+}
