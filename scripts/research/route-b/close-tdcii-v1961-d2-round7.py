@@ -57,6 +57,12 @@ def audit(root):
     eng=json.loads(run("verify-tdcii-v1961-d2-r7-engineering.py",d2))
     need(train==read(d2/"selection-audit.json") and eng==read(d2/"engineering-audit.json"),"D2 report")
     need(d["candidate_independently_confirmed"]==train["confirmation_passed"],"Confirmation")
+    if train["development_updates"]:
+        policy=read(d2/"fit-policy-audit.json")
+        need(policy["implementation"]==sha(SRC/"audit-tdcii-v1961-d2-r7-policy.py")
+             and policy["development_sha256"]==sha(d2/"development.json.gz")
+             and policy["pass_count"]==len(policy["rows"])==90
+             and policy["max_ratio_of_nonzero_or_cutoff_margin"]<1,"Synthetic fit policy")
     materials=read(d3/"decision.json")
     with TemporaryDirectory() as temp:
         temp=Path(temp)
