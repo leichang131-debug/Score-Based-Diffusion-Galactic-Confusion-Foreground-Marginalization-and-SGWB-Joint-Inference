@@ -1,0 +1,159 @@
+{
+  "schema": "tdcii-v1961-d2-r7-parallel-v1",
+  "utc": "2027-01-01T12:00:32.757160+00:00",
+  "base_git": "21b7dd656627b4e0f212b8a006710a29c083e6db",
+  "inputs_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "configs/research/route-b/v1961-first-parallel/d2/protocol.json": "905cf460a6cf8ec5cd920cc14d4ec52f645999d1d64f7a0daa82cff99681b562",
+    "configs/research/route-b/v1961-first-parallel/protocol.json": "b2ffc5da75282a5159bb07630c415288c6d16d4510ef8c5ae66d4d126fa2ae30",
+    "results/research/route-b/v1961-first-parallel/closeout.json": "5d52f757fee1bad554e2bfe345512b8f5693d924a1cad273f8b4436e2f399d46",
+    "results/research/route-b/v1961-first-parallel/SHA256SUMS": "c8b6140afcb1bc7677fe0b9293a52bf25a12d801e6ca823aeb8fb4bf78c023c5",
+    "results/research/route-b/v1961-first-parallel/d2/decision.json": "1210a9c235dc444572eb324bad0577674790284eada72003dbc24c85f1229ce7",
+    "results/research/route-b/v1961-first-parallel/d2/independent-audit.json": "62ca87292ea5624da7010faa484c8c4ec7ced91b1c48a7291b1e035a8414250e",
+    "results/research/route-b/v1961-first-parallel/d2/development.json.gz": "bb9f2c7259dbd5ac329f78659ba2697e3af70f5c1ab33ce8a3e79c18c9c86c45",
+    "results/research/route-b/v1961-first-parallel/d2/shadow.json.gz": "064d80d90b52ab0c7cb4e75d670b111b90b63ab1131778abd7843a1dac1546c9",
+    "results/research/route-b/v1961-first-parallel/d2/shadow-summary.json": "10853bfbe57b84700ddc7cf4171f2acaf854dcb3cac56a7eb3bb0e22a74c14bf",
+    "results/research/route-b/v1961-first-parallel/cache/decision.json": "dfbc7783fb5d5e466a2eeadecc4b311543a44b34814cf156af1ac60f8a534737",
+    "results/research/route-b/v1961-first-parallel/cache/history-identity.json": "9334d724f01ada88794cd43abc26d298521a92b526b53b2ce706c59d0854cc4a",
+    "results/research/route-b/v1961-first-parallel/moments/split-replay.json": "d6cbe8e236adb8335f1294e55f255d265cad5ca17792db9117fdff205e871d6b",
+    "scripts/research/route-b/run-tdcii-v1961-d2-round6.py": "5d777f1f592a0257858294452ddb51d72efa38d9c076add8b932054cc2cd00c0",
+    "scripts/research/route-b/run-tdcii-v196-d2-round5.py": "02922ccfd98f8e10ca60ab0704c86147e80d1bce9362a5ec560aa43694f0cf69",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r3-runner.py": "a3ff8b48c15a059e0555418411b17b122da81c7b7535c4b2f1e7abff02a2fcd7",
+    "scripts/research/route-b/tdcii_v194_d2_r3_selection.py": "47977896f6f68933dd95ecdfa4f7cc989a2c33690116ca00e37768f99e258108",
+    "scripts/research/route-b/train-tdcii-v193-step064-grouped.py": "1d08f34ea65618d90737abe921f2c9395c13885bc264249c3c06c9f884caaed5",
+    "results/research/route-b/v195-step065a-a800-handoff/final/numerical-handoff.json": "8229c26f323e2a144ae5627f3095c55461ef9ebb7f5b7eaf0f51e475ba25cde6"
+  },
+  "order": [
+    "freeze_subprotocols",
+    "replay_open_fixtures_and_gram",
+    "optimizer_and_restart",
+    "open_only_eligible_synthetic_development",
+    "offline_recompute",
+    "lock_one_candidate_and_confirm_only_if_all_gates_and_power_pass"
+  ],
+  "arm_design": [
+    "baseline original four objectives",
+    "uniform guarded symmetric",
+    "R6-D verified reference",
+    "R6-D plus balanced, fit-only, resolution-aware weak loss",
+    "previous plus certified zero projected weak support constraint",
+    "previous plus predeclared fit-only directions restricted to certified blocks or reject"
+  ],
+  "development": {
+    "rank_per_group": 128,
+    "groups": 2,
+    "lambda": 0.5,
+    "delta_cap": 0.97,
+    "family_roster": {
+      "exact_zero": 6,
+      "sparse_weak": 24,
+      "mixed_weak": 48,
+      "strong": 12
+    },
+    "cells": 45,
+    "replicates_per_cell": 2,
+    "fit_per_unit": 6,
+    "readout_per_unit": 4,
+    "draws_per_fit": 16,
+    "updates_per_arm": 24,
+    "total_updates": 12960,
+    "match_initialization_draws_schedule_noise": true,
+    "effect_floor_shared": true,
+    "other_failures_preserved": true,
+    "selection": "Use the frozen candidate order and original selector. A diagnostic-only arm cannot be locked. Check stream disjointness prior to opening a new phase."
+  },
+  "optimization": {
+    "adam": {
+      "learning_rate": 0.008,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "ema_decay": 0.95,
+      "updates": 24,
+      "interrupt_after": 11,
+      "batch_size": 16,
+      "dtype": "float64",
+      "device": "cpu",
+      "weight_decay": 0.0,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": false,
+      "fused": false,
+      "roundoff_multiplier": 64,
+      "reference_diff_fp64_multiplier": 256,
+      "gradient_abs_norm_max": 1000000000000.0,
+      "coherent_ratio_max": 0.25,
+      "former_hard_limit_diagnostic_only": 0.00800000001
+    },
+    "fit_only_masks": true,
+    "max_gradient_ratio": 0.25,
+    "max_abs_gradient": 1000000000000.0,
+    "restart_step": 11,
+    "gram_absolute_floor": 1e-09,
+    "gram_relative": 0.0001,
+    "same_state": "Preserve the original mixed gate. Use existing open sparse, mixed and strong zero-weak fixtures. Examine effective Adam/EMA response and noninferiority. Fix exact rules before experiments.",
+    "cost": "Same updates, models and draws. Count Gram, probes, gradient work and offline diagnostics separately."
+  },
+  "mechanism_audit": {
+    "trace_scope": "Archived R6 open data. Check original initialization, residual denominators and group role. Reconstruct strong-004-00 from its archived key to decompose the prediction at identical readout features. Replay original synthetic updates only.",
+    "checks": [
+      "sparse A/C and B/D exact",
+      "mixed paired excess and undershoot",
+      "strong all four candidate terminals identical",
+      "counterfactual readout effects of pi, weak logits, and shared hidden activation",
+      "match original end-point readout to 1e-12 relative with 1e-18 absolute floor"
+    ]
+  },
+  "acceptance": {
+    "weak_improvement_min": 0.01,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "planned_effect_fraction": 0.02,
+    "relative_noninferiority_margin": 0.01,
+    "absolute_normalized_noninferiority_margin": 0.0001,
+    "zero_absolute_caps": {
+      "tensor": 2e-06,
+      "trace": 3e-05,
+      "probe": 2e-06
+    },
+    "zero_relative_margin": 0.01,
+    "zero_absolute_margins": {
+      "tensor": 1e-09,
+      "trace": 1e-08,
+      "probe": 1e-09
+    },
+    "strong_null_probe_absolute_margin": 1e-09,
+    "strong_null_probe_relative_margin": 0.01,
+    "confirmation_replicate_grid": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "weak_gate": "In each of sparse_weak and mixed_weak the paired point improvement in old positive excess must be at least 1%; equal-family pooled one-sided 95% lower confidence bound for .99 R0-Ra must be nonnegative. Balance fixed geometry cells and estimate the within-cell episode variance. Episode, never axis or readout, is the independent unit.",
+    "noninferiority_rule": "Retain prior point noninferiority for total full tensor, total independent probe and weak undershoot for their original families. Also require predeclared one-sided 95% upper bound for candidate−baseline−max(.01*family baseline mean,1e-4) ≤0 for new weak-targeted probe, using paired fixed-cell episode variance. For strong-only weak-null probe, require every episode candidate max ≤ baseline max+max(.01*baseline max,1e-9). Exact-zero original caps and paired margins unchanged.",
+    "selection_rule": "First admissible B,A,D,C. Require all six engineering guards. Eligibility requires individual mixed shadow pass, both layer point gates, pooled lower bound, all original noninferiority, power. On no eligibility stop, no new RNG. Independent confirmation tests locked arm and baseline/uniform only."
+  },
+  "parallel": {
+    "d3": "Prepare custody, per-axis receipts and disjoint fit/selection/retest manifest using open data only. Prior labels cover four A charts. Unknown identifiers fail closed.",
+    "cache": "Check historical fingerprint ledger and available artifacts. Test normalized centered Gaussian on unchanged charts, preserving S0 when needed. Preserve historical gate and original panel."
+  },
+  "d3_gates": [
+    "full_065a_3_and_4_signed",
+    "independent_synthetic_candidate_confirmed",
+    "256_matching_axis_labels_and_joint_certificate",
+    "disjoint_fit_selection_retest_manifest"
+  ],
+  "restrictions": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false
+  }
+}
