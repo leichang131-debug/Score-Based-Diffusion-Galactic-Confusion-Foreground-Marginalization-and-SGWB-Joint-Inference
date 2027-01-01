@@ -1,6 +1,10 @@
 # Route A and Route B implementation plan
 
-**[v1.9.6 is the active plan](route-ab-implementation-plan-v1.9.6.pdf).** Read the summary and printed pages 142–163 for the latest decisions. Earlier sections preserve the physical model, full ten-parameter scope, statistical gates and historical snapshots. The [52-center numerical handoff](../../../results/research/route-b/v195-step065a-a800-handoff/README.md) applies to the [rebuilt reference](../../../results/research/route-b/v193-step065a-development-reference/README.md). The original three failed centers and [source-bank SHA-256 rejection](../../../results/research/route-b/v193-step065a-numerical-repair/input-rejection.json) remain recorded.
+**Start with the [v1.9.6.1 errata and calibration supplement](route-ab-implementation-plan-v1.9.6.1.pdf).** Page 2 maps the parallel tasks. Pages 3–6 examine joint moment limits, pages 7–10 set out the next synthetic screen and the D3 decision, and pages 11–12 correct the ICC scenarios. Pages 13–18 cover C6, independent checks, the three configurations and resource planning. See the [current handoff](../../../results/research/route-b/v196-first-parallel/closeout.json).
+
+[Supplement source](route-ab-implementation-plan-v1.9.6.1.tex) · [Evidence register](v1.9.6.1-evidence.md) · [Replay and checks](v1.9.6.1-audit/README.md) · [Release checks](v1.9.6.1-verification.json)
+
+**[v1.9.6 main plan](route-ab-implementation-plan-v1.9.6.pdf).** Read the summary and printed pages 142–163 together with this supplement. Earlier sections preserve the physical model, full ten-parameter scope, statistical gates and historical snapshots. The [52-center numerical handoff](../../../results/research/route-b/v195-step065a-a800-handoff/README.md) applies to the [rebuilt reference](../../../results/research/route-b/v193-step065a-development-reference/README.md). The original three failed centers and [source-bank SHA-256 rejection](../../../results/research/route-b/v193-step065a-numerical-repair/input-rejection.json) remain recorded.
 
 [Editable LaTeX](route-ab-implementation-plan-v1.9.6.tex) · [Evidence](v1.9.6-evidence.md) · [Diagnostic replay](v1.9.6-audit/README.md) · [Offline calculator](v1.9.6-audit/schedule.html) · [Verification](v1.9.6-verification.json)
 
@@ -8,10 +12,10 @@
 
 | Sections | Next work | Evidence needed to proceed |
 | --- | --- | --- |
-| 112–114 | Audit 13 strata and schedule the four parallel efforts alongside manuscript writing. | Keep the [initial screen](../../../results/research/route-b/v193-step065a/README.md) and [D2 failures](../../../results/research/route-b/v194-step065a-d2-round4/README.md). The assigned dates are checkpoints. |
+| 112–114 | Audit 13 strata and schedule the four parallel efforts alongside manuscript writing. | Keep the [initial screen](../../../results/research/route-b/v193-step065a/README.md) and [D2 round 5 failures](../../../results/research/route-b/v196-first-parallel/d2-round5/README.md). The assigned dates are checkpoints. |
 | 115–118 | Test whether fixed axes permit the required moment improvements. Separate weak-axis loss, gradient and initialization effects. | D3 requires independent synthetic confirmation, signed numerical checks, 256 physical labels with joint bounds and disjoint data registration. Revalidate any change of basis or density. |
-| 119–121 | Validate streaming tail ranks, price all 48 CPU-hours and specify statistical power. | Development B, confirmation A and confirmation B require separate authorization in that order. The [cost ledger](../../../results/research/route-b/v195-step065a-e-cost/README.md) is incomplete. |
-| 122–126 | Address the [cache and curvature failures](../../../results/research/route-b/v195-first-parallel/README.md). Test assembly, determinant, coordinates and amortized sampling. | Same-domain full D and both B targets must meet original accuracy, mixing, restart and resource limits before replacement. |
+| 119–121 | Validate streaming tail ranks, price all 48 CPU-hours and specify statistical power. | Development B, confirmation A and confirmation B require separate authorization in that order. The [corrected cost report](../../../results/research/route-b/v196-first-parallel/tail/README.md) still lacks a full physical cost bound. |
+| 122–126 | Address the [remaining algebra and curvature failures](../../../results/research/route-b/v196-first-parallel/cache/README.md). Test assembly, determinant, coordinates and amortized sampling. | Same-domain full D and both B targets must meet original accuracy, mixing, restart and resource limits before replacement. |
 | 127–130 | Confirm two-day full-band chains, test independent gains, then qualify successive durations, bandwidths and configurations. | Separate receipts for each domain. Compare methods on the same observation within each configuration. |
 | 131–133 | Compare measured capacity with the 18 February 2027 data lock and 27 February manuscript targets. | Preserve all controls, two full ten-parameter three-configuration corner plots, independent coverage, power and failure reporting. |
 
@@ -50,6 +54,7 @@ The ten-parameter TDC II study asks whether score learning improves inference be
 
 ## Versions
 
+- [v1.9.6.1 errata and calibration supplement](route-ab-implementation-plan-v1.9.6.1.pdf) · [Supplement source](route-ab-implementation-plan-v1.9.6.1.tex) · [Evidence register](v1.9.6.1-evidence.md) · [Replay and checks](v1.9.6.1-audit/README.md) · [Release checks](v1.9.6.1-verification.json)
 - [v1.9.6 model calibration, long-window computation and delivery (PDF)](route-ab-implementation-plan-v1.9.6.pdf) · [Source](route-ab-implementation-plan-v1.9.6.tex) · [Evidence](v1.9.6-evidence.md) · [Replay](v1.9.6-audit/README.md) · [Verification](v1.9.6-verification.json)
 - [v1.9.5 full scientific scope, acceleration and production (PDF)](route-ab-implementation-plan-v1.9.5.pdf) · [Source](route-ab-implementation-plan-v1.9.5.tex) · [Evidence](v1.9.5-evidence.md) · [Replay](v1.9.5-audit/README.md) · [Verification](v1.9.5-verification.json)
 - [v1.9.4 cumulative plan and 06.5a supplement (PDF)](route-ab-implementation-plan-v1.9.4.pdf) · [Editable LaTeX source](route-ab-implementation-plan-v1.9.4.tex) · [Evidence register](v1.9.4-evidence.md) · [Diagnostic replay](v1.9.4-audit/README.md) · [Build verification](v1.9.4-verification.json)
@@ -85,7 +90,11 @@ Sangria-based P1–P5 engineering evidence and the original Figure 8 reproductio
 
 [Official TDC II training release](https://zenodo.org/records/17538642) · [Official scripts](https://github.com/TriangleDataCenter/TDCII_Training_Sets)
 
-## Rebuild the PDF
+## Rebuild and verify the supplement
+
+Follow the [v1.9.6.1 instructions](v1.9.6.1-audit/README.md) to build the standalone supplement, check the two corrected reports and verify the original release fingerprints.
+
+## Rebuild the main PDF
 
 From the repository root, use XeLaTeX with Songti SC and Heiti SC. The source includes the figures. Compile three times to resolve the contents and page references.
 

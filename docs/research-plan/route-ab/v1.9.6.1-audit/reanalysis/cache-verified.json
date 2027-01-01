@@ -1,0 +1,1046 @@
+{
+  "schema": "tdcii-v196-c6-1-exact-projection-verification-v1",
+  "closure_sha256": {
+    "checkpoint.json": "664f347baf2c7e4910b80ff4e41b87b510ae3bbc9c64c73e72ecd0b163dacbbb",
+    "continuous.json": "a236b578b3c3febfc71df73d8e6f7497df3e59a5d6a8b1d47e53cc59b1322279",
+    "nodes.jsonl": "cf3a3b6bfd2da846b9310f9c4434cc9d238d197843dfc4065e4687af5bacbe6b",
+    "refusals.json": "1d5342f627cea7ab35ba79065fbb1a7c285a50042534211931dcb4e3e7b6e69f",
+    "resumed.json": "3a14dfa08a981fa313e8ff1b4e802d76828d9efc942c6100ab4d819ced9b7f36",
+    "scope.json": "d075593414a00521f15ed9d8a02f5123bc355f129a65ac9e683b394f9e51237c"
+  },
+  "protocol_sha256": "b0b100123233a852439cb4892d5316491a2ff17c73164dda3a116a176f8b3ee4",
+  "scope": {
+    "backend": {
+      "machine": "arm64",
+      "numpy": "1.26.4",
+      "python": "3.11.14",
+      "scipy": "1.13.1",
+      "system": "Darwin",
+      "system_release": "27.0.0",
+      "threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "bank": {
+      "foreground-00.npy": "432904331263ae59cbb911fa889c50f17f525441550874e39f69fd01e882f7e6",
+      "foreground-01.npy": "97ab5688a90b6ef157325923d94714526ae7ac69231cedaac1390e560b26db16",
+      "foreground-02.npy": "c69f75dbfd78d96f3886c9fc62b5a0b0e9c51532f48f90034d95446b19e85b4c",
+      "foreground-03.npy": "ae8c5add9def14a60c4f01cc82c8b74a947d1273337fa52ed6e4df0ee3447197",
+      "foreground-04.npy": "623c6733fcbff14251c95d7f15d79ed117d9437e67f747c7204703130354489c",
+      "foreground-05.npy": "30dc878e0e0d20084a820bb50651c4619dc5d377165d40fd03a5a072b92ef55d",
+      "foreground-06.npy": "39bf8ad6d85b6a6f12eaabf5c43e2bf1806bcaa733433a97145f87f1ede50a40",
+      "source-bank.json": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+      "source-ids.npy": "3a3a1b0dab59e5eb260bd6eda436f16e6711e8752a5d1f228f2afc801885aad5"
+    },
+    "chart": "raw XYZ2 row equilibrated Cholesky",
+    "geometry": "b5b06de741d90c8dda88a426fd8d8e2593d6e20ba25150f863c1054f884eb999",
+    "implementation": "b64a34ca7ab97645753becc43b1df2b610790be44fd45efccf6bce7a4903401d",
+    "implementation_sha256": "d3c42c83e586c128395c4d06e018e0805a9cb07b8687bd4668dd869889173df6",
+    "model": [
+      "450a708cb2e80649c5481cafd2b9e29454036a6f358936304d5b47bc7ffde158",
+      "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+      "271a1430885b7c666bd04d012b365be01bc8cdfe56b053ed75b9e384b9372879",
+      "7c4261469f6f81b21ef0ab42d3d8aea3b7c5988e34f3f09071043126bd7558b1"
+    ],
+    "observation": "82673735a25f3c6e5f5525cfdcde01d7bee7371177865a9a57edda7e7e665103",
+    "protocol": "976664c072cc7751a76ce9dc8ba507d699b88e00866addafcb29819957926e70",
+    "repair_protocol": "b0b100123233a852439cb4892d5316491a2ff17c73164dda3a116a176f8b3ee4",
+    "window": "2dac4b45d28689709de5fac23bcd28ebee021f96a3a3445dd82f51144f80ef9f"
+  },
+  "preserved_D_bank_coverage": {
+    "registered_plus_additional": 30,
+    "registered_pairs": 325,
+    "G64_comparisons": 20800,
+    "GP2_comparisons": 650
+  },
+  "round_trip": {
+    "replayed_in_new_process": 5,
+    "transitions": 9,
+    "nontrivial_galactic_move_hit": true,
+    "refusals": {
+      "bad_seal": "ValueError",
+      "bad_theta_shape": "ValueError",
+      "changed_backend": "ValueError",
+      "changed_bank": "ValueError",
+      "changed_current": "ValueError",
+      "changed_geometry": "ValueError",
+      "changed_model": "ValueError",
+      "changed_observation": "ValueError",
+      "changed_schema": "ValueError",
+      "changed_window": "ValueError",
+      "mismatched_bank_fingerprint": "ValueError",
+      "missing_bank_input": "ValueError",
+      "negative_noise": "ValueError",
+      "nonfinite_theta": "ValueError",
+      "wrong_position": "ValueError",
+      "wrong_stationary_key": "ValueError"
+    }
+  },
+  "formula_absolute_nat": {
+    "value": 2.9103830456733704e-11,
+    "reference": 2.9103830456733704e-11,
+    "independent_lu": 2.9103830456733704e-11
+  },
+  "matched_maxima": {
+    "cov_relative": 0.0,
+    "white_relative": 0.0,
+    "projections_abs": 0.0,
+    "independent_ratio_nat": 1.84297022087776e-14,
+    "zero_correction_nat": 0.0,
+    "D_nat": 0.0,
+    "B_nat": 0.0,
+    "rho_nat": 0.0
+  },
+  "strict_direct_LU_max_pair_disagreement_nat": 8.3498889580369e-08,
+  "strict_direct_LU_pass": true,
+  "D": {
+    "historical_G64": {
+      "same_bank": {
+        "observation_count": 64,
+        "registered_pair_count": 325,
+        "registered_pairs_times_observations": 20800,
+        "same_selector_matched_e0_nat": 10.292865254092247,
+        "pair_rmse_limit_nat": 0.5,
+        "raw_candidate_error": {
+          "rmse_nat": 0.0,
+          "near_max_nat": 0.0,
+          "far_max_nat": 0.0
+        },
+        "raw_reference_uncertainty": {
+          "rmse_nat": 1.3858047525183616e-08,
+          "near_max_nat": 5.4104020819067955e-08,
+          "far_max_nat": 8.3498889580369e-08
+        },
+        "combined_pair_budget": {
+          "rmse_nat": 1.3858047525183616e-08,
+          "near_max_nat": 5.4104020819067955e-08,
+          "far_max_nat": 8.3498889580369e-08
+        },
+        "raw_candidate_stencil_error": {
+          "score_max_nat_per_u": 0.0,
+          "scaled_curvature_max": 0.0,
+          "score_max_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "combined_stencil_budget": {
+          "score_max_nat_per_u": 1.3142824172973633e-05,
+          "scaled_curvature_max": 0.0021514892578125,
+          "score_max_by_direction_and_step": [
+            [
+              2.3636966943740845e-06,
+              5.133450031280518e-06,
+              1.3142824172973633e-05
+            ],
+            [
+              2.9765069484710693e-06,
+              3.390014171600342e-06,
+              1.154094934463501e-05
+            ],
+            [
+              3.0044466257095337e-06,
+              5.4426491260528564e-06,
+              8.784234523773193e-06
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              4.004283572358457e-06,
+              2.2089260904452138e-05,
+              6.746962640810217e-05
+            ],
+            [
+              0.00021336454059139154,
+              0.00035586656092242356,
+              0.0017346314444885735
+            ],
+            [
+              0.000579833984375,
+              0.0013487085388020536,
+              0.0021514892578125
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              8.337606507447796e-07,
+              1.7738131952013007e-06,
+              4.088034049632202e-06
+            ],
+            [
+              8.561136542831677e-07,
+              1.448520104879143e-06,
+              3.718791682017143e-06
+            ],
+            [
+              9.565415651646683e-07,
+              1.607016735446973e-06,
+              3.820988282648892e-06
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              1.7535615714588376e-06,
+              7.263589615071884e-06,
+              2.3872690497035066e-05
+            ],
+            [
+              2.937492222056742e-05,
+              6.96504231253725e-05,
+              0.0003269098325816368
+            ],
+            [
+              9.088136603011994e-05,
+              0.0003679972992113214,
+              0.0006210409845219095
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            4.088034049632202e-06,
+            3.718791682017143e-06,
+            3.820988282648892e-06
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            2.3872690497035066e-05,
+            0.0003269098325816368,
+            0.0006210409845219095
+          ]
+        },
+        "lc54_finest_direction_and_curvature_rmse_pass": true,
+        "worst_far_pair": {
+          "nodes": [
+            0,
+            19
+          ],
+          "observation_within_group": 0,
+          "signed_error_nat": 0.0,
+          "combined_error_nat": 4.5693013817071915e-09
+        },
+        "additional_probe_absolute_delta_max_nat": 0.0,
+        "additional_probe_signed_difference_from_center_max_nat": 0.0,
+        "dense_score_max_nat_per_u": 37.092220298945904,
+        "dense_scaled_curvature_max": 1.0,
+        "gates": {
+          "pair_rmse": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": true
+        },
+        "empirical_passed": true
+      },
+      "historical_budget": {
+        "observation_count": 64,
+        "registered_pair_count": 325,
+        "registered_pairs_times_observations": 20800,
+        "same_selector_matched_e0_nat": 10.292865254167205,
+        "pair_rmse_limit_nat": 0.5,
+        "raw_candidate_error": {
+          "rmse_nat": 1.0065942624184277e-08,
+          "near_max_nat": 4.6387538116254845e-08,
+          "far_max_nat": 5.711138095776391e-08
+        },
+        "raw_reference_uncertainty": {
+          "rmse_nat": 3.124125699046762e-07,
+          "near_max_nat": 9.479963603009622e-08,
+          "far_max_nat": 2.161597791427994e-06
+        },
+        "combined_pair_budget": {
+          "rmse_nat": 3.157969613856192e-07,
+          "near_max_nat": 1.0589085752688021e-07,
+          "far_max_nat": 2.1646849575063243e-06
+        },
+        "raw_candidate_stencil_error": {
+          "score_max_nat_per_u": 6.6098274658088485e-06,
+          "scaled_curvature_max": 0.003024986137461383,
+          "score_max_by_direction_and_step": [
+            [
+              1.9353643097019813e-06,
+              3.365958235690414e-06,
+              6.298540412785769e-06
+            ],
+            [
+              2.291100599904894e-06,
+              3.822517840035289e-06,
+              5.7099686046058196e-06
+            ],
+            [
+              1.7459816632481306e-06,
+              3.3263291854268573e-06,
+              6.6098274658088485e-06
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              2.136918419157441e-06,
+              1.1976301245976847e-05,
+              4.138076537006535e-05
+            ],
+            [
+              7.496379816923667e-05,
+              0.0001182194848334345,
+              0.0007798283364906552
+            ],
+            [
+              0.0004358185797173064,
+              0.002050669128948357,
+              0.003024986137461383
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              6.713132454796342e-07,
+              1.520645840689545e-06,
+              2.042394593410369e-06
+            ],
+            [
+              5.722819127939162e-07,
+              1.2610023164177859e-06,
+              2.4781836769048234e-06
+            ],
+            [
+              5.459895012061802e-07,
+              1.3106054998471377e-06,
+              2.3578308860896823e-06
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              8.677710487329374e-07,
+              4.8031391833519136e-06,
+              1.651395737886056e-05
+            ],
+            [
+              1.123227072777581e-05,
+              2.878692266129467e-05,
+              0.00015954659071005926
+            ],
+            [
+              7.488008618204275e-05,
+              0.0002873553867949335,
+              0.0007350304195368131
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            2.042394593410369e-06,
+            2.4781836769048234e-06,
+            2.3578308860896823e-06
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            1.651395737886056e-05,
+            0.00015954659071005926,
+            0.0007350304195368131
+          ]
+        },
+        "combined_stencil_budget": {
+          "score_max_nat_per_u": 1.89319296737267e-05,
+          "scaled_curvature_max": 0.012687733847997151,
+          "score_max_by_direction_and_step": [
+            [
+              1.9986213146694354e-06,
+              3.93795482978021e-06,
+              6.502515191186831e-06
+            ],
+            [
+              5.7849262020681635e-06,
+              8.43778676085094e-06,
+              1.89319296737267e-05
+            ],
+            [
+              3.5276748562296234e-06,
+              8.430338930054404e-06,
+              1.6547761141794126e-05
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              2.4150235353190507e-06,
+              1.682792470287555e-05,
+              5.362301166425223e-05
+            ],
+            [
+              0.0002465868943391415,
+              0.0009133056463691954,
+              0.0013250776496867684
+            ],
+            [
+              0.0007500660485675326,
+              0.005325327099853894,
+              0.012687733847997151
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              9.238213017924664e-07,
+              1.9208925441598675e-06,
+              2.615252495883109e-06
+            ],
+            [
+              1.892015921582884e-06,
+              3.2952099896800535e-06,
+              7.860673574662168e-06
+            ],
+            [
+              1.309233424041831e-06,
+              2.9864164151498103e-06,
+              5.935808679944361e-06
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              1.0587391902060427e-06,
+              6.420114507168313e-06,
+              1.9704705408275025e-05
+            ],
+            [
+              4.207854812459785e-05,
+              0.0001791573002414309,
+              0.00036813426934507814
+            ],
+            [
+              0.00015816193619099783,
+              0.0008240854451793466,
+              0.0022523053495653207
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            2.615252495883109e-06,
+            7.860673574662168e-06,
+            5.935808679944361e-06
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            1.9704705408275025e-05,
+            0.00036813426934507814,
+            0.0022523053495653207
+          ]
+        },
+        "lc54_finest_direction_and_curvature_rmse_pass": true,
+        "worst_far_pair": {
+          "nodes": [
+            12,
+            25
+          ],
+          "observation_within_group": 19,
+          "signed_error_nat": -5.711138095776391e-08,
+          "combined_error_nat": 8.600084516752204e-07
+        },
+        "additional_probe_absolute_delta_max_nat": 3.91155481338501e-08,
+        "additional_probe_signed_difference_from_center_max_nat": 4.511093720793724e-08,
+        "dense_score_max_nat_per_u": 37.092221239694396,
+        "dense_scaled_curvature_max": 1.0,
+        "gates": {
+          "pair_rmse": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": false
+        },
+        "empirical_passed": false
+      }
+    },
+    "current_GP2": {
+      "same_bank": {
+        "observation_count": 2,
+        "registered_pair_count": 325,
+        "registered_pairs_times_observations": 650,
+        "same_selector_matched_e0_nat": 7.275518131420741,
+        "pair_rmse_limit_nat": 0.5,
+        "raw_candidate_error": {
+          "rmse_nat": 0.0,
+          "near_max_nat": 0.0,
+          "far_max_nat": 0.0
+        },
+        "raw_reference_uncertainty": {
+          "rmse_nat": 2.2041289387334424e-08,
+          "near_max_nat": 7.965718396008015e-08,
+          "far_max_nat": 5.8964360505342484e-08
+        },
+        "combined_pair_budget": {
+          "rmse_nat": 2.2041289387334424e-08,
+          "near_max_nat": 7.965718396008015e-08,
+          "far_max_nat": 5.8964360505342484e-08
+        },
+        "raw_candidate_stencil_error": {
+          "score_max_nat_per_u": 0.0,
+          "scaled_curvature_max": 0.0,
+          "score_max_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "combined_stencil_budget": {
+          "score_max_nat_per_u": 1.294165849685669e-05,
+          "scaled_curvature_max": 0.00012010036358346256,
+          "score_max_by_direction_and_step": [
+            [
+              9.08970832824707e-07,
+              2.8349459171295166e-06,
+              7.800757884979248e-06
+            ],
+            [
+              2.0526349544525146e-06,
+              4.06801700592041e-06,
+              4.537403583526611e-06
+            ],
+            [
+              1.1511147022247314e-06,
+              1.2628734111785889e-06,
+              1.294165849685669e-05
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              9.957072795488016e-06,
+              2.551762922456699e-05,
+              0.00012010036358346256
+            ],
+            [
+              9.71329999004256e-06,
+              2.084093210305156e-05,
+              3.421624226755543e-05
+            ],
+            [
+              4.817384531390213e-06,
+              4.245517656365547e-05,
+              5.1703492045359355e-05
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              8.645412832691953e-07,
+              2.6586804680087553e-06,
+              6.661689897921766e-06
+            ],
+            [
+              1.6371310507607416e-06,
+              2.917951191114821e-06,
+              3.661814456436047e-06
+            ],
+            [
+              1.1198974857823871e-06,
+              9.59253209844584e-07,
+              9.160121458389979e-06
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              7.578005876622794e-06,
+              1.8398978826698865e-05,
+              9.864107869510355e-05
+            ],
+            [
+              7.257901349303284e-06,
+              1.5878509191404894e-05,
+              3.374027813196566e-05
+            ],
+            [
+              4.721340957343905e-06,
+              3.254014702231621e-05,
+              3.656577908733672e-05
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            6.661689897921766e-06,
+            3.661814456436047e-06,
+            9.160121458389979e-06
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            9.864107869510355e-05,
+            3.374027813196566e-05,
+            3.656577908733672e-05
+          ]
+        },
+        "lc54_finest_direction_and_curvature_rmse_pass": true,
+        "worst_far_pair": {
+          "nodes": [
+            0,
+            19
+          ],
+          "observation_within_group": 0,
+          "signed_error_nat": 0.0,
+          "combined_error_nat": 4.045432433485985e-09
+        },
+        "additional_probe_absolute_delta_max_nat": 0.0,
+        "additional_probe_signed_difference_from_center_max_nat": 0.0,
+        "dense_score_max_nat_per_u": 57.74648128449917,
+        "dense_scaled_curvature_max": 1.0,
+        "gates": {
+          "pair_rmse": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": true
+        },
+        "empirical_passed": true
+      },
+      "historical_budget": {
+        "observation_count": 2,
+        "registered_pair_count": 325,
+        "registered_pairs_times_observations": 650,
+        "same_selector_matched_e0_nat": 7.275518129216831,
+        "pair_rmse_limit_nat": 0.5,
+        "raw_candidate_error": {
+          "rmse_nat": 9.784451222706869e-09,
+          "near_max_nat": 2.7050678808038242e-08,
+          "far_max_nat": 2.812274568775308e-08
+        },
+        "raw_reference_uncertainty": {
+          "rmse_nat": 5.23994761385307e-14,
+          "near_max_nat": 1.3905543383430086e-13,
+          "far_max_nat": 1.6392442958590436e-13
+        },
+        "combined_pair_budget": {
+          "rmse_nat": 9.7844846504538e-09,
+          "near_max_nat": 2.7050727657851326e-08,
+          "far_max_nat": 2.8122787432138807e-08
+        },
+        "raw_candidate_stencil_error": {
+          "score_max_nat_per_u": 3.3139145187988106e-06,
+          "scaled_curvature_max": 0.00013576695699461092,
+          "score_max_by_direction_and_step": [
+            [
+              3.404031474474323e-07,
+              1.8546994482449009e-06,
+              3.3139145187988106e-06
+            ],
+            [
+              1.3708502990539273e-06,
+              2.200630547122273e-06,
+              4.329546641201887e-07
+            ],
+            [
+              5.040602815142847e-07,
+              4.394338759539096e-07,
+              2.6335280622902246e-06
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              2.850260979924745e-06,
+              1.871503452625095e-05,
+              5.0340556051018506e-05
+            ],
+            [
+              3.8003362671922826e-06,
+              1.4734943176589291e-05,
+              3.790020450374979e-05
+            ],
+            [
+              7.900294432774096e-06,
+              3.4842448005146716e-05,
+              0.00013576695699461092
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              2.799036322401086e-07,
+              1.651592343624149e-06,
+              2.3968391858489166e-06
+            ],
+            [
+              1.1242468921770835e-06,
+              1.5569476654824046e-06,
+              4.316451793207811e-07
+            ],
+            [
+              3.648058065326433e-07,
+              3.1662716032531806e-07,
+              2.5370942078449836e-06
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              2.147873957700873e-06,
+              1.3281791494239943e-05,
+              4.770686802422226e-05
+            ],
+            [
+              2.9185695546898577e-06,
+              1.1169714618728199e-05,
+              3.118320560482614e-05
+            ],
+            [
+              5.740738158335438e-06,
+              2.645373977997133e-05,
+              9.773125401728548e-05
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            2.3968391858489166e-06,
+            4.316451793207811e-07,
+            2.5370942078449836e-06
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            4.770686802422226e-05,
+            3.118320560482614e-05,
+            9.773125401728548e-05
+          ]
+        },
+        "combined_stencil_budget": {
+          "score_max_nat_per_u": 3.3139238126977943e-06,
+          "scaled_curvature_max": 0.00013576783866241162,
+          "score_max_by_direction_and_step": [
+            [
+              3.4040621699205076e-07,
+              1.8547055447015737e-06,
+              3.3139238126977943e-06
+            ],
+            [
+              1.3708509527532442e-06,
+              2.2006347251135594e-06,
+              4.3295904106344096e-07
+            ],
+            [
+              5.040620223439873e-07,
+              4.394408463781474e-07,
+              2.633549691211101e-06
+            ]
+          ],
+          "scaled_curvature_max_by_direction_and_step": [
+            [
+              2.8502770911354677e-06,
+              1.8715097715213067e-05,
+              5.034080235409275e-05
+            ],
+            [
+              3.8003419983939156e-06,
+              1.4734973717628837e-05,
+              3.790029170997012e-05
+            ],
+            [
+              7.900315229772727e-06,
+              3.4842616969632375e-05,
+              0.00013576783866241162
+            ]
+          ],
+          "score_rmse_by_direction_and_step": [
+            [
+              2.799066014135589e-07,
+              1.651598380882904e-06,
+              2.3968469942948476e-06
+            ],
+            [
+              1.124247514686224e-06,
+              1.556950716697337e-06,
+              4.316495704114435e-07
+            ],
+            [
+              3.6480727262182843e-07,
+              3.166329463643602e-07,
+              2.5371158205120323e-06
+            ]
+          ],
+          "scaled_curvature_rmse_by_direction_and_step": [
+            [
+              2.1478885418354058e-06,
+              1.3281839767680297e-05,
+              4.770711528390724e-05
+            ],
+            [
+              2.9185745994011906e-06,
+              1.1169741174854929e-05,
+              3.118328451639446e-05
+            ],
+            [
+              5.740755177378442e-06,
+              2.6453885895867578e-05,
+              9.773195995960653e-05
+            ]
+          ],
+          "lc54_finest_score_rmse_by_direction": [
+            2.3968469942948476e-06,
+            4.316495704114435e-07,
+            2.5371158205120323e-06
+          ],
+          "lc54_finest_scaled_curvature_rmse_by_direction": [
+            4.770711528390724e-05,
+            3.118328451639446e-05,
+            9.773195995960653e-05
+          ]
+        },
+        "lc54_finest_direction_and_curvature_rmse_pass": true,
+        "worst_far_pair": {
+          "nodes": [
+            3,
+            24
+          ],
+          "observation_within_group": 0,
+          "signed_error_nat": 2.812274568775308e-08,
+          "combined_error_nat": 2.8122787432138807e-08
+        },
+        "additional_probe_absolute_delta_max_nat": 1.178705133497715e-08,
+        "additional_probe_signed_difference_from_center_max_nat": 2.130400389432907e-08,
+        "dense_score_max_nat_per_u": 57.74648459841369,
+        "dense_scaled_curvature_max": 1.0,
+        "gates": {
+          "pair_rmse": true,
+          "near_pair_max": true,
+          "far_pair_max": true,
+          "directional_score": true,
+          "scaled_curvature": true
+        },
+        "empirical_passed": true
+      }
+    }
+  },
+  "B_conditional_same_bank": {
+    "2612930742": {
+      "registered_pairs": 325,
+      "rhs": 66,
+      "score_bound_nat_per_u": 1.3142829061507655e-05,
+      "scaled_curvature_bound": 0.0021514978143386543,
+      "pair_bounds": {
+        "rmse_nat": 1.4175615196259263e-08,
+        "near_max_nat": 7.965720322244962e-08,
+        "far_max_nat": 8.349890795456005e-08
+      },
+      "same_chart_pass": true
+    },
+    "2612930743": {
+      "registered_pairs": 325,
+      "rhs": 66,
+      "score_bound_nat_per_u": 1.3142829061507655e-05,
+      "scaled_curvature_bound": 0.0021514978143386543,
+      "pair_bounds": {
+        "rmse_nat": 1.4175615196259263e-08,
+        "near_max_nat": 7.965720322244962e-08,
+        "far_max_nat": 8.349890795456005e-08
+      },
+      "same_chart_pass": true
+    }
+  },
+  "historical_D_curvature_worst": {
+    "direction_index": 2,
+    "step_index": 2,
+    "step": 0.001953125,
+    "historical_G_observation_index": 37,
+    "stencil_nodes": [
+      17,
+      0,
+      18
+    ],
+    "budget": 0.012687733847997151,
+    "cache_vs_historical": 0.003024986137461383,
+    "archived_lu": 5.074252840131521e-08,
+    "archived_lc54": 0.009662696968007367
+  },
+  "original_rebuilt_panel_D_max_absolute_nat": 0.0,
+  "legacy_cache_independent_white": {
+    "combined": {
+      "trials": 8,
+      "relative_max": 1.292039528929996e-09,
+      "exceeds_original_limit": true
+    },
+    "split": {
+      "trials": 8,
+      "relative_max": 1.2599188083396053e-09,
+      "exceeds_original_limit": true
+    }
+  },
+  "historical_far_21_25": {
+    "same_matrix_LU_max_nat": 4.557659849524498e-08,
+    "archived_dense_difference_max_nat": 2.1740561351180077e-08
+  },
+  "native_algebra_original": [
+    {
+      "index": 19,
+      "name": "true_white_congruence_relative",
+      "measured": 1.0583590961663848e-10
+    },
+    {
+      "index": 19,
+      "name": "true_solve_residual_relative",
+      "measured": 1.1196603595724517e-10
+    },
+    {
+      "index": 25,
+      "name": "true_solve_residual_relative",
+      "measured": 1.1324637195101908e-10
+    }
+  ],
+  "earlier_cache_white_relative_max": 1.292039528929996e-09,
+  "earlier_scaled_curvature": {
+    "original_dense": 0.012687733847997151,
+    "fixed_hann_dense": 0.010231068808934651
+  },
+  "timing": {
+    "first_pass": {
+      "count": 22,
+      "component_median_seconds": {
+        "projection_seconds": 13.384849562499994,
+        "assembly_seconds": 0.10637895850004497,
+        "factor_seconds": 1.0365174170000273,
+        "whiten_seconds": 0.03995593750016724,
+        "both_heads_seconds": 0.15862758299999768
+      },
+      "combined_median_seconds": 14.740647354000089
+    },
+    "primed_hit": {
+      "count": 30,
+      "component_median_seconds": {
+        "projection_seconds": 2.9199986784078646e-07,
+        "assembly_seconds": 0.06794077099993956,
+        "factor_seconds": 0.9240898539999307,
+        "whiten_seconds": 0.036199416499925974,
+        "both_heads_seconds": 0.1467506039999762
+      },
+      "combined_median_seconds": 1.1816412284999842
+    }
+  },
+  "numerical_cache_coordinate_repair_pass": true,
+  "c6_2a_admitted": false,
+  "held_streams_opened": false,
+  "chain_started": false,
+  "new_A800_timing": false
+}

@@ -2,9 +2,11 @@
 
 ## Active research plan
 
+Use the [v1.9.6.1 errata and calibration supplement](route-ab/route-ab-implementation-plan-v1.9.6.1.pdf) with the main plan. It corrects the ICC columns, separates fourth- and sixth-order diagnostics, and specifies how synthetic calibration, tail computation and the long-window solver can proceed in parallel. See the [evidence and admission decisions](route-ab/v1.9.6.1-evidence.md).
+
 The [Route A/B v1.9.6 plan](route-ab/route-ab-implementation-plan-v1.9.6.pdf) defines the ten-parameter TDC II study. The [item 05 sampling confirmations](../../results/research/route-b/v191-step05-acc-confirmations/README.md) apply to a fixed two-day pair with 60 real coordinates. The full two-day input has 4,740 real coordinates.
 
-**Item 06.5a.** The [numerical handoff](../../results/research/route-b/v195-step065a-a800-handoff/README.md) covers all 52 development centers on the rebuilt reference. The original failures stand. The [fourth synthetic screen](../../results/research/route-b/v194-step065a-d2-round4/README.md) did not qualify a model. Sections 112–121 require separate model admission, a fully costed independent design, and fresh moment and likelihood checks. Development B and confirmations A and B remain sealed.
+**Item 06.5a.** The [numerical handoff](../../results/research/route-b/v195-step065a-a800-handoff/README.md) covers all 52 development centers on the rebuilt reference. The original failures stand. The [fifth synthetic screen](../../results/research/route-b/v196-first-parallel/d2-round5/README.md) did not qualify a model. Round 6 is a proposal. Sections 112–121 require separate model admission, a fully costed independent design, and fresh moment and likelihood checks. Development B and confirmations A and B remain sealed.
 
 **Acceleration and production.** Sections 122–133 apply the original numerical and scientific requirements to successive time and frequency domains. All ten parameters remain free. The [offline calculator](route-ab/v1.9.6-audit/schedule.html) tests the February 2027 schedule against workload and throughput assumptions. The five intermediate domains, measured capacity and independent controls determine whether 90-day production can start.
 

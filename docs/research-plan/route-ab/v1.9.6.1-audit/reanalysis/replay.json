@@ -1,0 +1,97 @@
+{
+  "schema": "tdcii-v1961-open-controls-reanalysis-v1",
+  "baseline": "407a54d23e4e0d06a72089d62174437271fd7a73",
+  "scope": "post-hoc analysis of four opened development A charts, archived R5, synthetic cost assumptions and original receipts",
+  "environment": {
+    "python": "3.11.14",
+    "platform": "Darwin",
+    "arch": "arm64",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "torch": "2.14.1",
+    "threads": 1
+  },
+  "publication_sha256": "57bb8542da14f7ebda856b18fa522a041ebe6efd4f2c8a2cba352560c62d5011",
+  "baseline_publication_files_verified": 65,
+  "original_reports_read_at_baseline": [
+    "README.md",
+    "results/research/route-b/v196-first-parallel/README.md",
+    "results/research/route-b/v196-first-parallel/tail/README.md"
+  ],
+  "bytewise_replays": {
+    "r5-verified.json": {
+      "source": "results/research/route-b/v196-first-parallel/d2-round5/independent-audit.json",
+      "sha256": "b0afe198ff4eed57b49c95d52b354fe3f40e95fdcb6ac76fb1a3ed0e035dfb70"
+    },
+    "cache-verified.json": {
+      "source": "results/research/route-b/v196-first-parallel/cache/verification.json",
+      "sha256": "793e8e13e574cf970b409e3f2f3fccb479991258be496c09a5ce67b6bfe3f056"
+    },
+    "closeout-verified.json": {
+      "source": "results/research/route-b/v196-first-parallel/closeout.json",
+      "sha256": "ca0ff1804b3cb42003e52b00a6a116bba4b66390e834ff2fef2f6b00d05da64a"
+    },
+    "qp-replay.txt": {
+      "source": "results/research/route-b/v196-first-parallel/capacity/verification-exact.log",
+      "sha256": "5301a414aec0d79cc538d949478d7d011ae2795545d984f216f365d4d852429e"
+    }
+  },
+  "script_sha256": {
+    "bounds.py": "977d4a86c81f4a1eb0d4c7708e49d1c3cec461f22f67f039f54a1523d526e5bf",
+    "diagnostics.py": "d40d479897f9c5d7f4cb2415f4817dd125c4d547ac10baeb668737eae351541d",
+    "frontier.py": "e38b517ee81e4faa54c25f395a5cffa4483c2199f5ee567e155c16d7335f929e",
+    "init.py": "e0fcbbd7c456d3144b042857d568d1a9063443d5b6c327ced1e1ace7d4db0c73",
+    "moments.py": "8ae2b6494a57394cea8f8ce99fb4bc9d7ace8c0b5558b1cfb6c13c6e8d90be64",
+    "strength.py": "09681db922473b8942d643b3dbabf1f4d8e4aebf228017566f6115697fe4a020"
+  },
+  "replayed_outputs_sha256_csv_lf": {
+    "bounds.csv": "dc45848fd172d2ff129e1fc58e995597fcb41fce1817292c6bd4293911567b99",
+    "bounds.json": "5b26765aa8b69c4ba9f3349596656e84b0e5c0523569895774b1d1c0200792c0",
+    "cache-verified.json": "793e8e13e574cf970b409e3f2f3fccb479991258be496c09a5ce67b6bfe3f056",
+    "closeout-verified.json": "ca0ff1804b3cb42003e52b00a6a116bba4b66390e834ff2fef2f6b00d05da64a",
+    "d2.json": "a6c3ed8331151a9df32971c2b6377b1fd06136341f1a2b9a12e6d069e603455f",
+    "frontier.json": "ac275eb4ab5467782f2ae0ee2a36d0f1547a39784ff0cd771facdf19dd211ea4",
+    "icc.csv": "60034bc3e0c582737a4739f14c51eaf15217b4ca8498c50c48dba22f169a4635",
+    "init.json": "3fd76689ddfaa4e70d8f7c4994dab613ea09c4fe66bdc1a43fba37bf17523c16",
+    "moments.csv": "54e7c2c37de5ac59d879c62cbc32a6ee74f7d393f00e56b8883aee02762f6125",
+    "moments.json": "31c3a4248573ee32eba3c9b18a095d5856fb4e24b8463eae78065f5d1bffb369",
+    "r5-verified.json": "b0afe198ff4eed57b49c95d52b354fe3f40e95fdcb6ac76fb1a3ed0e035dfb70",
+    "sensitivity.json": "df8bfc428b2d3574427bd2a6b9f709da75fbc601aa8f1d369ff331a089c0737d",
+    "strength.json": "55f14886f44c106305c006cd2e8b4890362093dfa8805c185b35b15097e8e282",
+    "symmetric_limits.json": "0b17e6836f54426d9540743a8cd1ddedf84b564bd2adb403855888c3fe5a92db"
+  },
+  "source_replay": {
+    "rows": 7840,
+    "controls": [
+      "a-010",
+      "a-012",
+      "a-013",
+      "a-040"
+    ],
+    "bank": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+    "checked_coefficient_batches": 720,
+    "source_rows": 218547,
+    "axis_labels": 1024,
+    "extra_probes": 96,
+    "maximum_K4_relative_discrepancy": 8.353350376251218e-13,
+    "qp_nominal_above_physical": 1020,
+    "qp_nominal_above_2x_physical": 486
+  },
+  "interval_exclusions": {
+    "above_joint_cap": 54,
+    "qp_gt_upper": 996,
+    "fixed_exclude_0pct": 516,
+    "fixed_exclude_5pct": 374,
+    "nested_exclude_0pct": 384
+  },
+  "formal_acceptances_added": 0,
+  "held": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false
+  }
+}
