@@ -1,0 +1,125 @@
+{
+  "schema": "tdcii-v1961-tail-E1-v1",
+  "utc": "2027-01-01T09:49:59.175806+00:00",
+  "scope": "Full-depth full-family synthetic replay only. No physical sample size or full-cost claim.",
+  "pinned": {
+    "configs/research/route-b/v1961-first-parallel/protocol.json": "b2ffc5da75282a5159bb07630c415288c6d16d4510ef8c5ae66d4d126fa2ae30",
+    "configs/research/route-b/v194-step065a-tail-design/protocol.json": "4677823e1a13cc5d9f336cf35ed054aadd1b93752798e2a65384d12b9e3170fc",
+    "configs/research/route-b/v195-step065a-e-cost/protocol.json": "16d27f693b2c5e50e9f09c6831b1ad72f9c0c7cbde7c96da0e3733e8f9417730",
+    "scripts/research/route-b/benchmark-tdcii-v195-e-full-tail-family.py": "2a7e02675f2604377442218c5543fbaa989745631acf8a5e556ffd83c4718c1c",
+    "scripts/research/route-b/tdcii_v194_clustered_tail.py": "057187db89b52c9f9a7a832d6000d4260e49821c045ac28f97f5a81cee3d90fc",
+    "results/research/route-b/v195-step065a-e-cost/full-family-synthetic.json": "68077fc3f115a0964f9158130b1416377a57e77baa1bdcc845b52fe79a2cd738",
+    "results/research/route-b/v196-first-parallel/tail/tail-stream.json": "f77026dcedd2eb2a1d867b6381d8dd170ff0042c509230490c0a55c32dd8a4d9",
+    "results/research/route-b/v196-first-parallel/tail/cost-review.json": "e5905549e3754c82929733d6dd5084576e7dbe993dd52ae45189d32d33aa2da1",
+    "results/research/route-b/v196-first-parallel/tail/projection-repeat.json": "a3ab4f495f82164ad4cb8ee99591c7d5c79cd6b05887d82e3a9fd724139f260a"
+  },
+  "gates": {
+    "cpu_core_hours": 48,
+    "layers": 13,
+    "draws_per_layer": 4194304,
+    "probability_endpoints": 3822,
+    "amplitude_endpoints": 3744,
+    "family_alpha": 0.05,
+    "min_events": 40,
+    "min_event_centers": 12,
+    "prob_halfwidth_99": 0.005,
+    "prob_halfwidth_999_and_joint": 0.0005,
+    "minimum_expected_draws_per_adjusted_tail": 24,
+    "max_false_approval_upper": 0.05,
+    "min_joint_power_lower": 0.8,
+    "full_depth_scope": "E1 synthetic only, 13 layers, both families, common integer cluster weights. Check ties, extremes, failures, interruption and independent ranks. No formal design or physical pilot."
+  },
+  "restrictions": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false
+  },
+  "inputs": {
+    "root": 991950731,
+    "centers": 16,
+    "repeats": 64,
+    "layers": [
+      "acc_prior_face",
+      "ast_slope_prior_face",
+      "acc_ast_overlap",
+      "low_acc_only",
+      "high_shallow_ast_only",
+      "high_acc_extreme_low_ast",
+      "extreme_low_ast_only",
+      "interior_control",
+      "low_sound_peak",
+      "sound_peak_neighbor",
+      "in_band_peak",
+      "out_of_band_peak",
+      "low_acc_in_band"
+    ],
+    "windows": {
+      "five-scattered": 60,
+      "f16-0": 192,
+      "f395-0": 4740
+    },
+    "laws": [
+      "G",
+      "P"
+    ],
+    "axes": 24,
+    "thresholds": {
+      "0.99": 2.5758293035489004,
+      "0.999": 3.2905267314919255
+    },
+    "joint_axes": [
+      0,
+      1
+    ],
+    "joint_threshold_probability": 0.99,
+    "strict_exceedance": true,
+    "streams": "Existing engineering streams PCG64 SeedSequence([root, layer ordinal, 1 for old synthetic absolute amplitudes or 0 for 4194304 center multinomials]). Compare archived fixture hashes, 4096 prefix and full first axis. Independent layers, same row of weights across windows, laws and axes. No extra physical draws."
+  },
+  "calculation": {
+    "order": "Compute ascending empirical amplitude ranks ceil(n*r*p), strict threshold counts including the paired (0,1) joint exceedance. Exact integer weights. Descending weighted prefix gives sorted amplitude positions. Retain both extreme ranks with multiplicities or equivalent lossless histogram.",
+    "families": "For each family M use t=J/(40*M). Keep ceil(t) lowest and floor(t)+1 highest including duplicates, at least 24 expected per tail.",
+    "validation": "Independent count profiles and ascending sorts. Regenerate exact same weights and verify full weight digests and per-center event arrays. For both interval endpoints verify number of weighted results strictly below vs below or equal to the reported value brackets the required one-based rank, using independent inverse empirical CDF. Zero differences. Match old v1.9.6 4096 endpoint digest per layer and full-depth single test.",
+    "restart": "Layer 0 only, stop after 1048576 draws in separate process, then resume with different chunk length and compare to full uninterrupted run, including raw states, RNG and all weight blocks. File identity binds panel, protocol, layer, kernel and transcript. Fail on mismatches. Every other layer runs uninterrupted.",
+    "chunk": 65536,
+    "resume_chunk": 32768,
+    "checkpoint_after": 1048576,
+    "threads": 1,
+    "integral_rank_test": [
+      40,
+      1,
+      1,
+      39
+    ],
+    "counterexamples": [
+      "zero events",
+      "40 events in fewer than 12 centers",
+      "exact threshold",
+      "ties",
+      "zero weights",
+      "overflow",
+      "missing endpoint",
+      "changed stream or layer",
+      "invalid checkpoint",
+      "incomplete",
+      "malformed weights",
+      "same-key fallback required at threshold or unresolved order",
+      "inconsistent or absent fallback"
+    ],
+    "timing": "Single-thread CPU, wall, process peak RSS, checkpoint bytes, array memory. Report full synthetic costs separately from partial physical sensitivity. Missing physical costs stay null."
+  },
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  }
+}

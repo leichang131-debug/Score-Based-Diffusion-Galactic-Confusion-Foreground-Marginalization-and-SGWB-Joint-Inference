@@ -1,0 +1,336 @@
+{
+  "d2": {
+    "root": 991940736,
+    "rank_per_group": 128,
+    "groups": 2,
+    "synthetic_dimension": 256,
+    "lambda": 0.5,
+    "delta_cap": 0.97,
+    "axis_policy": "Use deterministic ordered fixed signed axes per fixture. No axes changes, rank changes, stochastic training schedule or model artifact promotion.",
+    "fixtures": [
+      "zero_or_near_zero_signal",
+      "well_conditioned",
+      "cross_group_overlap",
+      "near_singular",
+      "duplicated_groups",
+      "outside_fixed_span_or_capacity"
+    ],
+    "overlap_rotation_radians": [
+      0.65,
+      0.0001
+    ],
+    "axis_loss_weights": [
+      0.0,
+      1.0
+    ],
+    "regularization_grid": [
+      0.0,
+      1e-08,
+      0.0001
+    ],
+    "axis_scale_squared_floor": 1e-12,
+    "normalization_and_moments": "Reuse original normalized density, analytic groupwise mean/covariance closure and an independent low-dimensional quadrature or exact mixture oracle. Include VP zero correction.",
+    "orthogonality_abs": 1e-10,
+    "normalization_abs": 1e-08,
+    "mean_covariance_abs": 1e-10,
+    "tensor_relative": 1e-10,
+    "zero_correction_abs_nat": 1e-07,
+    "gradient_abs": 1e-06,
+    "gradient_steps": [
+      0.000125,
+      6.25e-05
+    ],
+    "fit_residual_abs": 1e-07,
+    "weak_negative_control": "Compare unreduced amplitude and constrained oracle on synthetic weak targets; require correct sign and a finite, non-overcorrected feasible known answer. For rank degeneracy do not claim individual coefficients identifiable.",
+    "max_threads": 1
+  },
+  "adam": {
+    "learning_rate": 0.008,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "ema_decay": 0.95,
+    "updates": 24,
+    "interrupt_after": 11,
+    "batch_size": 16,
+    "dtype": "float64",
+    "device": "cpu",
+    "weight_decay": 0.0,
+    "amsgrad": false,
+    "maximize": false,
+    "foreach": false,
+    "fused": false,
+    "roundoff_multiplier": 64,
+    "reference_diff_fp64_multiplier": 256,
+    "gradient_abs_norm_max": 1000000000000.0,
+    "coherent_ratio_max": 0.25,
+    "former_hard_limit_diagnostic_only": 0.00800000001
+  },
+  "training": {
+    "families": [
+      "exact_zero",
+      "sparse_weak",
+      "mixed_weak",
+      "strong"
+    ],
+    "arms": [
+      "baseline",
+      "uniform",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "train_weights": [
+      1,
+      0.2,
+      0.05,
+      1
+    ],
+    "legacy_eta": 0.1,
+    "ridge": 0.0,
+    "block_shares": {
+      "weak": 0.65,
+      "strong": 0.3,
+      "other": 0.05
+    },
+    "squared_floor": 1e-12,
+    "effective_weight_cap": 0.25,
+    "overlap_angles": [
+      1.5707963267948966,
+      0.49,
+      0.2
+    ],
+    "weak_H": [
+      3e-07,
+      3e-06,
+      3e-05,
+      0.0003
+    ],
+    "strong_H": [
+      0.04,
+      0.16
+    ],
+    "development_replicates_per_cell": 2,
+    "fit_centers_per_episode": 6,
+    "test_centers_per_episode": 4,
+    "draws_per_fit_center": 16,
+    "weak_pairs": 8,
+    "strong_pairs": 4,
+    "probe_count": 16,
+    "weak_probe_count": 16,
+    "mask_rule": "Synthetic disjoint two-axis blocks: weak pair roster including possible null partners; strong pair roster only where strong signal is present; all remaining axes other. Null and strong-only retain the declared weak pair roster. Partition fixed before seeds and fit, with positions drawn by registered episode design; head never takes masks or truth as inference inputs.",
+    "weights_rule": "r=Gm-b. All auxiliary objectives sum effective q_a*phi(r_a) over axes then mean rows. Legacy q=.1/[256 max(b_a\u00b2,1e-12,S_c/256,u_a\u00b2)]. Uniform start with q=1/max(S_c,256e-12). Stratified raw q=\u03b3_block/[n_block max(b_a\u00b2,1e-12,S_block/n_block,u_a\u00b2)], where S_block is sum of block b\u00b2. Empty block contributes zero. Symmetric phi=r\u00b2. One-sided phi=[r]_+\u00b2 on weak block, r\u00b2 elsewhere. Exact synthetic labels u=0. Float64, detached weights and labels. No new learned density.",
+    "budget_rule": "A/B/D/C share the symmetric common initialization fit at t=0. A/B center S=max(1e-12,||b||\u00b2), C/D only on weak axes use S=max(1e-12,||b_w||\u00b2,||u_w||\u00b2). Exact synthetic fit labels have u=0. Cap each detached block s by .25/max(S*q). Stop gradients through s and the stepwise .25 H guard on ALL nonbaseline arms including uniform. Report both charts and zero-norm matches. A/C weak one-sided and B/D symmetric, all other blocks symmetric."
+  },
+  "acceptance": {
+    "weak_improvement_min": 0.01,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "planned_effect_fraction": 0.02,
+    "relative_noninferiority_margin": 0.01,
+    "absolute_normalized_noninferiority_margin": 0.0001,
+    "zero_absolute_caps": {
+      "tensor": 2e-06,
+      "trace": 3e-05,
+      "probe": 2e-06
+    },
+    "zero_relative_margin": 0.01,
+    "zero_absolute_margins": {
+      "tensor": 1e-09,
+      "trace": 1e-08,
+      "probe": 1e-09
+    },
+    "strong_null_probe_absolute_margin": 1e-09,
+    "strong_null_probe_relative_margin": 0.01,
+    "confirmation_replicate_grid": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "weak_gate": "In each of sparse_weak and mixed_weak the paired point improvement in old positive excess must be at least 1%; equal-family pooled one-sided 95% lower confidence bound for .99 R0-Ra must be nonnegative. Balance fixed geometry cells and estimate the within-cell episode variance. Episode, never axis or readout, is the independent unit.",
+    "noninferiority_rule": "Retain prior point noninferiority for total full tensor, total independent probe and weak undershoot for their original families. Also require predeclared one-sided 95% upper bound for candidate\u2212baseline\u2212max(.01*family baseline mean,1e-4) \u22640 for new weak-targeted probe, using paired fixed-cell episode variance. For strong-only weak-null probe, require every episode candidate max \u2264 baseline max+max(.01*baseline max,1e-9). Exact-zero original caps and paired margins unchanged.",
+    "selection_rule": "First admissible B,A,D,C. Require all six engineering guards. Eligibility requires individual mixed shadow pass, both layer point gates, pooled lower bound, all original noninferiority, power. On no eligibility stop, no new RNG. Independent confirmation tests locked arm and baseline/uniform only."
+  },
+  "budget": {
+    "original_caps": {
+      "weak": 0.25,
+      "strong": 0.25,
+      "other": 0.25
+    },
+    "weak_target_fraction": 0.1,
+    "target_rule": "Fit-only at common original Head initialization: strong/other each use corresponding legacy component gradient norm. For an informative weak block target max(legacy weak component norm, .10 times total legacy auxiliary gradient norm), otherwise zero. Select one multiplier per block analytically, enforce effective cap for every fit center and keep multipliers fixed across all steps. No online retune. Uniform reference retains R3 fit-only total-gradient matching and original cap; legacy reference remains eta=.10. Candidates share cap, targets, masks and initialization."
+  },
+  "gram": {
+    "reference_budget_fraction": 0.5,
+    "subspace_roundoff_fraction": 0.01,
+    "abs_limit": 1e-09,
+    "relative_limit": 0.0001,
+    "historical_antisymmetric_per_axis": 5e-10,
+    "moderate_angle": 0.49,
+    "near_angle": 0.00016,
+    "angles": [
+      1.5707963267948966,
+      0.49,
+      0.2,
+      0.00016,
+      0.0
+    ],
+    "normal_equation_modes": [
+      "fixed_W",
+      "recomputed_W"
+    ],
+    "eta_grid": [
+      0,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "ridge": 0.0,
+    "scope": "shared perturbation of an independently checked synthetic fourth tensor, project to labels and bound joint displacement; higher-precision witness and support required, with the original arbitrary box stress retained as out-of-envelope. No physical certification.",
+    "objective_effective_cap": 0.25,
+    "round3_weights": "Certify fixed-pi admissible shared synthetic tensor errors; fixed and recomputed weights, both signs, hinge boundaries and box faces. Use effective coefficient cap; exact representable labels use u=0. Preserve historical out-of-envelope failure.",
+    "weak_relative_radius": 1e-05,
+    "complement_relative_radius": 0.5,
+    "complement_scaled_coefficient_ceiling": 0.25,
+    "weighted_storage_relative_radius": 0.01,
+    "directional_rules": "Synthetic disjoint two-atom supports only. Same original source radii, plus weighted storage and arithmetic allowances. Fixed-pi box/hinge slopes bounded by separable secant proof; do not use an R4 weak coefficient cap. For each pair with a,b unit-scale columns, x=<a,a>, y=<b,b>, z=|<a,b>| use L=min(sqrt(x*y)/z,1+Q*z*max(sqrt(x/y),sqrt(y/x))) for z>0 and L=1 at zero. Q=.25/1e-12 is a consequence of the checked domain ||labels||\u00b2<=1. No change of training coefficients. Retain complement original energy estimate with coefficient .25. Add weighted storage, arithmetic and clean drift. Require total <=tau, direct displacement and probe<=tau. Reject coupling, incomplete masks, unconstrained radius, historical failure. Fixed and recomputed saturation, cap switch, overlap .49 and .2, near, duplicate, both signs, box and hinge switches."
+  },
+  "held": {
+    "A800_intervention": false,
+    "new_physical_draws": 0,
+    "physical_fits_started": false,
+    "two_seed_training_started": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  },
+  "streams": {
+    "root": 1961065523,
+    "gram": 93127,
+    "engineering": 93181,
+    "development": 93201,
+    "confirmation": 93833
+  },
+  "gate": {
+    "axis_rank_per_group": 128,
+    "steps_per_arm": 24,
+    "unit_counts": [
+      6,
+      24,
+      48,
+      12
+    ],
+    "arms": 6,
+    "individual_layer_relative_improvement_min": 0.01,
+    "combined_one_sided_confidence": 0.95,
+    "incremental_gradient_fraction_max": 0.25,
+    "abs_gradient_max": 1000000000000.0,
+    "gram_absolute_floor": 1e-09,
+    "gram_relative": 0.0001,
+    "restart_step": 11,
+    "retain_parent_noninferiority_and_known_answers": true,
+    "confirmation_only_after_eligible_lock_and_power": true,
+    "order": [
+      "0",
+      "1",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "priority": [
+      "B",
+      "A",
+      "D",
+      "C"
+    ],
+    "steps_all_arms": 12960,
+    "weak_layer_min": 0.01,
+    "shadow_median_min": 0.01,
+    "shadow_positive_min": 0.5,
+    "shadow_states": [
+      "step0",
+      "step12",
+      "step0_1.5x_weak"
+    ],
+    "confirm_power_min": 0.8,
+    "replication_grid": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "baseline_static_cap": 0.25,
+    "allow_legacy_relaxation": false,
+    "engineering_failure": "No new development on any safety failure or if no candidate clears the shadow checks. No holdout without a locked eligible powered candidate. Keep all original paired noninferiority checks."
+  },
+  "preregistration": {
+    "order": "Gram -> mixed engineering panel (.49,3e-7,.16) all arms 24 steps, step11 fresh process and wrong arm/key -> shadow -> if safe AND eligible open new six-arm development -> lock -> if eligible independent synthetic only. No protocol changes to remedy a failed gate. No new physical data.",
+    "synthetic_roles": "Independent SeedSequence([root,phase]). Original R3 weak-development fingerprints for shadow only. All gain calibrations once at original natural step 0. Hold fixed at t12 and R4 log-odds x1.5 stress, record achieved ratio. Mixed each condition median projected fractional benefit >=.01 and positive fraction >=.5, paired same-state NI each episode on all 4 fit diagnostics. Sparse diagnostic. No shadow-based arm retuning.",
+    "sensitivity": "Use original 2 independent replicas in each of the 45 design cells. Report each adjusted variance share and leave-one-replica point sensitivity by replica ID, separate from gates. No extra trajectories.",
+    "scope": "No old failures overwritten. D3 denied absent all four prerequisites. No 192-axis or physical training."
+  },
+  "inputs_sha256": {
+    "configs/research/route-b/v194-step065a-d2-stability/protocol.json": "7b37b3ae3941fc495f651afeab241baee0679bb19449c03a3c30bc5ff6ac2412",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.4.tex": "dd08a6b03ba61e04f8ceec713dac71ac2504e061a597e525fc24a308cae24c9a",
+    "configs/research/route-b/v193-step064/protocol.json": "ff14179e11fad550fe51995c7cb9dadbb7314cdfdf001c187cd82999a53a24ad",
+    "scripts/research/route-b/train-tdcii-v193-step064-grouped.py": "1d08f34ea65618d90737abe921f2c9395c13885bc264249c3c06c9f884caaed5",
+    "scripts/research/route-b/verify-tdcii-v194-d2-stability-optimizer.py": "cb0a82518c40ea2d6255b6dce0b204a005115d88c5b9098260b32be7b333124e",
+    "scripts/research/route-b/verify-tdcii-v194-d2-axis-oracle.py": "abdc98ac92b0acdfa609f41c9213ddb60fe7a7c3e1f69e6124af900a0963a6e5",
+    "scripts/research/route-b/verify-tdcii-v194-step065a-d2-density.py": "629e2da53b8e6b59f44eaada5a65065e095b00b8ed53055a4a93930bd1b35728",
+    "scripts/research/route-b/tdcii_v194_d2_stability_common.py": "593c121fb3489708a5300effa4e21398ecbd0a151df977e58aa5417c9eb7401d",
+    "scripts/research/route-b/tdcii_v194_d2_axis_loss.py": "33a5f75f2fa2aaf1151bfd0e50d892e1424e45c975c54bcf448a21793baa5bac",
+    "src/sgwb_diffusion/likelihoods/tdcii_grouped_normalized.py": "fbca2c03eb6b5c231a9d1d1086d4fd3b24dbf4bddd9a8003422352bb5accfc33",
+    "results/research/route-b/v194-step065a-d2-stability/closeout.json": "53b3cb05ca0eed4c9781d31e60b9e00eeb5cd80b89755b7889abc8dd1d3199b6",
+    "results/research/route-b/v194-step065a-d2-stability/optimizer-development.json": "9a64c65ec6ba7d0d2d67a093ebbba6df1ed12623fd7a468fb9c876741dd62008",
+    "results/research/route-b/v194-step065a-d2-stability/gram-confirmation.json": "821a7d4d587ecf5c67f09d5f67eb206b2792815c249ed3a350972d496f523004",
+    "results/research/route-b/v193-step064/frames.npz": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "results/research/route-b/v194-step065a-bc-readiness/b-actual-preflight.json": "c2a23078fee67b61069c9429b4fd14ba199e71cadd6d10a743571fa26028e352",
+    "configs/research/route-b/v194-step065a-d2-round2/protocol.json": "34bdea016e0486ec5cb72d21a033fa06459eaf0bcf78a8ea59567ba708d94f6f",
+    "results/research/route-b/v194-step065a-d2-round2/adam.json": "6e4e883059154ebab85bc6631f2d0439582deb1627688f1feb463b6219710a85",
+    "results/research/route-b/v194-step065a-d2-round2/gram.json": "c883ca44b42c799983e4e462a2d9f77461e73d7d092ae3b44b04226282be2fde",
+    "results/research/route-b/v194-step065a-d2-round2/advance.json": "fc854dd69092453dd7fae10d7798c95629a0e76f5543ec67852a290fa2a4dafe",
+    "results/research/route-b/v194-step065a-d2-round2/selection-lock.json": "9bac270c09e5571d24d04c0336e0bf401668ff00f3caba8fba5cc7ce8b4a994e",
+    "results/research/route-b/v194-step065a-d2-round2/weak-development.json": "5fd0196b8a0e2c7fbc19f24ecbf8178a49d8eb84c5dc7d424a927d76dcafca1d",
+    "results/research/route-b/v194-step065a-d2-round2/closeout.json": "bb6011cb432be9e0f09326b376ab138b053c82bbb6ebab2fd5c1bbb2be7e5bef",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r2-weak.py": "c72a98f46848856a4f544b4fb1f5856dbf5be22db0e3b1ae3576725926fd5a0a",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r2-gram.py": "fd665614c4adfb185b465a9557b6e4236205157dd82f86f0c609c48fe2d4101b",
+    "scripts/research/route-b/verify-tdcii-v194-d2-stability-gram.py": "e63f24d1a234312c2287fb7435c5c67df8a6979ddfa15dfa7b956d7fe691236f",
+    "scripts/research/route-b/tdcii_v194_d2_r2_common.py": "10a23860cd59979e89781eada0b9d3cdf051959a1ebf6ad30052add63fc9748a",
+    "scripts/research/route-b/tdcii_v194_d2_r2_selection.py": "b9847b707a0d70d30a4e028534fbe3c38260f603f849837ef8cf8e72076f17bb",
+    "configs/research/route-b/v194-step065a-d2-round3/protocol.json": "b3c6d386a1d261536ede633bf967774220367735e4d8aed4adf142370f7895a9",
+    "results/research/route-b/v194-step065a-d2-round3/weak-development.json": "d8680a9cee20f205cfa58e5f858b1f5834d7a61212d14f896f210200d8ce0b90",
+    "results/research/route-b/v194-step065a-d2-round3/selection-lock.json": "3a951f3272f06db8eb4fdd6b7e7a0839d91a54766e5883937ce40dc6d5ae01b6",
+    "results/research/route-b/v194-step065a-d2-round3/closeout.json": "99d9b3c8c725f9e32c6ca162a36ef74963ccaa84a4945aacca14ca26ac419f9e",
+    "results/research/route-b/v194-step065a-d2-round3/advance.json": "dde56792869d1dd3fd436971d9f68ec015885e59713de27d9dc0b0e12920ae14",
+    "results/research/route-b/v194-step065a-d2-round3/gram.json": "6639d03bf4ec6f2ff7f65d4531433886a9282d1774e0e50a79b0f3c9891bd769",
+    "results/research/route-b/v194-step065a-d2-round3/calculus.json": "c2d5a8e96a2435bb91476dd47f76642901dca49280600dbcd8193989aaa5d5b2",
+    "scripts/research/route-b/tdcii_v194_d2_r3_common.py": "c3a7f025e216814c446c504522cf1b2ae7c28ac11f515688797fa9d29ac012da",
+    "scripts/research/route-b/tdcii_v194_d2_r3_selection.py": "47977896f6f68933dd95ecdfa4f7cc989a2c33690116ca00e37768f99e258108",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r3-runner.py": "a3ff8b48c15a059e0555418411b17b122da81c7b7535c4b2f1e7abff02a2fcd7",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r3-gram.py": "9eb4be4df339e00a6abd084524354136e0bff401da8d018c063f2fad23780913",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r3-calculus.py": "95ce3cce06d98ba3d27ec5a060faed9af005f8937169a03a74e367712f757b91",
+    "configs/research/route-b/v194-step065a-d2-round4/protocol.json": "3ab7e9cd467d5a179f2be76df3677ef56157fc8ead6965df47c1bab446904f82",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r4-runner.py": "dfe17c19b4f08b96f6e319ae71fd28fd247107d7eec60ce4252fac2cc781afa2",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r4-gram.py": "110e42d0b492ec5085d053be0eb58827afd2bb12349f5e1542defd2902274a3f",
+    "scripts/research/route-b/tdcii_v194_d2_r4_common.py": "94568d293b4e84e00c7d8788904830249e2c34c3a779acb1d92e9d1c8383081d",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.tex": "f81a5ccf99b3037e75bb7b35a022eefbff8d81b4efc8c5251c518cfb2cc0cc4b",
+    "results/research/route-b/v194-step065a-d2-round4/closeout.json": "cfbcc0d4156a6e0adfc9531809d600110a63c1dcbe4446155c4fcd1bde87d7ba",
+    "results/research/route-b/v194-step065a-d2-round4/weak-development.json": "7c4b3108ffe8d5679883739850613c5335cd3eb124f7a2200a6bbc37989e664e",
+    "configs/research/route-b/v1961-first-parallel/protocol.json": "b2ffc5da75282a5159bb07630c415288c6d16d4510ef8c5ae66d4d126fa2ae30",
+    "configs/research/route-b/v196-first-parallel/d2-round5-protocol.json": "d63f693b2b2e9dae0429990b6703a4c5402f31a379dd568b49950a9e56ba6ab2",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r4-feasible.py": "8878453854e44a36bceb36cddc3eeefbdb77dc23d0436d028779bb9aa4f1ce19",
+    "scripts/research/route-b/run-tdcii-v196-d2-round5.py": "02922ccfd98f8e10ca60ab0704c86147e80d1bce9362a5ec560aa43694f0cf69",
+    "results/research/route-b/v196-first-parallel/d2-round5/development.json.gz": "1e4a440ea7f8de1e3d0cc3b0258e690e9adf0c3d9fbcf9702b8b40bf34ed497e",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54"
+  },
+  "schema": "tdcii-v1961-r6-frozen-v1"
+}
