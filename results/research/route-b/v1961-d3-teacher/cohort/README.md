@@ -7,3 +7,10 @@
 拟合与选型的参数注册、模拟和数值证明可以分开执行。选型的模型输入必须绑定已完成的拟合收据。独立复验从参数生成起便以有合格候选的双种子选择锁为前提。开发 B、确认 A/B 和两项原长链保持封存或暂停。
 
 执行入口为 `scripts/research/route-b/run-tdcii-v1961-d3-teacher-cohort.py`。设定原仓库的单线程 BLAS 运行环境。对授权角色依次执行 `register`、`draw`、`isolate`、`axes`、`axes-audit`、`panel`，每步以 `--role` 选择同一个完整队列，模拟、轴和面板需指定 `--bank`。联合可行性入口使用各角色的 `feasible-input.json`，复核由独立程序另行签发。
+
+
+## 拟合和选型的物理签收
+
+[拟合生成](fit/generation.json)与[选型生成](selection/generation.json)各交付 16 个中心和 256 对观测。[拟合隔离](fit/isolation.json)与[选型隔离](selection/isolation.json)独立回放新源相位、平稳创新和变换后实现，核对历史原始观测。与原 D3、上轮 D3 补做和开放开发 A 合计核对 171 个中心、8,208 个随机键和 2,736 对观测，无重复。
+
+[拟合](fit/axes/independent-bounds.json)与[选型](selection/axes/independent-bounds.json)分别通过全部 4,096 个四阶端点，32 个中心均无需回退。两角色最大白化相对误差上界为 $6.323\times10^{-13}$，最大总上界 $1.992\times10^{-12}$。拟合和选型每中心实测墙钟中位数分别为 266.54 和 275.98 秒。
