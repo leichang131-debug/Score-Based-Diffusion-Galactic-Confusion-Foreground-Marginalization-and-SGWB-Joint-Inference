@@ -1,0 +1,717 @@
+{
+  "schema": "tdcii-v194-step065a-tail-engineering-v1",
+  "protocol_sha256": "cb53bc59bfaa49fa53a13756bc59c9ead34317b617658cee1504341120b138a0",
+  "implementation_sha256": "02b61b309eb1459f713d19530fd90da4a209b4739b271bf4234ca0f1339e7716",
+  "machine": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "machine": "arm64",
+    "numpy_version": "1.26.4",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "peak_rss_bytes": 4482056192
+  },
+  "scope": "full_shape_synthetic_and_read_only_archive",
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false
+  },
+  "fixture": {
+    "source_count": 218547,
+    "source_batches": 720,
+    "covariance_bands": 7,
+    "window_dimensions": [
+      60,
+      192,
+      4740
+    ],
+    "source_position_support_width": [
+      288,
+      684
+    ],
+    "synthetic_coordinate_roster_min_max": [
+      18,
+      125968
+    ],
+    "source_coordinate_pairs_per_quadrature": 122046876,
+    "source_coefficient_bytes": 1952750016,
+    "projected_coefficient_cache_bytes": 251766144,
+    "synthetic_bank_geometry": "Same real dimensions and archive-inferred batch widths, row counts and band grouping. Synthetic locally contiguous supports and Gaussian quadratures, a sparse colored shared-noise root, seven prebaked half-Grams, and dense equilibrated Cholesky. Simple synthetic charts and memory-mapped uncompressed coefficients are not a physical TDC II timing claim.",
+    "probe_sha256": {
+      "five-scattered": "e1dda5c54276dd58b4019d7c8e47b83b34b2cb4e2d1906e1b255c4f5e9b2f69d",
+      "f16-0": "345b5f8e7d0cf02746a76d78f41e93a80c02e4edb2239e0bfcebfa539097d241",
+      "f395-0": "58783bf8eed1103c18d8c441a3c06d37e5cdac03d7a6018a6a89f074b512c5d2"
+    }
+  },
+  "same_key_oracle": {
+    "pairs": 16,
+    "maximum_absolute_difference": 3.552713678800501e-15,
+    "maximum_direct_radius": 9.882738143676386e-07,
+    "maximum_reference_radius": 2.0730211732908812e-07,
+    "cross_window_paired_GP_empirical_covariance_max_error": 1.5543122344752192e-15,
+    "marginal_indicators": 4608,
+    "marginal_mismatches": 0,
+    "joint_indicators": 96,
+    "joint_mismatches": 0,
+    "marginal_events_observed": 23,
+    "joint_events_observed": 0,
+    "empirical_amplitude_quantiles": [
+      {
+        "probability": 0.99,
+        "one_based_rank": 16,
+        "cells": 144,
+        "max_empirical_amplitude_quantile_abs_error": 2.220446049250313e-15,
+        "max_direct_enclosure_width": 1.9765476291233597e-06,
+        "all_reference_enclosures_intersect": true
+      },
+      {
+        "probability": 0.999,
+        "one_based_rank": 16,
+        "cells": 144,
+        "max_empirical_amplitude_quantile_abs_error": 2.220446049250313e-15,
+        "max_direct_enclosure_width": 1.9765476291233597e-06,
+        "all_reference_enclosures_intersect": true
+      }
+    ],
+    "amplitude_quantile_scope": "Synthetic first 16 draws per law. Both rare-tail ranks are the maximum in this finite same-key check, and provide no physical tail precision certificate.",
+    "same_key_represented_fixture": true,
+    "physical_equivalence_certified": false
+  },
+  "threshold_controls": [
+    {
+      "threshold": 2.5758293035489004,
+      "threshold_hex": "0x1.49b4c64d69160p+1",
+      "expected_and_observed": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "direct_unguarded_disagreements": 2,
+      "exact_fallbacks": 6,
+      "missing_fallback_rejected": true
+    },
+    {
+      "threshold": 3.2905267314919255,
+      "threshold_hex": "0x1.a52ffadd2f906p+1",
+      "expected_and_observed": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "direct_unguarded_disagreements": 4,
+      "exact_fallbacks": 6,
+      "missing_fallback_rejected": true
+    }
+  ],
+  "joint_threshold_control": {
+    "joint_events": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "exact_fallbacks": 8
+  },
+  "forced_complete_observation_fallback": {
+    "unique_draw_indices": [
+      0
+    ],
+    "fallback_cells": 2,
+    "mismatches": 0
+  },
+  "checkpoint": {
+    "completed_draws_before_checkpoint": 24,
+    "target_draws": 128,
+    "bitwise_resumed_sha256": "7fb9a42cc403f02ccae550ebfc12302f138232e8454088b7fa0faf5e867afef9",
+    "rejected": {
+      "changed_input": true,
+      "missing_checkpoint": true,
+      "damaged_arrays": true
+    },
+    "io": {
+      "cpu_seconds": {
+        "minimum": 0.0023049999999997794,
+        "median": 0.0023049999999997794,
+        "maximum": 0.0023049999999997794
+      },
+      "wall_seconds": {
+        "minimum": 0.002537958000175422,
+        "median": 0.002537958000175422,
+        "maximum": 0.002537958000175422
+      },
+      "trials": [
+        {
+          "cpu_seconds": 0.0023049999999997794,
+          "wall_seconds": 0.002537958000175422
+        }
+      ]
+    },
+    "cache_fingerprint_cpu_and_wall": {
+      "cpu_seconds": {
+        "minimum": 0.07437900000000042,
+        "median": 0.07437900000000042,
+        "maximum": 0.07437900000000042
+      },
+      "wall_seconds": {
+        "minimum": 0.07439866699996855,
+        "median": 0.07439866699996855,
+        "maximum": 0.07439866699996855
+      },
+      "trials": [
+        {
+          "cpu_seconds": 0.07437900000000042,
+          "wall_seconds": 0.07439866699996855
+        }
+      ]
+    }
+  },
+  "timings": {
+    "one_time_fixture_generation_including_seven_half_grams": {
+      "cpu_seconds": {
+        "minimum": 5.803035,
+        "median": 5.803035,
+        "maximum": 5.803035
+      },
+      "wall_seconds": {
+        "minimum": 7.690282916999877,
+        "median": 7.690282916999877,
+        "maximum": 7.690282916999877
+      },
+      "trials": [
+        {
+          "cpu_seconds": 5.803035,
+          "wall_seconds": 7.690282916999877
+        }
+      ]
+    },
+    "factor_or_chart_setup": {
+      "cpu_seconds": {
+        "minimum": 0.8969330000000006,
+        "median": 0.9178709999999999,
+        "maximum": 1.0059370000000003
+      },
+      "wall_seconds": {
+        "minimum": 0.9037075419996654,
+        "median": 0.9272280000000137,
+        "maximum": 1.0734759169999961
+      },
+      "trials": [
+        {
+          "cpu_seconds": 1.0059370000000003,
+          "wall_seconds": 1.0734759169999961
+        },
+        {
+          "cpu_seconds": 0.9178709999999999,
+          "wall_seconds": 0.9272280000000137
+        },
+        {
+          "cpu_seconds": 0.8969330000000006,
+          "wall_seconds": 0.9037075419996654
+        }
+      ]
+    },
+    "source_projection_cache": {
+      "cpu_seconds": {
+        "minimum": 0.8876969999999993,
+        "median": 0.9084639999999986,
+        "maximum": 1.416968999999999
+      },
+      "wall_seconds": {
+        "minimum": 0.8884540829999423,
+        "median": 0.9090597079998588,
+        "maximum": 4.614376832999824
+      },
+      "trials": [
+        {
+          "cpu_seconds": 1.416968999999999,
+          "wall_seconds": 4.614376832999824
+        },
+        {
+          "cpu_seconds": 0.9084639999999986,
+          "wall_seconds": 0.9090597079998588
+        },
+        {
+          "cpu_seconds": 0.8876969999999993,
+          "wall_seconds": 0.8884540829999423
+        }
+      ]
+    },
+    "draws": {
+      "16": {
+        "keyed_draws_and_projection": {
+          "cpu_seconds": {
+            "minimum": 0.15971500000000027,
+            "median": 0.1604720000000004,
+            "maximum": 0.16877600000000115
+          },
+          "wall_seconds": {
+            "minimum": 0.15981304099977933,
+            "median": 0.16055333299982522,
+            "maximum": 0.168883958999686
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.16877600000000115,
+              "wall_seconds": 0.168883958999686
+            },
+            {
+              "cpu_seconds": 0.1604720000000004,
+              "wall_seconds": 0.16055333299982522
+            },
+            {
+              "cpu_seconds": 0.15971500000000027,
+              "wall_seconds": 0.15981304099977933
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009982187500000017,
+            "median": 0.010029500000000025,
+            "maximum": 0.010548500000000072
+          }
+        },
+        "threshold_classification": {
+          "cpu_seconds": {
+            "minimum": 7.999999999874774e-05,
+            "median": 9.700000000023579e-05,
+            "maximum": 9.799999999948739e-05
+          },
+          "wall_seconds": {
+            "minimum": 8.070900003076531e-05,
+            "median": 9.741699977894314e-05,
+            "maximum": 9.875000023384928e-05
+          },
+          "trials": [
+            {
+              "cpu_seconds": 9.700000000023579e-05,
+              "wall_seconds": 9.741699977894314e-05
+            },
+            {
+              "cpu_seconds": 9.799999999948739e-05,
+              "wall_seconds": 9.875000023384928e-05
+            },
+            {
+              "cpu_seconds": 7.999999999874774e-05,
+              "wall_seconds": 8.070900003076531e-05
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 4.999999999921734e-06,
+            "median": 6.062500000014737e-06,
+            "maximum": 6.124999999967962e-06
+          }
+        },
+        "combined_fast_path": {
+          "cpu_seconds": {
+            "minimum": 0.15980300000000014,
+            "median": 0.1605849999999993,
+            "maximum": 0.16888500000000128
+          },
+          "wall_seconds": {
+            "minimum": 0.1599003750002339,
+            "median": 0.16066291600009208,
+            "maximum": 0.16899008299969864
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.16888500000000128,
+              "wall_seconds": 0.16899008299969864
+            },
+            {
+              "cpu_seconds": 0.1605849999999993,
+              "wall_seconds": 0.16066291600009208
+            },
+            {
+              "cpu_seconds": 0.15980300000000014,
+              "wall_seconds": 0.1599003750002339
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009987687500000009,
+            "median": 0.010036562499999957,
+            "maximum": 0.01055531250000008
+          }
+        },
+        "last_trial_fallback_count": 0,
+        "last_trial_fallback_draws": [],
+        "last_trial_output_sha256": "5691f4edc2fe91ae68b34aea5cbec482ea31bba563b9c380c1e7aa1841098e01"
+      },
+      "32": {
+        "keyed_draws_and_projection": {
+          "cpu_seconds": {
+            "minimum": 0.31908899999999996,
+            "median": 0.31964400000000026,
+            "maximum": 0.3200909999999997
+          },
+          "wall_seconds": {
+            "minimum": 0.3193092090000391,
+            "median": 0.31986624999990454,
+            "maximum": 0.3203074170000946
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.3200909999999997,
+              "wall_seconds": 0.3203074170000946
+            },
+            {
+              "cpu_seconds": 0.31964400000000026,
+              "wall_seconds": 0.31986624999990454
+            },
+            {
+              "cpu_seconds": 0.31908899999999996,
+              "wall_seconds": 0.3193092090000391
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009971531249999999,
+            "median": 0.009988875000000008,
+            "maximum": 0.01000284374999999
+          }
+        },
+        "threshold_classification": {
+          "cpu_seconds": {
+            "minimum": 9.200000000042508e-05,
+            "median": 9.299999999967667e-05,
+            "maximum": 0.00011100000000041632
+          },
+          "wall_seconds": {
+            "minimum": 9.316699970440823e-05,
+            "median": 9.3375000233209e-05,
+            "maximum": 0.00011137499996038969
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.00011100000000041632,
+              "wall_seconds": 0.00011137499996038969
+            },
+            {
+              "cpu_seconds": 9.200000000042508e-05,
+              "wall_seconds": 9.316699970440823e-05
+            },
+            {
+              "cpu_seconds": 9.299999999967667e-05,
+              "wall_seconds": 9.3375000233209e-05
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 2.8750000000132836e-06,
+            "median": 2.906249999989896e-06,
+            "maximum": 3.46875000001301e-06
+          }
+        },
+        "combined_fast_path": {
+          "cpu_seconds": {
+            "minimum": 0.3191889999999997,
+            "median": 0.3197460000000003,
+            "maximum": 0.32021299999999897
+          },
+          "wall_seconds": {
+            "minimum": 0.31940820799991343,
+            "median": 0.3199654170002759,
+            "maximum": 0.32042608399979144
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.32021299999999897,
+              "wall_seconds": 0.32042608399979144
+            },
+            {
+              "cpu_seconds": 0.3197460000000003,
+              "wall_seconds": 0.3199654170002759
+            },
+            {
+              "cpu_seconds": 0.3191889999999997,
+              "wall_seconds": 0.31940820799991343
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009974656249999991,
+            "median": 0.00999206250000001,
+            "maximum": 0.010006656249999968
+          }
+        },
+        "last_trial_fallback_count": 0,
+        "last_trial_fallback_draws": [],
+        "last_trial_output_sha256": "05bd99a6b3ed2588f8e590b357eb431ee733245f395a28095aeb971bf58eaa49"
+      },
+      "64": {
+        "keyed_draws_and_projection": {
+          "cpu_seconds": {
+            "minimum": 0.6397850000000016,
+            "median": 0.6399680000000014,
+            "maximum": 0.640255999999999
+          },
+          "wall_seconds": {
+            "minimum": 0.6401455000000169,
+            "median": 0.6404232080003567,
+            "maximum": 0.6406209169999784
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.6399680000000014,
+              "wall_seconds": 0.6404232080003567
+            },
+            {
+              "cpu_seconds": 0.640255999999999,
+              "wall_seconds": 0.6406209169999784
+            },
+            {
+              "cpu_seconds": 0.6397850000000016,
+              "wall_seconds": 0.6401455000000169
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009996640625000025,
+            "median": 0.009999500000000022,
+            "maximum": 0.010003999999999985
+          }
+        },
+        "threshold_classification": {
+          "cpu_seconds": {
+            "minimum": 0.0001459999999990913,
+            "median": 0.00014700000000011926,
+            "maximum": 0.00014700000000189561
+          },
+          "wall_seconds": {
+            "minimum": 0.00014683300014439737,
+            "median": 0.00014691699971081107,
+            "maximum": 0.00014758399993297644
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.00014700000000011926,
+              "wall_seconds": 0.00014758399993297644
+            },
+            {
+              "cpu_seconds": 0.0001459999999990913,
+              "wall_seconds": 0.00014683300014439737
+            },
+            {
+              "cpu_seconds": 0.00014700000000189561,
+              "wall_seconds": 0.00014691699971081107
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 2.2812499999858016e-06,
+            "median": 2.2968750000018634e-06,
+            "maximum": 2.296875000029619e-06
+          }
+        },
+        "combined_fast_path": {
+          "cpu_seconds": {
+            "minimum": 0.6399410000000021,
+            "median": 0.6401260000000004,
+            "maximum": 0.6404130000000006
+          },
+          "wall_seconds": {
+            "minimum": 0.6402995000003102,
+            "median": 0.6405785409997407,
+            "maximum": 0.6407754159999968
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.6401260000000004,
+              "wall_seconds": 0.6405785409997407
+            },
+            {
+              "cpu_seconds": 0.6404130000000006,
+              "wall_seconds": 0.6407754159999968
+            },
+            {
+              "cpu_seconds": 0.6399410000000021,
+              "wall_seconds": 0.6402995000003102
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009999078125000033,
+            "median": 0.010001968750000007,
+            "maximum": 0.010006453125000009
+          }
+        },
+        "last_trial_fallback_count": 0,
+        "last_trial_fallback_draws": [],
+        "last_trial_output_sha256": "5cdc2e90e17e461dc14f3fdf0b288ddb807d484e6d94f7533a58aff8e73b9d70"
+      },
+      "128": {
+        "keyed_draws_and_projection": {
+          "cpu_seconds": {
+            "minimum": 1.2756730000000012,
+            "median": 1.2759019999999985,
+            "maximum": 1.279007
+          },
+          "wall_seconds": {
+            "minimum": 1.2764256669997849,
+            "median": 1.2766846250001436,
+            "maximum": 1.2797305409999353
+          },
+          "trials": [
+            {
+              "cpu_seconds": 1.2756730000000012,
+              "wall_seconds": 1.2764256669997849
+            },
+            {
+              "cpu_seconds": 1.2759019999999985,
+              "wall_seconds": 1.2766846250001436
+            },
+            {
+              "cpu_seconds": 1.279007,
+              "wall_seconds": 1.2797305409999353
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009966195312500009,
+            "median": 0.009967984374999989,
+            "maximum": 0.0099922421875
+          }
+        },
+        "threshold_classification": {
+          "cpu_seconds": {
+            "minimum": 0.00021600000000177033,
+            "median": 0.00021799999999672082,
+            "maximum": 0.00022199999999727993
+          },
+          "wall_seconds": {
+            "minimum": 0.0002150420000361919,
+            "median": 0.00021887499997319537,
+            "maximum": 0.00022337499967761687
+          },
+          "trials": [
+            {
+              "cpu_seconds": 0.00021799999999672082,
+              "wall_seconds": 0.00021887499997319537
+            },
+            {
+              "cpu_seconds": 0.00022199999999727993,
+              "wall_seconds": 0.00022337499967761687
+            },
+            {
+              "cpu_seconds": 0.00021600000000177033,
+              "wall_seconds": 0.0002150420000361919
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 1.6875000000138307e-06,
+            "median": 1.7031249999743814e-06,
+            "maximum": 1.7343749999787494e-06
+          }
+        },
+        "combined_fast_path": {
+          "cpu_seconds": {
+            "minimum": 1.275901000000001,
+            "median": 1.2761369999999985,
+            "maximum": 1.2792329999999978
+          },
+          "wall_seconds": {
+            "minimum": 1.276651916999981,
+            "median": 1.2769178329999704,
+            "maximum": 1.2799535419999302
+          },
+          "trials": [
+            {
+              "cpu_seconds": 1.275901000000001,
+              "wall_seconds": 1.276651916999981
+            },
+            {
+              "cpu_seconds": 1.2761369999999985,
+              "wall_seconds": 1.2769178329999704
+            },
+            {
+              "cpu_seconds": 1.2792329999999978,
+              "wall_seconds": 1.2799535419999302
+            }
+          ],
+          "cpu_seconds_per_pair": {
+            "minimum": 0.009967976562500008,
+            "median": 0.009969820312499988,
+            "maximum": 0.009994007812499983
+          }
+        },
+        "last_trial_fallback_count": 0,
+        "last_trial_fallback_draws": [],
+        "last_trial_output_sha256": "3f2dd7860354caa065e7414eaa79da2732da33f063c6dd9e6a81f154b3122d57"
+      }
+    },
+    "checkpoint_io_or_archive_read": {
+      "cpu_seconds": {
+        "minimum": 0.0023049999999997794,
+        "median": 0.0023049999999997794,
+        "maximum": 0.0023049999999997794
+      },
+      "wall_seconds": {
+        "minimum": 0.002537958000175422,
+        "median": 0.002537958000175422,
+        "maximum": 0.002537958000175422
+      },
+      "trials": [
+        {
+          "cpu_seconds": 0.0023049999999997794,
+          "wall_seconds": 0.002537958000175422
+        }
+      ]
+    },
+    "full_reference_or_fallback": {
+      "complete_reference": {
+        "cpu_seconds": {
+          "minimum": 1.0905170000000002,
+          "median": 1.0905170000000002,
+          "maximum": 1.0905170000000002
+        },
+        "wall_seconds": {
+          "minimum": 1.0951163330000782,
+          "median": 1.0951163330000782,
+          "maximum": 1.0951163330000782
+        },
+        "trials": [
+          {
+            "cpu_seconds": 1.0905170000000002,
+            "wall_seconds": 1.0951163330000782
+          }
+        ],
+        "cpu_seconds_per_pair": {
+          "minimum": 0.06815731250000001,
+          "median": 0.06815731250000001,
+          "maximum": 0.06815731250000001
+        }
+      },
+      "forced_single_draw": {
+        "cpu_seconds": {
+          "minimum": 0.31330400000000225,
+          "median": 0.31330400000000225,
+          "maximum": 0.31330400000000225
+        },
+        "wall_seconds": {
+          "minimum": 0.31368191599995043,
+          "median": 0.31368191599995043,
+          "maximum": 0.31368191599995043
+        },
+        "trials": [
+          {
+            "cpu_seconds": 0.31330400000000225,
+            "wall_seconds": 0.31368191599995043
+          }
+        ],
+        "cpu_seconds_per_pair": {
+          "minimum": 0.31330400000000225,
+          "median": 0.31330400000000225,
+          "maximum": 0.31330400000000225
+        }
+      }
+    }
+  },
+  "charged_in_deployment": "Factor/setup, projection-cache and guarded hot timings are process CPU on this local synthetic host. Excludes physical source bank custody/decompression, physical factor uncertainty and production full tensor, fixed-y scores, reduction and independent audit. Seven fixed band Gram arrays are reused across center settings.",
+  "physical_sample_size_certified": false
+}

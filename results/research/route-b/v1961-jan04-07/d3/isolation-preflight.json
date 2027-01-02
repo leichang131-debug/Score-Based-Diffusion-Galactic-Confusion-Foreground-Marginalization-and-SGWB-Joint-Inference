@@ -1,0 +1,115 @@
+{
+  "certified_isolation": false,
+  "cross_role_stochastic_exceptions": [],
+  "formal_fields_required": [
+    "center",
+    "theta",
+    "source_phase",
+    "stationary_innovation",
+    "matched_gaussian",
+    "observation_G",
+    "observation_P",
+    "paired_observation",
+    "random_keys"
+  ],
+  "formal_intake": [
+    {
+      "assigned_center_count": 0,
+      "role": "fit",
+      "stream_status": "future_distinct_cohort_unissued"
+    },
+    {
+      "assigned_center_count": 0,
+      "role": "selection",
+      "stream_status": "future_distinct_cohort_unissued"
+    },
+    {
+      "assigned_center_count": 0,
+      "role": "independent_retest",
+      "stream_status": "future_distinct_cohort_unissued"
+    }
+  ],
+  "held_out_scope": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "known_answer": {
+    "accepted_known_answer": {
+      "all_roles_assigned": true,
+      "counts": {
+        "G": 3,
+        "P": 3,
+        "block_pair": 3,
+        "center": 3,
+        "matched_gaussian": 3,
+        "pair": 3,
+        "random_key": 9,
+        "raw_pair": 3,
+        "source_phase": 3,
+        "stationary_innovation": 3,
+        "theta": 3
+      },
+      "role_counts": {
+        "fit": 1,
+        "independent_retest": 1,
+        "selection": 1,
+        "unassigned": 0
+      }
+    },
+    "count_rejected": 14,
+    "rejected_cases": {
+      "claimed_training_started": "Incompatible execution state",
+      "duplicate_center": "Duplicate center identity",
+      "key": "Duplicate random_key identity",
+      "matched_gaussian": "Duplicate matched_gaussian identity",
+      "missing_digest": "Missing or invalid fingerprint",
+      "observation": "Duplicate observation across laws",
+      "opened_data_as_independent": "Opened development A cannot be assigned independent retest",
+      "overlapping_block": "Missing, reordered or overlapping draw blocks",
+      "pair": "Duplicate pair identity",
+      "partial_role_assignment": "Partial role assignment",
+      "source_phase": "Duplicate source_phase identity",
+      "stationary_innovation": "Duplicate stationary_innovation identity",
+      "theta": "Duplicate theta identity",
+      "wrong_scope": "Unexpected center scope"
+    }
+  },
+  "opened_A_fingerprints": {
+    "G": 832,
+    "P": 832,
+    "block_pair": 104,
+    "center": 52,
+    "matched_gaussian": 104,
+    "pair": 832,
+    "random_key": 2496,
+    "raw_pair": 52,
+    "source_phase": 104,
+    "stationary_innovation": 104,
+    "theta": 52
+  },
+  "opened_A_role": "archive_diagnostic_only",
+  "opened_A_strata": {
+    "acc_ast_overlap": 4,
+    "acc_prior_face": 4,
+    "ast_slope_prior_face": 4,
+    "extreme_low_ast_only": 4,
+    "high_acc_extreme_low_ast": 4,
+    "high_shallow_ast_only": 4,
+    "in_band_peak": 4,
+    "interior_control": 4,
+    "low_acc_in_band": 4,
+    "low_acc_only": 4,
+    "low_sound_peak": 4,
+    "out_of_band_peak": 4,
+    "sound_peak_neighbor": 4
+  },
+  "opened_archive_inventory_sha256": "8db6912f7f5624026683ee5d9769dabf610b4660f9d06303f79fc7a7ea5e5739",
+  "role_authorization": "Verify parameter and actual random realization fingerprints before assigning a future physical role. Development A remains in the denylist.",
+  "shared_static": [
+    "catalogue_response",
+    "window",
+    "model_coordinates"
+  ],
+  "status": "preflight_only"
+}

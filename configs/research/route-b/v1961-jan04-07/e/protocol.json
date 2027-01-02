@@ -1,0 +1,77 @@
+{
+  "schema": "tdcii-v1961-jan04-07-e-cost-v1",
+  "frozen_utc": "2027-01-02T01:41:40.607463+00:00",
+  "base_commit": "63ff2363b031a3896b59fbebf36b12bf2cb7bd49",
+  "scope": "Archive and E1 synthetic engineering only. No new physical observations or physical E2 pilot.",
+  "pinned_sha256": {
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "docs/research-plan/route-ab/v1.9.6.1-audit/icc-report-check.json": "958aaab93dcfd3fea4c66fbcbac932ec394409df6a00e1cf5b37dee5508b7e09",
+    "docs/research-plan/route-ab/v1.9.6.1-audit/reanalysis/sensitivity.json": "df8bfc428b2d3574427bd2a6b9f709da75fbc601aa8f1d369ff331a089c0737d",
+    "configs/research/route-b/v194-step065a-tail-design/protocol.json": "4677823e1a13cc5d9f336cf35ed054aadd1b93752798e2a65384d12b9e3170fc",
+    "configs/research/route-b/v194-step065a-tail-engineering/protocol.json": "cb53bc59bfaa49fa53a13756bc59c9ead34317b617658cee1504341120b138a0",
+    "configs/research/route-b/v1961-first-parallel/tail/protocol.json": "4a48c43b168e1bd2f0aea33c05da7f9b5bed042002c6741ab8dd2da55db0222e",
+    "results/research/route-b/v1961-first-parallel/tail/decision.json": "3639c1b7300e0f5962556bd3b864d9fc6d0653b59339323edda8e68815c2869f",
+    "results/research/route-b/v1961-first-parallel/tail/repeat.json": "61062000633e01886c97230815c1fea6ecfba995b7b5f698ed9a220f2d3d8ae3",
+    "results/research/route-b/v196-first-parallel/tail/archive-repeat.json": "9fbf1eafbc1afad19a0ef5b9d89bc633c77d9821c2941c0734d305d92ea6a271",
+    "results/research/route-b/v196-first-parallel/tail/cost-review.json": "e5905549e3754c82929733d6dd5084576e7dbe993dd52ae45189d32d33aa2da1",
+    "results/research/route-b/v196-first-parallel/tail/projection-repeat.json": "a3ab4f495f82164ad4cb8ee99591c7d5c79cd6b05887d82e3a9fd724139f260a",
+    "scripts/research/route-b/benchmark-tdcii-v194-tail-projection-fast.py": "02b61b309eb1459f713d19530fd90da4a209b4739b271bf4234ca0f1339e7716",
+    "scripts/research/route-b/audit-tdcii-v194-step065a-tail-feasibility.py": "ccdf2f9b3ae32ec62e8454d2937bff63d73b8efe33885bf5a2edf9a770a43622"
+  },
+  "gates": {
+    "cpu_core_hours": 48,
+    "layers": 13,
+    "draws_per_layer": 4194304,
+    "probability_endpoints": 3822,
+    "amplitude_endpoints": 3744,
+    "family_alpha": 0.05,
+    "min_events": 40,
+    "min_event_centers": 12,
+    "prob_halfwidth_99": 0.005,
+    "prob_halfwidth_999_and_joint": 0.0005,
+    "minimum_expected_draws_per_adjusted_tail": 24,
+    "max_false_approval_upper": 0.05,
+    "min_joint_power_lower": 0.8
+  },
+  "repeats_per_center": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "icc": [
+    0,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "assumed_fallback_rates": [
+    0,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "planning": {
+    "conditional_count_target": 0.8,
+    "count_rate": 0.00010077998012970127,
+    "model": "Independent centers and 13 independent layers, G reference rate. Within-center beta-binomial; binomial when ICC is zero. Retain both count gates. Count feasibility is not physical joint statistical power.",
+    "algorithm": "Recompute the first integer center count per layer attaining the count target. Apply independent PMF recurrence both to all archived ICC=0.01 boundary rows and to newly calculated adjacent count decisions.",
+    "projection": "Rerun the existing frozen full-shape projection benchmark, untouched, on its original synthetic seed. Compare same keys, fixture, all matched indicators, exact resumed states, rejection controls and forced fallback to archived records. Hold original SHA256 identities.",
+    "cpu": "Synthetic projection medians and observed minimum/maximum sensitivity. Sum factor, source projection cache, per-pair guarded projection, assumed forced full-observation fallback. Use 128-pair rate as planning extrapolation for larger r. Report block I/O and cold synthesis separately. Do not add a small fixture bootstrap timer to a scaled physical total. Charge original A800 wall timers only as a scale diagnostic, never CPU.",
+    "byte_identity": "Archive and online receipts must preserve pinned SHA-256 evidence. Keep separate physical cost components null if unmeasured.",
+    "decisions": "A conditional subtotal over 48 hours excludes that envelope only. An under-budget subtotal is not a materialized full upper bound or an admission. Keep all formal flags false and sample size null."
+  },
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false,
+    "d3_physical_training": false
+  }
+}

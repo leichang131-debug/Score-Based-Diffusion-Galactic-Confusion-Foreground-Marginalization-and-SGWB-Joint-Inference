@@ -1,0 +1,1998 @@
+{
+  "schema": "tdcii-v1961-jan04-07-e-cost-v1",
+  "scope": "Archive and E1 synthetic engineering only. No new physical observations or physical E2 pilot.",
+  "protocol_sha256": "059e8e78df3858c2113232eedbaa6416a4e30770f237a48c08d8c5f18d0a0b73",
+  "synthetic_projection_sha256": "94d57fa9c392ff6f529256f0fc2f8b15b0d74a2b36e90f22a53a930fd1f151c6",
+  "original_gates": {
+    "cpu_core_hours": 48,
+    "layers": 13,
+    "draws_per_layer": 4194304,
+    "probability_endpoints": 3822,
+    "amplitude_endpoints": 3744,
+    "family_alpha": 0.05,
+    "min_events": 40,
+    "min_event_centers": 12,
+    "prob_halfwidth_99": 0.005,
+    "prob_halfwidth_999_and_joint": 0.0005,
+    "minimum_expected_draws_per_adjusted_tail": 24,
+    "max_false_approval_upper": 0.05,
+    "min_joint_power_lower": 0.8
+  },
+  "budget_cpu_seconds": 172800,
+  "archive_controls": {
+    "indicator_matches": {
+      "pairs": 16,
+      "maximum_absolute_difference": 3.552713678800501e-15,
+      "maximum_direct_radius": 9.882738143676386e-07,
+      "maximum_reference_radius": 2.0730211732908812e-07,
+      "cross_window_paired_GP_empirical_covariance_max_error": 1.5543122344752192e-15,
+      "marginal_indicators": 4608,
+      "marginal_mismatches": 0,
+      "joint_indicators": 96,
+      "joint_mismatches": 0,
+      "marginal_events_observed": 23,
+      "joint_events_observed": 0,
+      "empirical_amplitude_quantiles": [
+        {
+          "probability": 0.99,
+          "one_based_rank": 16,
+          "cells": 144,
+          "max_empirical_amplitude_quantile_abs_error": 2.220446049250313e-15,
+          "max_direct_enclosure_width": 1.9765476291233597e-06,
+          "all_reference_enclosures_intersect": true
+        },
+        {
+          "probability": 0.999,
+          "one_based_rank": 16,
+          "cells": 144,
+          "max_empirical_amplitude_quantile_abs_error": 2.220446049250313e-15,
+          "max_direct_enclosure_width": 1.9765476291233597e-06,
+          "all_reference_enclosures_intersect": true
+        }
+      ],
+      "amplitude_quantile_scope": "Synthetic first 16 draws per law. Both rare-tail ranks are the maximum in this finite same-key check, and provide no physical tail precision certificate.",
+      "same_key_represented_fixture": true,
+      "physical_equivalence_certified": false
+    },
+    "same_key_archive_pairs": 64,
+    "archive_recreates_white_chart": false,
+    "checkpoint": {
+      "completed_draws_before_checkpoint": 24,
+      "target_draws": 128,
+      "bitwise_resumed_sha256": "7fb9a42cc403f02ccae550ebfc12302f138232e8454088b7fa0faf5e867afef9",
+      "rejected": {
+        "changed_input": true,
+        "missing_checkpoint": true,
+        "damaged_arrays": true
+      },
+      "io": {
+        "cpu_seconds": {
+          "minimum": 0.0023049999999997794,
+          "median": 0.0023049999999997794,
+          "maximum": 0.0023049999999997794
+        },
+        "wall_seconds": {
+          "minimum": 0.002537958000175422,
+          "median": 0.002537958000175422,
+          "maximum": 0.002537958000175422
+        },
+        "trials": [
+          {
+            "cpu_seconds": 0.0023049999999997794,
+            "wall_seconds": 0.002537958000175422
+          }
+        ]
+      },
+      "cache_fingerprint_cpu_and_wall": {
+        "cpu_seconds": {
+          "minimum": 0.07437900000000042,
+          "median": 0.07437900000000042,
+          "maximum": 0.07437900000000042
+        },
+        "wall_seconds": {
+          "minimum": 0.07439866699996855,
+          "median": 0.07439866699996855,
+          "maximum": 0.07439866699996855
+        },
+        "trials": [
+          {
+            "cpu_seconds": 0.07437900000000042,
+            "wall_seconds": 0.07439866699996855
+          }
+        ]
+      }
+    },
+    "fallback": {
+      "unique_draw_indices": [
+        0
+      ],
+      "fallback_cells": 2,
+      "mismatches": 0
+    },
+    "E1_full_family_intervals": 7566,
+    "E1_full_family_endpoints": 15132,
+    "E1_original_and_repeat_output_sha256": {
+      "endpoints.json.gz": "9b5003e5091a1bd947d493204ea8a216672627ba1c604280fb548d4aa13d6ee0",
+      "inverse-cdf.json.gz": "8bb64204659c1da98fca184330ba94c546b3a11eb987a14e419ddc5568f941ec"
+    }
+  },
+  "separate_synthetic_timers": {
+    "cold_fixture_cpu_seconds": {
+      "minimum": 5.803035,
+      "median": 5.803035,
+      "maximum": 5.803035
+    },
+    "checkpoint_roundtrip_cpu_seconds": {
+      "minimum": 0.0023049999999997794,
+      "median": 0.0023049999999997794,
+      "maximum": 0.0023049999999997794
+    },
+    "cache_fingerprint_cpu_seconds": {
+      "minimum": 0.07437900000000042,
+      "median": 0.07437900000000042,
+      "maximum": 0.07437900000000042
+    },
+    "full_depth_16_center_e1_worker_cpu_seconds": 57.824161,
+    "full_depth_16_center_e1_audit_cpu_seconds": 37.347891,
+    "full_depth_16_center_e1_total_cpu_seconds": 100.618388
+  },
+  "count_sensitivity": [
+    {
+      "icc": 0,
+      "repeats": 64,
+      "conditional_min_centers_per_layer": 8457,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998142796756115,
+        0.8001852922316006
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7998142796756127,
+        0.8001852922316006
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 74.04437786416673,
+            "remaining_seconds_per_center": -0.8528188784075115,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 75.3236635558333,
+            "remaining_seconds_per_center": -0.8947088784075086,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 93.55120949416667,
+            "remaining_seconds_per_center": -1.4915668784075096,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 74.65673262086007,
+            "remaining_seconds_per_center": -0.8728703344075116,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 75.93601831252664,
+            "remaining_seconds_per_center": -0.9147603344075086,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 94.16356425086,
+            "remaining_seconds_per_center": -1.5116183344075098,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 80.1679254311001,
+            "remaining_seconds_per_center": -1.053333438407513,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 81.44721112276669,
+            "remaining_seconds_per_center": -1.0952234384075101,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 99.67475706110005,
+            "remaining_seconds_per_center": -1.6920814384075111,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 104.66211569883362,
+            "remaining_seconds_per_center": -1.8553916784075186,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 105.94140139050019,
+            "remaining_seconds_per_center": -1.8972816784075155,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 124.16894732883355,
+            "remaining_seconds_per_center": -2.4941396784075165,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0,
+      "repeats": 128,
+      "conditional_min_centers_per_layer": 4229,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998142796756186,
+        0.8005557817238291
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.799814279675615,
+        0.8005557817238244
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 46.738559107500016,
+            "remaining_seconds_per_center": 0.08260158271640758,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 47.37905642888884,
+            "remaining_seconds_per_center": 0.04066058271641198,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 56.53680438972217,
+            "remaining_seconds_per_center": -0.5590064172835881,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 47.35098627222891,
+            "remaining_seconds_per_center": 0.04249867071640724,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 47.99148359361773,
+            "remaining_seconds_per_center": 0.0005576707164116469,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 57.14923155445107,
+            "remaining_seconds_per_center": -0.5991093292835884,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 52.862830754788945,
+            "remaining_seconds_per_center": -0.3184275372835952,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 53.50332807617777,
+            "remaining_seconds_per_center": -0.3603685372835908,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 62.66107603701111,
+            "remaining_seconds_per_center": -0.9600355372835909,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 77.35991734394469,
+            "remaining_seconds_per_center": -1.9225440172836075,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 78.00041466533351,
+            "remaining_seconds_per_center": -1.9644850172836024,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 87.15816262616684,
+            "remaining_seconds_per_center": -2.5641520172836025,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0,
+      "repeats": 256,
+      "conditional_min_centers_per_layer": 2115,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998142796756127,
+        0.8012951924761142
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.799814279675615,
+        0.8012951924761155
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 33.11949940000002,
+            "remaining_seconds_per_center": 1.9483470507364957,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 33.44162623749997,
+            "remaining_seconds_per_center": 1.906170050736502,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 38.04522864999996,
+            "remaining_seconds_per_center": 1.303407050736502,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 33.73207138080002,
+            "remaining_seconds_per_center": 1.868141226736495,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 34.05419821829997,
+            "remaining_seconds_per_center": 1.8259642267365013,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 38.65780063079997,
+            "remaining_seconds_per_center": 1.223201226736502,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 39.24521920800006,
+            "remaining_seconds_per_center": 1.1462888107364895,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 39.56734604550001,
+            "remaining_seconds_per_center": 1.1041118107364964,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 44.170948458000005,
+            "remaining_seconds_per_center": 0.5013488107364964,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 63.748098440000234,
+            "remaining_seconds_per_center": -2.061944149263533,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 64.07022527750019,
+            "remaining_seconds_per_center": -2.104121149263527,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 68.67382769000018,
+            "remaining_seconds_per_center": -2.706884149263526,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0,
+      "repeats": 512,
+      "conditional_min_centers_per_layer": 1058,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998142796756138,
+        0.8027677478551024
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.799814279675615,
+        0.8027677478551012
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 26.316880676666685,
+            "remaining_seconds_per_center": 5.675383856623523,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 26.479823550555523,
+            "remaining_seconds_per_center": 5.632734856623536,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 28.80636995888885,
+            "remaining_seconds_per_center": 5.023779856623538,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 26.92974228960891,
+            "remaining_seconds_per_center": 5.514972208623521,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 27.09268516349775,
+            "remaining_seconds_per_center": 5.472323208623535,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 29.419231571831077,
+            "remaining_seconds_per_center": 4.863368208623537,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 32.445496806088954,
+            "remaining_seconds_per_center": 4.071267376623512,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 32.60843967997779,
+            "remaining_seconds_per_center": 4.028618376623524,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 34.93498608831112,
+            "remaining_seconds_per_center": 3.419663376623526,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 56.95996132377802,
+            "remaining_seconds_per_center": -2.345198543376535,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 57.122904197666855,
+            "remaining_seconds_per_center": -2.3878475433765227,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 59.44945060600019,
+            "remaining_seconds_per_center": -2.9968025433765217,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0,
+      "repeats": 1024,
+      "conditional_min_centers_per_layer": 529,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.796827320736846,
+        0.8027677478551
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7968273207368449,
+        0.8027677478551012
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 22.90774164611113,
+            "remaining_seconds_per_center": 13.135397713247045,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 22.99101638527775,
+            "remaining_seconds_per_center": 13.09180471324707,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 24.177946469444407,
+            "remaining_seconds_per_center": 12.470465713247075,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 23.52060325905336,
+            "remaining_seconds_per_center": 12.814574417247043,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 23.60387799821998,
+            "remaining_seconds_per_center": 12.770981417247068,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 24.790808082386636,
+            "remaining_seconds_per_center": 12.149642417247073,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 29.036357775533396,
+            "remaining_seconds_per_center": 9.927164753247022,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 29.119632514700015,
+            "remaining_seconds_per_center": 9.883571753247047,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 30.306562598866673,
+            "remaining_seconds_per_center": 9.262232753247051,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 53.55082229322246,
+            "remaining_seconds_per_center": -2.90576708675307,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 53.634097032389086,
+            "remaining_seconds_per_center": -2.949360086753047,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 54.82102711655575,
+            "remaining_seconds_per_center": -3.5706990867530446,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.001,
+      "repeats": 64,
+      "conditional_min_centers_per_layer": 8532,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998517870447425,
+        0.8002115639951821
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7998517870478653,
+        0.8002115639983026
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 74.70103251000006,
+            "remaining_seconds_per_center": -0.8666352648490769,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 75.99166340999997,
+            "remaining_seconds_per_center": -0.9085252648490741,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 94.38085839,
+            "remaining_seconds_per_center": -1.505383264849075,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 75.31881786936006,
+            "remaining_seconds_per_center": -0.8866867208490771,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 76.60944876935997,
+            "remaining_seconds_per_center": -0.9285767208490742,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 94.99864374936,
+            "remaining_seconds_per_center": -1.525434720849075,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 80.87888610360011,
+            "remaining_seconds_per_center": -1.0671498248490785,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 82.16951700360002,
+            "remaining_seconds_per_center": -1.1090398248490756,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 100.55871198360005,
+            "remaining_seconds_per_center": -1.7058978248490764,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 105.59030047800029,
+            "remaining_seconds_per_center": -1.869208064849084,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 106.8809313780002,
+            "remaining_seconds_per_center": -1.9110980648490812,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 125.27012635800023,
+            "remaining_seconds_per_center": -2.507956064849082,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0.001,
+      "repeats": 128,
+      "conditional_min_centers_per_layer": 4303,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7994552242529127,
+        0.8001545009500898
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.799455224253576,
+        0.8001545009507582
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 47.55640100250001,
+            "remaining_seconds_per_center": 0.02854817553048778,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 48.20810589111106,
+            "remaining_seconds_per_center": -0.013392824469508213,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 57.52609820027774,
+            "remaining_seconds_per_center": -0.6130598244695086,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 48.17954455649112,
+            "remaining_seconds_per_center": -0.011554736469512251,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 48.83124944510217,
+            "remaining_seconds_per_center": -0.05349573646950825,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 58.14924175426884,
+            "remaining_seconds_per_center": -0.6531627364695086,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 53.78783654241117,
+            "remaining_seconds_per_center": -0.37248094446951513,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 54.43954143102222,
+            "remaining_seconds_per_center": -0.41442194446951114,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 63.75753374018889,
+            "remaining_seconds_per_center": -1.0140889444695116,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 78.7135787020558,
+            "remaining_seconds_per_center": -1.9765974244695275,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 79.36528359066685,
+            "remaining_seconds_per_center": -2.0185384244695235,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 88.68327589983352,
+            "remaining_seconds_per_center": -2.618205424469523,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0.001,
+      "repeats": 256,
+      "conditional_min_centers_per_layer": 2188,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998090335930135,
+        0.8011300235994178
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7998090335932565,
+        0.8011300235996507
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 34.262631057777796,
+            "remaining_seconds_per_center": 1.7386629233581754,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 34.59587622111108,
+            "remaining_seconds_per_center": 1.6964859233581822,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 39.35837365777773,
+            "remaining_seconds_per_center": 1.093722923358183,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 34.896346184960024,
+            "remaining_seconds_per_center": 1.6584570993581749,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 35.2295913482933,
+            "remaining_seconds_per_center": 1.6162800993581816,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 39.99208878495996,
+            "remaining_seconds_per_center": 1.013517099358182,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 40.59978232960007,
+            "remaining_seconds_per_center": 0.9366046833581693,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 40.93302749293334,
+            "remaining_seconds_per_center": 0.8944276833581766,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 45.695524929600005,
+            "remaining_seconds_per_center": 0.2916646833581769,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 65.94838741688913,
+            "remaining_seconds_per_center": -2.271628276641853,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 66.28163258022242,
+            "remaining_seconds_per_center": -2.313805276641847,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 71.04413001688907,
+            "remaining_seconds_per_center": -2.9165682766418457,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.001,
+      "repeats": 512,
+      "conditional_min_centers_per_layer": 1128,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.799707304258757,
+        0.8021054863146639
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.799707304265847,
+        0.8021054863216864
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 28.058073160000017,
+            "remaining_seconds_per_center": 4.895726720130929,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 28.231796753333303,
+            "remaining_seconds_per_center": 4.85307772013094,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 30.712273453333296,
+            "remaining_seconds_per_center": 4.244122720130942,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 28.711483272853357,
+            "remaining_seconds_per_center": 4.735315072130927,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 28.885206866186643,
+            "remaining_seconds_per_center": 4.692666072130939,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 31.365683566186636,
+            "remaining_seconds_per_center": 4.08371107213094,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 34.5921742885334,
+            "remaining_seconds_per_center": 3.2916102401309164,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 34.765897881866685,
+            "remaining_seconds_per_center": 3.248961240130928,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 37.246374581866675,
+            "remaining_seconds_per_center": 2.6400062401309303,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 60.728578802666924,
+            "remaining_seconds_per_center": -3.1248556798691296,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 60.90230239600021,
+            "remaining_seconds_per_center": -3.167504679869118,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 63.3827790960002,
+            "remaining_seconds_per_center": -3.776459679869116,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.001,
+      "repeats": 1024,
+      "conditional_min_centers_per_layer": 594,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7965132674936825,
+        0.8006685637496714
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7965132674936544,
+        0.8006685637496503
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 25.72249251000002,
+            "remaining_seconds_per_center": 10.385784377622368,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 25.81599949499997,
+            "remaining_seconds_per_center": 10.34219137762239,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 27.14877164999996,
+            "remaining_seconds_per_center": 9.720852377622396,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 26.410658479920023,
+            "remaining_seconds_per_center": 10.064961081622366,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 26.50416546491998,
+            "remaining_seconds_per_center": 10.021368081622388,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 27.836937619919965,
+            "remaining_seconds_per_center": 9.400029081622394,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 32.60415220920007,
+            "remaining_seconds_per_center": 7.177551417622345,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 32.69765919420002,
+            "remaining_seconds_per_center": 7.133958417622367,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 34.03043134920001,
+            "remaining_seconds_per_center": 6.512619417622374,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 60.130791006000265,
+            "remaining_seconds_per_center": -5.655380422377746,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 60.22429799100022,
+            "remaining_seconds_per_center": -5.698973422377724,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 61.55707014600021,
+            "remaining_seconds_per_center": -6.320312422377717,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.01,
+      "repeats": 64,
+      "conditional_min_centers_per_layer": 9137,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.799954879754436,
+        0.8002438056746078
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.799954879754436,
+        0.800243805674623
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 79.99804665305562,
+            "remaining_seconds_per_center": -0.9697928789200315,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 81.38019556694441,
+            "remaining_seconds_per_center": -1.0116828789200283,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 101.07335948305555,
+            "remaining_seconds_per_center": -1.6085408789200293,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 80.65963887392674,
+            "remaining_seconds_per_center": -0.9898443349200315,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 82.04178778781552,
+            "remaining_seconds_per_center": -1.0317343349200283,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 101.73495170392667,
+            "remaining_seconds_per_center": -1.6285923349200293,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 86.61396886176679,
+            "remaining_seconds_per_center": -1.170307438920033,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 87.99611777565556,
+            "remaining_seconds_per_center": -1.2121974389200296,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 107.68928169176671,
+            "remaining_seconds_per_center": -1.8090554389200306,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 113.07765769661142,
+            "remaining_seconds_per_center": -1.9723656789200388,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 114.45980661050021,
+            "remaining_seconds_per_center": -2.0142556789200357,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 134.15297052661134,
+            "remaining_seconds_per_center": -2.6111136789200367,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0.01,
+      "repeats": 128,
+      "conditional_min_centers_per_layer": 4860,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998329006936251,
+        0.8003182728556633
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7998329006938542,
+        0.8003182728558325
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 53.71231905000001,
+            "remaining_seconds_per_center": -0.32548826495726574,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 54.44838359999994,
+            "remaining_seconds_per_center": -0.3674292649572617,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 64.97253944999996,
+            "remaining_seconds_per_center": -0.9670962649572626,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 54.41612515560002,
+            "remaining_seconds_per_center": -0.3655911769572661,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 55.15218970559995,
+            "remaining_seconds_per_center": -0.4075321769572621,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 65.67634555559997,
+            "remaining_seconds_per_center": -1.007199176957263,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 60.750380106000065,
+            "remaining_seconds_per_center": -0.7265173849572688,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 61.486444655999996,
+            "remaining_seconds_per_center": -0.7684583849572648,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 72.01060050600002,
+            "remaining_seconds_per_center": -1.3681253849572657,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 88.90262433000026,
+            "remaining_seconds_per_center": -2.33063386495728,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 89.6386888800002,
+            "remaining_seconds_per_center": -2.372574864957276,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 100.16284473000022,
+            "remaining_seconds_per_center": -2.9722418649572773,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0.01,
+      "repeats": 256,
+      "conditional_min_centers_per_layer": 2678,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7996995490906428,
+        0.8004613273901686
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7996995490909551,
+        0.8004613273904836
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 41.93570656888891,
+            "remaining_seconds_per_center": 0.6270884228184042,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 42.34358159055551,
+            "remaining_seconds_per_center": 0.5849114228184111,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 48.17263466888883,
+            "remaining_seconds_per_center": -0.017851577181588,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 42.71134144576003,
+            "remaining_seconds_per_center": 0.5468825988184034,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 43.119216467426625,
+            "remaining_seconds_per_center": 0.5047055988184105,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 48.94826954575995,
+            "remaining_seconds_per_center": -0.09805740118158869,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 49.69205533760008,
+            "remaining_seconds_per_center": -0.1749698171816019,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 50.09993035926668,
+            "remaining_seconds_per_center": -0.21714681718159487,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 55.9289834376,
+            "remaining_seconds_per_center": -0.8199098171815941,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 80.71745041244476,
+            "remaining_seconds_per_center": -3.383202777181626,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 81.12532543411136,
+            "remaining_seconds_per_center": -3.425379777181619,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 86.95437851244468,
+            "remaining_seconds_per_center": -4.028142777181618,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.01,
+      "repeats": 512,
+      "conditional_min_centers_per_layer": 1543,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7996038165881474,
+        0.8007286847565328
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.79960381658861,
+        0.8007286847569949
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 38.38085716833336,
+            "remaining_seconds_per_center": 1.7263529684430892,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 38.61849502694441,
+            "remaining_seconds_per_center": 1.6837039684430999,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 42.011558456111054,
+            "remaining_seconds_per_center": 1.0747489684431029,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 39.27466195923114,
+            "remaining_seconds_per_center": 1.565941320443088,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 39.51229981784219,
+            "remaining_seconds_per_center": 1.5232923204430988,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 42.905363247008836,
+            "remaining_seconds_per_center": 0.9143373204431018,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 47.31890507731119,
+            "remaining_seconds_per_center": 0.12223648844307797,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 47.556542935922245,
+            "remaining_seconds_per_center": 0.0795874884430887,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 50.9496063650889,
+            "remaining_seconds_per_center": -0.5293675115569083,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 83.07109671322257,
+            "remaining_seconds_per_center": -6.294229431556969,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 83.30873457183363,
+            "remaining_seconds_per_center": -6.33687843155696,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 86.70179800100027,
+            "remaining_seconds_per_center": -6.945833431556954,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.01,
+      "repeats": 1024,
+      "conditional_min_centers_per_layer": 953,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7998825880947941,
+        0.8015846812339424
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7998825880937077,
+        0.801584681232861
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 41.26857805055559,
+            "remaining_seconds_per_center": 1.9560189698926371,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 41.41859851638884,
+            "remaining_seconds_per_center": 1.91242596989266,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 43.55686764722216,
+            "remaining_seconds_per_center": 1.2910869698926641,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 42.37265577670671,
+            "remaining_seconds_per_center": 1.635195673892634,
+            "exceeds_48_cpu_hours": false
+          },
+          "median": {
+            "subtotal_cpu_hours": 42.522676242539966,
+            "remaining_seconds_per_center": 1.591602673892657,
+            "exceeds_48_cpu_hours": false
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 44.66094537337328,
+            "remaining_seconds_per_center": 0.970263673892661,
+            "exceeds_48_cpu_hours": false
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 52.30935531206678,
+            "remaining_seconds_per_center": -1.2522139901073863,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 52.459375777900036,
+            "remaining_seconds_per_center": -1.2958069901073634,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 54.59764490873335,
+            "remaining_seconds_per_center": -1.9171459901073593,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 96.47246435811155,
+            "remaining_seconds_per_center": -14.08514583010748,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 96.6224848239448,
+            "remaining_seconds_per_center": -14.128738830107457,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 98.76075395477812,
+            "remaining_seconds_per_center": -14.750077830107456,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.05,
+      "repeats": 64,
+      "conditional_min_centers_per_layer": 11148,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7999513881386331,
+        0.8001245849712788
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7999513881386389,
+        0.8001245849712929
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 97.60514655666675,
+            "remaining_seconds_per_center": -1.2322219066821252,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 99.2914983233333,
+            "remaining_seconds_per_center": -1.2741119066821223,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 123.31901187666666,
+            "remaining_seconds_per_center": -1.8709699066821228,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 98.41235133704008,
+            "remaining_seconds_per_center": -1.2522733626821252,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 100.09870310370663,
+            "remaining_seconds_per_center": -1.2941633626821223,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 124.12621665703999,
+            "remaining_seconds_per_center": -1.8910213626821228,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 105.67719436040014,
+            "remaining_seconds_per_center": -1.4327364666821265,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 107.36354612706668,
+            "remaining_seconds_per_center": -1.4746264666821236,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 131.39105968040005,
+            "remaining_seconds_per_center": -2.0714844666821244,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 137.96538557533373,
+            "remaining_seconds_per_center": -2.2347947066821328,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 139.65173734200025,
+            "remaining_seconds_per_center": -2.276684706682129,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 163.67925089533364,
+            "remaining_seconds_per_center": -2.8735427066821306,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 64,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0.05,
+      "repeats": 128,
+      "conditional_min_centers_per_layer": 6548,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.799910246482164,
+        0.8001623693623159
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7999102464821993,
+        0.80016236936235
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 72.36795579000002,
+            "remaining_seconds_per_center": -1.030551205817397,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 73.35967403555547,
+            "remaining_seconds_per_center": -1.0724922058173925,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 87.53913339888882,
+            "remaining_seconds_per_center": -1.672159205817393,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 73.3162114236356,
+            "remaining_seconds_per_center": -1.0706541178173972,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 74.30792966919104,
+            "remaining_seconds_per_center": -1.1125951178173927,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 88.48738903252439,
+            "remaining_seconds_per_center": -1.7122621178173933,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 81.85051212635565,
+            "remaining_seconds_per_center": -1.4315803258174,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 82.8422303719111,
+            "remaining_seconds_per_center": -1.4735213258173956,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 97.02168973524445,
+            "remaining_seconds_per_center": -2.073188325817396,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 119.78073747177815,
+            "remaining_seconds_per_center": -3.0356968058174116,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 120.77245571733359,
+            "remaining_seconds_per_center": -3.0776378058174063,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 134.95191508066694,
+            "remaining_seconds_per_center": -3.677304805817408,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": false
+        }
+      }
+    },
+    {
+      "icc": 0.05,
+      "repeats": 256,
+      "conditional_min_centers_per_layer": 4242,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7999002654491696,
+        0.8002971043557263
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7999002654485836,
+        0.8002971043551353
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 66.42691085333337,
+            "remaining_seconds_per_center": -1.2029318367968689,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 67.07299219833327,
+            "remaining_seconds_per_center": -1.245108836796862,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 76.30631675333325,
+            "remaining_seconds_per_center": -1.847871836796861,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 67.65553040064005,
+            "remaining_seconds_per_center": -1.2831376607968696,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 68.30161174563995,
+            "remaining_seconds_per_center": -1.3253146607968627,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 77.53493630063991,
+            "remaining_seconds_per_center": -1.928077660796861,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 78.71310632640012,
+            "remaining_seconds_per_center": -2.0049900767968745,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 79.35918767140001,
+            "remaining_seconds_per_center": -2.047167076796867,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 88.5925122264,
+            "remaining_seconds_per_center": -2.6499300767968674,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 127.85788821866714,
+            "remaining_seconds_per_center": -5.213223036796898,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 128.50396956366703,
+            "remaining_seconds_per_center": -5.255400036796891,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 137.73729411866702,
+            "remaining_seconds_per_center": -5.85816303679689,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.05,
+      "repeats": 512,
+      "conditional_min_centers_per_layer": 3225,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7995252611331277,
+        0.8000927447600098
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7995252611324057,
+        0.8000927447592919
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 80.21922512500005,
+            "remaining_seconds_per_center": -2.7665882039356036,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 80.71590827083325,
+            "remaining_seconds_per_center": -2.8092372039355924,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 87.80769670833322,
+            "remaining_seconds_per_center": -3.41819220393559,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 82.08735244233341,
+            "remaining_seconds_per_center": -2.9269998519356055,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 82.5840355881666,
+            "remaining_seconds_per_center": -2.969648851935594,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 89.67582402566659,
+            "remaining_seconds_per_center": -3.578603851935592,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 98.90049829833352,
+            "remaining_seconds_per_center": -4.370704683935615,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 99.39718144416672,
+            "remaining_seconds_per_center": -4.413353683935603,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 106.48896988166669,
+            "remaining_seconds_per_center": -5.022308683935601,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 173.6255909916674,
+            "remaining_seconds_per_center": -10.78717060393566,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 174.1222741375006,
+            "remaining_seconds_per_center": -10.82981960393565,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 181.21406257500058,
+            "remaining_seconds_per_center": -11.438774603935649,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    },
+    {
+      "icc": 0.05,
+      "repeats": 1024,
+      "conditional_min_centers_per_layer": 2661,
+      "conditional_counts_joint_probability_at_n_minus_one_and_n": [
+        0.7999002956382985,
+        0.8005978849966865
+      ],
+      "separately_implemented_probability_at_n_minus_one_and_n": [
+        0.7999002956376619,
+        0.8005978849960471
+      ],
+      "synthetic_subtotals_at_assumed_fallback_rates": {
+        "0": {
+          "minimum": {
+            "subtotal_cpu_hours": 115.23156998166675,
+            "remaining_seconds_per_center": -6.996607751105724,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 115.65046238416654,
+            "remaining_seconds_per_center": -7.040200751105702,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 121.6210123916665,
+            "remaining_seconds_per_center": -7.661539751105697,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.001": {
+          "minimum": {
+            "subtotal_cpu_hours": 118.31441450348011,
+            "remaining_seconds_per_center": -7.3174310471057264,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 118.73330690597989,
+            "remaining_seconds_per_center": -7.361024047105704,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 124.70385691347985,
+            "remaining_seconds_per_center": -7.982363047105699,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.01": {
+          "minimum": {
+            "subtotal_cpu_hours": 146.06001519980032,
+            "remaining_seconds_per_center": -10.204840711105748,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 146.4789076023001,
+            "remaining_seconds_per_center": -10.248433711105726,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 152.44945760980005,
+            "remaining_seconds_per_center": -10.869772711105721,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        },
+        "0.05": {
+          "minimum": {
+            "subtotal_cpu_hours": 269.3737960723345,
+            "remaining_seconds_per_center": -23.037772551105842,
+            "exceeds_48_cpu_hours": true
+          },
+          "median": {
+            "subtotal_cpu_hours": 269.79268847483434,
+            "remaining_seconds_per_center": -23.08136555110582,
+            "exceeds_48_cpu_hours": true
+          },
+          "maximum": {
+            "subtotal_cpu_hours": 275.7632384823343,
+            "remaining_seconds_per_center": -23.702704551105814,
+            "exceeds_48_cpu_hours": true
+          },
+          "hot_benchmark_pairs": 128,
+          "extrapolated": true
+        }
+      }
+    }
+  ],
+  "count_sensitivity_is_physical_power": false,
+  "historic_wall_timer_hashes_checked": 156,
+  "historic_wall_added_to_cpu_budget": false,
+  "missing_physical_component_cpu_seconds": {
+    "input_custody_and_cold_io": null,
+    "chart_setup_and_factor": null,
+    "all_source_projection_cache": null,
+    "projection_and_threshold_classification": null,
+    "full_observation_fallback": null,
+    "fourth_tensor": null,
+    "fixed_observation_gradient": null,
+    "probability_family_resampling": null,
+    "amplitude_family_resampling": null,
+    "checkpoint_resume_and_reporting": null,
+    "independent_audit": null,
+    "development_b_calibration": null
+  },
+  "physical_E2_opened": false,
+  "physical_joint_power": null,
+  "physical_false_approval_upper": null,
+  "physical_total_cpu_hours_lower": null,
+  "physical_total_cpu_hours_upper": null,
+  "signed_confirmation_size": null,
+  "all_cost_upper_certified": false,
+  "may_open_development_b": false,
+  "held": {
+    "new_physical_draws": 0,
+    "a800_intervention": false,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true,
+    "signed_confirmation_size": null,
+    "formal_handoff_ready": false,
+    "d3_physical_training": false
+  }
+}

@@ -30,6 +30,8 @@ The [Route A/B implementation plan v1.9.6](docs/research-plan/route-ab/route-ab-
 
 **Independent D2 variance pilot.** The [three-arm pilot and C6.2a full replay](results/research/route-b/v1961-d2-variance-pilot/README.md) cover 800 fresh synthetic units and the 30-node current-bank panel. The initializer passed development gates. All preregistered confirmation designs fell short of 80% planning power. Synthetic confirmation and D3 remain closed, and the historical curvature failure remains recorded.
 
+**January 4–7 execution window.** The [frozen development receipts](results/research/route-b/v1961-jan04-07/README.md) cover the 45-cell D2 initializer repair, development-only D3 axis and isolation checks, the C6.2a current-library reference, and the E1 cost replay. D2 reduced overcorrection in both weak layers. Sparse-layer undershoot and exact-zero protection still fail the original gates. Confirmation sizing, D3 fitting, and E2 remain closed.
+
 **Next decisions.** Sections 112–133 separate model capacity from optimization, price the full tail experiment, and qualify the Gaussian and learned densities before scaling. Each old seed reduced directional error while increasing full fourth-tensor error at 12 of 52 centers. The [conditional schedule](docs/research-plan/route-ab/v1.9.6-audit/schedule.html) targets a February 2027 manuscript. The 90-day sample size and sustained throughput remain open.
 
 **First v1.9.6 execution batch.** The [protocol and receipts](results/research/route-b/v196-first-parallel/README.md) cover the fixed-basis checks, D2 round 5, the same-chart C6 cache and the tail cost review. Round 5 produced no eligible candidate. D3 requires synthetic confirmation and signed evidence for the declared physical fit and retest domains.
