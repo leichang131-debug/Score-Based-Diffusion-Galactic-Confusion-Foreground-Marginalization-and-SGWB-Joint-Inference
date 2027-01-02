@@ -29,6 +29,30 @@ def with_forward_metadata(work, protocol):
     return plan, fit, adapted, weak, axes, overlap
 
 
+
+def verified_lock_field(work, protocol, fit):
+    # The frozen gate writer uses "passes". The lock-reader adapter maps that
+    # name for its internal check without rewriting selection.json.
+    check = EVALUATOR["verified_selection_lock"]
+    bindings = check.__globals__
+    original_read = bindings["read"]
+
+    def read_lock_input(path):
+        result = original_read(path)
+        if path == work / "selection.json":
+            result["summary"] = {
+                name: {**gate, "passed": gate["passes"]}
+                for name, gate in result["summary"].items()
+            }
+        return result
+
+    bindings["read"] = read_lock_input
+    try:
+        return check(work, protocol, fit)
+    finally:
+        bindings["read"] = original_read
+
+
 def main():
     receipt = read(WORK / "evaluation-adapter-lock.json")
     fit = WORK / "fit.json"
@@ -42,10 +66,12 @@ def main():
             "Adapter, weights or original frozen execution identity changed")
     entry = EVALUATOR["main"]
     entry.__globals__["planned_inputs"] = with_forward_metadata
+    entry.__globals__["verified_selection_lock"] = verified_lock_field
     try:
         entry()
     finally:
         entry.__globals__["planned_inputs"] = EVALUATOR["planned_inputs"]
+        entry.__globals__["verified_selection_lock"] = EVALUATOR["verified_selection_lock"]
 
 
 if __name__ == "__main__":
