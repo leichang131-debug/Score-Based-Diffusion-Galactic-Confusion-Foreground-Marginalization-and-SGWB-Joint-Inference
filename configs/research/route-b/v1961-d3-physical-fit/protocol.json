@@ -1,0 +1,222 @@
+{
+  "schema": "tdcii-v1961-d3-physical-fit-v1",
+  "frozen_utc": "2027-01-02T03:49:56.879629+00:00",
+  "base_commit": "5fb57e6223cade0f402e5058f13c2112482aa9f7",
+  "provenance": {
+    "configs/research/route-b/v193-step064/protocol.json": "ff14179e11fad550fe51995c7cb9dadbb7314cdfdf001c187cd82999a53a24ad",
+    "results/research/route-b/v1961-d3-admission/closeout.json": "2f92f3ae1a1253b2d48bbbef7e32de7fdfbda8739e74cac92cbd31aef88fb56a",
+    "results/research/route-b/v1961-d3-admission/registry.json": "6182f9351105bfcbbb7b624875a63267ab6bd336535450694bc1dfe341c1e813",
+    "results/research/route-b/v1961-d3-admission/isolation.json": "823f5e21628cf1cbb4ef6d463f15920b3ebee46f23ebdacdcb67790aec93ab88",
+    "results/research/route-b/v1961-d3-admission/axes/formal-axis-audit.json": "0dc983d729edfc660aa06b2b78b19fa40bf89b55a3d3b602c6244dd61e433547",
+    "results/research/route-b/v1961-d3-admission/axes/execution-cost-audit.json": "4ecbe9cd69d0a44aacbfa4bea420b1648cd23d755f5a63118250a5da19ee7a47",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.tex": "f81a5ccf99b3037e75bb7b35a022eefbff8d81b4efc8c5251c518cfb2cc0cc4b",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.4.tex": "dd08a6b03ba61e04f8ceec713dac71ac2504e061a597e525fc24a308cae24c9a",
+    "results/research/route-b/v1961-d2-independent-confirmation/closeout.json": "9b4fb04f17e177bba25924764d99f533579ae987a71d3e4e75c52c2fb30dc750",
+    "results/research/route-b/v193-step064/frames.npz": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "configs/research/route-b/v1961-d3-admission/protocol.json": "40138472fe861263fe28ef8dc5cdccac77d6e1a2162a635179dd4c54531cb500",
+    "scripts/research/route-b/train-tdcii-v193-step064-grouped.py": "1d08f34ea65618d90737abe921f2c9395c13885bc264249c3c06c9f884caaed5",
+    "src/sgwb_diffusion/likelihoods/tdcii_grouped_normalized.py": "fbca2c03eb6b5c231a9d1d1086d4fd3b24dbf4bddd9a8003422352bb5accfc33"
+  },
+  "role_centers": {
+    "fit": [
+      "d3-000",
+      "d3-001",
+      "d3-002",
+      "d3-003",
+      "d3-004",
+      "d3-005",
+      "d3-006",
+      "d3-007",
+      "d3-008",
+      "d3-009",
+      "d3-010",
+      "d3-011",
+      "d3-012"
+    ],
+    "selection": [
+      "d3-013",
+      "d3-014",
+      "d3-015",
+      "d3-016",
+      "d3-017",
+      "d3-018",
+      "d3-019",
+      "d3-020",
+      "d3-021",
+      "d3-022",
+      "d3-023",
+      "d3-024",
+      "d3-025"
+    ],
+    "independent_retest": [
+      "d3-026",
+      "d3-027",
+      "d3-028",
+      "d3-029",
+      "d3-030",
+      "d3-031",
+      "d3-032",
+      "d3-033",
+      "d3-034",
+      "d3-035",
+      "d3-036",
+      "d3-037",
+      "d3-038"
+    ]
+  },
+  "role_open_rule": "Prepare and train on fit only. Evaluate selection after immutable fit outputs and independent_retest after selection-lock. Retest both preregistered arms even if selection rejects, as a diagnostic. Promote only the prespecified candidate. No retraining, test-dependent fitting, rank changes or center replacement.",
+  "model": {
+    "seeds": [
+      19616101,
+      19616103
+    ],
+    "lambda": 0.5,
+    "delta_cap": 0.97,
+    "dimension": 4740,
+    "groups": 2,
+    "axes_per_group": 128,
+    "width": 16,
+    "active_dimension": 256,
+    "fixed_axis_key": "f395-0__axis",
+    "input": "ten prior-normalized inference parameters only"
+  },
+  "prior_bounds": [
+    [
+      0.0,
+      20.0
+    ],
+    [
+      0.0,
+      20.0
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14.0,
+      -9.0
+    ],
+    [
+      -1.0,
+      3.0
+    ],
+    [
+      -13.0,
+      -10.0
+    ],
+    [
+      -3.0,
+      -0.5
+    ]
+  ],
+  "training": {
+    "optimizer": {
+      "name": "Adam",
+      "lr": 0.008,
+      "ema_decay": 0.95,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "vp": {
+      "beta_start": 0.1,
+      "beta_end": 20.0,
+      "t_min": 0.015
+    },
+    "updates": 192,
+    "batch_size": 16,
+    "draws_per_center": 16,
+    "arms": [
+      "baseline",
+      "candidate"
+    ],
+    "base_loss": {
+      "tensor": 1.0,
+      "double_trace": 0.2,
+      "clean_nll": 0.05,
+      "dsm": 1.0
+    },
+    "shared_init": "Average strictly feasible fit-only masses and group weights, convert to displacement and clip to inherited [0.02, 0.90]. Same head start in both arms. D2 synthetic pair-specific initializer is not used on the physical basis.",
+    "initial_delta_clip": [
+      0.02,
+      0.9
+    ],
+    "auxiliary": "Fit-only masked symmetric weighted residual on Gm\u2212b. Both arms retain the four .064 loss terms. Candidate only adds axis loss with coefficient no larger than 1 and norm cap 0.25 times the sum of the four existing weighted gradient norms. Coefficient stops gradients. Synthetic-only higher ceilings are excluded.",
+    "gradient_absolute_cap": 1000000000000.0,
+    "aux_gradient_ratio_cap": 0.25,
+    "weak_axis_count": 64,
+    "weak_axis_rule": "Choose 64 lowest median b over the 13 fit centers, ties by inherited axis index. Other 192 form the second block. Masks and scales use fit labels only.",
+    "axis_weights": "For fit medians b0 and maximum fit label radius u, weigh within block h by 1/(n_h*max(b0_j^2, 1e-12, ||b0_h||^2/n_h, u_j^2)). Average block-wise weighted squared sums.",
+    "selection_target": "Final EMA only. Two fixed seeds, no sweep or per-seed winner selection.",
+    "random_keys": {
+      "initial": 1,
+      "batch": 2,
+      "vp": 3
+    },
+    "held_test_keys_allowed": false
+  },
+  "pressure_layers": [
+    "acc_prior_face",
+    "ast_slope_prior_face",
+    "acc_ast_overlap",
+    "low_acc_only",
+    "high_shallow_ast_only",
+    "high_acc_extreme_low_ast",
+    "extreme_low_ast_only",
+    "low_sound_peak",
+    "sound_peak_neighbor",
+    "in_band_peak",
+    "out_of_band_peak",
+    "low_acc_in_band"
+  ],
+  "weak_risk": {
+    "denominator_floor": 1e-12,
+    "relative_noninferiority": 0.01,
+    "absolute_noninferiority": 0.0001,
+    "evaluation": "Squared positive and negative parts of Gm\u2212b on the fixed 64 fit-only weak axes, divided by max(1e-12, sum of squared weak labels). Equal center weights. Check each seed separately, retain all centers."
+  },
+  "acceptance": {
+    "tensor": "For each seed, all-center and pressure-subset means of the certified full tensor squared-error difference upper bound must be strictly negative vs D. Report candidate vs baseline and certified per-center feasible gap.",
+    "weak": "For each seed and sign, candidate mean upper <= baseline mean lower + max(.01*baseline mean lower, 1e-4). Preserve point changes and adverse cells. D2 synthetic power/effect gates and .8\u2013.10 population inference are outside this D3 gate.",
+    "gate_rule": "Both seeds pass tensor and both weak checks on selection and independent retest. If selection fails, independent evaluation is a preregistered diagnostic of the same saved weights.",
+    "D4": "A stable independent-direction residual must coexist with adequate fixed-axis amplitude fit. A strict reduction versus D alone does not resolve amplitude shortfall if the certified fixed-axis feasible gap remains. Report absolute and proportional gaps and capacity constraints."
+  },
+  "diagnostic_probes": {
+    "seed": 19616131,
+    "count": 24,
+    "dimension": 4740,
+    "recipe": "PCG64(SeedSequence(seed)) standard normal rows normalized in native-white XYZ2. Probe labels and readouts excluded from training and selection lock."
+  },
+  "physical_data": {
+    "admission_work": "results/research/route-b/v1961-d3-admission",
+    "panel_output": "results/research/route-b/v1961-d3-physical-fit/panel",
+    "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+    "H_role": "All-source double trace for original supervision and diagnostics, cross-checked with independent phase formula. D3 full-tensor and axis decisions use certified admission contraction intervals.",
+    "source_count": 218547,
+    "coefficient_batches": 720,
+    "foreground_bands": 7
+  },
+  "held": {
+    "development_b": true,
+    "confirmation_a": true,
+    "confirmation_b": true,
+    "LC5.9_formal_paused": true,
+    "P6.6.6_original_paused": true
+  }
+}
