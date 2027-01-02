@@ -6,6 +6,27 @@
 
 [独立复算](joint-feasible-independent.json)签收 48/48。三个重点层的 18 个新中心全部有同时满足两项弱风险的严格四阶改善见证。原固定轴张量二次规划的见证已在全部中心满足约束，未触发有约束备选。最大正、负风险上界分别为 $5.101\times10^{-5}$ 和 $3.097\times10^{-23}$，最大四阶最优夹逼宽度约 $3.202\times10^{-8}$。闭包见证允许零质量，严格的风险及负四阶误差余量保证可在有限参数密度域内逼近。单中心见证刻画表达能力，条件网络仍需根据新独立复验判定。拟合器只接收[汇总凭证](joint-feasible-token.json)，逐中心见证不进入优化。
 
+## 双种子五臂验收
+
+十份最终 EMA 和全部 1,920 步更新已归档。五臂使用相同的每层配额，各种子的选型与独立复验均保留完整 16 个中心。[选型](selection.json)无合格候选，[锁定收据](selection-lock.json)记录空选。随后按协议用同一批冻结权重完成[独立复验](independent-retest.json)，供归因使用。全部辅助臂都在各自的 192 步触及原梯度上限。固定组尺度臂各增加 12 个参数。
+
+下表采用等层权的完整四阶误差均差，负值表示低于完整高斯 D。弱轴风险单独按两侧非劣判断。数值顺序为种子 19616101 / 19616103。
+
+| 对照 | 选型全队列 | 独立复验全队列 | 独立复验 ACC–AST 交叉层 |
+| --- | ---: | ---: | ---: |
+| 原监督 | −1.278 / −1.301 | −0.245 / −0.224 | +0.368 / +0.429 |
+| 既有逐轴项 | −1.316 / −1.355 | −0.207 / −0.326 | +0.456 / +0.410 |
+| 条件组尺度 | −1.678 / −1.716 | −0.228 / −0.293 | +1.294 / +1.127 |
+| 分层正负监督 | −1.228 / −1.219 | −0.240 / −0.198 | +0.312 / +0.386 |
+| 二者组合 | −1.547 / −1.523 | −0.151 / −0.207 | +1.250 / +1.207 |
+
+- 条件组尺度在选型的全队列四阶均差改善最大，但在两个队列的全队列弱轴过修正门槛均失败。交叉层复验的相同基底见证均差约 −0.338。组合也在该层加重了过修正。
+- 分层监督减少全队列弱轴过修正，两个种子的选型弱轴低估从 0.169/0.166 增至 0.206/0.194，独立复验由 0.069/0.069 增至 0.133/0.134。原低估非劣门槛未通过。
+- 高 ACC、极低 AST 层在选型的五臂两种子上均为正差。独立复验该层转负，共享头仍与同基底联合界有差距。ACC 先验面的四阶均差为负，但条件尺度与组合在独立复验的弱轴过修正超限。现有物理证据优先定位为固定轴振幅分配与监督之间的失配。对应条件参数的跨中心迁移仍有缺口。
+- D4 暂缓。无候选通过登记门槛，独立方向残差没有获得可归因于旋转的准入证据。本轮比较局限于新的开发队列。
+
+[独立综合复算](independent-audit.json)和[终态收据](closeout.json)保留上述决定。独立复算从最终 EMA 重建分组权重及逐轴质量，并用精确有理数重算张量差和弱轴区间。
+
 ## 可复算顺序
 
 1. 对重建库重新检查指纹，按新键生成 768 对观测。逐中心绑定同观测协方差和双分量白化，用两种逐源收缩和独立有理数复核核对 12,288 个四阶轴端点。白化误差预算为 $2\times10^{-11}$，总误差门槛为 $10^{-10}$。
@@ -24,6 +45,18 @@ python -B "$scripts/run-tdcii-v1961-d3-followup-feasible.py" \
 python -B "$scripts/verify-tdcii-v1961-d3-followup-feasible.py" \
   --manifest "$work/cohort/feasible-input.json" --result "$work/joint-feasible.json" \
   --out "$work/joint-feasible-independent.json" --token "$work/joint-feasible-token.json"
+# Use the registered rebuilt bank as the absolute BANK path.
+python -B "$scripts/run-tdcii-v1961-d3-followup-fit.py" freeze
+python -B "$scripts/run-tdcii-v1961-d3-followup-fit.py" engineering
+for role in fit selection independent_retest; do
+  python -B "$scripts/run-tdcii-v1961-d3-followup-cohort.py" panel --role "$role" --bank "$BANK"
+  python -B "$scripts/run-tdcii-v1961-d3-followup-fit.py" "$role"
+done
+replay=$(mktemp -d)
+python -B "$scripts/audit-tdcii-v1961-d3-followup.py" --out "$replay/independent-audit.json"
+cmp "$replay/independent-audit.json" "$work/independent-audit.json"
+python -B "$scripts/close-tdcii-v1961-d3-followup.py" --out "$replay/closeout.json"
+cmp "$replay/closeout.json" "$work/closeout.json"
 ~~~
 
 原历史 SHA-256 失败记录保留。开发 B、确认 A/B 继续封存。原 LC5.9 正式采样和 P6.6.6 长链继续暂停。
