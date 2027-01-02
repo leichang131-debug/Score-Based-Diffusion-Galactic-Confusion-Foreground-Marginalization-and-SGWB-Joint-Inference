@@ -40,6 +40,8 @@ The [Route A/B implementation plan v1.9.6](docs/research-plan/route-ab/route-ab-
 
 **D3 fixed-basis physical fit.** The [two-seed amplitude experiment](results/research/route-b/v1961-d3-physical-fit/README.md) passed the frozen selection and independent development retest gates. The feasible fixed-axis bound still leaves roughly half of the attainable mean fourth-tensor improvement on retest. The [closeout](results/research/route-b/v1961-d3-physical-fit/closeout.json) defers D4 rotation while the amplitude fit remains materially short of that bound.
 
+**D3 fixed-basis follow-up.** The [new development protocol and replay instructions](results/research/route-b/v1961-d3-followup/README.md) cover three independent roles with 48 centers and 768 G/P pairs, the joint signed weak-axis and fourth-tensor certificate, and a paired five-arm comparison. D4 is evaluated only after fixed-basis amplitude and directional evidence is available.
+
 **Next decisions.** Sections 112–133 separate model capacity from optimization, price the full tail experiment, and qualify the Gaussian and learned densities before scaling. Each old seed reduced directional error while increasing full fourth-tensor error at 12 of 52 centers. The [conditional schedule](docs/research-plan/route-ab/v1.9.6-audit/schedule.html) targets a February 2027 manuscript. The 90-day sample size and sustained throughput remain open.
 
 **First v1.9.6 execution batch.** The [protocol and receipts](results/research/route-b/v196-first-parallel/README.md) cover the fixed-basis checks, D2 round 5, the same-chart C6 cache and the tail cost review. Round 5 produced no eligible candidate. D3 requires synthetic confirmation and signed evidence for the declared physical fit and retest domains.
