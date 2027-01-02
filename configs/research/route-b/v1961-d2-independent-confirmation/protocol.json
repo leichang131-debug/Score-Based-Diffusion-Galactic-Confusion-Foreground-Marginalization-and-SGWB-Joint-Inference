@@ -1,0 +1,345 @@
+{
+  "schema": "tdcii-v1961-d2-independent-confirmation-v1",
+  "phase": "independent_synthetic_confirmation",
+  "base_git": "fef33cf5ceee292f1f1262633a34a0b07c31497f",
+  "freeze_utc": "2027-01-02T02:21:51.522472+00:00",
+  "parent_protocol": "configs/research/route-b/v1961-d2-initializer-recheck/protocol.json",
+  "parent_closeout": "results/research/route-b/v1961-d2-initializer-recheck/closeout.json",
+  "candidate": "reinit",
+  "arms": [
+    "baseline",
+    "uniform",
+    "reinit"
+  ],
+  "signed_design": {
+    "route": "preregistered_alternative",
+    "design": {
+      "design": "robust-greedy-2336",
+      "episodes": 2336,
+      "updates": 168192,
+      "nominal": {
+        "power": 0.9251747202250834,
+        "variance": 1.437748314872061e-07,
+        "df": 31
+      },
+      "stress": {
+        "mixed_weak:0.2|3e-06|0.04": {
+          "power": 0.8582782929291963,
+          "variance": 1.8456085840340597e-07,
+          "df": 31
+        },
+        "mixed_weak:1.57079632679|3e-06|0.16": {
+          "power": 0.8523506992983542,
+          "variance": 1.8808385311110288e-07,
+          "df": 31
+        },
+        "sparse_weak:0.49|3e-06|0": {
+          "power": 0.8523832762663195,
+          "variance": 1.880644825593161e-07,
+          "df": 31
+        }
+      },
+      "minimum_power": 0.8523506992983542,
+      "worst_stress": "mixed_weak:1.57079632679|3e-06|0.16",
+      "power_passed": true,
+      "counts": {
+        "exact_zero": {
+          "1.57079632679|0|0": 32,
+          "0.49|0|0": 32,
+          "0.2|0|0": 32
+        },
+        "sparse_weak": {
+          "1.57079632679|3e-07|0": 36,
+          "1.57079632679|3e-06|0": 32,
+          "1.57079632679|3e-05|0": 32,
+          "1.57079632679|0.0003|0": 32,
+          "0.49|3e-07|0": 77,
+          "0.49|3e-06|0": 147,
+          "0.49|3e-05|0": 32,
+          "0.49|0.0003|0": 32,
+          "0.2|3e-07|0": 129,
+          "0.2|3e-06|0": 73,
+          "0.2|3e-05|0": 32,
+          "0.2|0.0003|0": 32
+        },
+        "mixed_weak": {
+          "1.57079632679|3e-07|0.04": 32,
+          "1.57079632679|3e-07|0.16": 32,
+          "1.57079632679|3e-06|0.04": 78,
+          "1.57079632679|3e-06|0.16": 149,
+          "1.57079632679|3e-05|0.04": 32,
+          "1.57079632679|3e-05|0.16": 39,
+          "1.57079632679|0.0003|0.04": 32,
+          "1.57079632679|0.0003|0.16": 32,
+          "0.49|3e-07|0.04": 32,
+          "0.49|3e-07|0.16": 32,
+          "0.49|3e-06|0.04": 96,
+          "0.49|3e-06|0.16": 57,
+          "0.49|3e-05|0.04": 32,
+          "0.49|3e-05|0.16": 67,
+          "0.49|0.0003|0.04": 56,
+          "0.49|0.0003|0.16": 50,
+          "0.2|3e-07|0.04": 32,
+          "0.2|3e-07|0.16": 32,
+          "0.2|3e-06|0.04": 71,
+          "0.2|3e-06|0.16": 106,
+          "0.2|3e-05|0.04": 72,
+          "0.2|3e-05|0.16": 60,
+          "0.2|0.0003|0.04": 45,
+          "0.2|0.0003|0.16": 96
+        },
+        "strong": {
+          "1.57079632679|0|0.04": 32,
+          "1.57079632679|0|0.16": 32,
+          "0.49|0|0.04": 32,
+          "0.49|0|0.16": 32,
+          "0.2|0|0.04": 32,
+          "0.2|0|0.16": 32
+        }
+      }
+    }
+  },
+  "roster": {
+    "families": [
+      "exact_zero",
+      "sparse_weak",
+      "mixed_weak",
+      "strong"
+    ],
+    "cell_counts": {
+      "exact_zero": 3,
+      "sparse_weak": 12,
+      "mixed_weak": 24,
+      "strong": 6
+    },
+    "expected_family_counts": {
+      "exact_zero": 96,
+      "sparse_weak": 686,
+      "mixed_weak": 1362,
+      "strong": 192
+    },
+    "default_repeats": 0,
+    "overrides": {
+      "exact_zero": {
+        "1.57079632679|0|0": 32,
+        "0.49|0|0": 32,
+        "0.2|0|0": 32
+      },
+      "sparse_weak": {
+        "1.57079632679|3e-07|0": 36,
+        "1.57079632679|3e-06|0": 32,
+        "1.57079632679|3e-05|0": 32,
+        "1.57079632679|0.0003|0": 32,
+        "0.49|3e-07|0": 77,
+        "0.49|3e-06|0": 147,
+        "0.49|3e-05|0": 32,
+        "0.49|0.0003|0": 32,
+        "0.2|3e-07|0": 129,
+        "0.2|3e-06|0": 73,
+        "0.2|3e-05|0": 32,
+        "0.2|0.0003|0": 32
+      },
+      "mixed_weak": {
+        "1.57079632679|3e-07|0.04": 32,
+        "1.57079632679|3e-07|0.16": 32,
+        "1.57079632679|3e-06|0.04": 78,
+        "1.57079632679|3e-06|0.16": 149,
+        "1.57079632679|3e-05|0.04": 32,
+        "1.57079632679|3e-05|0.16": 39,
+        "1.57079632679|0.0003|0.04": 32,
+        "1.57079632679|0.0003|0.16": 32,
+        "0.49|3e-07|0.04": 32,
+        "0.49|3e-07|0.16": 32,
+        "0.49|3e-06|0.04": 96,
+        "0.49|3e-06|0.16": 57,
+        "0.49|3e-05|0.04": 32,
+        "0.49|3e-05|0.16": 67,
+        "0.49|0.0003|0.04": 56,
+        "0.49|0.0003|0.16": 50,
+        "0.2|3e-07|0.04": 32,
+        "0.2|3e-07|0.16": 32,
+        "0.2|3e-06|0.04": 71,
+        "0.2|3e-06|0.16": 106,
+        "0.2|3e-05|0.04": 72,
+        "0.2|3e-05|0.16": 60,
+        "0.2|0.0003|0.04": 45,
+        "0.2|0.0003|0.16": 96
+      },
+      "strong": {
+        "1.57079632679|0|0.04": 32,
+        "1.57079632679|0|0.16": 32,
+        "0.49|0|0.04": 32,
+        "0.49|0|0.16": 32,
+        "0.2|0|0.04": 32,
+        "0.2|0|0.16": 32
+      }
+    },
+    "episodes": 2336,
+    "steps_per_arm": 24,
+    "total_updates": 168192,
+    "fit_rows": 6,
+    "held_rows": 4
+  },
+  "rng": {
+    "root": 1961132911,
+    "confirmation": 96817,
+    "workers": 3
+  },
+  "allocation_order": "Family, angle, weak mass, strong mass and then replicate. Int64 keys via PCG64/SeedSequence([root,confirmation]). Roster fixed before any observation or optimizer update.",
+  "readout": "One terminal protected confirmation at all 2336 units. No interim statistic, model/tuning/sizing change, add-on, replacement or second attempt. Workers own disjoint ordinal ranges; recovery uses identical identity and keys.",
+  "acceptance": {
+    "weak_improvement_min": 0.01,
+    "alpha": 0.05,
+    "planned_effect_fraction": 0.02,
+    "power_target": 0.8,
+    "noninferiority_absolute": 0.0001,
+    "noninferiority_relative": 0.01,
+    "zero_caps": [
+      2e-06,
+      3e-05,
+      2e-06
+    ],
+    "zero_pair_abs": [
+      1e-09,
+      1e-08,
+      1e-09
+    ],
+    "zero_pair_rel": 0.01,
+    "strong_null_abs": 1e-09,
+    "strong_null_rel": 0.01,
+    "primary": "Each weak-family equal-cell point improvement >=0.01. Pooled fixed-cell one-sided 95% Satterthwaite lower bound of .99 baseline minus candidate >=0. Equal family weights, equal cells within family.",
+    "noninferiority": "Retain all R8 endpoints. Tensor, regular probes, weak undershoot and weak directional-probe comparisons use equal cell weighting within the original families; directional upper interval uses paired Satterthwaite. Zero and strong checks use maxima on every unit, no averaging or dropping. Both controls and candidate retain original normalized support, Gram, Adam reference, coefficient and realized gradient gates.",
+    "nonconfirmatory": "Per-cell mean, SD, quantiles, sign counts, largest contributions, weak labels and denominator floors are diagnostics. Show rate of any per-unit safety failures with full denominator. No additional scientific endpoint."
+  },
+  "shared_null": {
+    "null_delta_floor": 0.015,
+    "old_delta_floor": 0.02,
+    "activation": "Synthetic only. Exact fit mass identity derived from six finite, nonnegative rows of exact coefficient masses, exact trace, and exact projected labels; require all exactly zero; no holdout, cell name, truth regime flag, or RNG-key branch. Disagreement, a nonzero component, or missing proof disables common treatment. Fail closed on inconsistent or invalid input. Geometry uses the original certified panel and normalization.",
+    "application": "Train all three arms with the same new full-axis legacy displacement floor only on certified exact null fit. Preserve original reinit weak-block floor on its 16 covered axes. Leave group/hidden parameters and optimizer state unchanged. No post-hoc output scaling. The earlier B0/1 null failures and archives are still original controls.",
+    "engineering": "Replay all 48 registered opened Jan04 exact-zero fixtures for all 3 arms with original steps, absolute caps and paired margins. Check fit-only poisoning, tiny nonzero, strong weak-null, projection/trace inconsistency, malformed labels, strict positivity and normalized weights; recovery and refusals."
+  },
+  "specific_initializer": {
+    "target": "Keep Jan04 certified active pairs and fit H interval. For rho=max weak-pair fourth Gram overlap, use gain 0.65 at rho<=0.05 and gain 0.85 at rho in [0.55,0.65]. All other nonnull panels follow Jan04; there are no grid/seed/readout-based branches.",
+    "minimum_fit_H": 1e-06,
+    "upper_fit_H": 1e-05,
+    "maximum_pairwise_leakage": 0.65,
+    "fitted_mass_fraction": 0.5,
+    "empirical_fraction": 0.25,
+    "support": "Identify the dominant member of each pair from six fit mean projected labels. Require dominance throughout the inherited joint source radius. On failure, use the R8 initializer.",
+    "allocation": "Keep original active-pair inversion, fixed empirical 0.25 and uniform 0.75 mix, strict weak inactive floor, original hidden weights and beta. Change only output bias and its initial EMA, with fixed Gram-dependent gain.",
+    "engineering": "Use one known archived fixture for each target and at least one fallback weak angle. Verify exact target gain, disjointness, all held rows absent from initializer, common/contrast Gram norms, exact branch identity and original adaptive loss Gram checks. Use preserved same-state shadow gates for unchanged mixed optimizer and fresh process original step 11 recovery.",
+    "selective_endpoint": "Report adjusted paired positive-risk difference and undershoot on both focal cells, with the original equal-cell and paired aggregate gates.",
+    "certified_overlap_windows": [
+      [
+        0.0,
+        0.05,
+        0.65
+      ],
+      [
+        0.55,
+        0.65,
+        0.85
+      ]
+    ]
+  },
+  "comparison_budget": {
+    "rank_per_group": 128,
+    "mixture_strength": 0.5,
+    "draws_per_fit_center": 16,
+    "updates_each_arm": 24,
+    "adam_interrupt_after": 11,
+    "uniform_absolute_full_null_guard": true
+  },
+  "restrictions": {
+    "new_physical_observations": 0,
+    "development_b": "sealed",
+    "confirmation_a": "sealed",
+    "confirmation_b": "sealed",
+    "lc59_original": "paused",
+    "p666_original": "paused",
+    "d3_physical_training": false,
+    "synthetic_confirmation_opened": true,
+    "historical_archive_use": "read-only"
+  },
+  "disjoint": {
+    "development_archives": [
+      "results/research/route-b/v194-step065a-d2-round3/weak-development.json",
+      "results/research/route-b/v194-step065a-d2-round4/weak-development.json",
+      "results/research/route-b/v196-first-parallel/d2-round5/development.json.gz",
+      "results/research/route-b/v1961-first-parallel/d2/development.json.gz",
+      "results/research/route-b/v1961-d2-round7/d2/development.json.gz",
+      "results/research/route-b/v1961-d2-round8/d2/development.json.gz",
+      "results/research/route-b/v1961-d2-variance-pilot/d2/development.json.gz",
+      "results/research/route-b/v1961-jan04-07/d2/development.json.gz",
+      "results/research/route-b/v1961-d2-initializer-recheck/development.json.gz"
+    ],
+    "engineering_archives": [
+      [
+        "panels",
+        "results/research/route-b/v1961-d2-round8/d2/engineering.json"
+      ],
+      [
+        "panels",
+        "results/research/route-b/v1961-d2-round8/d2/engineering-supplement.json"
+      ],
+      [
+        "rows",
+        "results/research/route-b/v1961-d2-round8/d2/shadow.json.gz"
+      ]
+    ],
+    "rule": "Reject every matching archived unit key or paired-input fingerprint, including both recent engineering restarts. Each confirmation input is shared only among its three frozen arms.",
+    "restart_archives": [
+      "results/research/route-b/v1961-jan04-07/d2/engineering.json",
+      "results/research/route-b/v1961-d2-initializer-recheck/engineering.json"
+    ]
+  },
+  "input_sha256": {
+    "configs/research/route-b/v1961-d2-initializer-recheck/protocol.json": "b64b4098b1648cb1f7b857fe2cc8b20e6baa5227756f84ad53fd0de5a01b2837",
+    "configs/research/route-b/v1961-d2-round8/d2/protocol.json": "6218e54eb2089929aa7fe986a7b8835214087ed25becc4ff965723f5e2209eed",
+    "configs/research/route-b/v1961-d2-round8/protocol.json": "d652be805acac0dbaaca12a105bad3d846551fef0f102ba5e21fad3b054b06a2",
+    "configs/research/route-b/v1961-d2-variance-pilot/protocol.json": "4f45e18b6c0ba59d55435c15af4e44811befe338ba661a9790af5f6c9327e7de",
+    "configs/research/route-b/v1961-first-parallel/d2/protocol.json": "905cf460a6cf8ec5cd920cc14d4ec52f645999d1d64f7a0daa82cff99681b562",
+    "configs/research/route-b/v1961-jan04-07/d2/protocol.json": "77d8e943e384d41d49df8dfd309642a8bc965e5ecec5513a20cad11030f7ede2",
+    "configs/research/route-b/v1961-jan04-07/protocol.json": "5c97556f41541e6480c76128eb8145b45d8aea36ec104fb9ae6c024a8e616916",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "results/research/route-b/v194-step065a-d2-round3/weak-development.json": "d8680a9cee20f205cfa58e5f858b1f5834d7a61212d14f896f210200d8ce0b90",
+    "results/research/route-b/v194-step065a-d2-round4/weak-development.json": "7c4b3108ffe8d5679883739850613c5335cd3eb124f7a2200a6bbc37989e664e",
+    "results/research/route-b/v195-step065a-a800-handoff/final/numerical-handoff.json": "8229c26f323e2a144ae5627f3095c55461ef9ebb7f5b7eaf0f51e475ba25cde6",
+    "results/research/route-b/v196-first-parallel/d2-round5/development.json.gz": "1e4a440ea7f8de1e3d0cc3b0258e690e9adf0c3d9fbcf9702b8b40bf34ed497e",
+    "results/research/route-b/v1961-d2-initializer-recheck/closeout.json": "980eabca265c4521c57dc206e7c93f8915f5e7b70dc1832b55a27bd4ce7c35a4",
+    "results/research/route-b/v1961-d2-initializer-recheck/development.json.gz": "545003156d236db726d0a8074a8869fd5fcaca4e5fdd60a464a74e4af5048ecf",
+    "results/research/route-b/v1961-d2-initializer-recheck/engineering.json": "b2ddc675653b3040c43b6bf79e4f748974b1e20803265d8e12b39701f912d982",
+    "results/research/route-b/v1961-d2-initializer-recheck/execution-lock.json": "9b0636b52360b6a15755073fedecf48d0ea6729dfbff52ebf8bd7586e56be3a6",
+    "results/research/route-b/v1961-d2-initializer-recheck/gram.json": "c14cfb4a3a062e500689e5dd5ede5ada231e34549fb53c21cd541dd23e550dc3",
+    "results/research/route-b/v1961-d2-initializer-recheck/null-audit.json": "1ec9cde6ab0c96fce0d221e0772097b27c3d7a6b44bfe40869c403077669bffe",
+    "results/research/route-b/v1961-d2-initializer-recheck/opened-null-replay.json": "46f32aef9340ab65e51cd000fd7129dd9a8ea7a69a136f47aaf93f801bfb7840",
+    "results/research/route-b/v1961-d2-initializer-recheck/sizing.json": "afad6083151dc34a4bf069523cc1c5c5c7447cf27b951b0bfb1db2dbc4f2c25d",
+    "results/research/route-b/v1961-d2-round7/d2/development.json.gz": "ebc05bf72fb59d2574718c79e04f10531709ad2aeb0fc99fd4404d6bd119e2e4",
+    "results/research/route-b/v1961-d2-round8/closeout.json": "297e693bec1c1d85bda8cb775d4637496a7beddade39c904aaf0e2944281ffd6",
+    "results/research/route-b/v1961-d2-round8/d2/decision.json": "a3d1088e31af39c4832fec8f5bff36165c0dcc939a0e3627ffaf1566c8ac502f",
+    "results/research/route-b/v1961-d2-round8/d2/development.json.gz": "fcbf541fa36cccd675636c49e0780482ae089c4a3c7d0d7c8f063b531a484f42",
+    "results/research/route-b/v1961-d2-round8/d2/engineering-supplement.json": "0d81744917cd91e07b2cf5d0754b6b122cd4933cac13e5f977c50ec5a589d499",
+    "results/research/route-b/v1961-d2-round8/d2/engineering.json": "1553159ce6b981383df8576d36cf67871860f8d913666d1c0f1f0650c3f59b2c",
+    "results/research/route-b/v1961-d2-round8/d2/selection-audit.json": "be63b1ac10951b793020f285aa200e20bd3d592a60d885433e8ceec93deba626",
+    "results/research/route-b/v1961-d2-round8/d2/shadow.json.gz": "7a0a9adff7450b2932ca78cc898118798edb04881dc80139b42a22810d660d87",
+    "results/research/route-b/v1961-d2-variance-pilot/d2/development.json.gz": "ea6c0a1c040e6b5802d91df9f434a22858a0dda70a447920786cdef4bb35a05b",
+    "results/research/route-b/v1961-first-parallel/d2/development.json.gz": "bb9f2c7259dbd5ac329f78659ba2697e3af70f5c1ab33ce8a3e79c18c9c86c45",
+    "results/research/route-b/v1961-jan04-07/d2/audit.json": "18d5442bd1d66367220c8d00656de704e9459b73b966ce52919dd590cf5ecee6",
+    "results/research/route-b/v1961-jan04-07/d2/development.json.gz": "4e88e8733f4fd550c4bb1b67f4a4aeca5f157386cadb0db459659202695b32ef",
+    "results/research/route-b/v1961-jan04-07/d2/engineering.json": "ad3eebc6f81edc3733eb9e19cc7ac850482ab160b40859dc7e2da0e4643d8f4a",
+    "results/research/route-b/v1961-jan04-07/d3/isolation-preflight.json": "42120f425bc6f28aacd8ea9e105876c93ebda99704c982d9c42b2a7697a0a7e1",
+    "results/research/route-b/v1961-jan04-07/d3/numerical-review.json": "a694244b5b8f7f9ac9fc96e8d558680a6e5d1125f94fe41a40dc1413b0490c33",
+    "scripts/research/route-b/run-tdcii-v196-d2-round5.py": "02922ccfd98f8e10ca60ab0704c86147e80d1bce9362a5ec560aa43694f0cf69",
+    "scripts/research/route-b/run-tdcii-v1961-d2-initializer-recheck.py": "52f0774abc12e489c5d604f8c5c3d461433b11e723dae1fa28d33c6227fb5311",
+    "scripts/research/route-b/run-tdcii-v1961-d2-round8.py": "d3f179263c7102373427d1f7cb58f87bd146c139ae82434245f75e5d4e5701a3",
+    "scripts/research/route-b/run-tdcii-v1961-d2-variance-pilot.py": "77ce3152c0485bb93ea8cedcbb1dc98686ba2df344f5162be14152ccd9677886",
+    "scripts/research/route-b/run-tdcii-v1961-jan04-d2.py": "45f717d9e5a50c07def14c80e05916e2add2710b9535f158da49c6cd56550f9a",
+    "scripts/research/route-b/tdcii_v194_d2_r3_selection.py": "47977896f6f68933dd95ecdfa4f7cc989a2c33690116ca00e37768f99e258108",
+    "scripts/research/route-b/tdcii_v1961_d2_r7_gram.py": "b57b6643539f173e443632465977ad83c2e7a52f4798dc09b6b96e165b2972ea",
+    "scripts/research/route-b/verify-tdcii-v194-d2-r3-runner.py": "a3ff8b48c15a059e0555418411b17b122da81c7b7535c4b2f1e7abff02a2fcd7",
+    "scripts/research/route-b/verify-tdcii-v1961-d2-r8-engineering.py": "6e1a9fcc4c838afc4d456bc383401a68734594fcbf2cf701c1ae035f320a7efd",
+    "scripts/research/route-b/verify-tdcii-v1961-d2-r8-selection.py": "d6cb88b23699f423c8fd2861d5171112b2867b10d49453b9b143e876a302ff6c",
+    "scripts/research/route-b/verify-tdcii-v1961-d2-variance.py": "1cec5e7d9b1ddd1b3450b0e1a89662aecffb21ce2ba4c83d269458040a9ceb11",
+    "scripts/research/route-b/verify-tdcii-v1961-jan04-d2.py": "d0d55e366120f111d5dd7b981cbc02e084af9f88c44e86601bb0813ba18fe345"
+  }
+}
