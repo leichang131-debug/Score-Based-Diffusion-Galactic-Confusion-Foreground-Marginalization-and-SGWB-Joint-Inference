@@ -1,0 +1,128 @@
+{
+  "unconstrained_joint_pass": {
+    "method": "pure_tensor_qp",
+    "status": "pass",
+    "lower": -0.08770000000000001,
+    "upper": -0.0877,
+    "signed_weak_risk": {
+      "positive": [
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0
+      ],
+      "denominator": [
+        0.022099999999999998,
+        0.0221
+      ]
+    },
+    "open_density": {
+      "zero_axes": 0,
+      "group_probability_on_boundary": false,
+      "finite_logits_witness": true,
+      "strict_risk_margins": {
+        "positive": 9.999999999999999e-05,
+        "negative": 9.999999999999999e-05
+      },
+      "strict_negative_tensor_margin": 0.0877,
+      "strict_risks_allow_interior_approach": true
+    },
+    "analytic_delta": -0.0877
+  },
+  "constrained_joint_pass": {
+    "method": "joint_signed_slsqp",
+    "status": "pass",
+    "lower": -1.2954436420415363,
+    "upper": -1.222150060187949,
+    "signed_weak_risk": {
+      "positive": [
+        0.0,
+        0.0
+      ],
+      "negative": [
+        9.999900026519005e-05,
+        9.999900026519007e-05
+      ],
+      "denominator": [
+        0.12249999999999998,
+        0.1225
+      ]
+    },
+    "open_density": {
+      "zero_axes": 0,
+      "group_probability_on_boundary": false,
+      "finite_logits_witness": true,
+      "strict_risk_margins": {
+        "positive": 9.999999999999999e-05,
+        "negative": 9.997348099329396e-10
+      },
+      "strict_negative_tensor_margin": 1.222150060187949,
+      "strict_risks_allow_interior_approach": true
+    },
+    "analytic_delta": -1.2221500767846079
+  },
+  "no_witness_holds": {
+    "method": "joint_signed_slsqp",
+    "status": "hold_no_certified_joint_improvement",
+    "lower": -0.779008973281152,
+    "upper": null,
+    "signed_weak_risk": {
+      "positive": [
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.10176452875951424,
+        0.10176452875951425
+      ],
+      "denominator": [
+        0.845,
+        0.8450000000000001
+      ]
+    },
+    "open_density": {
+      "zero_axes": 0,
+      "group_probability_on_boundary": false,
+      "finite_logits_witness": true,
+      "strict_risk_margins": {
+        "positive": 9.999999999999999e-05,
+        "negative": -0.10166452875951426
+      },
+      "strict_negative_tensor_margin": 0.7790089731982105,
+      "strict_risks_allow_interior_approach": false
+    }
+  },
+  "zero_tensor_holds": {
+    "method": "pure_tensor_qp",
+    "status": "hold_no_certified_joint_improvement",
+    "lower": 0.0,
+    "upper": 0.0,
+    "signed_weak_risk": {
+      "positive": [
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0
+      ],
+      "denominator": [
+        1e-12,
+        1.0000000000000002e-12
+      ]
+    },
+    "open_density": {
+      "zero_axes": 4,
+      "group_probability_on_boundary": false,
+      "finite_logits_witness": false,
+      "strict_risk_margins": {
+        "positive": 9.999999999999999e-05,
+        "negative": 9.999999999999999e-05
+      },
+      "strict_negative_tensor_margin": -0.0,
+      "strict_risks_allow_interior_approach": true
+    }
+  }
+}
