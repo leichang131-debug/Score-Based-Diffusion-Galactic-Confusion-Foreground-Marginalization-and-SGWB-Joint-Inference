@@ -15,6 +15,11 @@ export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM
 work=results/research/route-b/v1961-d3-followup
 scripts=scripts/research/route-b
 python -B "$scripts/run-tdcii-v1961-d3-followup-feasible.py" --self-test
+python -B "$scripts/run-tdcii-v1961-d3-followup-feasible.py" \
+  --manifest "$work/cohort/feasible-input.json" --out "$work/joint-feasible.json"
+python -B "$scripts/verify-tdcii-v1961-d3-followup-feasible.py" \
+  --manifest "$work/cohort/feasible-input.json" --result "$work/joint-feasible.json" \
+  --out "$work/joint-feasible-independent.json" --token "$work/joint-feasible-token.json"
 ~~~
 
 原历史 SHA-256 失败记录保留。开发 B、确认 A/B 继续封存。原 LC5.9 正式采样和 P6.6.6 长链继续暂停。
