@@ -33,6 +33,10 @@ def role_inputs(manifest_path):
     manifest = read(manifest_path)
     role = manifest["role"]
     directory = role_dir(role)
+    if role == "independent_retest":
+        lock = ROOT / "selection-lock.json"
+        require(lock.is_file(), "Independent retest has no qualified teacher selection lock")
+        authorize(role, read(lock), PROTOCOL_SHA)
     bind_path(manifest_path, directory / "feasible-input.json", "Cross-role feasibility input")
     require(manifest["schema"] == INPUT and manifest["weak_count"] == WEAK_COUNT
             and manifest["risk_limit"] == float(RISK_LIMIT), "Different frozen joint teacher limits")
@@ -45,7 +49,9 @@ def role_inputs(manifest_path):
         current = bind_path(manifest[f"{key}_path"], wanted, f"Wrong {key} path for {role}")
         require(digest(current) == manifest[f"{key}_sha256"], f"Changed {role} {key}")
         paths[key] = current
-    protocol, registry, axes, isolation, auth = map(read, paths.values())
+    protocol, registry, axes, isolation = (read(paths[key]) for key in (
+        "protocol", "registry", "formal_axis_audit", "isolation",
+    ))
     protocol_sha = manifest["protocol_sha256"]
     registry_sha = manifest["registry_sha256"]
     frames_sha = digest(OLD_FRAME)
@@ -79,7 +85,6 @@ def role_inputs(manifest_path):
     require(protocol["model"]["axes_per_group"] == 128 and protocol["model"]["delta_cap"] == .97
             and protocol["model"]["lambda"] == .50 and protocol["model"]["dimension"] == 4740,
             "Changed teacher density, axis count or chart dimension")
-    authorize(role, auth, protocol_sha)
     records, rows = registry["centers"], manifest["centers"]
     identifiers = [row["id"] for row in rows]
     require(len(records) == len(identifiers) == len(set(identifiers)) == COUNT
@@ -106,6 +111,7 @@ def authorize(role, receipt, protocol_sha):
     if role != "independent_retest":
         return
     fit_path = ROOT / "fit.json"
+    require(fit_path.is_file(), "Teacher fit must be immutable before later roles")
     fit = read(fit_path)
     require(fit["schema"] == "tdcii-v1961-d3-teacher-fit-v1" and fit["role"] == "fit"
             and fit["protocol_sha256"] == protocol_sha,

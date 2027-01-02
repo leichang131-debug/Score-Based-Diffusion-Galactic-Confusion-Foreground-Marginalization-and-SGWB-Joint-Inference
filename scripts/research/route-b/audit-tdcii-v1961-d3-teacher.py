@@ -86,6 +86,33 @@ def fit_trajectory_audit(work, fit, plan, rows):
     return result
 
 
+def teacher_metric_audit(chart, target, entry):
+    with np.load(chart, allow_pickle=False) as data:
+        gram = data["gram"]
+    vector = np.asarray(target)
+    denom = float(np.dot(vector, gram @ vector))
+    values = {}
+    for key, model in entry["models"].items():
+        residual = np.asarray(model["mass"]) - vector
+        numer = float(np.dot(residual, gram @ residual))
+        point = numer/max(1e-12, denom)
+        saved = model["metrics"]["teacher_mass_error"]
+        require(np.allclose([saved["point"], saved["numerator"], saved["teacher_norm_squared"]],
+                            [point, numer, denom], atol=1e-14, rtol=5e-13),
+                "Recorded physical mass distance differs")
+        values[key] = point
+    return values
+
+
+def teacher_means(rows, by_center):
+    layers = defaultdict(list)
+    for row in rows:
+        layers[row["layer"]].append(by_center[row["id"]])
+    keys = next(iter(by_center.values()))
+    return {key: {"equal_strata": float(np.mean([np.mean([r[key] for r in group]) for group in layers.values()])),
+                  "equal_centers": float(np.mean([v[key] for v in by_center.values()]))} for key in keys}
+
+
 def analyze_role(work, plan, role, states, weak, axes, fit_path, authorization):
     folder = work / "cohort" / role
     rows = read(folder / "registry.json")["centers"]
@@ -110,7 +137,11 @@ def analyze_role(work, plan, role, states, weak, axes, fit_path, authorization):
         arms = ("baseline", "existing", raw["locked_candidate"])
         states = {key: state for key, state in states.items() if key.rsplit("_", 1)[0] in arms}
         plan = {**plan, "training": {**plan["training"], "arms": list(arms)}}
-    endpoints, density = {}, {}
+    target_result = folder / "joint-feasible.json"
+    require(token["result_sha256"] == sha(target_result)
+            and token["input_sha256"] == sha(folder/"feasible-input.json"), "Role oracle lineage differs")
+    witnesses = read(target_result)["centers"]
+    endpoints, density, mass_points = {}, {}, {}
     # The inherited replayer accepts a zero bound; the supplied states
     # contain the original head layout with no group-shift coefficients.
     replay_plan = {**plan, "model": {**plan["model"], "group_shift": {"bound": 0.}}}
@@ -122,6 +153,9 @@ def analyze_role(work, plan, role, states, weak, axes, fit_path, authorization):
         require(sha(chart) == lineage["axes_sha256"] == joint["centers"][name]["axis_sha256"]
                 and sha(receipt) == lineage["panel_receipt_sha256"] == panel_meta["centers_sha256"][name]
                 and sha(receipt.with_suffix(".npz")) == lineage["panel_sha256"], "Role packet changed")
+        target = witnesses[name]["witness"]["m"]
+        require(entry["joint_feasible"]["m"] == target, "Evaluation silently replaced the oracle")
+        mass_points[name] = teacher_metric_audit(chart, target, entry)
         endpoints[name], density[name] = REPLAY["audit_center"](
             row, entry, states, weak, replay_plan, chart, axes)
     gates = REPLAY["role_gate"](plan, rows, endpoints)
@@ -129,6 +163,7 @@ def analyze_role(work, plan, role, states, weak, axes, fit_path, authorization):
                      for seed in plan["model"]["seeds"]} for arm in gates}
     REPLAY["verify_summary"](gates, closure, raw["summary"])
     return dict(receipt_sha256=sha(file), centers=16, gates=gates, closure=closure,
+                teacher_mass_distance_means=teacher_means(rows, mass_points),
                 density_and_head_derivative_checks=density)
 
 
@@ -199,6 +234,12 @@ def audit(work, protocol):
         axes = data[plan["model"]["fixed_axis_key"]]
     require(axes.shape == (2, 128, 4740) and np.max(abs(axes@axes.transpose(0, 2, 1)-np.eye(128))) <= 1e-10,
             "Inherited fixed basis changed")
+    fit_metrics = fit["fit_center_metrics"]
+    require([r["id"] for r in fit_metrics] == [r["id"] for r in rows], "Fit bench denominator changed")
+    targets = read(label_path)["centers"]
+    fit_mass = {r["id"]: teacher_metric_audit(fit_cohort/"axes"/f"{r['id']}-axes.npz",
+                                               targets[r["id"]]["m"], entry)
+                for r, entry in zip(rows, fit_metrics, strict=True)}
     results = {"selection": analyze_role(work, plan, "selection", states, weak, axes, fit_path, sha(fit_path))}
     retest_dir = work/"cohort"/"independent_retest"
     retest_file = work/"independent-retest.json"
@@ -212,7 +253,8 @@ def audit(work, protocol):
     outcome = decision(results, plan, lock["locked_candidate"])
     return dict(schema="tdcii-v1961-d3-teacher-independent-audit-v1", protocol_sha256=sha(protocol),
                 fit_sha256=sha(fit_path), fit_only_teacher_sha256=sha(label_path), fit_teacher_token_sha256=sha(token_path),
-                selection_lock_sha256=sha(lock_path), training=training, roles=results, **outcome,
+                selection_lock_sha256=sha(lock_path), training=training, roles=results,
+                fitting_teacher_mass_distance_means=teacher_means(rows, fit_mass), **outcome,
                 retest_opened="independent_retest" in results, held=plan["held"],
                 fixed_observation_covariance_derivative_certified=False)
 
