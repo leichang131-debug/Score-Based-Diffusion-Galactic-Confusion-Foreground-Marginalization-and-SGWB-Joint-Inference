@@ -60,9 +60,15 @@ def role_inputs(manifest_path):
             "Unfrozen protocol or axes")
     require(registry["role"] == isolation["role"] == role and isolation["passed"]
             and protocol_sha == registry["protocol_sha256"] == isolation["protocol_sha256"]
-            == axes["protocol_sha256"] and isolation["registry_sha256"] == axes["registry_sha256"] == registry_sha
-            and isolation["held"] == protocol["held"] and all(protocol["held"].values()),
+            == axes["protocol_sha256"] and isolation["registry_sha256"] == axes["registry_sha256"] == registry_sha,
             "Role isolation uses a different frozen manifest")
+    held = isolation["held"]
+    require(all(protocol["held"].values()) and held["old_retained_flows_unchanged"]
+            and held["new_roles_not_promoted_to_held_physical_confirmation"]
+            and not held["held_out_physical_confirmation_opened"]
+            and all(held["legacy_sampling"].get(key, False)
+                    for key in ("LC5.9_formal_paused", "P6.6.6_original_paused")),
+            "Role isolation receipt opened a retained stream")
     require(axes["formal_axis_condition_passed"] and axes["terminal_centers"] == COUNT
             and axes["axes_passed"] == COUNT * AXES and not axes["any_held_prior_stream_opened"]
             and axes["original_sha256_failure_preserved"] and axes["limits"] == SHARED_NORM_LIMITS,
