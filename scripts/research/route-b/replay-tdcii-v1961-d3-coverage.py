@@ -37,7 +37,8 @@ def main():
             and receipt["fit_sha256"] == sha(fit)
             and receipt["execution_lock_sha256"] == sha(WORK / "execution-lock.json")
             and receipt["frozen_evaluator_sha256"] == sha(SCRIPT)
-            and receipt["adapter_sha256"] == sha(__file__),
+            and receipt["adapter_sha256"] == sha(Path(__file__))
+            and receipt["selection_panel_sha256"] == sha(WORK / "panel/selection-preparation.json"),
             "Adapter, weights or original frozen execution identity changed")
     entry = EVALUATOR["main"]
     entry.__globals__["planned_inputs"] = with_forward_metadata
