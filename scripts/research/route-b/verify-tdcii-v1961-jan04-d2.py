@@ -191,6 +191,26 @@ def verify(folder, replay=False):
                     require(result == row["arms"][arm], f"Subset trajectory differs: {row['episode_id']}/{arm}")
                     terminals[f"{row['episode_id']}/{arm}"] = result["terminal_sha256"]
         results["bitwise_trajectory_replays"] = terminals
+        originals = runpy.run_path(str(SCRIPTS / "run-tdcii-v1961-d2-round8.py"))
+        failures = set(analysis["unit_safety"]["exact_zero"]["failed_episodes"])
+        zero_grid = {"|".join(f"{x:.12g}" for x in c): c for c in
+                     ops.src["r3"]["cells"]("exact_zero", ops.cfg["training"])}
+        null_replays = {}
+        for row in data["families"]["exact_zero"]:
+            if row["episode_id"] not in failures:
+                continue
+            panel, cal = ops.prepare(r8["R5"]["make_panel"](
+                ops.src, ops.cfg, zero_grid[row["cell"]], row["episode_seed"]))
+            require(panel.fingerprint == row["paired_input_sha256"], "Null replay observation differs")
+            result = originals["train"](ops, panel, "reinit", cal, {})
+            saved = row["arms"]["reinit"]
+            comparable = dict(saved, initialization={k: v for k, v in saved["initialization"].items()
+                                                    if k != "jan04_policy"})
+            require(result == comparable, "New sparse branch affected a null-failure case")
+            null_replays[row["episode_id"]] = dict(
+                original_terminal_sha256=result["terminal_sha256"], new_terminal_sha256=saved["terminal_sha256"])
+        require(set(null_replays) == failures, "Missing all-zero failure replay")
+        results["original_initializer_null_failure_replays"] = null_replays
     return results
 
 
