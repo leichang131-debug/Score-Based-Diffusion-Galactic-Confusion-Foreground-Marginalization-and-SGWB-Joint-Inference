@@ -58,7 +58,7 @@ def run_lane(args, lane, rows, policy_sha):
             token.write(f"{os.getpid()} {started_utc}\n")
         attempt = len(list(args.logs.glob(f"{center}-attempt*.txt"))) + 1
         log = args.logs / f"{center}-attempt{attempt:03d}.txt"
-        argv = [sys.executable, str(RUNNER), "run-center", "--proof", str(args.proof),
+        argv = [sys.executable, str(args.runner), "run-center", "--proof", str(args.proof),
                 "--cohort", str(args.registry), "--cohort-work", str(args.work), "--out", str(args.out),
                 "--bank", str(args.bank), "--scratch", str(args.scratch), "--center", center]
         try:
@@ -86,6 +86,7 @@ def run_lane(args, lane, rows, policy_sha):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--proof", type=Path, default=PROOF)
+    ap.add_argument("--runner", type=Path, default=RUNNER)
     ap.add_argument("--registry", type=Path, default=ROOT/"registry.json")
     ap.add_argument("--work", type=Path, default=ROOT)
     ap.add_argument("--out", type=Path, default=ROOT/"axes")
@@ -101,7 +102,7 @@ def main():
     registry = read(args.registry)
     if not 1 <= args.workers <= 3 or policy["registry_sha256"] != sha(args.registry):
         raise ValueError("Invalid lane count or changed registry")
-    if policy["projected_implementation_sha256"] != sha(RUNNER):
+    if policy["projected_implementation_sha256"] != sha(args.runner):
         raise ValueError("Numerical runner differs from the proof")
     roster = set(policy["projected_roster"])
     if args.centers is not None:

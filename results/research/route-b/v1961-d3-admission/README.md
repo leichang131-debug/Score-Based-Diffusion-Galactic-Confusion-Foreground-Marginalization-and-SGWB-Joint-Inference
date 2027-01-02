@@ -17,11 +17,19 @@ The [registry](registry.json), [bank recheck](bank-recheck.json), [generation le
 
 ## Physical labels and error budgets
 
-The physical label is the negative fourth cumulant for each fixed axis. Two contractions use uniform-phase moments and four weighted rays. Each route uses outward arithmetic bounds and a positive endpoint lower bound in its relative error test. The arithmetic intervals must overlap. The covariance chart uses the same positive-diagonal Cholesky as the registered observations. The dominance of the foreground covariance by the full Gaussian covariance bounds the effect of whitening error on each label.
+The physical label is the negative fourth cumulant for each fixed axis. Two contractions use uniform-phase moments and four weighted rays. Each route uses outward arithmetic bounds and a positive endpoint lower bound in its relative error test. The arithmetic intervals must overlap. The proof binds each raw G/P pair to its registered full covariance D and the Cholesky chart defined by that covariance. The dominance of the foreground covariance by the full Gaussian covariance bounds the effect of whitening error on each label.
 
 The per-axis limits are 4 × 10⁻¹¹ for arithmetic, 2 × 10⁻¹¹ for whitening, 4 × 10⁻¹¹ for source error, and 10⁻¹⁰ for their sum. Rebuilt binary64 coefficients define the numerical source target, so the source error term is zero for this target. The [historical SHA-256 rejection](../v193-step065a-numerical-repair/input-rejection.json) and the earlier three center failures remain in their original records. Tensor improvements, model capacity and physical inference are evaluated in subsequent tasks.
 
-The [dense pilot proof](../../../../configs/research/route-b/v1961-d3-admission/axes-protocol.json) certifies the first two centers using a compensated full inverse. The [projected proof](../../../../configs/research/route-b/v1961-d3-admission/projected-axes-protocol.json) freezes the remaining 37 and solves for the 256 registered axis right-hand sides. The [projected bridge](axis-methods/d3-003-projected-bridge.json) budgets both residual forms and checks independent whiten-first projections from source coefficients. The production proof retains the compensated covariance and factor construction. It changes the cost of applying the factor to these directions while preserving the same covariance target and error budgets.
+The [dense pilot proof](../../../../configs/research/route-b/v1961-d3-admission/axes-protocol.json) certifies the first two centers using a compensated full inverse. The [projected proof](../../../../configs/research/route-b/v1961-d3-admission/projected-axes-protocol.json) freezes the remaining 37 and solves for the 256 registered axis right-hand sides. The [projected bridge](axis-methods/d3-003-projected-bridge.json) budgets both residual forms and checks independent whiten-first projections from source coefficients. The [hybrid supplement](../../../../configs/research/route-b/v1961-d3-admission/hybrid-axes-protocol.json) assigns 23 of the remaining centers to an exact-leading-limb inverse-anchor check. The [same-center bridge](axis-methods/hybrid/hybrid.json) checks 256 labels and 4,096 sentinel projections. The accepted methods keep the fully compensated factor product and the same covariance target and error budgets. Lane failures permit the registered higher-precision fallback on the original center. The [method audit](axis-methods/hybrid/summary.json) also records an unsuccessful trial that weakened both anchor products. It failed all 256 axial checks and was excluded from the production proof.
+
+## Final admission
+
+The [joined decision](closeout.json) signs **4/4 D3 prerequisites**. Independent isolation found zero reused identities among the three new roles or against the 52 open development-A centers. All 39 centers and **9,984/9,984** same-chart endpoints passed without a production fallback. The two arithmetic contraction intervals overlap at every axis. The [axis table](axes/axis-bounds.csv), [formal audit](axes/formal-axis-audit.json) and [independent exact-rational reread](axes/execution-cost-audit.json) bind every endpoint to the registered observation and covariance. The maximum relative bounds were 1.459 × 10⁻¹² for arithmetic, 7.153 × 10⁻¹³ for whitening, zero for the defined source input, and 1.957 × 10⁻¹² in total.
+
+The [terminal lane ledger](axes/terminal-lanes.json) records all 39 receipts. Median per-center wall times were 441.80 s for the full inverse, 241.35 s for the projected solve and 212.84 s for the hybrid route under the observed loads. The continuation took 47 min 12 s by the lane clock. The per-center work totaled 2.35 CPU hours. The [initial checkpoint](checkpoint/decision.json) is retained with its original partial denominator.
+
+D3 may proceed with the registered two-day, 4,740-real-coordinate development cohort when the fitting phase is launched separately. The phase is still unopened. The original SHA-256 failure remains recorded. Development B, confirmation A and confirmation B remain sealed. The original LC5.9 and P6.6.6 chains remain paused.
 
 ## Initial checkpoint
 
@@ -29,7 +37,7 @@ The [independently joined checkpoint](checkpoint/decision.json) signs three of t
 
 ## Replay
 
-From the repository root, use the project Python environment with the inherited BLAS settings. The executors require fresh output files for new receipts. Archived observations and protocol pins support replay without opening any reserved stream.
+From the repository root, use Python 3.11.14, NumPy 1.26.4, SciPy 1.13.1 and the inherited single-thread BLAS settings. The executors require fresh output files for new receipts. Archived observations and protocol pins support replay without opening any reserved stream.
 
 ```bash
 export PYTHONPATH="$PWD/src:$PWD/scripts/research/route-b${PYTHONPATH:+:$PYTHONPATH}"
@@ -43,11 +51,15 @@ cmp /tmp/tdcii-d3-isolation-replay.json "$work/isolation.json"
 axis_replay=$(mktemp -d)
 find "$work/axes" -maxdepth 1 \( -name '*-axes.npz' -o -name '*-axes.json' -o -name '*-projected-attempts.json' \) \
   -exec cp {} "$axis_replay/" \;
-python "$scripts/audit-tdcii-v1961-d3-projected-axes.py" aggregate --out "$axis_replay"
-# Compare a completed run to axes/axis-bounds.csv, or the two-center checkpoint
-# to checkpoint/axis-bounds.csv when replaying exactly its two center payloads.
-# Use the complete axes/formal-axis-audit.json for the final joined replay.
+python "$scripts/audit-tdcii-v1961-d3-hybrid-axes.py" aggregate --out "$axis_replay"
+cmp "$axis_replay/axis-bounds.csv" "$work/axes/axis-bounds.csv"
+cmp "$axis_replay/formal-axis-audit.json" "$work/axes/formal-axis-audit.json"
+python "$scripts/summarize-tdcii-v1961-d3-axis-execution.py" --out "$axis_replay/execution-cost-audit.json"
+cmp "$axis_replay/execution-cost-audit.json" "$work/axes/execution-cost-audit.json"
 python "$scripts/verify-tdcii-v1961-d3-admission.py" --out /tmp/tdcii-d3-closeout-replay.json
+cmp /tmp/tdcii-d3-closeout-replay.json "$work/closeout.json"
 ```
 
-The isolation audit replays the stationary transform from the pinned spectral and grid metadata. The axis executor takes the rebuilt bank directory through its command-line option. Its aggregation checks both contraction methods, the full denominator and the covariance and observation pins.
+To recompute a center, use `run-center --center CENTER --bank BANK --out OUTPUT` with the executable assigned in the three proof protocols. The [lane runner](../../../../scripts/research/route-b/run-tdcii-v1961-d3-axis-lanes.py) resumes across already closed centers and records interruption and execution status. Its `--plan-only` option reports the roster without computing labels.
+
+The isolation audit replays the stationary transform from the pinned spectral and grid metadata. A different BLAS backend can change the binary covariance fingerprint and trigger rejection. The axis executor takes the rebuilt bank directory through its command-line option. Its aggregation checks both contraction methods, the full denominator and the covariance and observation pins.

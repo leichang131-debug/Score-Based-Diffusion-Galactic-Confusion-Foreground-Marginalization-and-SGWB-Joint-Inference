@@ -1,0 +1,142 @@
+{
+  "schema": "tdcii-d3-fast-anchor-scratch-benchmark-v1",
+  "center": "d3-002",
+  "production_changed": false,
+  "new_physical_observations": 0,
+  "stationary_covariance_sha256": "84e1ac9c394f6695f2f4a46bf66857e4821be596d56ab1607ef76ec92340baeb",
+  "foreground_weights_sha256": "919a706cad4f82c614225b3714e11916bd1dbe40a61daec0bd36e69766dcb673",
+  "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+  "thresholds": {
+    "whitening": 2e-11,
+    "arithmetic": 4e-11,
+    "total": 1e-10
+  },
+  "positivity_only": {
+    "fast": {
+      "positive_definite": true,
+      "preconditioned_min_eigen_lower": 0.6047956739364553,
+      "preconditioned_covariance_residual_frobenius_upper": 0.3952043260635446,
+      "inverse_left_defect_frobenius_upper": 1.0967513015513169e-07,
+      "inverse_frobenius_upper": 62528.99183237372,
+      "covariance_residual_frobenius_upper": 1.0107851128254244e-10,
+      "dimension": 4740,
+      "timing_s": {
+        "chol": 1.8646587080002064,
+        "scaled_residual": 6.518621917000019,
+        "inv_and_enclosure": 14.721954292000191
+      },
+      "wall_seconds": 23.105267916999765
+    },
+    "prior": {
+      "covariance_residual_frobenius_upper": 1.327952612248918e-14,
+      "inverse_left_defect_frobenius_upper": 3.2674999903548562e-09,
+      "inverse_frobenius_upper": 62528.985178811854,
+      "preconditioned_covariance_residual_frobenius_upper": 5.1921273752541983e-05,
+      "preconditioned_min_eigen_lower": 0.9999480787262474,
+      "positive_definite": true,
+      "dimension": 4740,
+      "wall_seconds": 97.81365629099946,
+      "cpu_seconds": 87.266106
+    }
+  },
+  "anchor_products": {
+    "known": [
+      {
+        "symmetric": true,
+        "cells": 16,
+        "max_ratio": 0.038580254923876296
+      },
+      {
+        "symmetric": false,
+        "cells": 16,
+        "max_ratio": 0.038580254923876296
+      }
+    ],
+    "anchor LLt": {
+      "one_limb": {
+        "wall_seconds": 9.494315791999725,
+        "cpu_seconds": 9.117794,
+        "radius_frobenius": 2.359006924144637e-15,
+        "radius_max": 3.6455046760043355e-18
+      },
+      "original": {
+        "wall_seconds": 20.971920417000547,
+        "cpu_seconds": 20.921542000000002,
+        "radius_frobenius": 3.952828946924373e-27,
+        "radius_max": 2.9810711775896102e-30
+      },
+      "arithmetic_overlap_test": [
+        0.0,
+        4.7194704717044556e-21,
+        3.6455046760049295e-18
+      ]
+    },
+    "anchor BL": {
+      "one_limb": {
+        "wall_seconds": 8.09078029200009,
+        "cpu_seconds": 8.033160000000002,
+        "radius_frobenius": 9.89897085809943e-12,
+        "radius_max": 1.573586803202889e-14
+      },
+      "original": {
+        "wall_seconds": 70.04820095800005,
+        "cpu_seconds": 69.69042199999998,
+        "radius_frobenius": 1.8120841646839678e-23,
+        "radius_max": 3.0141037616444464e-26
+      },
+      "arithmetic_overlap_test": [
+        0.0,
+        9.287311364107304e-18,
+        1.5735868032042003e-14
+      ]
+    }
+  },
+  "one_limb_both_anchor_rejected": {
+    "gate": {
+      "count": 4096,
+      "passes": 0,
+      "total_axes": 256,
+      "maximum": {
+        "arithmetic": 1.071957883725261e-12,
+        "whitening": 8.306644420638838e-05,
+        "total": 8.306644484526016e-05
+      },
+      "wall_seconds": 193.04137549999996,
+      "cpu_seconds": 180.430959
+    },
+    "raw_covariance_factor_radius_frobenius": 2.359006924144643e-15,
+    "congruenced_input_radius_frobenius": 3.4225909434297655e-07,
+    "white_action_upper": 2.4195981915415196e-07,
+    "factor_refinement_error": 2.4195976004544036e-07,
+    "inverse_error": 5.641707449066849e-16,
+    "component_timing_s": {
+      "stationary": 23.326847958000144,
+      "stationary_positivity": 16.589412624999568,
+      "covariance": 17.94931912500033,
+      "compensated_anchor": 24.34763112499968,
+      "combined_factor": 22.661440374999984,
+      "inverse": 59.34629750000022
+    },
+    "required_disposition": "Reject combined one-limb LLT path; preserve unchanged LLT precision when testing BL-only."
+  },
+  "running_trials": [
+    "one_limb_BL_only_with_dense_final_inverse",
+    "one_limb_BL_only_with_projected_final_solve"
+  ],
+  "limitations": [
+    "One assigned, already registered center; no general runtime or acceptance inference.",
+    "Same laptop, 1 BLAS thread, interleaved other center computation; use CPU time where captured.",
+    "Exact head relies on FP64 representability bound n*2^40<2^53, byte-exact power-of-two scaling and Sterbenz remainder, nonleading terms carry outward dot bound."
+  ],
+  "file_sha256": {
+    "fast-lib.py": "204912568f2683139f7fc1821fe5a3b7e64569154bcffd5fce1df771fd6a4721",
+    "fast.py": "ce2d000fe70f8ef016a2fa1ba9255569df54bbf2ff653818c0c6ad6c178cab48",
+    "bench.log": "a5afc079eb180385460029b097eb473b8cb2e2818c57a4bff9b2caa12f61f982",
+    "one_limb.py": "c6f9853e5d6c82480ae905ff79f98aaa5dc7fa7583a33c967f4bb27730ca308e",
+    "products.log": "015e6a17b78d099c7789a67bb0690f0676ac44d97a5c929cb547efbd1541e01e",
+    "one_limb_full_v2.py": "39e71e32ae970d3f14ee25840f2d7fd09c6816b1d2c0da6ad27899c56c4b0451",
+    "full-v2.log": "1fc9e95c12990596fa19156ee81aedb9881f13137587ac27cdf1e0f70f0e272c",
+    "one_limb_bl_only.py": "30808718344c0bca89a47bd0c53e96afe4badaa62784e49e7cc5bf25b5e7c835",
+    "hybrid.py": "432c1fb361defe7c239555475dd83023ae9fc119d82d9c4a815a226956918fab"
+  }
+}

@@ -145,13 +145,20 @@ def verify(work):
     for receipt in (isolation, axes):
         require(receipt["protocol_sha256"] == protocol_sha and receipt["registry_sha256"] == registry_sha
                 and not receipt["physical_fit_started"], "Receipt belongs to another or already used cohort")
-    numerical_protocol = PROTOCOL.with_name("projected-axes-protocol.json")
+    projected_protocol = PROTOCOL.with_name("projected-axes-protocol.json")
+    hybrid = axes.get("prior_projected_axis_protocol_sha256") is not None
+    numerical_protocol = PROTOCOL.with_name("hybrid-axes-protocol.json") if hybrid else projected_protocol
     projection = read(numerical_protocol)
+    if hybrid:
+        require(axes["prior_projected_axis_protocol_sha256"] == digest(projected_protocol)
+                == projection["prior_projected_protocol_sha256"], "Hybrid proof changed the prior proof")
+    verifier = ("audit-tdcii-v1961-d3-hybrid-axes.py" if hybrid
+                else "audit-tdcii-v1961-d3-projected-axes.py")
     require(axes["supplemental_axis_protocol_sha256"] == digest(numerical_protocol)
             and projection["registry_sha256"] == registry_sha, "Axis proof uses a different frozen roster")
     require(isolation["auditor_sha256"] == digest(SCRIPTS / "audit-tdcii-v1961-d3-formal-isolation.py")
             and isolation["observation_generator_sha256"] == digest(SCRIPTS / "run-tdcii-v1961-d3-cohort.py")
-            and axes["verifier_sha256"] == digest(SCRIPTS / "audit-tdcii-v1961-d3-projected-axes.py"),
+            and axes["verifier_sha256"] == digest(SCRIPTS / verifier),
             "Receipt implementation changed")
     require(set(isolation["centers"]) == set(centers) and isolation["identity_duplicates"] == 0
             and not isolation["opens_held_streams"] and not axes["any_held_prior_stream_opened"]
@@ -175,16 +182,27 @@ def verify(work):
                 f"Raw observations differ between generation and isolation: {center}")
     roles_passed = isolation["formal_fit_selection_and_independent_retest_isolation"]
     axes_passed, max_bounds, failed = check_endpoints(work, protocol, centers, isolation, axes)
+    cost_path = work / "axes/execution-cost-audit.json"
+    if axes_passed or cost_path.is_file():
+        cost = read(cost_path)
+        require(cost["verifier_sha256"] == digest(SCRIPTS / "summarize-tdcii-v1961-d3-axis-execution.py")
+                and cost["registry_sha256"] == registry_sha and cost["audited_centers"] == axes["terminal_centers"]
+                and cost["accepted_axes"] == axes["axes_passed"] and cost["expected_axes"] == axes["expected_axis_count"]
+                and cost["full_coverage"] == axes_passed and not cost["physical_fit_started"],
+                "Independent raw-array axis recount differs")
     gates = dict(full_065a_3_4_numerical_handoff=True,
                  independent_synthetic_confirmation_same_candidate_optimizer=True,
                  actual_physical_set_per_center_256_axis_same_white_joint_receipts=axes_passed,
                  formal_fit_selection_and_independent_retest_isolation=roles_passed)
+    input_receipts = [HANDOFF, D2, generation_path, isolation_path, numerical_protocol, axes_path]
+    if cost_path.is_file():
+        input_receipts.append(cost_path)
     return {
         "schema": "tdcii-v1961-d3-admission-closeout-v1",
         "protocol_sha256": protocol_sha,
         "registry_sha256": registry_sha,
         "verifier_sha256": digest(Path(__file__)),
-        "input_receipts_sha256": {str(path): digest(path) for path in (HANDOFF, D2, generation_path, isolation_path, numerical_protocol, axes_path)},
+        "input_receipts_sha256": {str(path): digest(path) for path in input_receipts},
         "gates": gates,
         "gates_met": sum(gates.values()),
         "gates_required": len(gates),
@@ -195,6 +213,9 @@ def verify(work):
         "missing_axis_centers": axes["missing_centers"],
         "axes_passed": axes["axes_passed"],
         "axes_required": axes["expected_axis_count"],
+        "axis_method_denominators": axes["method_denominators"],
+        "center_wall_seconds_sum": axes["completed_node_seconds"],
+        "center_cpu_seconds_sum": math.fsum(row["cpu_seconds"] for row in axes["centers"].values()),
         "maximum_relative_component_bounds": max_bounds,
         "failed_endpoints": failed,
         "physical_fit_started": False,
