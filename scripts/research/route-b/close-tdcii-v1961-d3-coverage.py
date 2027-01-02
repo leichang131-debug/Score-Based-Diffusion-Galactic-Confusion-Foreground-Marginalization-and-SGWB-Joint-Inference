@@ -60,8 +60,9 @@ def closeout():
     else:
         require(disposition["locked_candidate"] is None and not retest.exists(), "Open or unresolved retest")
     reports = {role: numerical_role(role) for role in roles}
-    paths = [PLAN, CHECKER, result_path] + [WORK / (key+".json") for key in (
+    paths = [PLAN, CHECKER, CHECKER.with_name("replay-tdcii-v1961-d3-coverage.py"), result_path] + [WORK / (key+".json") for key in (
         "execution-lock", "fit-engineering", "continuity", "fit-input", "fit", "selection", "selection-lock",
+        "evaluation-adapter-lock",
     )]
     if disposition["retest_opened"]:
         paths.append(WORK / "independent-retest.json")
