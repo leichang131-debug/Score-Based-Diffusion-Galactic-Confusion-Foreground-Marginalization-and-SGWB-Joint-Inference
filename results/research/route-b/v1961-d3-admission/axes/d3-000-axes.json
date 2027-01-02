@@ -1,0 +1,274 @@
+{
+  "schema": "tdcii-v1961-d3-formal-axis-center-v1",
+  "protocol_sha256": "40138472fe861263fe28ef8dc5cdccac77d6e1a2162a635179dd4c54531cb500",
+  "implementation_sha256": "50aee4eb51cbca4492d7dca93215c3f0db060ac5d4dc60207ff48bdbf3b0dc40",
+  "registry_sha256": "6182f9351105bfcbbb7b624875a63267ab6bd336535450694bc1dfe341c1e813",
+  "center": {
+    "id": "d3-000",
+    "ordinal": 0,
+    "role": "fit",
+    "layer": "acc_prior_face",
+    "theta": [
+      0.0,
+      15.6773905954381,
+      -15.22605566117056,
+      -5.506213651522294,
+      -6.136615668428015,
+      -6.045602460362993,
+      -12.989966653327256,
+      1.1329518464030084,
+      -12.282696916055887,
+      -1.577617629253308
+    ],
+    "theta_sha256": "3b79c11e71f9293c8b277d8b20f3db57dda2b7a7a5ce1c9fc550df8648b941c7",
+    "box_draw_attempts": 1,
+    "center_key": [
+      1961417013,
+      1,
+      0
+    ]
+  },
+  "frames_sha256": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+  "axes_payload_sha256": "1105e62a3d85f0b14838b678071b994a60fc4e269cdc3d17b5127307c4370f1d",
+  "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+  "coefficient_batches": 720,
+  "source_count": 218547,
+  "independent_projection_agreements": 4096,
+  "source_relative_error": 0,
+  "original_historical_source_equivalence_passed": false,
+  "numerical": {
+    "stationary_sha256": "d79dd11d562ca8d85b9e689b1ee4054b2af6482aff98ef95c23d48d9ffdf615a",
+    "foreground_weights_sha256": "ac08758d9e2cd1bb41e28f28bb852de31d1287e81ef5adfbf200f125f02d6c35",
+    "foreground_weights": [
+      0.42062221582074955,
+      0.23524658516946553,
+      0.02308808775598317,
+      0.004145436145815893,
+      0.001525390111273945,
+      0.00023716467357773249,
+      4.810849720206645e-05
+    ],
+    "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+    "fine_gram_receipt_sha256": "b87ad8b6e0aaac9f856e197560f1e3a0eff695358e4424f68d2b274d13a56473",
+    "fine_gram_bundle_sha256": [
+      "297cc0b6c3c8c4f73dfd5ab4a237cc5f59367c8f9b8006bf1e2d81c7681ad935",
+      "f2406e111784da647f1e732713aae5bbf9db645f6fa3f020f82d64cf1ca2bcbd",
+      "ab28f62f76fc3cf30716771ee3ee08a01c0a988909fb4139a8c955c7f4833e69",
+      "70843b1f9847933c2f776ba25d35b12a1f712b42151c3eb4ba48a794d0faaf5a",
+      "71f6f89777cf76d51d96fa6a40eff4d27ddb048170f2f45d7935562031079c7c",
+      "4c060f263cc59cbf527ac11fae25aab7f6a56cdec781cf1d0e7e6d6ac2fda6c6",
+      "75a8258cf034c8d27af99e2933c80e535255e6cb411b2ac6bd13c01950add292"
+    ],
+    "stationary_positivity": {
+      "covariance_residual_frobenius_upper": 1.2901583747837079e-14,
+      "inverse_left_defect_frobenius_upper": 1.991944384427737e-09,
+      "inverse_frobenius_upper": 52661.18408516354,
+      "preconditioned_covariance_residual_frobenius_upper": 3.5778676039335734e-05,
+      "preconditioned_min_eigen_lower": 0.9999642213239606,
+      "positive_definite": true,
+      "dimension": 4740
+    },
+    "native": {
+      "c_source_sha256": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+      "binary_sha256": "9686d0d4e4a77b6142157e4655fd0f0341e97e895539f3ef6a862761c5aa5da7",
+      "compiler_flags": [
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-dynamiclib"
+      ]
+    },
+    "known_answers": {
+      "factor": {
+        "passed": true,
+        "cases": [
+          {
+            "factor_subdiagonal_control": 1.0,
+            "exact_dyadic_product_cells": 9,
+            "multiprecision_digits": 90,
+            "multiprecision_frobenius_checks": 4,
+            "left_inverse_midpoint": 6.063240910236242e-17,
+            "left_inverse_arithmetic_radius": 1.3978e-319
+          },
+          {
+            "factor_subdiagonal_control": 4e-06,
+            "exact_dyadic_product_cells": 9,
+            "multiprecision_digits": 90,
+            "multiprecision_frobenius_checks": 4,
+            "left_inverse_midpoint": 2.890742528326933e-12,
+            "left_inverse_arithmetic_radius": 7.325825602345315e-29
+          }
+        ]
+      },
+      "products": {
+        "passed": true,
+        "cases": [
+          {
+            "symmetric": true,
+            "exact_cells": 16
+          },
+          {
+            "symmetric": false,
+            "exact_cells": 16
+          }
+        ],
+        "implementation_sha256": "c793bd7908915555e9427f6695a89425b47ec74e84dbf0c4aded476c7652038e"
+      },
+      "inverse": {
+        "passed": true,
+        "cases": [
+          {
+            "diagonal": 1.0,
+            "mp_digits": 100,
+            "mp_residual_frobenius": 4.759870078133097e-33,
+            "left_defect_frobenius_upper": 6.738694694677227e-33,
+            "left_defect_enclosure_frobenius_upper": 6.738694694677227e-33,
+            "baseline_left_defect_frobenius_upper": 5.542674111197984e-17,
+            "baseline_left_defect_radius_frobenius_upper": 1.5724769333445904e-33,
+            "split_storage_frobenius_upper": 1.0598695614467121e-33,
+            "factor_frobenius_upper": 1.9758036339677159,
+            "iterations": [
+              {
+                "left_defect_frobenius_upper": 5.542674111197984e-17
+              },
+              {
+                "left_defect_frobenius_upper": 6.738694694677227e-33
+              }
+            ],
+            "certificate": "analytic Newton residual identity",
+            "verified_against_two_limb_triangular_factor": true
+          },
+          {
+            "diagonal": 4e-06,
+            "mp_digits": 100,
+            "mp_residual_frobenius": 6.165286461911265e-26,
+            "left_defect_frobenius_upper": 4.447737784878051e-24,
+            "left_defect_enclosure_frobenius_upper": 4.447737784878051e-24,
+            "baseline_left_defect_frobenius_upper": 2.108809235807114e-12,
+            "baseline_left_defect_radius_frobenius_upper": 2.8838659800517234e-28,
+            "split_storage_frobenius_upper": 2.1889286190004436e-28,
+            "factor_frobenius_upper": 1.704053989759721,
+            "iterations": [
+              {
+                "left_defect_frobenius_upper": 2.108809235807114e-12
+              },
+              {
+                "left_defect_frobenius_upper": 4.447737784878051e-24
+              }
+            ],
+            "certificate": "analytic Newton residual identity",
+            "verified_against_two_limb_triangular_factor": true
+          },
+          {
+            "diagonal": 3e-08,
+            "mp_digits": 100,
+            "mp_residual_frobenius": 9.29776681025074e-22,
+            "left_defect_frobenius_upper": 2.355977353197928e-20,
+            "left_defect_enclosure_frobenius_upper": 2.355977353197928e-20,
+            "baseline_left_defect_frobenius_upper": 1.5349177798964544e-10,
+            "baseline_left_defect_radius_frobenius_upper": 3.193356189451536e-26,
+            "split_storage_frobenius_upper": 9.206277979982732e-27,
+            "factor_frobenius_upper": 1.7040539897550266,
+            "iterations": [
+              {
+                "left_defect_frobenius_upper": 1.5349177798964544e-10
+              },
+              {
+                "left_defect_frobenius_upper": 2.355977353197928e-20
+              }
+            ],
+            "certificate": "analytic Newton residual identity",
+            "verified_against_two_limb_triangular_factor": true
+          }
+        ]
+      }
+    },
+    "matrix_representation_sha256": {
+      "decoded_high": "b0765a5f830da02e1230351040620858e9be1cc76b70c31b017782d905502293",
+      "decoded_low": "0340df89bfbf22a8f4a69d0e2e7a9bd989304ab9ff56e88d61ddbde223984ea6",
+      "decoded_radius": "c339626cb592851641f27d4baff20000a582a89af2400ebb0926d37f39d85f4a",
+      "factor_high": "96c93e1a6ea0cd1a23846b7e544e3b5ebaa5dfa971e00cf0224d860edd719394",
+      "factor_low": "8051b0a81c5f446d7af1ecd1694dc0b7a2fc1b36387263800f2dd91d872c8e37",
+      "scale": "e06e98a2529430bee38e318656472dc35fbda3abcbd72345582947f8c9c1d0e1",
+      "inverse_high": "2f7c24d8cbc51cc963cbd69c20b165b470794e2a1a0bc1f7203d7ab4e0e5016f",
+      "inverse_low": "c598d1d0ab95e562fe23421b2809e984d1ff9dc7b208be700403ade56668338e"
+    },
+    "factor_proof": {
+      "raw_covariance_residual_radius_frobenius_upper": 4.493859602656064e-27,
+      "inverse_congruence_original_factor_residual_frobenius_upper": 1.49652002644917e-08,
+      "inverse_congruence_initial_cholesky_displacement_frobenius_upper": 1.4965200600427556e-08,
+      "old_inverse_congruence_components": {
+        "midpoint_frobenius": 1.4965200207966652e-08,
+        "certified_congruence_frobenius": 1.49652002644917e-08,
+        "input_radius_after_congruence_frobenius": 4.145192240905647e-19,
+        "multiplication_radius_after_congruence_frobenius": 2.7596430121396415e-19,
+        "entrywise_cholesky_congruence_radius_frobenius": 3.438366782883049e-15
+      },
+      "cholesky_correction_midpoint_frobenius_upper": 1.0558185925135576e-08,
+      "fixed_point_iterations": 3,
+      "fixed_point_defect_frobenius_upper": 2.431131447997471e-15,
+      "fixed_point_denominator_lower": 0.9999999744766134,
+      "refined_cholesky_chart_error_frobenius_upper": 2.431131510048184e-15,
+      "representation_roundoff_raw_frobenius_upper": 1.816166233984153e-20,
+      "representation_roundoff_chart_frobenius_upper": 7.580714828291928e-16,
+      "reference_in_old_whitened_chart_delta_frobenius_upper": 1.0558186683207075e-08,
+      "reference_in_old_whitened_chart_error_frobenius_upper": 3.1892029928773813e-15,
+      "reference_left_relative_to_exact_factor_error_frobenius_upper": 3.189203026549587e-15,
+      "reference_inverse_preconditioner_residual_frobenius_upper": 1.2426906586388696e-08,
+      "original_factor_frobenius_upper": 68.84765791230663,
+      "original_inverse_frobenius_upper": 41740.20354767846,
+      "factor_approx_error_interpretation": "bound on ||F_ref^-1 F_exact-I||_F for F_ref=(factor_hi+factor_lo) in original scale"
+    },
+    "inverse_proof": {
+      "left_defect_frobenius_upper": 1.1496751746412892e-16,
+      "left_defect_enclosure_frobenius_upper": 1.1496751746412892e-16,
+      "baseline_left_defect_frobenius_upper": 1.072229001482888e-08,
+      "baseline_left_defect_radius_frobenius_upper": 1.4296225275773548e-23,
+      "split_storage_frobenius_upper": 8.430365982879882e-29,
+      "factor_frobenius_upper": 68.84765791230672,
+      "iterations": [
+        {
+          "left_defect_frobenius_upper": 1.072229001482888e-08
+        },
+        {
+          "left_defect_frobenius_upper": 1.1496751746412892e-16
+        }
+      ],
+      "certificate": "analytic Newton residual identity",
+      "verified_against_two_limb_triangular_factor": true
+    },
+    "original_inverse_midpoint_frobenius_upper": 1.8687198834503333e-09,
+    "original_inverse_radius_frobenius_upper": 1.3404110619107726e-23,
+    "exact_to_represented_action_upper": 3.3041705440137212e-15,
+    "represented_to_exact_action_upper": 3.3041705440137374e-15,
+    "represented_trace_fallback_upper": 14220.000000000293,
+    "timing_s": {
+      "stationary": 16.142828166000072,
+      "stationary_positivity": 55.84231595899928,
+      "covariance": 17.798502750000807,
+      "compensated_anchor": 116.26300937499946,
+      "combined_factor": 26.702153625000392,
+      "inverse": 157.70107825000014
+    }
+  },
+  "axis_count": 256,
+  "each_budget": {
+    "arithmetic": 4e-11,
+    "whitening": 2e-11,
+    "source": 4e-11,
+    "total": 1e-10
+  },
+  "axes_passed": 256,
+  "payload_sha256": "2bbc419c6848a24e978ce250826083732ef24c414ee28bb69114682d03e0d478",
+  "observation_receipt_sha256": "f7a2ca23407161d35ea8d3d3211665f212d2049c00f6a10e8a1a17733d56c0a8",
+  "observation_raw_gp_sha256": "562dee36082dd6b66a2d3f095cc428d8a2c1762cacc2eeb7c469971af788b235",
+  "generated_observations": 0,
+  "physical_fit_started": false,
+  "axis_seconds": 47.13587666700005,
+  "spent_cpu_seconds": 407.23098600000003,
+  "wall_seconds": 441.79627362500014
+}

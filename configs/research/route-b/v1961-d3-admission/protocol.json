@@ -1,0 +1,1161 @@
+{
+  "schema": "tdcii-v1961-d3-admission-v1",
+  "freeze_utc": "2027-01-02T02:33:49.799865+00:00",
+  "base_git": "bee83875f4baf4fcdc97f171cbcaac47d98f4be8",
+  "scope": "d3_new_development_training_admission_only",
+  "phase": "d3_physical_role_and_axis_admission",
+  "role_roots": {
+    "fit": 1961417013,
+    "selection": 1961417021,
+    "independent_retest": 1961417037
+  },
+  "root_roles": {
+    "center": 1,
+    "random_phase": 4,
+    "stationary": 2,
+    "matched_foreground": 3
+  },
+  "role_order": [
+    "fit",
+    "selection",
+    "independent_retest"
+  ],
+  "centers_per_role_per_layer": 1,
+  "centers_per_role": 13,
+  "total_centers": 39,
+  "draws_per_center": 16,
+  "draw_block_size": 8,
+  "total_gp_pairs": 624,
+  "design": "One new center per original closed-box stratum per role. Pre-fit D3 admission cohort, no population sample-size claim. Assign roles before parameter/source/noise realization. No replacement or reuse. First matching old box; reject earlier overlapping boxes with max 1000 draws per assigned center key.",
+  "parameter_order": [
+    "A_ACC",
+    "A_OMS",
+    "log10_A1",
+    "alpha1",
+    "log10_A2",
+    "alpha2",
+    "log10_Omega_AST",
+    "alpha_AST",
+    "log10_Omega_SW",
+    "log10_f_peak"
+  ],
+  "center_layers": [
+    {
+      "id": "acc_prior_face",
+      "bounds": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.625,
+          -0.875
+        ]
+      ]
+    },
+    {
+      "id": "ast_slope_prior_face",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.625,
+          -0.875
+        ]
+      ]
+    },
+    {
+      "id": "acc_ast_overlap",
+      "bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.625,
+          -0.875
+        ]
+      ]
+    },
+    {
+      "id": "low_acc_only",
+      "bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.995,
+          -2.965
+        ]
+      ]
+    },
+    {
+      "id": "high_shallow_ast_only",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -10.25,
+          -9.1
+        ],
+        [
+          -0.99,
+          -0.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -1.85,
+          -1.45
+        ]
+      ]
+    },
+    {
+      "id": "high_acc_extreme_low_ast",
+      "bounds": [
+        [
+          15.0,
+          20.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -14.0,
+          -13.25
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.73,
+          -2.4
+        ]
+      ]
+    },
+    {
+      "id": "extreme_low_ast_only",
+      "bounds": [
+        [
+          3.0,
+          15.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -14.0,
+          -13.25
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.73,
+          -2.4
+        ]
+      ]
+    },
+    {
+      "id": "interior_control",
+      "bounds": [
+        [
+          6.0,
+          14.0
+        ],
+        [
+          6.0,
+          14.0
+        ],
+        [
+          -15.280000000000001,
+          -15.120000000000001
+        ],
+        [
+          -5.55,
+          -5.3500000000000005
+        ],
+        [
+          -6.224,
+          -6.096
+        ],
+        [
+          -6.05,
+          -5.8500000000000005
+        ],
+        [
+          -12.5,
+          -10.5
+        ],
+        [
+          0.19999999999999996,
+          1.7999999999999998
+        ],
+        [
+          -12.1,
+          -10.9
+        ],
+        [
+          -2.7,
+          -2.45
+        ]
+      ]
+    },
+    {
+      "id": "low_sound_peak",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.975,
+          -2.96
+        ]
+      ]
+    },
+    {
+      "id": "sound_peak_neighbor",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.94,
+          -2.925
+        ]
+      ]
+    },
+    {
+      "id": "in_band_peak",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.38,
+          -2.255
+        ]
+      ]
+    },
+    {
+      "id": "out_of_band_peak",
+      "bounds": [
+        [
+          3.0,
+          17.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -1.4,
+          -0.9
+        ]
+      ]
+    },
+    {
+      "id": "low_acc_in_band",
+      "bounds": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          3.0,
+          17.0
+        ],
+        [
+          -15.34,
+          -15.06
+        ],
+        [
+          -5.625,
+          -5.275
+        ],
+        [
+          -6.272,
+          -6.048
+        ],
+        [
+          -6.125,
+          -5.775
+        ],
+        [
+          -13.25,
+          -9.75
+        ],
+        [
+          -0.4,
+          2.4
+        ],
+        [
+          -12.55,
+          -10.45
+        ],
+        [
+          -2.7,
+          -2.4
+        ]
+      ]
+    }
+  ],
+  "prior_bounds": [
+    [
+      0.0,
+      20.0
+    ],
+    [
+      0.0,
+      20.0
+    ],
+    [
+      -15.4,
+      -15.0
+    ],
+    [
+      -5.7,
+      -5.2
+    ],
+    [
+      -6.32,
+      -6.0
+    ],
+    [
+      -6.2,
+      -5.7
+    ],
+    [
+      -14.0,
+      -9.0
+    ],
+    [
+      -1.0,
+      3.0
+    ],
+    [
+      -13.0,
+      -10.0
+    ],
+    [
+      -3.0,
+      -0.5
+    ]
+  ],
+  "chart": {
+    "configuration": "two-day equal-arm",
+    "space": "natural positive-diagonal XYZ2 Cholesky of reconstructed fine-Gram D",
+    "real_dimension": 4740,
+    "bins": [
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438,
+      439,
+      440,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455,
+      456,
+      457,
+      458,
+      459,
+      460,
+      461,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480,
+      481
+    ],
+    "phase_epoch_tcb_s": 0,
+    "groups": 2,
+    "axes_per_group": 128,
+    "axes_key": "f395-0__axis",
+    "axes_payload_sha256": "1105e62a3d85f0b14838b678071b994a60fc4e269cdc3d17b5127307c4370f1d"
+  },
+  "original_old_roots": {
+    "development_a": 2612930651,
+    "development_b": 2612930652,
+    "confirmation_a": 2612930653,
+    "confirmation_b": 2612930654
+  },
+  "sealed_streams": [
+    "development_b",
+    "confirmation_a",
+    "confirmation_b"
+  ],
+  "numerical": {
+    "arithmetic": 4e-11,
+    "whitening": 2e-11,
+    "source": 4e-11,
+    "total": 1e-10,
+    "source_error": 0,
+    "source_error_scope": "Pinned binary64 coefficients define the numerical target. Preserve original SHA-256 failure. No inferred historical forward equivalence.",
+    "method": "Exact fine Gram plus represented stationary matrix; fixed positive-diagonal whitened axes. Independent phase and four-ray sums, strict positive endpoint and joint factor/solve bound. A certified all-source fourth bound may use stationary positivity and covariance dominance."
+  },
+  "bank": {
+    "bank_manifest_sha256": "c4c37e068e7d71152124826eda1a8143839d5d484c542a2bdc6107423bd98607",
+    "sources": 218547,
+    "batches": 720,
+    "bands": 7,
+    "fine_receipt_sha256": "b87ad8b6e0aaac9f856e197560f1e3a0eff695358e4424f68d2b274d13a56473"
+  },
+  "sharing": {
+    "across_roles": [
+      "catalogue_response",
+      "window",
+      "model_coordinates"
+    ],
+    "stochastic_exceptions": [],
+    "within_pair": [
+      "same_stationary_innovation",
+      "same_instrument_realization"
+    ],
+    "unit": "whole physical center"
+  },
+  "held": {
+    "physical_fit_started": false,
+    "held_out_physical_confirmation_opened": false,
+    "old_retained_flows_unchanged": true,
+    "legacy_sampling": {
+      "LC5.9_formal_paused": true,
+      "P6.6.6_original_paused": true
+    },
+    "new_roles_not_promoted_to_held_physical_confirmation": true
+  },
+  "input_sha256": {
+    "configs/research/route-b/v193-step064/protocol.json": "ff14179e11fad550fe51995c7cb9dadbb7314cdfdf001c187cd82999a53a24ad",
+    "configs/research/route-b/v193-step065a/development-reference.json": "acd0f4569dea60161f9790792d49958bf6e572e734f11e292046d9b4673ac1e6",
+    "configs/research/route-b/v193-step065a/protocol.json": "8d86c462f20210c3194d44058ff517dcdfb9554ce41b116c47559ed56f331976",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.1.tex": "69a9af08048daf028a290ccab9ab1da820f083c481da67642410392bb14c7d54",
+    "docs/research-plan/route-ab/route-ab-implementation-plan-v1.9.6.tex": "f81a5ccf99b3037e75bb7b35a022eefbff8d81b4efc8c5251c518cfb2cc0cc4b",
+    "results/research/route-b/p66-tdcii-lc57/kernel/kernel.npz": "e7f2ee9e7ccc1e809549cba1ca489dfe9b336c07d7a90317fd4a7a4b2f42d06e",
+    "results/research/route-b/v193-step0603/spectral-tables.npz": "8912e4b41015764240c8d88c8e8b66877939deb82f024c0dc9cca22e3fb63018",
+    "results/research/route-b/v193-step064/frames.npz": "b1a8842f55e6bcbceb7acdc2503553919818eabbacc135f24f970e960edc22be",
+    "results/research/route-b/v193-step064/training-receipt.json": "450a708cb2e80649c5481cafd2b9e29454036a6f358936304d5b47bc7ffde158",
+    "results/research/route-b/v193-step065a/development-a-registry.json": "94deb9c19081e4b340923ab21d2e3682c6f80209255567d6e0685d2a599f8608",
+    "results/research/route-b/v193-step065a-development-reference/bank-custody.json": "3119d59540138517ebac39ff8740f64005c2565af02c7e71e6e6ee9dd2d3d60c",
+    "results/research/route-b/v195-step065a-a800-handoff/final/numerical-handoff.json": "8229c26f323e2a144ae5627f3095c55461ef9ebb7f5b7eaf0f51e475ba25cde6",
+    "results/research/route-b/v196-first-parallel/capacity/arithmetic-fallback.json": "9de520dc43a9eeb79dade4dc69a9087ace7d1454d58dbed72ba7502ba717e792",
+    "results/research/route-b/v196-first-parallel/capacity/protocol.json": "fe54bd2a471d9257e308bc82fe7d87d4acd4adc47d3632fafe06a991df175e78",
+    "results/research/route-b/v196-first-parallel/capacity/reachability.py": "d0ca515eee999cf9396c4c41762eaa7a07b6923238be4affc043f2be50a4725d",
+    "results/research/route-b/v196-first-parallel/capacity/whitening-action.json": "6338de4228fd5082ff6da5fef860308676e238ab415cefc56e67aa1e9548a63e",
+    "results/research/route-b/v1961-d2-independent-confirmation/audit.json": "7b5a9860525a49d2497f2652fad2dd91a0d00357c94ee1b7c5ab6a87d9563fc0",
+    "results/research/route-b/v1961-d2-independent-confirmation/closeout.json": "9b4fb04f17e177bba25924764d99f533579ae987a71d3e4e75c52c2fb30dc750",
+    "results/research/route-b/v1961-d2-round7/d3/role-inventory.json": "8db6912f7f5624026683ee5d9769dabf610b4660f9d06303f79fc7a7ea5e5739",
+    "results/research/route-b/v1961-jan04-07/d3/isolation-preflight.json": "42120f425bc6f28aacd8ea9e105876c93ebda99704c982d9c42b2a7697a0a7e1",
+    "results/research/route-b/v1961-jan04-07/d3/numerical-review.json": "a694244b5b8f7f9ac9fc96e8d558680a6e5d1125f94fe41a40dc1413b0490c33",
+    "scripts/research/route-b/audit-tdcii-v193-step065a-cholesky-rounding.py": "eebb0dc84481d291420dde7f660fb7d7c087c7822425aaa18836da308dddf066",
+    "scripts/research/route-b/audit-tdcii-v193-step065a-endpoint-cholesky.py": "956614ffd67b1d4110679db6ab4bf322815b3ff9a931aefaca11e58b5b6f18e3",
+    "scripts/research/route-b/build-tdcii-v193-step065a-one-step-inverse.py": "b866bfb9d66b3a65c8855db425fd84f10fdb3f84051a9a4d193af733f1c1ff9c",
+    "scripts/research/route-b/build-tdcii-v193-step065a-repaired-chart-blocked.py": "fcbae5d796e7ee741d3d83934ff9f0f9ad573ab424b2bd45966e175cdf8a44b1",
+    "scripts/research/route-b/build-tdcii-v193-step065a-triangle-forward-repaired-chart.py": "a4ac7e9a1ec4f200b9d9b3eae413fd446a2e6e9de75752beafed2c3919e9b264",
+    "scripts/research/route-b/measure-tdcii-v193-step063-information.py": "7a49d3f37a801087ef6200cf3070b11ec6fc1e0976c28a601779f1d8287983c9",
+    "scripts/research/route-b/tdcii_cov_eft.c": "7002e2f47592a7477270b5a698fa9235e24125c23744a617604a30091c46881e",
+    "scripts/research/route-b/tdcii_v193_step062_gaussian.py": "7ea29d26c4c9509c0327f7005023213ea966d8470da7986e39768fe38fae6f5d",
+    "scripts/research/route-b/tdcii_v193_step065_physical.py": "f2786ebac971e05f488b240efc22b6609c3e7162f1bcd426dff7fe5c2504dc9f",
+    "scripts/research/route-b/verify-tdcii-v193-step0603-reference.py": "45e7f14d772d2162ae85696fc0e048b574081e33d69ece608ff64aa948c25ef5"
+  }
+}
